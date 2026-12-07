@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-serial reproduce bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check check-serial reproduce bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) scripts/run_checks.py
 
@@ -17,6 +17,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_ratings_v4
 	$(PYTHON) -m generalship.bodart_graded_1701
 	$(PYTHON) -m generalship.bodart_graded_multi
+	$(PYTHON) -m generalship.bodart_tyw
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -42,6 +43,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_ratings_v4 --write
 	$(PYTHON) -m generalship.bodart_graded_1701 --write
 	$(PYTHON) -m generalship.bodart_graded_multi --write
+	$(PYTHON) -m generalship.bodart_tyw --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -89,6 +91,9 @@ bodart-graded-1701:
 
 bodart-graded-multi:
 	$(PYTHON) -m generalship.bodart_graded_multi --write
+
+bodart-tyw:
+	$(PYTHON) -m generalship.bodart_tyw --write
 
 napoleonic-methods:
 	$(PYTHON) -m generalship napoleonic-methods

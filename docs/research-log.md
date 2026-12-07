@@ -5814,3 +5814,27 @@ graded `g_comp` ranks, estimates, and 95% CIs; expandable engagement tables now 
 column (`m_loss` in percentage points) and `Pyrrhic` badges for victories where the winner suffered a
 higher loss rate. Read-only presentation; no model is refitted. Verified via `tests/test_site.py` and
 `make check`.
+
+## Thirty Years' War compact comparison (`bodart-tyw-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-tyw-v1](../artifacts/bodart-tyw-v1.md) on Bodart's
+contiguous *Periode des dreißigjährigen Krieges* section (pp. 49–77, 92 entries, 70 land field
+candidates). Fixed design (`docs/bodart-tyw-v1.md`), companion source registry (`sources.json`,
+26 newly pinned scans), primary image checks (`image-checks.json`, 53 field entries across all
+22 `SCHLACHT` pages), ten Bodart alphabetic-index alias groups (`aliases.json`, zero omissions),
+prepared cohort (`cohort.json`), implementation (`generalship/bodart_tyw.py`, with cross-platform
+`approx_equal` verification), and offline tests (`tests/test_bodart_tyw.py`) were committed
+(`f6a1a42`) before running the single historical fit.
+
+Admitted rows expanded from **19 unverified v4 rows to 54** (49 primary image-checked, 5 OCR
+candidates; 64 labels across 16 components, 21 ordered `≥ 2`, 12 `≥ 3`), fixing major OCR force
+errors at Breitenfeld 1631 (`84k → 34k`, Gustavus restored), Tuttlingen 1643 (`82k → 22k`),
+Nördlingen 1634 (`36k → 35k`), Allersheim 1645 (`1646 → 1645`, `18k → 16k`, Condé restored),
+Rocroi, Lützen (`1633 → 1632`), and Lens (`1048 → 1648`), while keeping Marston-Moor, Naseby,
+Zusmarshausen, and Wolfenbüttel excluded. Across 23 leave-one-year-out folds, binary `1/0` force
++ command beats both force-only and equal odds under both weightings (**0.668575** battle /
+**0.691812** year-weighted vs `0.710064` / `0.712960` force-only), and on the 45 checked
+paired-loss rows bounded `g_comp` beats both force-only and zero baseline (**0.8221** vs
+**0.8681** battle RMSE; **0.8032** vs **0.8638** year-weighted) while `m_loss` loses (`0.3342` vs
+`0.3206`). Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
+unchanged. Primary-verified with `make reproduce` and `make check`.

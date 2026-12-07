@@ -164,11 +164,30 @@ sensitivity toggle, per-commander `g_comp` rank/estimate tags and 95% CIs, and p
 net loss-share margins (`m_loss`) with `Pyrrhic` win badges inside every commander's expandable
 engagement table (progressive enhancement; works without JavaScript; read-only, zero refits).
 
-**Next:** add a third pre-Napoleonic compact war comparison (Thirty Years' War, 1618–1648,
-Bodart pp. 49–91, 139 entries / 37 `SCHLACHT` pages) to fill out 17th-century coverage and set up
-a future `v5` multi-century expansion. Further general audits and per-entry dossiers are not
-queued. The 1814–1815 final reservation remains protected; historical causal identification is a
-longer-term question.
+**Completed (2026-12-06):** the [Thirty Years' War compact comparison](../artifacts/bodart-tyw-v1.md)
+covers Bodart's contiguous *Periode des dreißigjährigen Krieges* section (pp. 49–77, 92 entries /
+70 land field candidates; all 22 `SCHLACHT` pages / 53 field entries primary image-checked; 10
+index-backed alias groups with zero omissions), expanding admitted rows from **19 unverified v4
+rows to 54** (49 primary image-checked, 5 OCR candidates; 64 labels across 16 components, 21 with
+`≥ 2` appearances, 12 with `≥ 3`). Fixed major OCR errors at Breitenfeld 1631 (Tilly `84k → 34k`,
+Gustavus `missing → 36k`), Tuttlingen 1643 (Mercy `82k → 22k`), Nördlingen 1634 (`36k → 35k`),
+Allersheim 1645 (`1646 → 1645`, loser `18k → 16k`, Condé restored), Rocroi, Lützen, and Lens,
+while keeping genuine joint commands (Marston-Moor, Naseby, Zusmarshausen) and Wolfenbüttel's
+missing forces excluded. Across 23 leave-one-year-out folds, binary `1/0` force + command beats
+both force-only and equal odds (`0.693147`) under **both** weightings (**0.668575** battle /
+**0.691812** year-weighted vs `0.710064` / `0.712960` force-only), and on the 45 checked
+paired-loss rows `g_comp` again beats both force-only and zero baseline (**0.8221** vs **0.8681**
+battle RMSE; **0.8032** vs **0.8638** year-weighted) while `m_loss` loses (`0.3342` vs `0.3206`).
+Condé (`4–0`), Torstenson (`4–0`), and Banér (`3–0`) lead Component 1 and Gustav II. Adolf
+(`4–1`) and Wallenstein (`2–1`) lead Component 2 across all sensitivities, with wide conditional
+intervals spanning zero.
+
+**Next:** integrate `bodart-tyw-v1` (+35 rescued primary-checked 17th-century engagements) into
+`bodart-ratings-v5` (expanding the multi-century binary model past 620 rows and the multi-era
+`g_comp` graded model past 400 checked rows across four full centuries, 1619–1904) and update
+the interactive explorer (`bodart/explorer.html`). Further general audits and per-entry dossiers
+are not queued. The 1814–1815 final reservation remains protected; historical causal
+identification is a longer-term question.
 
 ## Napoleonic work already completed
 

@@ -15,7 +15,7 @@ import re
 import shutil
 
 from .sources import read_csv, read_json
-from .bodart_1701_1714 import source_registry_with_1701_1714
+from .bodart_tyw import source_registry_with_tyw
 from .bodart_explorer import BodartExplorer
 from .napoleonic_site import NapoleonicPages
 from .napoleonic_comparison import CSS as COMPARISON_CSS
@@ -31,6 +31,8 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/bodart-ratings-v4.md', 'Bodart ratings v4: fixed design and admission'),
            ('artifacts/bodart-ratings-v3.md', 'Bodart v3: anomalous-force checks & 19 alias groups'),
            ('docs/bodart-ratings-v3.md', 'Bodart ratings v3: fixed design and admission'),
+           ('artifacts/bodart-tyw-v1.md', "Bodart: Thirty Years' War compact comparison (1619–1648)"),
+           ('docs/bodart-tyw-v1.md', "Bodart Thirty Years' War: fixed design and admission"),
            ('artifacts/bodart-graded-multi-v1.md', 'Bodart: multi-era graded-outcome comparison (364 battles)'),
            ('docs/bodart-graded-multi-v1.md', 'Bodart graded-outcome multi-era: fixed design and admission'),
            ('artifacts/bodart-graded-1701-v1.md', 'Bodart: graded-outcome replication (1701–1714)'),
@@ -61,6 +63,11 @@ DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'artifacts/bodart-ratings-v4.csv': 'downloads/bodart-ratings-v4.csv',
              'artifacts/bodart-ratings-v4.json': 'downloads/bodart-ratings-v4.json',
              'data/bodart/ratings-v4/cohort.json': 'downloads/bodart-ratings-v4-cohort.json',
+             'artifacts/bodart-tyw-v1.csv': 'downloads/bodart-tyw-v1.csv',
+             'artifacts/bodart-tyw-v1.json': 'downloads/bodart-tyw-v1.json',
+             'data/bodart/tyw-v1/image-checks.json': 'downloads/bodart-tyw-v1-image-checks.json',
+             'data/bodart/tyw-v1/aliases.json': 'downloads/bodart-tyw-v1-aliases.json',
+             'data/bodart/tyw-v1/cohort.json': 'downloads/bodart-tyw-v1-cohort.json',
              'artifacts/bodart-graded-multi-v1.csv': 'downloads/bodart-graded-multi-v1.csv',
              'artifacts/bodart-graded-multi-v1.json': 'downloads/bodart-graded-multi-v1.json',
              'data/bodart/graded-multi-v1/cohort.json': 'downloads/bodart-graded-multi-v1-cohort.json',
@@ -254,7 +261,7 @@ class Site:
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
-        self.sources = source_registry_with_1701_1714(self.root)
+        self.sources = source_registry_with_tyw(self.root)
         self.strength = {e['battle_id']: e for e in read_json(self.root / STRENGTH)['engagements']}
         command = read_json(self.root / COMMAND)
         self.command = {e['battle_id']: e for e in command['engagements']}
@@ -562,7 +569,8 @@ class Site:
                    'plus alias evidence in <code>data/bodart/aliases-v1/sources.json</code>, '
                    'Seven Years’ War checks in <code>data/bodart/syw-v1/sources.json</code>, '
                    'and v3 force/alias checks in <code>data/bodart/ratings-v3/sources.json</code> '
-                   'and 1701–1714 checks in <code>data/bodart/1701-1714-v1/sources.json</code>, '
+                   'and 1701–1714 checks in <code>data/bodart/1701-1714-v1/sources.json</code> '
+                   'and Thirty Years’ War checks in <code>data/bodart/tyw-v1/sources.json</code>, '
                    'with pinned snapshots and full SHA-256. Dossier citation counts include both the Civil War '
                    'and Napoleonic cohorts. Copies and reprints share an '
                    'independence group and are not independent families.</p>'

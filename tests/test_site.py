@@ -209,6 +209,23 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-graded-multi-v1.html', (self.out / 'index.html').read_text())
 
+    def test_tyw_comparison_shows_results_and_retains_checked_sources(self):
+        page = (self.out / 'results/artifacts-bodart-tyw-v1.html').read_text()
+        for text in ('54', '49 primary image-checked', '0.668575', '0.691812', '0.8221',
+                     'Condé', 'Gustav II. Adolf', 'Torstenson', 'Wallenstein'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-tyw-v1.csv', 'bodart-tyw-v1.csv'),
+                             ('data/bodart/tyw-v1/image-checks.json', 'bodart-tyw-v1-image-checks.json'),
+                             ('data/bodart/tyw-v1/aliases.json', 'bodart-tyw-v1-aliases.json'),
+                             ('data/bodart/tyw-v1/cohort.json', 'bodart-tyw-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        self.assertIn('data/bodart/tyw-v1/sources.json', sources)
+        for source in read_json(ROOT / 'data/bodart/tyw-v1/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v4_interactive_explorer_builds_with_all_82_orders_and_assets(self):
         page = (self.out / 'bodart/explorer.html').read_text()
         for text in ('Bodart v4 interactive explorer', '82 of 82 provisional orders',

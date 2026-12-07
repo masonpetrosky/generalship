@@ -85,6 +85,19 @@ separate strictly above zero on `g_comp` (led in Component 1 by Suworow, Napoleo
 Wittgenstein, and Wellington), while pairwise intervals among top commanders still overlap.
 [Download multi-era comparison](artifacts/bodart-graded-multi-v1.csv).
 
+A third compact comparison covers Bodart’s contiguous
+[Thirty Years’ War section (1619–1648)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-tyw-v1.html)
+(pp. 49–77, 92 entries / 70 land field candidates; all 22 `SCHLACHT` pages / 53 entries
+image-checked; 10 index alias groups), expanding admitted rows from **19 unverified v4 rows to
+54** (49 checked) and fixing major OCR errors (Breitenfeld 84k→34k, Tuttlingen 82k→22k,
+Allersheim 1646→1645, Rocroi Condé restored) while excluding joint commands (Marston-Moor,
+Naseby, Zusmarshausen) and Wolfenbüttel’s missing forces. Force + command beats both force-only
+and equal odds under **both** weightings (**0.668575** battle / **0.691812** year-weighted vs
+`0.710064` / `0.712960` force-only), and on the 45 checked paired-loss rows `g_comp` again beats
+force-only and zero baseline (**0.8221** vs **0.8681** battle RMSE), with Condé, Torstenson,
+and Banér leading Component 1 and Gustav II. Adolf and Wallenstein leading Component 2.
+[Download estimates](artifacts/bodart-tyw-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -154,6 +167,7 @@ make bodart-graded                      # regenerate the graded-outcome pilot; n
 make bodart-ratings-v4                  # regenerate the v4 report; no historical fit
 make bodart-graded-1701                 # regenerate the 1701–1714 graded replication; no fit
 make bodart-graded-multi                # regenerate the 364-row multi-era graded report; no fit
+make bodart-tyw                         # regenerate the Thirty Years' War report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
