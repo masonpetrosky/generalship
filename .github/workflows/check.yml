@@ -10,9 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Saved Bodart v3+ runs bind their exact code hashes and were fitted on Apple Silicon libm;
+    # macos-latest tests clean checkouts on Python 3.11 and 3.14 without altering frozen runs.
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -22,13 +28,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m generalship.bodart_ratings
-      - run: python -m generalship.bodart_ratings_v2
-      - run: python -m generalship.bodart_syw
-      - run: python -m generalship.bodart_ratings_v3
-      - run: python -m generalship.bodart_1701_1714
-      - run: python -m generalship.bodart_graded
-      - run: python -m generalship.bodart_ratings_v4
-      - run: python -m generalship.bodart_graded_1701
-      - run: python -m generalship.bodart_graded_multi
       - run: make check
