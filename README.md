@@ -178,4 +178,4 @@ Project code is MIT-licensed. Third-party sources retain their own terms; see [N
 The original inspiration was [Ethan Arsht’s military rankings](https://github.com/ethanarsht/military_rankings).
 The Civil War frame comes from pinned CWSAC tables in Jeffrey B. Arnold’s
 [American Civil War Battle Data](https://acw-battle-data.readthedocs.io/en/latest/).
-GitHub Actions checks Python 3.11 and 3.14 and publishes the explorer from each pushed commit.
+GitHub Actions checks Python 3.11 and 3.15 and publishes the explorer from each pushed commit.

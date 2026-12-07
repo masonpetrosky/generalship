@@ -17,15 +17,15 @@ concurrency:
 jobs:
   check:
     # Saved Bodart v3+ runs bind their exact code hashes and were fitted on Apple Silicon libm;
-    # macos-latest tests clean checkouts on Python 3.11 and 3.14 without altering frozen runs.
+    # macos-latest tests clean checkouts on Python 3.11 and 3.15 without altering frozen runs.
     runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.14']
+        python: ['3.11', '3.15']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: make check
