@@ -698,6 +698,18 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(counts[sid], count, sid)
         self.assertEqual(sum(counts.values()), sum(expected.values()))
 
+    def test_nation_confounding_shows_results_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-nation-confounding-v1.html').read_text()
+        for text in ('611 / 624', '0.577792', '0.569362', '0.597146', '0.620371', '86.9%', 'napoleon i'):
+            self.assertIn(text, page)
+        for source, name in [
+            ('artifacts/bodart-nation-confounding-v1.csv', 'bodart-nation-confounding-v1.csv'),
+            ('artifacts/bodart-nation-confounding-v1.json', 'bodart-nation-confounding-v1.json'),
+            ('data/bodart/nation-confounding-v1/cohort.json', 'bodart-nation-confounding-v1-cohort.json'),
+        ]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+
 
 class MarkdownTests(unittest.TestCase):
     def test_tables_lists_and_links(self):

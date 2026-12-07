@@ -12,6 +12,12 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart nation / army confounding experiment (`bodart-nation-confounding-v1`), 2026-12-06
+
+Pre-registered Milestone 3 diagnostic ([design](bodart-nation-confounding-v1.md), [report](../artifacts/bodart-nation-confounding-v1.md)) testing army/state confounding across `bodart-ratings-v5` with zero new downloads. Deterministic extraction from `data/napoleonic/frame-v1.json` (`VEN` verified as `france_vendee`, `ALLIES`-only retained as `allied_coalition`) and `artifacts/bodart-bulk-v1.csv` mapped **611 / 624 (`97.9%`)** engagements on both sides across 39 belligerents and 28 calendar-decade folds; 13 rows with empty, strength-only, commander-only, or severely garbled OCR side text remain explicitly excluded.
+
+Primary-verified leave-one-decade-out CV (`2,000` paired decade-cluster bootstrap resamples, seed `20261206`): `force + nation + command` (`gamma_sd = 1.0, theta_sd = 1.0`) achieved **0.577792** battle / **0.569362** equal-decade log loss (`0.196369` / `0.191507` Brier), beating `force + command` (`0.620371` / `0.682410`; Δ `-0.04572` [`-0.09294`, `-0.00864`] battle, `-0.11258` [`-0.20667`, `-0.00602`] decade, `98.2%` improved) and `force + nation` (`0.597146` / `0.570264`; Joint − Nation battle Δ `-0.01805` [`-0.03023`, `-0.00142`]). Across 92 commanders with `>= 3` engagements, `86.9%` of RMS `theta` survived (`r = 0.9189`); Napoleon (`+2.271 → +1.999`) and Wellington (`+1.558 → +1.337`) stayed #1–#2 while Swedish (`+1.490`) and Prussian (`+1.025`) commanders shrank most (mediator caveat noted). No frozen model or reserved-final entry changed.
+
 ## Hundred Days 1815 complete first pass, 2026-10-19
 
 The [campaign record](research/hundred-days-1815-first-pass-v1.md) adds **15/15 drafts, 228 claims, 65 explicit unknowns and 254 citations**, covering nine dimensions and 30 side records. This completes **325/325 first-cohort drafts across 16/16 complete groups**, with 4,846 claims and 1,085 explicit unknowns. Italy, Belgium and the frontier sieges retain their full frozen intervals. Troop/population alternatives, delayed arrivals, local/superior command, Huningue’s internal mismatch and separate capitulation/departure milestones remain explicit.

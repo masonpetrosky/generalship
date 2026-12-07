@@ -220,6 +220,27 @@ decade-cluster bootstrap 95% CIs span zero (`[-0.0257, +0.0087]` decade, `[-0.00
 battle). Disposition: retain as a promising diagnostic while keeping pooled `v5` as the simpler
 default baseline.
 
+**Completed (2026-12-06):** the pre-registered [nation / army confounding experiment](../artifacts/bodart-nation-confounding-v1.md)
+extracts primary belligerents deterministically on **611 / 624** (`97.9%`) `v5` engagements
+(`data/napoleonic/frame-v1.json` + `artifacts/bodart-bulk-v1.csv`; `13` unmapped OCR rows excluded,
+zero invented labels; 39 nations/belligerents across 28 decade folds, zero new downloads) to test
+how much of estimated commander skill (`theta_cmd`) is army/state quality (`gamma_nation`).
+**First decisive improvement over `v5`:** `force + nation + command` (`gamma_sd = 1.0, theta_sd = 1.0`)
+achieves **0.577792** battle / **0.569362** equal-decade log loss (`0.196369` / `0.191507` Brier)
+versus `0.620371` / `0.682410` for `force + command` (`v5`), beating `v5` with paired decade-cluster
+bootstrap 95% CIs strictly below zero under **both** weightings (battle Δ `-0.04572` [`-0.09294`,
+`-0.00864`]; decade Δ `-0.11258` [`-0.20667`, `-0.00602`], `98.2%` improved). `force + nation` alone
+(`0.597146` / `0.570264`) also beats `force_only` (`0.664345` / `0.708367`) and `force + command` on
+equal-decade CV, while adding commanders on top of nation still improves battle-level log loss
+decisively (`-0.01805`, 95% CI `[-0.03023, -0.00142]`). Across `92` commanders with `>= 3`
+engagements, **86.9%** of RMS commander `theta` survives (`0.6221 → 0.5408`, Pearson `r = 0.9189`):
+Napoleon (`+2.271 → +1.999`) and Wellington (`+1.558 → +1.337`) remain clearly on top, Wittgenstein
+(`+1.136 → +1.257`) and Archduke Charles (`+0.620 → +0.639`) rise slightly, and Gustav II Adolf
+(`+0.846 → +0.349`), Torstenson (`+0.873 → +0.530`), and Friedrich II (`+0.913 → +0.627`) shrink
+most beside strong nation effects (`sweden +1.490`, `prussia_germany +1.025`, noting that army
+quality built by a sovereign commander can act as a causal mediator). Remains a diagnostic until an
+explicit feature-admission decision for a future `v6` model.
+
 **Next:** add a fourth pre-Napoleonic compact war comparison — the Wars of Louis XIV (1650–1697,
 Bodart pp. 78–123; Turenne, Condé, Luxembourg, Montecuccoli, Sobieski, William of Orange) — to
 bridge 1648 directly to our 1701–1714 cohort. Further general audits and per-entry dossiers are

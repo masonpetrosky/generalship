@@ -119,6 +119,21 @@ log loss is essentially tied (`0.622718` vs `0.621892`) and paired decade-cluste
 95% intervals span zero (`[-0.0257, +0.0087]`), so the simpler pooled `v5` model remains the
 default baseline. [Download results](artifacts/bodart-era-slope-v1.csv).
 
+A pre-registered [nation / army confounding experiment (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)
+maps primary belligerents deterministically on **611 / 624** (`97.9%`) `v5` engagements (`13`
+unmapped OCR rows explicitly excluded, zero invented labels; 39 belligerents, 28 decade folds)
+and compares `force_only`, `force + nation`, `force + command` (`v5`), and `force + nation + command`.
+**Nation/army quality is a major predictor and the first feature to decisively beat `v5` with
+paired decade-cluster bootstrap 95% CIs excluding zero under both weightings:** the joint model
+achieves **0.577792** battle / **0.569362** equal-decade log loss versus `0.620371` / `0.682410`
+for `force + command` (Δ `-0.04572` [`-0.09294`, `-0.00864`] battle; `-0.11258` [`-0.20667`,
+`-0.00602`] decade) and `0.597146` / `0.570264` for `force + nation`. Commander skill still adds
+significant battle-level accuracy after controlling for nation (Joint − Nation Δ `-0.01805`, 95%
+CI `[-0.03023, -0.00142]`), and **86.9%** of RMS commander `theta` survives across commanders with
+`>= 3` engagements (`r = 0.9189`; Napoleon `+2.271 → +1.999`, Wellington `+1.558 → +1.337`, while
+Gustav II Adolf `+0.846 → +0.349` and Friedrich II `+0.913 → +0.627` shrink most beside Sweden
+`+1.490` and Prussia/Germany `+1.025`). [Download results](artifacts/bodart-nation-confounding-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
