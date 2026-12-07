@@ -99,12 +99,22 @@ improves over force-only under both weightings (**0.688222** per battle, beating
 **0.710621** year-weighted, still behind equal odds), with Vendôme (`4–0`), Eugen (`3–1`), and
 Marlborough (`2–0`) leading Component 1 and all conditional intervals spanning zero.
 
-**Next:** either (a) run an exploratory graded-outcome pilot (loss-share differential or ordinal
-decisiveness) on our already-inspected Seven Years' War / 1701–1714 page images to address the
-open owner decision on moving beyond binary `1/0` win/loss, or (b) build an interactive static
-explorer for `bodart-ratings-v3`. Further general audits and per-entry dossiers are not queued.
-The 1814–1815 final reservation remains protected; historical causal identification is a
-longer-term question.
+**Completed (2026-12-06):** the [graded-outcome exploratory pilot](../artifacts/bodart-graded-v1.md)
+tests moving beyond binary `1/0` win/loss on our 32 already-inspected Seven Years' War engagements
+(**31 paired-loss rows**, 18 with full `Gesamt-Verlust` on both sides, 13 mixed; Hilbersdorf
+`BL246-013` excluded for missing winner loss). Pure net loss-share margin (`m_loss`) is too
+outlier-driven for out-of-sample command prediction on 31 rows (leave-one-year-out RMSE `0.1918`
+force+command vs `0.1850` force-only), whereas a bounded composite grade (`g_comp`, combining
+tactical win/loss `±1` with clipped loss-share margin) beats both force-only and zero baseline
+cleanly (**0.5726** vs **0.6277** battle RMSE; **0.4878** vs **0.5966** year-weighted RMSE) while
+discounting Friedrich II's three pyrrhic victories (Lobositz `-2.2 pp`, Prag `-0.2 pp`, Torgau
+1760 `-7.6 pp`). Earlier frozen cohorts, runs and the 52 reserved-final entries remain unchanged.
+
+**Next:** either (a) build an interactive static explorer for `bodart-ratings-v3`, or (b) expand
+the multi-century model (`bodart-ratings-v4`) by folding in our newly checked Seven Years' War
+and 1701–1714 engagements. Further general audits and per-entry dossiers are not queued. The
+1814–1815 final reservation remains protected; historical causal identification is a longer-term
+question.
 
 ## Napoleonic work already completed
 

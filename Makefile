@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check reproduce bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check reproduce bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) -m generalship.commander_comparison
@@ -10,6 +10,7 @@ check:
 	$(PYTHON) -m generalship.bodart_syw
 	$(PYTHON) -m generalship.bodart_ratings_v3
 	$(PYTHON) -m generalship.bodart_1701_1714
+	$(PYTHON) -m generalship.bodart_graded
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -31,6 +32,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_syw --write
 	$(PYTHON) -m generalship.bodart_ratings_v3 --write
 	$(PYTHON) -m generalship.bodart_1701_1714 --write
+	$(PYTHON) -m generalship.bodart_graded --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -66,6 +68,9 @@ bodart-ratings-v3:
 
 bodart-1701-1714:
 	$(PYTHON) -m generalship.bodart_1701_1714 --write
+
+bodart-graded:
+	$(PYTHON) -m generalship.bodart_graded --write
 
 napoleonic-methods:
 	$(PYTHON) -m generalship napoleonic-methods

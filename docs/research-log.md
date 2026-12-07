@@ -5709,3 +5709,23 @@ Force + command improves on force-only under both weightings (`0.688222` per bat
 equal odds; `0.710621` year-weighted, still behind equal odds), with all conditional 95%
 intervals spanning zero. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final
 entries remain unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Graded-outcome exploratory pilot (`bodart-graded-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-graded-v1](../artifacts/bodart-graded-v1.md) on the 32
+primary image-checked Seven Years' War engagements from `bodart-syw-v1` (31 with paired printed
+losses; `BL246-013` Hilbersdorf excluded for missing winner loss; 18 full `Gesamt-Verlust` pairs,
+13 mixed). Fixed design (`docs/bodart-graded-v1.md`), verbatim loss table (`losses.json`),
+prepared cohort (`cohort.json`), symmetric ridge paired-comparison implementation
+(`generalship/bodart_graded.py`), and offline tests (`tests/test_bodart_graded.py`) were committed
+before running the single historical fit.
+
+On 7-fold leave-one-year-out CV (1756–1762, 31 rows), pure net loss-share margin (`m_loss`) is
+too outlier-driven for out-of-sample command prediction (`0.1918` battle RMSE / `0.1796`
+year-weighted for force+command vs `0.1850` / `0.1612` for force-only; Laudon's `+77.4 pp`
+encirclement at Landeshut lifts him from `#5` binary to `#1` `m_loss`), whereas the bounded
+composite grade (`g_comp`, combining tactical win/loss `±1` with clipped loss-share margin) beats
+both force-only and zero baseline under both weightings (**0.5726** vs **0.6277** battle RMSE;
+**0.4878** vs **0.5966** year-weighted RMSE) while discounting pyrrhic wins (Lobositz, Prag,
+Torgau 1760). Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
+unchanged. Primary-verified with `make reproduce` and `make check`.

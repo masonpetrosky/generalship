@@ -53,6 +53,15 @@ loses to equal odds (**0.714240** per battle / **0.730928** year-weighted), whil
 command labels improves both (**0.688222** per battle, beating equal odds; **0.710621**
 year-weighted, still behind equal odds). [Download estimates](artifacts/bodart-1701-1714-v1.csv).
 
+An exploratory [graded-outcome pilot](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-graded-v1.html)
+tests moving beyond binary `1/0` win/loss on the 31/32 image-checked Seven Years’ War battles
+with paired printed losses (Hilbersdorf excluded for missing winner loss). Pure loss-share
+margin (`m_loss`) is too noisy/outlier-dominated for out-of-sample command prediction (force-only
+RMSE `0.1850` beats force + command `0.1918`), whereas a bounded composite grade (`g_comp`,
+combining tactical win/loss with clipped loss-share margin) preserves strong commander signal
+(**0.5726** vs **0.6277** battle RMSE; **0.4878** vs **0.5966** year-weighted) while discounting
+pyrrhic wins (Lobositz, Prag, Torgau 1760). [Download comparison](artifacts/bodart-graded-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -118,6 +127,7 @@ make bodart-ratings-v2                  # regenerate the alias-cleanup report; n
 make bodart-syw                         # regenerate the Seven Years' War report; no fit
 make bodart-ratings-v3                  # regenerate the v3 report; no historical fit
 make bodart-1701-1714                   # regenerate the 1701–1714 report; no fit
+make bodart-graded                      # regenerate the graded-outcome pilot; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline

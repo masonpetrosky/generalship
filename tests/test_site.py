@@ -177,6 +177,17 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-1701-1714-v1.html', (self.out / 'index.html').read_text())
 
+    def test_graded_pilot_shows_comparison_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-graded-v1.html').read_text()
+        for text in ('31/32', '0.5726', '0.6277', '0.1918', '0.1850', 'Lobositz', 'Landeshut', 'BL246-013'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-graded-v1.csv', 'bodart-graded-v1.csv'),
+                             ('data/bodart/graded-v1/losses.json', 'bodart-graded-v1-losses.json'),
+                             ('data/bodart/graded-v1/cohort.json', 'bodart-graded-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-graded-v1.html', (self.out / 'index.html').read_text())
+
     def test_surprise_explorer_links_only_scored_engagements_and_works_as_static_html(self):
         from generalship.napoleonic_surprises import RUN
         ids = {p['battle_id'] for p in read_json(ROOT / RUN)['populations']['primary']['leave_campaign_out']['predictions']}
