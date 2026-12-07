@@ -1,0 +1,860 @@
+{
+  "kind": "bodart-syw-primary-image-checks",
+  "version": 1,
+  "verified_by": "primary agent",
+  "verified_at": "2026-12-06",
+  "selection_rule": "All 21 printed pages containing any SCHLACHT entry in Bodart Siebenjähriger Krieg (pp. 214-249), plus p. 238 for the anomalous OCR force reading at Landeshut (88,700). Every field engagement (SCHLACHT, TREFFEN, GEFECHT) on those 21 pages (36 entries) is checked directly against its retained page image.",
+  "pages": [
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    224,
+    227,
+    228,
+    230,
+    231,
+    232,
+    234,
+    238,
+    240,
+    243,
+    244,
+    246,
+    249
+  ],
+  "entries": [
+    {
+      "row_id": "BL215-002",
+      "page": 215,
+      "source_id": "bodart-1908-syw-p215-image-v1",
+      "source_sha256": "94a365e7c09576164f6d88473e973c1f29e4393a5e46ac82564f86b733924e83",
+      "locator": "printed p.215, SCHLACHT Lobositz; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1756,
+        "place": "Lobositz",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM. Gf. Browne",
+        "winner_personnel": 30000,
+        "loser_personnel": 33000
+      },
+      "ocr_snapshot": {
+        "year": null,
+        "winner_commander_text": "Friedrich II",
+        "loser_commander_text": "FM. Gf. Browne",
+        "winner_personnel": 30000,
+        "loser_personnel": 33000
+      },
+      "note": "OCR missed year 1756."
+    },
+    {
+      "row_id": "BL215-031",
+      "page": 215,
+      "source_id": "bodart-1908-syw-p215-image-v1",
+      "source_sha256": "94a365e7c09576164f6d88473e973c1f29e4393a5e46ac82564f86b733924e83",
+      "locator": "printed p.215, TREFFEN Reichenberg; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Reichenberg",
+        "winner_commander_text": "Gen. d. Inft. Hz. v. Braunschweig-Bevern",
+        "loser_commander_text": "FM. Gf. Königsegg",
+        "winner_personnel": 15000,
+        "loser_personnel": 14000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Gen. d. Inft. Hz. v. Braun- schwei g- Bev er n",
+        "loser_commander_text": "FM. Gf. Königs egg",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed both personnel totals and split Braunschweig-Bevern."
+    },
+    {
+      "row_id": "BL216-002",
+      "page": 216,
+      "source_id": "bodart-1908-syw-p216-image-v1",
+      "source_sha256": "8df9e320de011d19a96514d01f88662544fe113f18326f2994e2f57f6ea88d0e",
+      "locator": "printed p.216, GEFECHT Alt-Bunzlau; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Alt-Bunzlau",
+        "winner_commander_text": "Gen.-Lt. v. Fouqué",
+        "loser_commander_text": "Oberst Mac Eligot",
+        "winner_personnel": 5000,
+        "loser_personnel": 3000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Gen. -Lt. v. Fouque",
+        "loser_commander_text": "Oberst Mac Eligot",
+        "winner_personnel": 5000,
+        "loser_personnel": 3000
+      },
+      "note": "Matches OCR personnel; restores accent in Fouqué."
+    },
+    {
+      "row_id": "BL216-009",
+      "page": 216,
+      "source_id": "bodart-1908-syw-p216-image-v1",
+      "source_sha256": "8df9e320de011d19a96514d01f88662544fe113f18326f2994e2f57f6ea88d0e",
+      "locator": "printed p.216, SCHLACHT Prag; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Prag",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM. Pz. Karl v. Lothringen",
+        "winner_personnel": 64000,
+        "loser_personnel": 61000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "KM. Pz. Karl v. Lothringen",
+        "winner_personnel": 64000,
+        "loser_personnel": 61000
+      },
+      "note": "OCR read FM. as KM. and added stray quote before bei Prag."
+    },
+    {
+      "row_id": "BL217-002",
+      "page": 217,
+      "source_id": "bodart-1908-syw-p217-image-v1",
+      "source_sha256": "48a57b88eeed3786e47025af89db59fd8abdf5557379bb818e01ad2ddba10286",
+      "locator": "printed p.217, SCHLACHT Kolin; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Kolin",
+        "winner_commander_text": "FM. Gf. Daun",
+        "loser_commander_text": "Friedrich II.",
+        "winner_personnel": 54000,
+        "loser_personnel": 33000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "FM. Gf. Daun",
+        "loser_commander_text": "Friedrich II.",
+        "winner_personnel": 54000,
+        "loser_personnel": 33000
+      },
+      "note": "Matches OCR."
+    },
+    {
+      "row_id": "BL218-009",
+      "page": 218,
+      "source_id": "bodart-1908-syw-p218-image-v1",
+      "source_sha256": "ad92c6cc1b92fef35423ec5689848f2fbf301653c799395658952ea59a9cd0fa",
+      "locator": "printed p.218, SCHLACHT Hastenbeck; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Hastenbeck",
+        "winner_commander_text": "M. Graf d'Estrées",
+        "loser_commander_text": "engl. FM. Hz. v. Cumberland",
+        "winner_personnel": 60000,
+        "loser_personnel": 36000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "M. Graf d'Estrees",
+        "loser_commander_text": "engl. FM. Hz. v. Cumbcrland",
+        "winner_personnel": null,
+        "loser_personnel": 36000
+      },
+      "note": "OCR missed winner personnel 60.000 M. and misread Cumberland as Cumbcrland."
+    },
+    {
+      "row_id": "BL219-002",
+      "page": 219,
+      "source_id": "bodart-1908-syw-p219-image-v1",
+      "source_sha256": "7cdfce4a6539b960bfd329ae4f2b33edb8a6eabf44b25d7ca95760c6bd1577e7",
+      "locator": "printed p.219, SCHLACHT Groß-Jägersdorf; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Groß-Jägersdorf",
+        "winner_commander_text": "FM. Gf. Apraxin",
+        "loser_commander_text": "FM. von Lehwaldt",
+        "winner_personnel": 55000,
+        "loser_personnel": 25000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "FM. Gf. Apraxin",
+        "loser_commander_text": "FM. von Lehwaldt",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed both Gesamt-Stärke totals (55.000 and 25.000)."
+    },
+    {
+      "row_id": "BL219-023",
+      "page": 219,
+      "source_id": "bodart-1908-syw-p219-image-v1",
+      "source_sha256": "7cdfce4a6539b960bfd329ae4f2b33edb8a6eabf44b25d7ca95760c6bd1577e7",
+      "locator": "printed p.219, TREFFEN Moys; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Moys",
+        "winner_commander_text": "Gen. d. Kav. Gf. Nádasdy",
+        "loser_commander_text": "Gen.-Lt. von Winterfeldt †",
+        "winner_personnel": 32000,
+        "loser_personnel": 14000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Gen. d. Kav. Gf. Xädasdy",
+        "loser_commander_text": "Gen. -Lt. von Winterfeldt f",
+        "winner_personnel": null,
+        "loser_personnel": 14000
+      },
+      "note": "OCR missed winner 32.000 M. and misread Nádasdy as Xädasdy and † as f."
+    },
+    {
+      "row_id": "BL220-016",
+      "page": 220,
+      "source_id": "bodart-1908-syw-p220-image-v1",
+      "source_sha256": "ca598b352e3ca0ac679f9d64012f32f9079ff6714175a6d1aba8aa93c2c802f7",
+      "locator": "printed p.220, SCHLACHT Rossbach; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Rossbach",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "Gen.-Lt. Pz. v. Soubise und FM. Pz. v. Sachsen-Hildburghausen",
+        "winner_personnel": 22000,
+        "loser_personnel": 41000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Friedrich II",
+        "loser_commander_text": "",
+        "winner_personnel": 22000,
+        "loser_personnel": null
+      },
+      "note": "Genuine joint command on losing side (Soubise und Sachsen-Hildburghausen); remains excluded from single-commander model."
+    },
+    {
+      "row_id": "BL221-010",
+      "page": 221,
+      "source_id": "bodart-1908-syw-p221-image-v1",
+      "source_sha256": "d93f3ebe12c269c16fea3ae836e3004b73ff9a52aa68df320526aa7f6d6c275e",
+      "locator": "printed p.221, SCHLACHT Breslau (= an der Lohe); header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Breslau (= an der Lohe)",
+        "winner_commander_text": "FM. Prinz Karl v. Lothringen",
+        "loser_commander_text": "Gen. d. Inf. Hz. v. Braunschweig-Bevern",
+        "winner_personnel": 80000,
+        "loser_personnel": 30000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "FM Prinz Karl v. Lothringen",
+        "loser_commander_text": "Gen. d. Inf. Hz. v. Braunsch weig-Bevern",
+        "winner_personnel": 80000,
+        "loser_personnel": 90000
+      },
+      "note": "Major OCR correction: loser Gesamt-Stärke is 30.000 (20.000 Inf. + 10.000 Kav.), not OCR 90000."
+    },
+    {
+      "row_id": "BL222-001",
+      "page": 222,
+      "source_id": "bodart-1908-syw-p222-image-v1",
+      "source_sha256": "5974db1391cfe6cc9bffc7e20cba1715b08ad49ce301c8ea8771e3ac6e8ce046",
+      "locator": "printed p.222, SCHLACHT Leuthen; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1757,
+        "place": "Leuthen",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM. Prinz Karl v. Lothringen",
+        "winner_personnel": 35000,
+        "loser_personnel": 65000
+      },
+      "ocr_snapshot": {
+        "year": 1757,
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM Prinz Karl v. Lothringen",
+        "winner_personnel": 35000,
+        "loser_personnel": 65000
+      },
+      "note": "Matches OCR."
+    },
+    {
+      "row_id": "BL224-023",
+      "page": 224,
+      "source_id": "bodart-1908-syw-p224-image-v1",
+      "source_sha256": "f8536f7f6a3db20601012b45a47e461c311c789613c138b316436fe3c29c9551",
+      "locator": "printed p.224, SCHLACHT Krefeld; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1758,
+        "place": "Krefeld",
+        "winner_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "loser_commander_text": "A.-K. Gf. Clermont",
+        "winner_personnel": 31000,
+        "loser_personnel": 47000
+      },
+      "ocr_snapshot": {
+        "year": 1758,
+        "winner_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "loser_commander_text": "A.-K. Gf. Clermont",
+        "winner_personnel": 81000,
+        "loser_personnel": 47000
+      },
+      "note": "Major OCR correction: winner strength is 31.000 M., not OCR 81000."
+    },
+    {
+      "row_id": "BL227-003",
+      "page": 227,
+      "source_id": "bodart-1908-syw-p227-image-v1",
+      "source_sha256": "1589264ed58f42b4435e065ce600aecc3ab4732d4b3205d24613f7595ed69d63",
+      "locator": "printed p.227, SCHLACHT Zorndorf; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1758,
+        "place": "Zorndorf",
+        "winner_commander_text": "König Friedrich II.",
+        "loser_commander_text": "FM. Gf. Fermor",
+        "winner_personnel": 33000,
+        "loser_personnel": 52000
+      },
+      "ocr_snapshot": {
+        "year": 1758,
+        "winner_commander_text": "König Friedrich 11.",
+        "loser_commander_text": "FM. Gf. Fermor",
+        "winner_personnel": 88000,
+        "loser_personnel": 52000
+      },
+      "note": "Major OCR correction: winner is König Friedrich II. (not 11.) with Gesamt-Stärke 33.000 (23.000 + 10.000), not OCR 88000. Note Bodart prints 45.000 + 7.500 = 52.000 for Russians; printed Gesamt-Stärke 52.000 retained."
+    },
+    {
+      "row_id": "BL227-031",
+      "page": 227,
+      "source_id": "bodart-1908-syw-p227-image-v1",
+      "source_sha256": "1589264ed58f42b4435e065ce600aecc3ab4732d4b3205d24613f7595ed69d63",
+      "locator": "printed p.227, TREFFEN Saint-Cast; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1758,
+        "place": "Saint-Cast",
+        "winner_commander_text": "Oberst Gf. d'Aubigny",
+        "loser_commander_text": "Gen.-Lt. Bligh",
+        "winner_personnel": 10000,
+        "loser_personnel": 8000
+      },
+      "ocr_snapshot": {
+        "year": 1758,
+        "winner_commander_text": "Oberst Gf. d'Aubigny",
+        "loser_commander_text": "Gen. -Lt. Bligh",
+        "winner_personnel": null,
+        "loser_personnel": 8000
+      },
+      "note": "OCR missed winner 10.000 Milizen und Bauern."
+    },
+    {
+      "row_id": "BL228-001",
+      "page": 228,
+      "source_id": "bodart-1908-syw-p228-image-v1",
+      "source_sha256": "dd0306ac480fd4302cd65366bce95e4f38c3bdcb7759ce2d03a36847c11506ba",
+      "locator": "printed p.228, TREFFEN Lutternberg; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1758,
+        "place": "Lutternberg",
+        "winner_commander_text": "Gen.-Lt. de Chevert",
+        "loser_commander_text": "Gen.-Lt. von Oberg",
+        "winner_personnel": 30000,
+        "loser_personnel": 18000
+      },
+      "ocr_snapshot": {
+        "year": 1758,
+        "winner_commander_text": "Gen.-Lt. de Chevert",
+        "loser_commander_text": "Gen.-Lt. von Oberg",
+        "winner_personnel": 30000,
+        "loser_personnel": 18000
+      },
+      "note": "Matches OCR."
+    },
+    {
+      "row_id": "BL228-013",
+      "page": 228,
+      "source_id": "bodart-1908-syw-p228-image-v1",
+      "source_sha256": "dd0306ac480fd4302cd65366bce95e4f38c3bdcb7759ce2d03a36847c11506ba",
+      "locator": "printed p.228, SCHLACHT Hochkirch; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1758,
+        "place": "Hochkirch",
+        "winner_commander_text": "FM. Gf. Daun",
+        "loser_commander_text": "Friedrich II.",
+        "winner_personnel": 65000,
+        "loser_personnel": 42000
+      },
+      "ocr_snapshot": {
+        "year": null,
+        "winner_commander_text": "FM. Gf. Daun",
+        "loser_commander_text": "Friedrich II.",
+        "winner_personnel": null,
+        "loser_personnel": 42000
+      },
+      "note": "OCR missed year 1758 and winner Gesamt-Stärke 65.000 (55.000 + 10.000)."
+    },
+    {
+      "row_id": "BL230-002",
+      "page": 230,
+      "source_id": "bodart-1908-syw-p230-image-v1",
+      "source_sha256": "c381bf97f5bc4b0bdae98c3a72cfab9e54f8e0312f2b705cb8a786b0c9d47cd1",
+      "locator": "printed p.230, SCHLACHT Bergen; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Bergen",
+        "winner_commander_text": "Gen.-Lt. Hz. v. Broglie",
+        "loser_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "winner_personnel": 36000,
+        "loser_personnel": 27000
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "Gen. -Lt. Hz. v. Broglie",
+        "loser_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "winner_personnel": 36000,
+        "loser_personnel": 27000
+      },
+      "note": "Matches OCR."
+    },
+    {
+      "row_id": "BL230-023",
+      "page": 230,
+      "source_id": "bodart-1908-syw-p230-image-v1",
+      "source_sha256": "c381bf97f5bc4b0bdae98c3a72cfab9e54f8e0312f2b705cb8a786b0c9d47cd1",
+      "locator": "printed p.230, SCHLACHT Kay (= Züllichau); header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Kay (= Züllichau)",
+        "winner_commander_text": "FM. Gf. Soltykow",
+        "loser_commander_text": "Gen.-Lt. v. Wedell",
+        "winner_personnel": 72000,
+        "loser_personnel": 28000
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "FM. Gf. Soltykow",
+        "loser_commander_text": "Gen.-Lt. v. Wedell",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed both Gesamt-Stärke totals (72.000 and 28.000)."
+    },
+    {
+      "row_id": "BL231-011",
+      "page": 231,
+      "source_id": "bodart-1908-syw-p231-image-v1",
+      "source_sha256": "415883ac285e7843456b2c6e2d50ba2bac466bc50d6ba69ba566810f7f0dc8ec",
+      "locator": "printed p.231, SCHLACHT Minden; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Minden",
+        "winner_commander_text": "FM. Hz. Ferd. v. Braunschweig",
+        "loser_commander_text": "M. Mqs. de Contades",
+        "winner_personnel": 38000,
+        "loser_personnel": 52000
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "FM. Hz. Ferd. v. Braunschweig",
+        "loser_commander_text": "M. Mqs. de Contades",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed both Gesamt-Stärke totals (38.000 and 52.000)."
+    },
+    {
+      "row_id": "BL232-001",
+      "page": 232,
+      "source_id": "bodart-1908-syw-p232-image-v1",
+      "source_sha256": "ded10a23aed5054a0d22c23fa209e5ba029ac4232cc79bb9bc7d461742de551b",
+      "locator": "printed p.232, SCHLACHT Kunersdorf; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Kunersdorf",
+        "winner_commander_text": "FM. Gf. Soltykow, FML. Fh. v. Laudon",
+        "loser_commander_text": "Friedrich II.",
+        "winner_personnel": 70000,
+        "loser_personnel": 48000
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "",
+        "loser_commander_text": "",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "Genuine joint command on winning side (Soltykow, Laudon); remains excluded from single-commander model. Footnote 1 notes 18.000 Austrians within 70.000."
+    },
+    {
+      "row_id": "BL234-002",
+      "page": 234,
+      "source_id": "bodart-1908-syw-p234-image-v1",
+      "source_sha256": "93d6a5727bfa9ffb2ab16d5ef77018026c639839d9bec4794f43990b88060371",
+      "locator": "printed p.234, GEFECHT Torgau; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Torgau",
+        "winner_commander_text": "GM. v. Wunsch",
+        "loser_commander_text": "GWM. de Saint-André",
+        "winner_personnel": 5000,
+        "loser_personnel": 10000
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "GM. v. Wunsch",
+        "loser_commander_text": "GWM. de Saint- Andre",
+        "winner_personnel": 5000,
+        "loser_personnel": 10000
+      },
+      "note": "Matches OCR personnel; restores accent in Saint-André."
+    },
+    {
+      "row_id": "BL234-022",
+      "page": 234,
+      "source_id": "bodart-1908-syw-p234-image-v1",
+      "source_sha256": "93d6a5727bfa9ffb2ab16d5ef77018026c639839d9bec4794f43990b88060371",
+      "locator": "printed p.234, SCHLACHT Quebec (= Abraham); header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1759,
+        "place": "Quebec (= Abraham)",
+        "winner_commander_text": "GM. Wolfe †",
+        "loser_commander_text": "Gen.-Lt. Marquis de Montcalm †",
+        "winner_personnel": 8000,
+        "loser_personnel": 4500
+      },
+      "ocr_snapshot": {
+        "year": 1759,
+        "winner_commander_text": "",
+        "loser_commander_text": "Gen. -Lt. Marquis de Montcalm t",
+        "winner_personnel": null,
+        "loser_personnel": 4500
+      },
+      "note": "OCR missed winner GM. Wolfe † and 8.000 M.; restores † on Montcalm."
+    },
+    {
+      "row_id": "BL238-012",
+      "page": 238,
+      "source_id": "bodart-1908-syw-p238-image-v1",
+      "source_sha256": "36019259d3dc42e77c74bb202ab184aed80a418f160e4f2afffe794d439777a9",
+      "locator": "printed p.238, TREFFEN Sainte-Foye (= Silleri); header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1760,
+        "place": "Sainte-Foye (= Silleri)",
+        "winner_commander_text": "M. d. C. de Lévis",
+        "loser_commander_text": "Brigadier Murray",
+        "winner_personnel": 7000,
+        "loser_personnel": 6000
+      },
+      "ocr_snapshot": {
+        "year": 1760,
+        "winner_commander_text": "M. d. C. de Levis",
+        "loser_commander_text": "Brigadier Murray",
+        "winner_personnel": 7000,
+        "loser_personnel": 6000
+      },
+      "note": "Matches OCR personnel; restores accent in Lévis."
+    },
+    {
+      "row_id": "BL238-019",
+      "page": 238,
+      "source_id": "bodart-1908-syw-p238-image-v1",
+      "source_sha256": "36019259d3dc42e77c74bb202ab184aed80a418f160e4f2afffe794d439777a9",
+      "locator": "printed p.238, TREFFEN Landeshut; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1760,
+        "place": "Landeshut",
+        "winner_commander_text": "FZM. Fh. v. Laudon",
+        "loser_commander_text": "Gen.-Lt. v. Fouqué",
+        "winner_personnel": 38700,
+        "loser_personnel": 10800
+      },
+      "ocr_snapshot": {
+        "year": 1760,
+        "winner_commander_text": "FZM. Fh. v. Laudon",
+        "loser_commander_text": "Gen. -Lt. v. Fouque",
+        "winner_personnel": 88700,
+        "loser_personnel": 10800
+      },
+      "note": "Major OCR correction: winner Gesamt-Stärke is 38.700 (30.000 + 8.700), not OCR 88700."
+    },
+    {
+      "row_id": "BL240-002",
+      "page": 240,
+      "source_id": "bodart-1908-syw-p240-image-v1",
+      "source_sha256": "1880630c9a6b9175f0f30d5411535fee41ebbac23d1b2e0183b4a395a15c17eb",
+      "locator": "printed p.240, TREFFEN Warburg; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1760,
+        "place": "Warburg",
+        "winner_commander_text": null,
+        "loser_commander_text": "Gen.-Lt. Chevalier Du Muy",
+        "winner_personnel": 19000,
+        "loser_personnel": 17000
+      },
+      "ocr_snapshot": {
+        "year": 1760,
+        "winner_commander_text": "",
+        "loser_commander_text": "Gen.-Lt. Chevalier Du Muy",
+        "winner_personnel": 19000,
+        "loser_personnel": 17000
+      },
+      "note": "Genuine missing winner commander in Bodart text; remains excluded from single-commander model."
+    },
+    {
+      "row_id": "BL240-024",
+      "page": 240,
+      "source_id": "bodart-1908-syw-p240-image-v1",
+      "source_sha256": "1880630c9a6b9175f0f30d5411535fee41ebbac23d1b2e0183b4a395a15c17eb",
+      "locator": "printed p.240, SCHLACHT Liegnitz; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1760,
+        "place": "Liegnitz",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FZM. Fh. v. Laudon",
+        "winner_personnel": 30000,
+        "loser_personnel": 30000
+      },
+      "ocr_snapshot": {
+        "year": 1760,
+        "winner_commander_text": "",
+        "loser_commander_text": "FZM. Fh. v. Laudon",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed winner Friedrich II. and both Gesamt-Stärke totals (30.000 and 30.000)."
+    },
+    {
+      "row_id": "BL243-002",
+      "page": 243,
+      "source_id": "bodart-1908-syw-p243-image-v1",
+      "source_sha256": "41f39b78af85dd535ff5cb84682a5ef382e930a6adbefce3f833852cd0418d5c",
+      "locator": "printed p.243, SCHLACHT Torgau; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1760,
+        "place": "Torgau",
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM. Gf. Daun",
+        "winner_personnel": 44000,
+        "loser_personnel": 66000
+      },
+      "ocr_snapshot": {
+        "year": 1760,
+        "winner_commander_text": "Friedrich II.",
+        "loser_commander_text": "FM. Gf. Daun",
+        "winner_personnel": 44000,
+        "loser_personnel": 68000
+      },
+      "note": "OCR correction: loser Gesamt-Stärke is 66.000 (46.000 + 20.000), not OCR 68000."
+    },
+    {
+      "row_id": "BL243-050",
+      "page": 243,
+      "source_id": "bodart-1908-syw-p243-image-v1",
+      "source_sha256": "41f39b78af85dd535ff5cb84682a5ef382e930a6adbefce3f833852cd0418d5c",
+      "locator": "printed p.243, TREFFEN Langensalza; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1761,
+        "place": "Langensalza",
+        "winner_commander_text": "Gen.-Lt. v. Spörken",
+        "loser_commander_text": "Gen.-Lt. Gf. Solms",
+        "winner_personnel": 12500,
+        "loser_personnel": 5500
+      },
+      "ocr_snapshot": {
+        "year": 1761,
+        "winner_commander_text": "",
+        "loser_commander_text": "Gen.-Lt. Gf. Solms",
+        "winner_personnel": null,
+        "loser_personnel": 5600
+      },
+      "note": "OCR missed winner Gen.-Lt. v. Spörken and 12.500 M.; loser is 5.500 M., not OCR 5600."
+    },
+    {
+      "row_id": "BL244-001",
+      "page": 244,
+      "source_id": "bodart-1908-syw-p244-image-v1",
+      "source_sha256": "689afaddd086dd58f7518d672b02dd5012e8de9986bcabfd25cd61fa7edb5090",
+      "locator": "printed p.244, TREFFEN Grünberg; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1761,
+        "place": "Grünberg",
+        "winner_commander_text": "Gen.-Lt. Gf. Stainville",
+        "loser_commander_text": "Gen.-Lt. Erbpz. v. Braunschweig",
+        "winner_personnel": 14000,
+        "loser_personnel": 7000
+      },
+      "ocr_snapshot": {
+        "year": 1761,
+        "winner_commander_text": "Gen -Lt. Gf. Stainville",
+        "loser_commander_text": "",
+        "winner_personnel": 14000,
+        "loser_personnel": null
+      },
+      "note": "OCR missed loser Gen.-Lt. Erbpz. v. Braunschweig and 7.000 M."
+    },
+    {
+      "row_id": "BL244-014",
+      "page": 244,
+      "source_id": "bodart-1908-syw-p244-image-v1",
+      "source_sha256": "689afaddd086dd58f7518d672b02dd5012e8de9986bcabfd25cd61fa7edb5090",
+      "locator": "printed p.244, SCHLACHT Vellinghausen; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1761,
+        "place": "Vellinghausen",
+        "winner_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "loser_commander_text": "M. Hz. v. Broglie und M. Pz. v. Sonbise",
+        "winner_personnel": 52000,
+        "loser_personnel": 100000
+      },
+      "ocr_snapshot": {
+        "year": 1761,
+        "winner_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "loser_commander_text": "",
+        "winner_personnel": 52000,
+        "loser_personnel": null
+      },
+      "note": "Genuine joint command on losing side (Broglie und Soubise, printed Sonbise); remains excluded from single-commander model."
+    },
+    {
+      "row_id": "BL244-029",
+      "page": 244,
+      "source_id": "bodart-1908-syw-p244-image-v1",
+      "source_sha256": "689afaddd086dd58f7518d672b02dd5012e8de9986bcabfd25cd61fa7edb5090",
+      "locator": "printed p.244, TREFFEN Gostyn; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1761,
+        "place": "Gostyn",
+        "winner_commander_text": "Gen.-Lt. Gf. Platen",
+        "loser_commander_text": "Brigadier Czerepow",
+        "winner_personnel": 10000,
+        "loser_personnel": 4000
+      },
+      "ocr_snapshot": {
+        "year": 1761,
+        "winner_commander_text": "Gen.-Lt. Gf. Platen",
+        "loser_commander_text": "Brigadier Czerepow",
+        "winner_personnel": 10000,
+        "loser_personnel": 4000
+      },
+      "note": "Matches OCR."
+    },
+    {
+      "row_id": "BL246-013",
+      "page": 246,
+      "source_id": "bodart-1908-syw-p246-image-v1",
+      "source_sha256": "85fe583d8033bb9f41f8660dfa1c446b0fea47453d6e755cbb9af75b20abc9e0",
+      "locator": "printed p.246, GEFECHT Hilbersdorf; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1762,
+        "place": "Hilbersdorf",
+        "winner_commander_text": "FZM. Pz. zu Stolberg",
+        "loser_commander_text": "GM. v. Bandemer",
+        "winner_personnel": 10000,
+        "loser_personnel": 3000
+      },
+      "ocr_snapshot": {
+        "year": 1762,
+        "winner_commander_text": "FZM. Pz. zu Stolberg",
+        "loser_commander_text": "GM. v. Band ein er",
+        "winner_personnel": null,
+        "loser_personnel": 3000
+      },
+      "note": "OCR missed winner 10.000 M. and split Bandemer."
+    },
+    {
+      "row_id": "BL246-022",
+      "page": 246,
+      "source_id": "bodart-1908-syw-p246-image-v1",
+      "source_sha256": "85fe583d8033bb9f41f8660dfa1c446b0fea47453d6e755cbb9af75b20abc9e0",
+      "locator": "printed p.246, SCHLACHT Wilhelmsthal (= Grebenstein); header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1762,
+        "place": "Wilhelmsthal (= Grebenstein)",
+        "winner_commander_text": "FM. Hz. Ferdinand v. Braunschweig",
+        "loser_commander_text": "M. Pz. von Soubise",
+        "winner_personnel": 57000,
+        "loser_personnel": 25000
+      },
+      "ocr_snapshot": {
+        "year": 1762,
+        "winner_commander_text": "",
+        "loser_commander_text": "",
+        "winner_personnel": null,
+        "loser_personnel": null
+      },
+      "note": "OCR missed both commanders and both personnel totals (57.000 M. and 25.000 M.)."
+    },
+    {
+      "row_id": "BL246-034",
+      "page": 246,
+      "source_id": "bodart-1908-syw-p246-image-v1",
+      "source_sha256": "85fe583d8033bb9f41f8660dfa1c446b0fea47453d6e755cbb9af75b20abc9e0",
+      "locator": "printed p.246, TREFFEN Adelsbach; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1762,
+        "place": "Adelsbach",
+        "winner_commander_text": "FML. Fh. v. Brentano",
+        "loser_commander_text": "Gen.-Lt. Gf. Neuwied",
+        "winner_personnel": 7000,
+        "loser_personnel": 5000
+      },
+      "ocr_snapshot": {
+        "year": 1762,
+        "winner_commander_text": "F.ML. Fh. v. Brentano",
+        "loser_commander_text": "Gen.-Lt. Gf. Neuwied",
+        "winner_personnel": null,
+        "loser_personnel": 5000
+      },
+      "note": "OCR missed winner 7.000 M. and misread FML. as F.ML."
+    },
+    {
+      "row_id": "BL249-001",
+      "page": 249,
+      "source_id": "bodart-1908-syw-p249-image-v1",
+      "source_sha256": "d05f1a90d64204c86dcf2a433d5b00b67e2a1b87d7fa439f9a210aa921190146",
+      "locator": "printed p.249, TREFFEN Erbisdorf; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1762,
+        "place": "Erbisdorf",
+        "winner_commander_text": "Gen. d. Kav. Gf. Haddick",
+        "loser_commander_text": "Gen. d. Inft. Pz. Heinrich v. Preußen",
+        "winner_personnel": 50000,
+        "loser_personnel": 30000
+      },
+      "ocr_snapshot": {
+        "year": null,
+        "winner_commander_text": "Gen. d. Kav. Gf. H ad dick",
+        "loser_commander_text": "Gen. d. lnft. Pz. Heinrich v. Preuuen",
+        "winner_personnel": 50000,
+        "loser_personnel": 30000
+      },
+      "note": "OCR missed year 1762 and misread Preußen as Preuuen."
+    },
+    {
+      "row_id": "BL249-010",
+      "page": 249,
+      "source_id": "bodart-1908-syw-p249-image-v1",
+      "source_sha256": "d05f1a90d64204c86dcf2a433d5b00b67e2a1b87d7fa439f9a210aa921190146",
+      "locator": "printed p.249, SCHLACHT Freiberg; header, commander line(s), and Streitkräfte/strength total",
+      "checked_fields": {
+        "year": 1762,
+        "place": "Freiberg",
+        "winner_commander_text": "Gen. d. Inft. Pz. Heinrich v. Preußen",
+        "loser_commander_text": "FZM. Prinz zu Stolberg",
+        "winner_personnel": 27000,
+        "loser_personnel": 31000
+      },
+      "ocr_snapshot": {
+        "year": 1762,
+        "winner_commander_text": "Gen. d. lnft. Pz. Heinrich v. Preullen",
+        "loser_commander_text": "FZM. Prinz zu Stoib erg",
+        "winner_personnel": null,
+        "loser_personnel": 31000
+      },
+      "note": "OCR missed winner 27.000 M. and misread Preußen/Stolberg."
+    }
+  ]
+}
