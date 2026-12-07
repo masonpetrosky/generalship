@@ -188,16 +188,19 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-graded-v1.html', (self.out / 'index.html').read_text())
 
-    def test_bodart_v3_interactive_explorer_builds_with_all_73_orders_and_assets(self):
+    def test_bodart_v4_interactive_explorer_builds_with_all_82_orders_and_assets(self):
         page = (self.out / 'bodart/explorer.html').read_text()
-        for text in ('Bodart v3 interactive explorer', '73 of 73 provisional orders',
-                     '0.6150', '0.6883', 'napoleon i', 'lord wellington', 'gouvion st cyr',
-                     'Prior SD 0.5', 'Checked-only (372 rows)', '../downloads/bodart-ratings-v3.csv'):
+        for text in ('Bodart v4 interactive explorer', '82 of 82 provisional orders',
+                     '0.6190', '0.6924', 'napoleon i', 'lord wellington', 'friedrich ii', 'pz eugen v savoyen',
+                     'Prior SD 0.5', 'Checked-only (435 rows)', '../downloads/bodart-ratings-v4.csv'):
             self.assertIn(text, page)
-        self.assertEqual(page.count('class="bx-card"'), 73)
+        self.assertEqual(page.count('class="bx-card"'), 82)
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())
         self.assertTrue((self.out / 'bodart/explorer.js').is_file())
         self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
+        v4_page = (self.out / 'results/artifacts-bodart-ratings-v4.html').read_text()
+        for text in ('589', '0.619021', '0.692401', '0.616504', '0.697089'):
+            self.assertIn(text, v4_page)
 
     def test_surprise_explorer_links_only_scored_engagements_and_works_as_static_html(self):
         from generalship.napoleonic_surprises import RUN

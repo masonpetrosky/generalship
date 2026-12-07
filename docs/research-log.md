@@ -5739,3 +5739,22 @@ filters, sensitivity toggles (`Main SD 1.0`, `Prior SD 0.5`, `Prior SD 2.0`, `Ch
 visual 95% interval bars, and expandable engagement tables linked to Bodart scans. Progressive
 enhancement preserves all 73 cards and battle tables without JavaScript. Verified via
 `tests/test_site.py`, `make reproduce`, and `make check`. No model is refitted.
+
+## Bodart ratings v4 expanded multi-century rerun (`bodart-ratings-v4`), 2026-12-06
+
+Completed and primary-verified [Bodart ratings v4](../artifacts/bodart-ratings-v4.md), integrating
+the verified Seven Years' War (`bodart-syw-v1`, 40 rows) and 1701–1714 (`bodart-1701-1714-v1`, 42
+rows) cohorts into `bodart-ratings-v3` with two index-backed cross-section canonical bridges
+(`prinz karl v lothringen → fm prinz karl v lothringen`, `erbprinz v braunschweig → hz v braunschweig`).
+Fixed design (`docs/bodart-ratings-v4.md`), prepared cohort (`data/bodart/ratings-v4/cohort.json`),
+implementation (`generalship/bodart_ratings_v4.py`), and offline tests (`tests/test_bodart_ratings_v4.py`)
+were committed before running the single historical fit.
+
+Coverage expanded from **542 → 589 engagements** (+47 rescued primary-checked rows), checked force
+pairs rose from **372 → 435** (73.9%), and provisional orders (`≥ 3` appearances) grew from **73 → 82**.
+Across all 589 rows and 28 decade folds, v4 beats force-only and equal odds (`0.693147`) under both
+weightings (**0.619021** battle / **0.692401** equal-decade vs `0.662247` / `0.715116` force-only),
+while on the paired 542-row test subset v3 remains slightly tighter (`0.614992` / `0.688337` vs v4's
+`0.616504` / `0.697089`). Updated `generalship/bodart_explorer.py` to browse all 82 v4 orders.
+Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain unchanged.
+Primary-verified with `make reproduce` and `make check`.

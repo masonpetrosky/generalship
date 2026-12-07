@@ -118,10 +118,21 @@ opponent/battle search, component/century/minimum-battle filters, live sensitivi
 interval bars, and expandable per-commander engagement tables linked to Bodart scans—working
 without JavaScript as well. Read-only interface; no model is refitted.
 
-**Next:** either (a) expand the multi-century model (`bodart-ratings-v4`) by folding in our newly
-checked Seven Years' War and 1701–1714 engagements, or (b) replicate the `g_comp` graded-outcome
-pilot on our 38 checked 1701–1714 battles. Further general audits and per-entry dossiers are not
-queued. The 1814–1815 final reservation remains protected; historical causal identification is a
+**Completed (2026-12-06):** [Bodart ratings v4](../artifacts/bodart-ratings-v4.md) integrates
+our already-verified Seven Years' War (+21 rows) and 1701–1714 (+26 rows) cohorts into `v3`,
+expanding the multi-century model from **542 → 589 engagements** (**435/589 checked = 73.9%**,
+691 labels, **82 provisional orders** across 200 components) with two index-backed cross-section
+bridges (Karl von Lothringen and Karl Wilhelm von Braunschweig). Across all 589 rows and 28
+decade folds, v4 still beats force-only and equal odds (`0.693147`) under both weightings
+(**0.619021** battle / **0.692401** equal-decade vs `0.662247` / `0.715116` force-only), while
+on the paired 542-row subset v3 remains slightly tighter (`0.614992` / `0.688337` vs v4's
+`0.616504` / `0.697089`). The interactive explorer (`bodart/explorer.html`) now serves all 82
+v4 orders. Earlier frozen cohorts, runs and the 52 reserved-final entries remain unchanged.
+
+**Next:** either (a) replicate the `g_comp` graded-outcome pilot on our 38 checked 1701–1714
+battles (zero new downloads), or (b) add a third pre-Napoleonic compact war comparison
+(Thirty Years' War, 1618–1648). Further general audits and per-entry dossiers are not queued.
+The 1814–1815 final reservation remains protected; historical causal identification is a
 longer-term question.
 
 ## Napoleonic work already completed

@@ -1,8 +1,8 @@
-"""Interactive static explorer for saved Bodart v3 ratings; read-only, no fitting."""
+"""Interactive static explorer for saved Bodart v4 ratings; read-only, no fitting."""
 
 from collections import defaultdict
 
-from . import bodart_ratings_v3 as v3
+from . import bodart_ratings_v4 as v4
 from .sources import read_json
 
 CSS = """
@@ -139,15 +139,15 @@ def _pct(val, lo=-3.5, hi=3.5):
 class BodartExplorer:
     def __init__(self, site):
         self.site = site
-        self.available = (site.root / v3.RUN).is_file() and (site.root / v3.COHORT).is_file()
+        self.available = (site.root / v4.RUN).is_file() and (site.root / v4.COHORT).is_file()
 
     def build(self):
         if not self.available:
             return
         from .site import esc
 
-        cohort = read_json(self.site.root / v3.COHORT)
-        run = read_json(self.site.root / v3.RUN)
+        cohort = read_json(self.site.root / v4.COHORT)
+        run = read_json(self.site.root / v4.RUN)
         by_id = {r['id']: r for r in cohort['rows']}
         ordered = sorted(
             [e for e in run['estimates'] if e['rank'] is not None],
@@ -238,23 +238,26 @@ class BodartExplorer:
                 '</article>'
             )
 
-        m3 = run['metrics']
+        m4 = run['metrics']
+        chk_n = run['sensitivities']['checked_personnel_only']['rows']
         body = (
             '<div class="bx-shell">'
-            '<p class="bx-kicker">Bodart v3 interactive explorer · 1619–1904</p>'
+            '<p class="bx-kicker">Bodart v4 interactive explorer · 1619–1904</p>'
             '<h1 class="bx-title">Provisional commander estimates across three centuries.</h1>'
-            '<p class="bx-intro">Browse all 73 provisional within-component orders (≥ 3 appearances) from '
-            '<a href="../results/artifacts-bodart-ratings-v3.html">Bodart ratings v3</a>: 542 field engagements, '
-            '637 command labels, 19 Bodart index alias groups, and 372/542 checked force pairs.</p>'
+            f'<p class="bx-intro">Browse all {len(ordered)} provisional within-component orders (≥ 3 appearances) from '
+            '<a href="../results/artifacts-bodart-ratings-v4.html">Bodart ratings v4</a>: '
+            f'{len(cohort["rows"])} field engagements, {cohort["after_v4"]["labels"]} command labels, '
+            f'and {chk_n}/{len(cohort["rows"])} checked force pairs (integrating verified Seven Years’ War '
+            'and 1701–1714 cohorts).</p>'
             '<p class="bx-caution">Development diagnostic only—not causal WAR or a ranking of record. '
             'Disconnected opponent components have no common historical scale, conditional 95% intervals '
             'overlap widely, OCR uncertainty remains on unchecked rows, and all 52 reserved-final 1814–1815 '
             'entries remain excluded.</p>'
             '<div class="bx-stats">'
-            f'<span><strong>{m3["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m3["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
-            f'<span><strong>{m3["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
+            f'<span><strong>{m4["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m4["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
+            f'<span><strong>{m4["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
             f'<span><strong>{len(ordered)}</strong> provisional orders</span>'
-            '<span><a href="../downloads/bodart-ratings-v3.csv">Download CSV</a></span>'
+            '<span><a href="../downloads/bodart-ratings-v4.csv">Download CSV</a></span>'
             '</div>'
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
             '<div class="bx-modes" role="group" aria-label="Sensitivity mode">'
@@ -262,11 +265,11 @@ class BodartExplorer:
             '<button type="button" data-mode="main" aria-pressed="true">Main (SD 1.0)</button>'
             '<button type="button" data-mode="sd05" aria-pressed="false">Prior SD 0.5</button>'
             '<button type="button" data-mode="sd2" aria-pressed="false">Prior SD 2.0</button>'
-            '<button type="button" data-mode="checked" aria-pressed="false">Checked-only (372 rows)</button>'
+            f'<button type="button" data-mode="checked" aria-pressed="false">Checked-only ({chk_n} rows)</button>'
             '<button type="reset" class="bx-reset">Clear</button>'
             '</div>'
             '<div class="bx-fields">'
-            '<label>Search commander, opponent, or battle<input id="bx-search" type="search" placeholder="Try napoleon, wellington, friedrich, leuthen…" autocomplete="off"></label>'
+            '<label>Search commander, opponent, or battle<input id="bx-search" type="search" placeholder="Try napoleon, wellington, friedrich, eugen, leuthen…" autocomplete="off"></label>'
             f'<label>Opponent component<select id="bx-comp"><option value="">All components</option>{comp_options}</select></label>'
             '<label>Century<select id="bx-era"><option value="">All eras</option>'
             '<option value="17">17th c. (1619–1699)</option>'
@@ -278,7 +281,7 @@ class BodartExplorer:
             '</div></form>'
             '<div class="bx-bar-head"><h2>Provisional orders by opponent component</h2>'
             f'<p id="bx-count" role="status" aria-live="polite">{len(ordered)} of {len(ordered)} provisional orders</p></div>'
-            '<noscript><p>JavaScript is off: all 73 provisional orders are shown below in main-model order. '
+            f'<noscript><p>JavaScript is off: all {len(ordered)} provisional orders are shown below in main-model order. '
             'Engagement tables and Bodart scan links work without JavaScript.</p></noscript>'
             '<div id="bx-empty" class="card" hidden><h3>No matching commanders</h3>'
             '<p>Try another search term or clear the filters.</p></div>'
@@ -290,7 +293,7 @@ class BodartExplorer:
         (self.site.out / 'bodart/explorer.js').write_text(JS.lstrip(), encoding='utf-8')
         self.site.write(
             'bodart/explorer.html',
-            'Bodart v3 interactive explorer',
+            'Bodart v4 interactive explorer',
             body,
             1,
             styles=('bodart/explorer.css',),

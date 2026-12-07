@@ -8,23 +8,26 @@ use his ranking as a target. This is an exploratory project for fun. Provisional
 inputs and unsuccessful experiments stay visible; the estimates do not establish causal
 wins above replacement.
 
-**[Explore the broader provisional ratings (v3)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
-([full report](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v3.html)):
-542 field engagements from 1619–1904, 637 command labels, and 73 provisional orders
-within connected opponent groups. Nineteen source-backed Bodart index name groups now
-consolidate aliases (8 from v2 plus 11 added in v3), and 18 flagged anomalous-force rows
-were image-checked (9 OCR force errors corrected, bringing checked force pairs to 372/542).
-Napoleon I (38 engagements), Wellington (10), and Gouvion Saint-Cyr (10) lead Component 1.
-Most conditional intervals overlap widely; other identities remain unresolved.
-[Download estimates](artifacts/bodart-ratings-v3.csv).
+**[Explore the broader provisional ratings (v4)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+([full report](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v4.html)):
+589 field engagements from 1619–1904, 691 command labels, and 82 provisional orders
+within connected opponent groups, integrating our verified Seven Years’ War (+21 rows)
+and 1701–1714 (+26 rows) sections into [v3](artifacts/bodart-ratings-v3.md) (435/589
+force pairs checked = 73.9%). Napoleon I (38 engagements) and Wellington (10) lead
+Component 1; Vendôme (4) and Eugen von Savoyen (7) lead Component 2; Friedrich II (9)
+leads Component 3; Karl XII (7) leads Component 5. Most conditional intervals overlap
+widely; other identities remain unresolved.
+[Download estimates](artifacts/bodart-ratings-v4.csv).
 
-On the exact same 542 rows and 28 decade folds, the unchanged solver now beats both
-force-only and equal odds (0.693147) under **both** weightings: **0.614992 versus
-0.662347 per battle** and **0.688337 versus 0.718457 with equal decade weights** (lower
-is better), improving monotonically over [v2](artifacts/bodart-ratings-v2.md) (0.618308 /
-0.696562) and [v1](artifacts/bodart-ratings-v1.md) (0.638346 / 0.701488). This remains a
-development diagnostic, not causal WAR or proof of correct personal skill rankings; OCR
-and command-label uncertainty remain on unchecked rows, and all 52 reserved-final entries
+Across all 589 rows and 28 decade folds, the unchanged solver beats both force-only and
+equal odds (0.693147) under **both** weightings: **0.619021 versus 0.662247 per battle**
+and **0.692401 versus 0.715116 with equal decade weights** (lower is better). On the
+paired 542-row subset, [v3](artifacts/bodart-ratings-v3.md) remains slightly tighter
+(**0.614992 / 0.688337** vs v4’s paired **0.616504 / 0.697089**), improving over
+[v2](artifacts/bodart-ratings-v2.md) (0.618308 / 0.696562) and
+[v1](artifacts/bodart-ratings-v1.md) (0.638346 / 0.701488). This remains a development
+diagnostic, not causal WAR or proof of correct personal skill rankings; OCR and
+command-label uncertainty remain on unchecked rows, and all 52 reserved-final entries
 stay excluded.
 
 The [source table](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-bulk-v1.html)
@@ -129,6 +132,7 @@ make bodart-syw                         # regenerate the Seven Years' War report
 make bodart-ratings-v3                  # regenerate the v3 report; no historical fit
 make bodart-1701-1714                   # regenerate the 1701–1714 report; no fit
 make bodart-graded                      # regenerate the graded-outcome pilot; no fit
+make bodart-ratings-v4                  # regenerate the v4 report; no historical fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
