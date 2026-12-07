@@ -5666,3 +5666,22 @@ Friedrich II (`6–2`, `8/8` checked, `theta = +1.112`, 95% CI `[-0.229, +2.452]
 across all sensitivities (`prior_sd_0.5`, `prior_sd_2`, `image_checked_only`). All conditional
 intervals span zero. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries
 remain unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Bodart ratings v3 paired rerun (`bodart-ratings-v3`), 2026-12-06
+
+Completed and primary-verified [Bodart ratings v3](../artifacts/bodart-ratings-v3.md) on the exact
+same 542 engagements and 28 calendar-decade folds as v1 and v2. Fixed design (`docs/bodart-ratings-v3.md`),
+companion source registry (`data/bodart/ratings-v3/sources.json`, 27 records), anomalous-force checks
+(`force-checks.json`, 18 rows inspected, 9 corrected), 11 additional Bodart index alias groups
+(`aliases.json`, 19 total with v2; three index omissions recorded in `index_unlisted_battle_ids`),
+prepared cohort (`cohort.json`), implementation (`generalship/bodart_ratings_v3.py`) and offline unit
+tests (`tests/test_bodart_ratings_v3.py`) were committed before running the single historical fit.
+
+Checked force pairs rose from 354 to 372/542, estimated labels consolidated from 655 to 637,
+provisional orders (`≥ 3` appearances) increased from 68 to 73, and opponent components tightened
+from 201 to 189 (largest component 176→186). On the unchanged solver, paired held-out log loss
+improved monotonically across v1 → v2 → v3 and **beat equal odds (`0.693147`) under both weightings
+for the first time**: **0.614992** per battle (`0.214283` Brier) and **0.688337** equal-decade
+(`0.247158` Brier), versus `0.662347` / `0.718457` for v3 force-only and `0.618308` / `0.696562`
+for v2. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain unchanged.
+Primary-verified with `make reproduce` and `make check`.

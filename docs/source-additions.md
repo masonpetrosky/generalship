@@ -2380,3 +2380,15 @@ IDs are `bodart-1908-syw-pNNN-image-v1` and `bodart-1908-syw-pNNN-manual-v1`, st
 `data/raw/bodart-syw-v1/`. Every record binds its exact SHA-256 and `bodart-1908-ocr-v1` parent.
 These are additional page-image representations of the same 1908 Bodart compilation, not
 independent historical witnesses.
+
+## Bodart ratings v3 companion sources (`bodart-ratings-v3`), 2026-12-06
+
+Companion registry `data/bodart/ratings-v3/sources.json` adds **27 records** without modifying
+earlier registries: 14 unmodified Internet Archive page images covering the flagged anomalous-force
+v2 rows outside the Seven Years' War (`p094`, `p095`, `p115`, `p122`, `p130`, `p165`, `p175`,
+`p251`, `p493`, `p521`, `p552`, `p576`, `p585`, `p597`), 5 new alphabetic-index page images
+(`p919`, `p924`, `p927`, `p932`, `p945`), and 8 primary manual index selections (`p919.txt`,
+`p924.txt`, `p927.txt`, `p928.txt`, `p932.txt`, `p933.txt`, `p935.txt`, `p945.txt`, reusing
+already-pinned facsimiles on pp. 928, 933, and 935). Four Seven Years' War battle images
+(`p221`, `p224`, `p238`, `p243`) and `p921`/`p933` manual index readings are reused from
+`bodart-syw-v1` and `bodart-aliases-v1`. All snapshots remain one Bodart source family.

@@ -71,12 +71,24 @@ year-weighted (equal odds 0.693147), with 19/40 held-out rows having zero seen l
 conditional intervals spanning zero. Earlier frozen cohorts, runs and the 52 reserved-final
 entries remain unchanged.
 
-**Next:** either (a) extend this selective image-check and index-alias cleanup across the next
-tier of high-frequency non-Napoleonic commanders in `bodart-ratings-v3` to test whether cleaner
-force/identity readings push equal-decade log loss below equal odds (0.693147), or (b) decide on
-a graded-outcome design beyond binary win/loss. Further general audits and per-entry dossiers are
-not queued. The 1814–1815 final reservation remains protected; historical causal identification
-is a longer-term question.
+**Completed (2026-12-06):** the [Bodart v3 paired rerun](../artifacts/bodart-ratings-v3.md)
+keeps the exact same 542 engagements and 28 calendar-decade folds as v1 and v2 while applying
+(1) primary page-image checks to all 17 anomalous unchecked v2 rows plus Torgau (18 checked,
+**9 OCR force errors corrected**, raising checked pairs from 354 to 372/542) and (2) **11
+additional Bodart alphabetic-index alias groups** (19 total with v2; three index omissions
+explicitly recorded). Labels consolidate from 655 to 637, provisional orders rise from 68 to 73,
+and opponent components tighten from 201 to 189 (largest component 176→186). On the unchanged
+solver, held-out performance improves monotonically from v1→v2→v3 and **beats equal odds
+(0.693147) under both weightings for the first time**: **0.614992** per battle (0.214283 Brier)
+and **0.688337** equal-decade (0.247158 Brier), versus 0.662347 / 0.718457 for v3 force-only
+and 0.618308 / 0.696562 for v2. Earlier frozen cohorts, runs and the 52 reserved-final entries
+remain unchanged.
+
+**Next:** either (a) replicate the compact war-section comparison (`bodart-syw-v1` pattern) on
+another major non-Napoleonic era such as the War of the Spanish Succession (1701–1714), or
+(b) design a graded-outcome target beyond binary win/loss (e.g., loss-ratio margin or ordinal
+decisiveness). Further general audits and per-entry dossiers are not queued. The 1814–1815 final
+reservation remains protected; historical causal identification is a longer-term question.
 
 ## Napoleonic work already completed
 

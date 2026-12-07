@@ -8,20 +8,23 @@ use his ranking as a target. This is an exploratory project for fun. Provisional
 inputs and unsuccessful experiments stay visible; the estimates do not establish causal
 wins above replacement.
 
-**[Explore the broader provisional ratings](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v2.html)**:
-542 field engagements from 1619–1904, 655 command labels, and 68 provisional orders
-within connected opponent groups. Eight source-backed name groups now consolidate aliases:
-Napoleon I has one 38-engagement record, and Wellington one 10-engagement record.
-They lead the largest group, followed by Gouvion Saint-Cyr. Most conditional intervals
-overlap widely; other identities remain unresolved. [Download estimates](artifacts/bodart-ratings-v2.csv).
+**[Explore the broader provisional ratings (v3)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v3.html)**:
+542 field engagements from 1619–1904, 637 command labels, and 73 provisional orders
+within connected opponent groups. Nineteen source-backed Bodart index name groups now
+consolidate aliases (8 from v2 plus 11 added in v3), and 18 flagged anomalous-force rows
+were image-checked (9 OCR force errors corrected, bringing checked force pairs to 372/542).
+Napoleon I (38 engagements), Wellington (10), and Gouvion Saint-Cyr (10) lead Component 1.
+Most conditional intervals overlap widely; other identities remain unresolved.
+[Download estimates](artifacts/bodart-ratings-v3.csv).
 
-The unchanged model improves held-out log loss over force-only: **0.618308 versus
-0.663196 per battle**, and **0.696562 versus 0.719430 with equal decade weights** (lower is
-better). It also improves on the [first run](artifacts/bodart-ratings-v1.md), 0.638346 / 0.701488.
-The equal-decade result still loses to equal odds, 0.693147. This is a development diagnostic,
-not evidence of correct personal skill rankings or an isolated benefit from AI. Of the
-542 included rows, 354 have checked force pairs; OCR and command-label uncertainty remain.
-All 52 reserved-final entries stay excluded.
+On the exact same 542 rows and 28 decade folds, the unchanged solver now beats both
+force-only and equal odds (0.693147) under **both** weightings: **0.614992 versus
+0.662347 per battle** and **0.688337 versus 0.718457 with equal decade weights** (lower
+is better), improving monotonically over [v2](artifacts/bodart-ratings-v2.md) (0.618308 /
+0.696562) and [v1](artifacts/bodart-ratings-v1.md) (0.638346 / 0.701488). This remains a
+development diagnostic, not causal WAR or proof of correct personal skill rankings; OCR
+and command-label uncertainty remain on unchecked rows, and all 52 reserved-final entries
+stay excluded.
 
 The [source table](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-bulk-v1.html)
 retains all 1,682 candidate entries, source pages, commander strings, personnel readings and
@@ -103,6 +106,7 @@ make bodart-bulk                        # regenerate the broad source table; no 
 make bodart-ratings                     # regenerate the broad ratings report from its saved run
 make bodart-ratings-v2                  # regenerate the alias-cleanup report; no historical fit
 make bodart-syw                         # regenerate the Seven Years' War report; no fit
+make bodart-ratings-v3                  # regenerate the v3 report; no historical fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline

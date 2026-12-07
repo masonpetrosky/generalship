@@ -142,6 +142,24 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-syw-v1.html', (self.out / 'index.html').read_text())
 
+    def test_v3_rerun_shows_paired_comparison_and_retains_checked_sources(self):
+        page = (self.out / 'results/artifacts-bodart-ratings-v3.html').read_text()
+        for text in ('0.614992', '0.688337', '0.618308', '0.696562', 'BL165-017', 'BL521-009',
+                     'BL122-017', 'BL194-032', 'BL506-002'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-ratings-v3.csv', 'bodart-ratings-v3.csv'),
+                             ('artifacts/bodart-ratings-v3.json', 'bodart-ratings-v3.json'),
+                             ('data/bodart/ratings-v3/force-checks.json', 'bodart-ratings-v3-force-checks.json'),
+                             ('data/bodart/ratings-v3/aliases.json', 'bodart-ratings-v3-aliases.json'),
+                             ('data/bodart/ratings-v3/cohort.json', 'bodart-ratings-v3-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        self.assertIn('data/bodart/ratings-v3/sources.json', sources)
+        for source in read_json(ROOT / 'data/bodart/ratings-v3/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-ratings-v3.html', (self.out / 'index.html').read_text())
+
     def test_surprise_explorer_links_only_scored_engagements_and_works_as_static_html(self):
         from generalship.napoleonic_surprises import RUN
         ids = {p['battle_id'] for p in read_json(ROOT / RUN)['populations']['primary']['leave_campaign_out']['predictions']}
