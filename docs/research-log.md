@@ -5758,3 +5758,26 @@ while on the paired 542-row test subset v3 remains slightly tighter (`0.614992` 
 `0.616504` / `0.697089`). Updated `generalship/bodart_explorer.py` to browse all 82 v4 orders.
 Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain unchanged.
 Primary-verified with `make reproduce` and `make check`.
+
+## Graded-outcome cross-era replication (`bodart-graded-1701-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-graded-1701-v1](../artifacts/bodart-graded-1701-v1.md),
+replicating `bodart-graded-v1` with the exact same fixed `m_loss`, `g_comp`, and symmetric ridge
+paired-comparison solver on all **38/38** primary image-checked 1701–1714 engagements from
+`bodart-1701-1714-v1` (reusing the 24 already-pinned scans; 10 full `Gesamt-Verlust` pairs,
+28 mixed; 3 pyrrhic wins: Golowtschin `-18.3 pp`, Riga `-1.0 pp`, Kasaritsch `-0.8 pp`).
+Fixed design (`docs/bodart-graded-1701-v1.md`), verbatim loss table (`losses.json`), prepared
+cohort (`cohort.json`), implementation (`generalship/bodart_graded_1701.py`), and offline tests
+(`tests/test_bodart_graded_1701.py`) were committed (`ade1257`) before running the single
+historical fit.
+
+Across 12 leave-one-year-out folds (1701–1712, 38 rows), force + command beats force-only on
+**both** targets under both weightings: `m_loss` (**0.3006** vs **0.3081** battle RMSE, **0.2657**
+vs **0.2877** year-weighted; beating zero baseline `0.3029` / `0.2838` as well) and `g_comp`
+(**0.8120** vs **0.8256** battle RMSE, **0.8022** vs **0.8180** year-weighted; battle RMSE
+essentially tied with zero baseline `0.8111`, while MAE improves `0.7220` vs `0.7810`). In
+Component 2, Peter I (`1–1`, Poltava) moves from `#2` (binary) to `#1` on both `m_loss` and
+`g_comp`, overtaking Karl XII (`4–2`, two pyrrhic wins); in Component 1, Starhemberg (`2–1`,
+Saragossa `+42.7 pp`) moves from `#4` to `#2` on `m_loss`. Conditional 95% intervals overlap
+widely. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
+unchanged. Primary-verified with `make reproduce` and `make check`.

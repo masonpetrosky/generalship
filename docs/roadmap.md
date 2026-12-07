@@ -129,11 +129,24 @@ on the paired 542-row subset v3 remains slightly tighter (`0.614992` / `0.688337
 `0.616504` / `0.697089`). The interactive explorer (`bodart/explorer.html`) now serves all 82
 v4 orders. Earlier frozen cohorts, runs and the 52 reserved-final entries remain unchanged.
 
-**Next:** either (a) replicate the `g_comp` graded-outcome pilot on our 38 checked 1701–1714
-battles (zero new downloads), or (b) add a third pre-Napoleonic compact war comparison
-(Thirty Years' War, 1618–1648). Further general audits and per-entry dossiers are not queued.
-The 1814–1815 final reservation remains protected; historical causal identification is a
-longer-term question.
+**Completed (2026-12-06):** the [1701–1714 graded-outcome replication](../artifacts/bodart-graded-1701-v1.md)
+replicates `bodart-graded-v1` with zero new downloads on all **38/38** primary image-checked
+Spanish Succession & Great Northern War engagements (10 full `Gesamt-Verlust` pairs, 28 mixed;
+3 pyrrhic wins: Golowtschin `-18.3 pp`, Riga `-1.0 pp`, Kasaritsch `-0.8 pp`). Unlike the
+Seven Years' War pilot, adding command labels improves over force-only on **both** targets across
+12 leave-one-year-out folds: `m_loss` (**0.3006** vs **0.3081** battle RMSE; **0.2657** vs
+**0.2877** year-weighted, also beating zero baseline) and `g_comp` (**0.8120** vs **0.8256**
+battle RMSE; **0.8022** vs **0.8180** year-weighted; essentially tied with zero baseline `0.8111`
+on battle RMSE). Peter I (`1–1`, decisive Poltava) overtakes Karl XII (`4–2`, two pyrrhic wins)
+in Component 2, and Starhemberg moves from `#4` to `#2` in Component 1, while conditional 95%
+intervals still overlap widely. Earlier frozen cohorts, runs and the 52 reserved-final entries
+remain unchanged.
+
+**Next:** either (a) add a third pre-Napoleonic compact war comparison (Thirty Years' War,
+1618–1648, Bodart pp. 49–91), or (b) run a multi-century `g_comp` graded-outcome model across
+all checked Bodart engagements with paired losses. Further general audits and per-entry dossiers
+are not queued. The 1814–1815 final reservation remains protected; historical causal
+identification is a longer-term question.
 
 ## Napoleonic work already completed
 

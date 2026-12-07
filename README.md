@@ -65,6 +65,13 @@ RMSE `0.1850` beats force + command `0.1918`), whereas a bounded composite grade
 combining tactical win/loss with clipped loss-share margin) preserves strong commander signal
 (**0.5726** vs **0.6277** battle RMSE; **0.4878** vs **0.5966** year-weighted) while discounting
 pyrrhic wins (Lobositz, Prag, Torgau 1760). [Download comparison](artifacts/bodart-graded-v1.csv).
+A cross-era [1701–1714 graded replication](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-graded-1701-v1.html)
+applies the exact same fixed `m_loss`/`g_comp` solver to all **38/38** image-checked Spanish
+Succession & Great Northern War battles: force + command improves over force-only on **both**
+`m_loss` (**0.3006** vs **0.3081** battle RMSE; **0.2657** vs **0.2877** year-weighted) and
+`g_comp` (**0.8120** vs **0.8256** battle; **0.8022** vs **0.8180** year-weighted), lifting
+Peter I above Karl XII (whose wins at Golowtschin and Riga were pyrrhic), though conditional
+intervals still overlap widely. [Download comparison](artifacts/bodart-graded-1701-v1.csv).
 
 ## Results so far
 
@@ -133,6 +140,7 @@ make bodart-ratings-v3                  # regenerate the v3 report; no historica
 make bodart-1701-1714                   # regenerate the 1701–1714 report; no fit
 make bodart-graded                      # regenerate the graded-outcome pilot; no fit
 make bodart-ratings-v4                  # regenerate the v4 report; no historical fit
+make bodart-graded-1701                 # regenerate the 1701–1714 graded replication; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
