@@ -18,6 +18,27 @@ Pre-registered Milestone 3 diagnostic ([design](bodart-nation-confounding-v1.md)
 
 Primary-verified leave-one-decade-out CV (`2,000` paired decade-cluster bootstrap resamples, seed `20261206`): `force + nation + command` (`gamma_sd = 1.0, theta_sd = 1.0`) achieved **0.577792** battle / **0.569362** equal-decade log loss (`0.196369` / `0.191507` Brier), beating `force + command` (`0.620371` / `0.682410`; Δ `-0.04572` [`-0.09294`, `-0.00864`] battle, `-0.11258` [`-0.20667`, `-0.00602`] decade, `98.2%` improved) and `force + nation` (`0.597146` / `0.570264`; Joint − Nation battle Δ `-0.01805` [`-0.03023`, `-0.00142`]). Across 92 commanders with `>= 3` engagements, `86.9%` of RMS `theta` survived (`r = 0.9189`); Napoleon (`+2.271 → +1.999`) and Wellington (`+1.558 → +1.337`) stayed #1–#2 while Swedish (`+1.490`) and Prussian (`+1.025`) commanders shrank most (mediator caveat noted). No frozen model or reserved-final entry changed.
 
+## Bodart expansion and diagnostic series (`v1`–`v5`, compact wars, graded outcomes, era slopes), 2026-10-20 to 2026-12-06
+
+Consolidated log of the Bodart expansion and diagnostic passes previously tracked inline in `docs/roadmap.md` (each report retains its full primary-verified tables, hashes, and downloads):
+
+- **Civil War comparison (`commander-comparison-v1`, 2026-10-20):** [report](../artifacts/commander-comparison-v1.md) — 301 battles in 108 groups, 91/313 saved commanders; no demonstrated ranking improvement (`0.650044` vs `0.656313` battle, `0.668521` vs `0.667838` campaign).
+- **Direct Bodart bulk table (`bodart-bulk-v1`, 2026-10-21):** [report](../artifacts/bodart-bulk-v1.md) — all 552 battle pages (49–600), 1,682 candidate entries (708 checked transcriptions + 974 OCR candidates, 34 image-checked), 1,040 paired personnel readings; no model fit.
+- **Broad provisional ratings `v1`–`v5`:**
+  - [v1](../artifacts/bodart-ratings-v1.md) (542 rows, 669 labels, 72 orders): `0.638346` battle / `0.701488` decade.
+  - [v2](../artifacts/bodart-ratings-v2.md) (same 542 rows, 8 index alias groups, 655 labels, 68 orders): `0.618308` / `0.696562`.
+  - [v3](../artifacts/bodart-ratings-v3.md) (same 542 rows, 18 anomalous rows image-checked / 9 force fixes, 19 total alias groups): `0.614992` / `0.688337` (first to beat equal odds `0.693147` under both weightings).
+  - [v4](../artifacts/bodart-ratings-v4.md) (589 rows, 435 checked, integrating SYW + 1701–1714): `0.620390` / `0.692401`.
+  - [v5](../artifacts/bodart-ratings-v5.md) (624 binary rows, 480/624 = `76.9%` checked, 93 orders, + 409 checked graded rows, integrating TYW): **`0.621892` battle / `0.685216` equal-decade** (best equal-decade to date), `g_comp` RMSE `0.7046` vs `0.7392` force-only. Interactive static explorer updated (`bodart/explorer.html`) to serve all 93 v5 orders + 409-row `g_comp` toggle.
+- **Pre-Napoleonic compact war comparisons:**
+  - [Seven Years' War (`bodart-syw-v1`)](../artifacts/bodart-syw-v1.md): 40 admitted rows (32 checked), `0.513290` / `0.496896` vs `0.567333` / `0.591144` force-only.
+  - [1701–1714 (`bodart-1701-1714-v1`)](../artifacts/bodart-1701-1714-v1.md): 42 admitted rows (38 checked), `0.688222` / `0.710621` vs `0.714240` / `0.730928` force-only.
+  - [Thirty Years' War (`bodart-tyw-v1`)](../artifacts/bodart-tyw-v1.md): 54 admitted rows (49 checked), `0.668575` / `0.691812` vs `0.710064` / `0.712960` force-only; 45 graded rows `g_comp` `0.8221` vs `0.8681`.
+- **Graded-outcome & specification diagnostics:**
+  - [SYW graded pilot](../artifacts/bodart-graded-v1.md) (31 rows, `g_comp` `0.5726` vs `0.6277`), [1701–1714 graded replication](../artifacts/bodart-graded-1701-v1.md) (38 rows, `g_comp` `0.8120` vs `0.8256`), [multi-era graded comparison](../artifacts/bodart-graded-multi-v1.md) (364 rows, `g_comp` `0.6905` vs `0.7235`).
+  - [Head-to-head graded vs binary (`bodart-graded-vs-binary-v1`)](../artifacts/bodart-graded-vs-binary-v1.md) (409 rows): binary `1/0` (`0.592355`, `0.7498` AUC) beats nested-calibrated `g_comp` (`0.602918`, `0.7358` AUC; Δ `+0.0104`, 95% CI `[-0.0019, +0.0243]`).
+  - [Era-varying force slope (`bodart-era-slope-v1`)](../artifacts/bodart-era-slope-v1.md) (624 rows): `delta_sd = 0.5` improves point decade log loss (`0.676997` vs `0.685216`, improving 3/4 eras) with battle tied (`0.622718` vs `0.621892`) and bootstrap 95% CIs spanning zero (`[-0.0257, +0.0087]`).
+
 ## Hundred Days 1815 complete first pass, 2026-10-19
 
 The [campaign record](research/hundred-days-1815-first-pass-v1.md) adds **15/15 drafts, 228 claims, 65 explicit unknowns and 254 citations**, covering nine dimensions and 30 side records. This completes **325/325 first-cohort drafts across 16/16 complete groups**, with 4,846 claims and 1,085 explicit unknowns. Italy, Belgium and the frontier sieges retain their full frozen intervals. Troop/population alternatives, delayed arrivals, local/superior command, Huningue’s internal mismatch and separate capitulation/departure milestones remain explicit.
