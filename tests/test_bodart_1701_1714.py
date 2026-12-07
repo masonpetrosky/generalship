@@ -1,9 +1,10 @@
 """Offline tests for the 1701-1714 (Spanish Succession & Great Northern War) comparison."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_1701_1714 as w1701
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ class Bodart1701Tests(unittest.TestCase):
             self.assertTrue(ledger[excluded_id]['image_checked'])
         cohort_path = ROOT / w1701.COHORT
         if cohort_path.is_file():
-            self.assertEqual(cohort, read_json(cohort_path))
+            self.assertTrue(cohort_matches(cohort, read_json(cohort_path)))
 
     def test_saved_run_if_present(self):
         run_path = ROOT / w1701.RUN

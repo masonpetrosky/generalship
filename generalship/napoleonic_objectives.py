@@ -1,11 +1,10 @@
 """Offline verification of the bounded Naples objective/result measurement pilot."""
 
 import argparse
-from collections import Counter
 import hashlib
+from collections import Counter
 from pathlib import Path
 
-from . import napoleonic
 from .sources import digest, read_json, source_metadata_digest, text_sections, write_json
 
 BASE = 'data/napoleonic/objective-pilot-v1/'
@@ -311,10 +310,10 @@ def report(bundle):
             text += [passage['note']]
         text += ['']
     text += ['## Reproduction and limits of verification', '',
-             f'- `python3 -m generalship.napoleonic_objectives` checks the fixed scope/protocol/observations, source/metadata/image hashes, '
+             '- `python3 -m generalship.napoleonic_objectives` checks the fixed scope/protocol/observations, source/metadata/image hashes, '
              'section ranges, four entries/eight sides, all prior objective references, explicit nulls and non-promotion.',
              '- `python3 -m generalship.napoleonic_objectives --write` regenerates this report and the JSON artifact offline.',
-             f'- The [audit notebook](napoleonic-naples-objective-audit-v1.ipynb) independently recounts keys, temporal provenance, null criteria '
+             '- The [audit notebook](napoleonic-naples-objective-audit-v1.ipynb) independently recounts keys, temporal provenance, null criteria '
              'and relation categories, and checks the material partial/unknown cases. Its code cells execute top to bottom with the Python standard library; '
              'saved outputs are checked by tests. Optional notebook packages are not required.',
              '- `make reproduce` regenerates the repository; `make check` tests the contracts and saved artifacts. Neither runs historical fitting jobs.',

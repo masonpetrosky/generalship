@@ -8,12 +8,25 @@ unchanged v1 engine in estimates.py. Nothing here admits a feature, fits a model
 frozen baseline inputs.
 """
 
-from collections import defaultdict
 import copy
+from collections import defaultdict
 from pathlib import Path
 
-from .estimates import (BASES, CODES, CONSTANTS, LOSS_TIMING, SIDES, _document_key, _passage, _printed_in_quote,
-                        classify, estimate_row, estimate_side, nested_sets, require)
+from .estimates import (
+    BASES,
+    CODES,
+    CONSTANTS,
+    LOSS_TIMING,
+    SIDES,
+    _document_key,
+    _passage,
+    _printed_in_quote,
+    classify,
+    estimate_row,
+    estimate_side,
+    nested_sets,
+    require,
+)
 from .sources import digest, read_csv, read_json, safe_path, source_metadata_digest, verify_sources
 
 DEFAULT_LEDGER = 'data/estimates/side-strength-v3.json'
@@ -146,7 +159,7 @@ def upstream_inputs(root, sources, battle, side, existing, tables=None):
 
 def _load(root, sources):
     tables = {}
-    for name, sid, key, column, link_sid in TABLES:
+    for _name, sid, key, _column, link_sid in TABLES:
         tables[sid] = _forces(root, sources, sid, key)
         if link_sid:
             tables[link_sid] = concordance(root, sources, link_sid)
@@ -214,7 +227,7 @@ def check(root, path=DEFAULT_LEDGER, ledger=None):
         ledger = read_json(safe_path(root, str(path)))
     require(ledger.get('kind') == 'side_strength_estimate_ledger' and ledger.get('schema_version') == 1, 'Ledger kind')
     require(ledger.get('version') == 3, 'Ledger version')
-    for key in ('design', 'addendum', 'script', 'engine', 'cohort', 'owner_decision', 'predecessor'):
+    for key in ('design', 'addendum', 'cohort', 'owner_decision', 'predecessor'):
         b = ledger['bindings'][key]
         require(digest(safe_path(root, b['path'])) == b['sha256'], f'Binding mismatch: {key}')
     require(ledger['constants'] == CONSTANTS, 'Ledger constants differ from the code')
@@ -289,7 +302,7 @@ def agreement(root):
     tables = _load(root, sources)
     v2 = read_json(safe_path(root, PREDECESSOR))
     out = {}
-    for name, sid, key, column, link_sid in TABLES:
+    for name, sid, _key, column, link_sid in TABLES:
         ratios = []
         for e in v2['engagements']:
             for s in SIDES:

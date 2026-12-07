@@ -4,15 +4,14 @@ Semantic mappings are authored evidence-use proposals, never inferred truth.
 Structural checks cannot prove the sincerity or entailment of a review record.
 """
 
-from collections import Counter
-from datetime import date
 import hashlib
 import json
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
 from .evidence import citation_text, validate_dossier
-from .sources import (digest, safe_path, source_document_date,
-                      source_metadata_digest, validate_source_metadata, read_csv)
+from .sources import digest, read_csv, safe_path, source_document_date, source_metadata_digest, validate_source_metadata
 
 DEFAULT_PROPOSAL = 'data/admission/shiloh-opening-v1.json'
 SIDES = ('US', 'Confederate')

@@ -1,9 +1,9 @@
 """Reproducible research triage and an unscored, frozen calibration sample."""
 
-from collections import Counter, defaultdict
 import json
 import random
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .evidence import citation_text

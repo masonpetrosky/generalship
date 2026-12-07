@@ -19,3 +19,16 @@ generalship = "generalship.cli:main"
 
 [tool.setuptools]
 packages = ["generalship"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E401", "E402", "E501", "E701", "E702", "E731", "E741", "B905"]
+
+[tool.pyrefly]
+project-includes = ["generalship", "tests", "scripts"]
+search-path = [".", "tests"]
+untyped-def-behavior = "skip-and-infer-return-any"

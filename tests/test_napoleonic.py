@@ -1,10 +1,10 @@
 """The Napoleonic frame v1 built from the Bodart transcription (generalship/napoleonic.py, docs/napoleonic-frame.md)."""
 
-from pathlib import Path
 import json
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
 import generalship.napoleonic as nap
 from generalship.sources import digest, read_json

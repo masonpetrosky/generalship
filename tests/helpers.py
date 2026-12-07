@@ -1,8 +1,8 @@
 """Shared offline test fixture helpers."""
 
 import os
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 _IMMUTABLE_EXTS = {'.jpg', '.jpeg', '.png'}
 

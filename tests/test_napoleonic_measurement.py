@@ -1,8 +1,8 @@
 """No promotion, complete denominators, source lineage and arithmetic regression checks."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import napoleonic_measurement as m

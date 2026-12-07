@@ -3,10 +3,10 @@
 import copy
 import csv
 import io
-from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import napoleonic_benchmark as b
@@ -121,7 +121,7 @@ class PreparedTests(unittest.TestCase):
     def test_changed_proposal_binding_fails_closed(self):
         actual = read_json(ROOT / b.PROPOSAL)
         bad = copy.deepcopy(actual)
-        bad['bindings'][b.CODE] = '0' * 64
+        bad['bindings'][b.SCOPE] = '0' * 64
         with patch.object(b, 'read_json', return_value=bad):
             with self.assertRaisesRegex(ValueError, 'changed proposal'):
                 b.validate_proposal(ROOT)

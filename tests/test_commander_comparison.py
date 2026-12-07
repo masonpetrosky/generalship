@@ -1,8 +1,8 @@
 """Saved-forecast arithmetic, common attribution, coverage and ordering limits."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import commander_comparison as cc

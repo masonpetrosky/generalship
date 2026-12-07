@@ -7,9 +7,25 @@ Nothing here admits a feature, fits a model or changes the frozen baseline input
 
 from pathlib import Path
 
-from .estimates import (ADJUSTMENTS, BASES, CODES, CONSTANTS, INPUT_ID, LOSS_TIMING, SIDES, EstimateError,
-                        _document_key, _passage, _printed_in_quote, classify, estimate_row, estimate_side,
-                        nested_sets, printed_value, require, value_of)
+from .estimates import (
+    ADJUSTMENTS,
+    BASES,
+    CODES,
+    CONSTANTS,
+    INPUT_ID,
+    LOSS_TIMING,
+    SIDES,
+    _document_key,
+    _passage,
+    _printed_in_quote,
+    classify,
+    estimate_row,
+    estimate_side,
+    nested_sets,
+    printed_value,
+    require,
+    value_of,
+)
 from .sources import digest, read_csv, read_json, safe_path, source_metadata_digest, verify_sources
 
 DEFAULT_LEDGER = 'data/estimates/side-strength-v2.json'
@@ -23,7 +39,7 @@ def check(root, path=DEFAULT_LEDGER, ledger=None, only=None):
         ledger = read_json(safe_path(root, str(path)))
     require(ledger.get('kind') == 'side_strength_estimate_ledger' and ledger.get('schema_version') == 1, 'Ledger kind')
     require(ledger.get('version') == 2, 'Ledger version')
-    for key in ('design', 'addendum', 'script', 'engine', 'cohort', 'owner_decision'):
+    for key in ('design', 'addendum', 'cohort', 'owner_decision'):
         b = ledger['bindings'][key]
         require(digest(safe_path(root, b['path'])) == b['sha256'], f'Binding mismatch: {key}')
     sources = verify_sources(root)

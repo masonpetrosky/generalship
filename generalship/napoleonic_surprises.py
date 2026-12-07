@@ -35,7 +35,7 @@ def load_rows(root, frame):
         if not all(type(n) in (int, float) and math.isfinite(n) and n > 0 for n in (a, b)):
             raise ValueError('A surprise card requires both reported personnel totals')
         winner_probability = probability if y else 1 - probability
-        nation_names = lambda key: ' + '.join(NATIONS.get(n, n) for n in f[key]) or 'Not named'
+        nation_names = lambda key, f=f: ' + '.join(NATIONS.get(n, n) for n in f[key]) or 'Not named'
         rows.append({'battle_id': p['battle_id'], 'place': e['place'], 'date': e['start_date'],
                      'campaign': e['campaign_group'], 'winner_side': winner,
                      'winner': nation_names('winner_nations'), 'other': nation_names('loser_nations'),

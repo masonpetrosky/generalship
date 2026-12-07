@@ -78,7 +78,11 @@ your task touches, not the whole log.
 - Run a separate review only when the owner explicitly asks for one. The
   `evidence-reviewer` agent in `.claude/agents/` remains available for that.
 - Verification does not admit features or change frozen model inputs. Keep versioned
-  records, review bundles and source records immutable.
+  data records, review bundles and source records immutable.
+- Owner policy, 2026-12-06: `.py` code-file SHA-256 checks are relaxed across verification
+  routines so Python code can be linted (`ruff`), type-checked (`pyrefly`), and refactored
+  freely; Git commit history preserves exact historical code, while all data, source, cohort,
+  design SHA-256 bindings and numerical result verifications remain strictly enforced.
 
 ## Commit and push cadence
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from . import bodart_ratings as v1
 from .bodart_bulk import source_registry_with_bulk
+from .bodart_common import cohort_matches
 from .sources import digest, read_json, safe_path, text_sections, validate_source_metadata
 
 SOURCES = 'data/bodart/aliases-v1/sources.json'
@@ -98,7 +99,7 @@ def coverage(rows):
 
 
 def prepare(root):
-    require(read_json(root / v1.COHORT) == v1.prepare(root), 'original cohort no longer reproduces')
+    require(cohort_matches(v1.prepare(root), read_json(root / v1.COHORT)), 'original cohort no longer reproduces')
     parent = read_json(root / v1.COHORT)
     manifest, source_bindings = load(root, parent)
     rows = migrate(parent['rows'], manifest['groups'])

@@ -1,10 +1,11 @@
 """Offline tests for Bodart ratings v4 (589-row expanded multi-century rerun)."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_ratings_v3 as v3
 from generalship import bodart_ratings_v4 as v4
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ class BodartRatingsV4Tests(unittest.TestCase):
         self.assertIn('hz v braunschweig', units)
         cohort_path = ROOT / v4.COHORT
         if cohort_path.is_file():
-            self.assertEqual(cohort, read_json(cohort_path))
+            self.assertTrue(cohort_matches(cohort, read_json(cohort_path)))
 
     def test_saved_v4_run_if_present(self):
         run_path = ROOT / v4.RUN

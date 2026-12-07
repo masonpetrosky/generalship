@@ -1,17 +1,15 @@
-from copy import deepcopy
-import json
-from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
-from generalship.admission import (AdmissionError, audit_release, canonical_hash, check,
-                                  validate_proposal)
+from admission_fixtures import ROOT, fixture, ref, release, save
+
+from generalship.admission import AdmissionError, audit_release, check, validate_proposal
 from generalship.sources import digest, read_json, write_json
-from admission_fixtures import ROOT, fixture, save, release, ref
 
 
 class AdmissionTests(unittest.TestCase):

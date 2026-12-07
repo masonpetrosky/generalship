@@ -1,9 +1,9 @@
 """Pinned, byte-verified inputs. Network access is an explicit CLI operation."""
 
 import csv
-from datetime import date
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 from urllib.request import Request, urlopen
 

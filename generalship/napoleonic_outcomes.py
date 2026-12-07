@@ -1,8 +1,12 @@
 """Read-only views of the two completed outcome pilots; no grading or admission."""
 
 from .napoleonic_comparison import esc, facts
-from .napoleonic_losses import ARTIFACT as LOSS_ARTIFACT, BASE as LOSS_BASE, REPORT as LOSS_REPORT
-from .napoleonic_objectives import ARTIFACT as OBJECTIVE_ARTIFACT, BASE as OBJECTIVE_BASE, REPORT as OBJECTIVE_REPORT
+from .napoleonic_losses import ARTIFACT as LOSS_ARTIFACT
+from .napoleonic_losses import BASE as LOSS_BASE
+from .napoleonic_losses import REPORT as LOSS_REPORT
+from .napoleonic_objectives import ARTIFACT as OBJECTIVE_ARTIFACT
+from .napoleonic_objectives import BASE as OBJECTIVE_BASE
+from .napoleonic_objectives import REPORT as OBJECTIVE_REPORT
 from .sources import read_json
 
 CATEGORIES = {

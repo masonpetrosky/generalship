@@ -6,19 +6,20 @@ single verdict. The run is refused unless an owner authorization names the exact
 enter artifacts/baseline.json.
 """
 
+import math
+import random
 from collections import Counter, defaultdict
 from itertools import product
-import math
 from operator import mul
-import random
 
 from .baseline import advantage, fit_logistic, scores
 from .command import check as check_command
 from .estimates import SIDES
 from .estimates_v2 import check as check_strength
-from .imputation import (BATTLES, CAMPAIGNS, COMMAND, DESIGN, STRENGTH, build as build_imputation, impute, quantile)
-from .ratings import TAU, RatingError, attach, cholesky, components, fit, predict, summarize
+from .imputation import BATTLES, CAMPAIGNS, COMMAND, DESIGN, STRENGTH, impute, quantile
+from .imputation import build as build_imputation
 from .parallel import pmap
+from .ratings import TAU, RatingError, attach, cholesky, components, fit, predict, summarize
 from .replay import bound_view
 from .sources import digest, read_csv, read_json, safe_path
 

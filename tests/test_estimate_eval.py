@@ -1,9 +1,9 @@
 """Estimate-layer evaluation gate and row assembly (docs/strength-estimates.md §6), on invented rows."""
 
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from generalship.baseline import fit_logistic
 from generalship.estimate_eval import DEFAULT_AUTHORIZATION, FROZEN_REFERENCE, assemble, authorize, evaluable, fit_set

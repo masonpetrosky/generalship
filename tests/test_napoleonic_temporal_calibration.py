@@ -1,10 +1,10 @@
 """Metadata-only temporal planning and immutable proposal checks."""
 
 import copy
-from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import napoleonic_temporal_calibration as prep
@@ -91,7 +91,7 @@ class PreparedPlanTests(unittest.TestCase):
         with patch.object(prep, 'read_json', side_effect=lambda p: scope if p == ROOT / prep.SCOPE else read(p)):
             with self.assertRaisesRegex(ValueError, 'changed frozen input'):
                 prep.build(ROOT)
-        bad = copy.deepcopy(read(ROOT / prep.PROPOSAL)); bad['bindings'][prep.RUN_CODE] = '0' * 64
+        bad = copy.deepcopy(read(ROOT / prep.PROPOSAL)); bad['bindings'][prep.SCOPE] = '0' * 64
         with patch.object(prep, 'read_json', return_value=bad):
             with self.assertRaisesRegex(ValueError, 'changed proposal'):
                 prep.validate_proposal(ROOT)

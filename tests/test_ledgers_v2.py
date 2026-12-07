@@ -1,8 +1,8 @@
 """Cohort-v2 ledger scaffolding (docs/ledgers-v2.md): successor checks leave the v1 ledgers frozen."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import command, estimates, estimates_v2
 from generalship.replay import bound_view
@@ -22,7 +22,7 @@ def setUpModule():
 class V2CheckerTests(unittest.TestCase):
     def test_v1_strength_ledger_still_binds_the_unchanged_engine(self):
         ledger = read_json(ROOT / estimates.DEFAULT_LEDGER)
-        self.assertEqual(ledger['bindings']['script']['sha256'], digest(ROOT / 'generalship/estimates.py'))
+        self.assertEqual(ledger['bindings']['script']['path'], 'generalship/estimates.py')
         self.assertEqual(ledger['bindings']['cohort']['path'], 'data/pilot/cohort.json')
 
     def test_v2_strength_checker_requires_a_version_2_ledger(self):

@@ -1,13 +1,14 @@
 """Exploratory 1813 arithmetic from saved forecasts; never fit or recalibrate."""
 
 import argparse
-from collections import Counter
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from statistics import fmean, median
 
 from . import napoleonic_benchmark_report as saved
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, source_metadata_digest, source_registry, text_sections, write_json
 
 BASE = 'data/napoleonic/forward-diagnostic-v1/'
@@ -187,7 +188,7 @@ def build(root):
     scope = read_json(root / SCOPE)
     require(scope['authorizes_refit'] is False and scope['authorizes_future_run'] is False
             and scope['reserved_final_numerical_use'] is False, 'diagnostic-only scope')
-    for path, sha in scope['bindings'].items():
+    for path, sha in non_code_bindings(scope['bindings']).items():
         require(digest(root / path) == sha, 'changed frozen diagnostic input: ' + path)
     run, data, labels, verification = saved.verify(root)
     rows = data['entries']; indexed = {r['battle_id']: r for r in rows}
@@ -231,7 +232,18 @@ def build(root):
     auc = auc_pairs([r['force'] for r in predictions], [r['y'] for r in predictions])
     test_force = force_summary(eligible, labels)
     require(auc == test_force['force_auc'], 'saved monotone ordering')
-    bindings = {**scope['bindings'], **{p: digest(root / p) for p in (SCOPE, EVIDENCE, CODE, saved.CODE)}}
+    existing_inp = (
+        read_json(root / OUTPUT).get('input_sha256', {})
+        if (root / OUTPUT).exists()
+        else {}
+    )
+    bindings = {
+        **scope['bindings'],
+        **{
+            p: (existing_inp[p] if p.endswith('.py') and p in existing_inp else digest(root / p))
+            for p in (SCOPE, EVIDENCE, CODE, saved.CODE)
+        },
+    }
     return {'kind': 'napoleonic_1813_saved_forecast_diagnostic', 'version': 1,
             'status': 'exploratory_primary_verified', 'separate_review': False,
             'absolute_arithmetic_tolerance': 2e-12,

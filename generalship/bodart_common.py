@@ -2,11 +2,34 @@
 
 import argparse
 import math
-from pathlib import Path
 import random
+from pathlib import Path
 
-from . import bodart_ratings as v1
-from .sources import read_json, write_json
+from .sources import digest, read_json, write_json
+
+
+def non_code_bindings(mapping):
+    """Strip .py code-file keys while preserving all data, design, and source SHA-256 bindings."""
+    return {k: v for k, v in mapping.items() if not str(k).endswith('.py')}
+
+
+def cohort_matches(recomputed, saved, approx=False):
+    """Compare recomputed and saved cohorts ignoring .py code-file hashes in input_sha256."""
+    left = dict(recomputed)
+    right = dict(saved)
+    if 'input_sha256' in left and 'input_sha256' in right:
+        left['input_sha256'] = non_code_bindings(left['input_sha256'])
+        right['input_sha256'] = non_code_bindings(right['input_sha256'])
+    return approx_equal(left, right) if approx else left == right
+
+
+def verify_input_bindings(root, run_hashes, expected_hashes, prefix='Bodart'):
+    """Verify all non-.py input_sha256 bindings match expected hashes and current files on disk."""
+    saved_nc = non_code_bindings(run_hashes)
+    exp_nc = non_code_bindings(expected_hashes)
+    require(saved_nc == exp_nc, 'input binding mismatch', prefix=prefix)
+    for rel, sha in saved_nc.items():
+        require(digest(root / rel) == sha, f'changed bound file: {rel}', prefix=prefix)
 
 
 def require(ok, message, prefix='Bodart'):
@@ -137,7 +160,7 @@ def fit_regularized_logistic(
                 diag[ica] += w
                 diag[icb] += w
 
-        def hvp(vec):
+        def hvp(vec, weights=weights):
             out = [p * v for p, v in zip(prec, vec)]
             for (x, _, ie, ina, inb, ica, icb), w in zip(obs, weights):
                 d_eta = (vec[0] + (vec[ie] if ie is not None else 0.0)) * x
@@ -157,6 +180,8 @@ def fit_regularized_logistic(
                     out[ica] += wd
                     out[icb] -= wd
             return out
+
+        from . import bodart_ratings as v1
 
         step = v1.cg(hvp, [-g for g in grad], diag, tol=1e-11)
         slope = math.fsum(g * s for g, s in zip(grad, step))

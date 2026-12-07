@@ -1,9 +1,10 @@
 """Offline tests for the graded-outcome exploratory pilot (bodart-graded-v1)."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_graded as graded
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,7 @@ class BodartGradedTests(unittest.TestCase):
             self.assertAlmostEqual(m1['theta'][u], m2['theta'][u], places=10)
         cohort_path = ROOT / graded.COHORT
         if cohort_path.is_file():
-            self.assertEqual(cohort, read_json(cohort_path))
+            self.assertTrue(cohort_matches(cohort, read_json(cohort_path)))
 
     def test_saved_run_if_present(self):
         run_path = ROOT / graded.RUN

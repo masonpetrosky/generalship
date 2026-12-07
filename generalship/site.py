@@ -7,18 +7,18 @@ included. The pages only present committed files: nothing here changes evidence,
 Snapshots and documents are linked on GitHub at the build's commit.
 """
 
-from collections import Counter, defaultdict
 import html
-from pathlib import Path
 import posixpath
 import re
 import shutil
+from collections import Counter, defaultdict
+from pathlib import Path
 
-from .sources import read_csv, read_json
-from .bodart_tyw import source_registry_with_tyw
 from .bodart_explorer import BodartExplorer
-from .napoleonic_site import NapoleonicPages
+from .bodart_tyw import source_registry_with_tyw
 from .napoleonic_comparison import CSS as COMPARISON_CSS
+from .napoleonic_site import NapoleonicPages
+from .sources import read_csv, read_json
 
 REPOSITORY = 'https://github.com/masonpetrosky/generalship'
 COHORT = 'data/pilot/cohort-v2.json'

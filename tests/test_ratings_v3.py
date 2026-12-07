@@ -1,10 +1,10 @@
 """Run 3 (docs/strength-imputation.md): coverage, held-out mechanics and the parallel path."""
 
-from collections import Counter
 import math
 import os
-from pathlib import Path
 import unittest
+from collections import Counter
+from pathlib import Path
 from unittest import mock
 
 from generalship import ratings_v3 as r3

@@ -1,15 +1,22 @@
 """Tier-2 validator tests. All evidence here is explicitly invented and test-only."""
 
-from copy import deepcopy
-from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 from generalship.admission import AdmissionError, canonical_hash
 from generalship.sources import digest, source_metadata_digest, write_json
-from generalship.strength_admission import (IMPLEMENTATION, SCOPE, audit_release, check,
-                                            generate_scenarios, review_bindings, validate_proposal)
+from generalship.strength_admission import (
+    IMPLEMENTATION,
+    SCOPE,
+    audit_release,
+    check,
+    generate_scenarios,
+    review_bindings,
+    validate_proposal,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,7 +82,7 @@ class Synthetic:
         quotes = {'table': 'SYNTHETIC table: US 1000 engaged; CS 800 engaged.',
                   'us-report': 'SYNTHETIC US report: 1100 engaged.', 'cs-report': 'SYNTHETIC CS report: 700 engaged.'}
         citations = []
-        for fid, side, section, value, basis, period in self.figures:
+        for _fid, _side, section, _value, _basis, _period in self.figures:
             src = 'synthetic-table' if section == 'table' else 'synthetic-text'
             citations.append({'source_id': src, 'section': section, 'locator': section,
                               'quote': quotes.get(section, 'SYNTHETIC other figures: 500 engaged; about 2000 by the enemy.')})
@@ -87,7 +94,7 @@ class Synthetic:
             claims.append({'id': dim, 'dimension': dim, 'value': None, 'status': 'unknown', 'phase': 'unresolved',
                            'rationale': 'Not supplied.', 'citations': []})
         quantities = []
-        for i, (fid, side, section, value, basis, period) in enumerate(self.figures):
+        for i, (fid, side, _section, value, basis, period) in enumerate(self.figures):
             quantities.append({'id': fid, 'claim_id': 'strength', 'citation_index': i, 'entity_id': f'{side.lower()}-force',
                                'unit': 'people', 'lower': value, 'upper': value, 'basis': basis,
                                'estimate_kind': 'reported_exact',

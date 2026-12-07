@@ -1,9 +1,9 @@
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from generalship.cli import run_build
 from generalship.sources import digest, read_json, write_json

@@ -8,8 +8,8 @@ import json
 import re
 from pathlib import Path
 
-from .napoleonic import COHORT, FOOTNOTE, FRAME, TRANSCRIPTION, blocks, entries, pages, split_header
 from .evidence import NAPOLEONIC_EVIDENCE
+from .napoleonic import COHORT, FOOTNOTE, FRAME, TRANSCRIPTION, blocks, entries, pages, split_header
 from .sources import digest, read_json, safe_path
 
 BRIEF = 'prompts/napoleonic-first-pass.md'

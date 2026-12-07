@@ -1,19 +1,20 @@
 """Thirty Years' War compact comparison (Bodart pp. 49-77, 1618-1648): binary + graded."""
 
 import argparse
-from collections import Counter
 import csv
 import io
 import math
-from pathlib import Path
 import subprocess
+import unicodedata
+from collections import Counter
+from pathlib import Path
 
 from . import bodart_1701_1714 as w1701
 from . import bodart_graded as graded
 from . import bodart_ratings as v1
 from . import bodart_syw as syw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_csv, read_json, write_json
-import unicodedata
 
 BULK_CSV = 'artifacts/bodart-bulk-v1.csv'
 SOURCES = 'data/bodart/tyw-v1/sources.json'
@@ -239,9 +240,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 1 and run['kind'] == 'bodart-tyw-v1', 'TYW run identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'TYW input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart TYW')
     rows = cohort['rows']
     v1.verify_model(rows, run['model'])
     require(approx_equal(syw.syw_estimates(rows, run['model'], intervals=True), run['estimates']), 'estimates mismatch')
@@ -262,7 +261,7 @@ def verify(root, cohort, run):
     require(sorted(heldout) == sorted(r['id'] for r in rows), 'heldout coverage')
     require(approx_equal(sorted(predictions, key=lambda r: r['id']), run['predictions']), 'predictions mismatch')
     require(approx_equal(syw.year_metrics(predictions), run['metrics']), 'metrics mismatch')
-    for name, sd in [('prior_sd_0.5', 0.5), ('prior_sd_2', 2.0), ('image_checked_only', 1.0)]:
+    for name, _sd in [('prior_sd_0.5', 0.5), ('prior_sd_2', 2.0), ('image_checked_only', 1.0)]:
         rr = rows if name != 'image_checked_only' else [r for r in rows if r['image_checked']]
         s = run['sensitivities'][name]
         require(s['ids'] == [r['id'] for r in rr] and s['rows'] == len(rr), 'sensitivity scope: ' + name)
@@ -323,7 +322,7 @@ def report(cohort, run):
     schk = {e['unit']: e for e in run['sensitivities']['image_checked_only']['estimates']}
 
     lines = [
-        f'# Thirty Years\' War compact comparison (Bodart pp. 49–77, 1619–1648)',
+        '# Thirty Years\' War compact comparison (Bodart pp. 49–77, 1619–1648)',
         '',
         f'Primary-verified compact comparison on Bodart\'s contiguous *Periode des dreißigjährigen Krieges* '
         f'section (pp. 49–77, **{s["section_entries"]}** entries / **{s["land_field_candidates"]}** land field '
@@ -420,11 +419,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted TYW cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted TYW cohort')
         write_json(root / COHORT, cohort)
         print('TYW cohort prepared:', cohort['summary'], '; no fit')
         return
-    require(approx_equal(cohort, read_json(root / COHORT)), 'TYW cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT), approx=True), 'TYW cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

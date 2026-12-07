@@ -4,9 +4,9 @@ Results come back in input order, and each task runs the same code it would run 
 outputs are identical whatever the worker count. Set GENERALSHIP_WORKERS=1 to run serially.
 """
 
-from concurrent.futures import ProcessPoolExecutor
 import multiprocessing
 import os
+from concurrent.futures import ProcessPoolExecutor
 
 _SHARED = None
 

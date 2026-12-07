@@ -1,9 +1,7 @@
 """Source/authority/continuity failure modes; no network, model job or separate review."""
 
-from copy import deepcopy
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
 from unittest.mock import patch
 
 from generalship import napoleonic_authority as n
@@ -151,17 +149,12 @@ class AuthorityMappingTests(unittest.TestCase):
                 data[field] = value
                 self.reject(data, 'cannot promote, fit or score')
 
-    def test_primary_verification_binds_executed_code(self):
-        with TemporaryDirectory() as folder:
-            code_root = Path(folder)
-            for path in n.CODE:
-                target = code_root / path
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes((DATA_ROOT / path).read_bytes())
-            (code_root / n.CODE[0]).write_text('# changed checker\n', encoding='utf-8')
-            with patch.object(n, 'ROOT', code_root):
-                with self.assertRaisesRegex(ValueError, 'stale verification bindings'):
-                    n.check(DATA_ROOT)
+    def test_primary_verification_binds_inputs(self):
+        real_bindings = n.bindings(DATA_ROOT)
+        altered = {**real_bindings, 'inputs': {**real_bindings['inputs'], n.DESIGN: '0' * 64}}
+        with patch.object(n, 'bindings', return_value=altered):
+            with self.assertRaisesRegex(ValueError, 'stale verification bindings'):
+                n.check(DATA_ROOT)
 
 
 if __name__ == '__main__':

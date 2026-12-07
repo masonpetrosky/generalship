@@ -1,12 +1,12 @@
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 from scripts.prepare_shiloh_review import BUNDLE_ID, OUTPUT, RECIPE, build
 

@@ -1,16 +1,17 @@
 """Explicit, standalone provisional paired-comparison experiment on our Bodart table."""
 
 import argparse
-from collections import Counter, defaultdict
 import csv
 import io
 import json
 import math
-from pathlib import Path
 import re
 import subprocess
 import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
 
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 TABLE = 'artifacts/bodart-bulk-v1.csv'
@@ -333,9 +334,7 @@ def verify(root, cohort, run):
     require(run['model']['theta_sd'] == 1., 'primary prior changed')
     require(set(run['model']['theta']) == {r[s] for r in cohort['rows'] for s in ('a', 'b')},
             'primary command population')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'binding population')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart ratings')
     rows = cohort['rows']
     by = {r['id']: r for r in rows}
     require(not (set(by) & set(read_json(root / RESERVATION)['reserved_final'])), 'reserved final entered run')
@@ -503,12 +502,12 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(read_json(root / COHORT) == cohort, 'cannot revise a fitted cohort in place')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise a fitted cohort in place')
         (root / COHORT).parent.mkdir(parents=True, exist_ok=True)
         write_json(root / COHORT, cohort)
         print(f'Prepared {len(cohort["rows"])}/{cohort["parent_entries"]} rows; no fit.')
         return
-    require(read_json(root / COHORT) == cohort, 'prepared cohort differs')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'prepared cohort differs')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

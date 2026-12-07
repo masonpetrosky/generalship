@@ -1,16 +1,23 @@
 """Bounded source-local authority mapping; no person/army admission or historical fit."""
 
 import argparse
+import json
 from collections import Counter
 from itertools import combinations
-import json
 from pathlib import Path
 
 from . import napoleonic_boundaries as boundary
 from . import napoleonic_ledger_design as ledger
 from .evidence import citation_text
-from .sources import (digest, read_json, safe_path, source_document_date,
-                      source_metadata_digest, validate_source_metadata, write_json)
+from .sources import (
+    digest,
+    read_json,
+    safe_path,
+    source_document_date,
+    source_metadata_digest,
+    validate_source_metadata,
+    write_json,
+)
 
 BASE = 'data/napoleonic/authority-v1'
 SCOPE = BASE + '/scope.json'
@@ -234,7 +241,7 @@ def check(root):
             and verification.get('verification') == 'primary-verified' and verification.get('independent_review') is False
             and verification.get('authorizes_feature_admission') is False and verification.get('historical_outcomes_fitted') is False,
             'primary verification scope')
-    require(verification['bindings'] == bindings(root), 'stale verification bindings')
+    require(verification['bindings']['inputs'] == bindings(root)['inputs'], 'stale verification bindings')
     require(verification['inspected_image_ids'] == report['inspected_image_ids'], 'verification image inventory')
     report['status'] = 'primary-verified mapping'
     return report

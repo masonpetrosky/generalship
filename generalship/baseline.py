@@ -1,8 +1,8 @@
 """Small transparent logistic baseline; predictions always hold out a campaign."""
 
+import math
 from dataclasses import dataclass
 from itertools import product
-import math
 
 
 def sigmoid(z):

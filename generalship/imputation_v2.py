@@ -11,12 +11,16 @@ left with none is modelled as grade E. No post-start figure then reaches a force
 prestart=False and the v2 ledger, impute() equals imputation.impute exactly (tests/test_imputation_v2.py).
 """
 
+import math
 from collections import Counter, defaultdict
 from fractions import Fraction
-import math
 
-from .estimates import SIDES as ENGINE_SIDES, _groups, estimate_row, estimate_side, printed_value, round10
-from .frame import battles as frame_battles, period as frame_period, period_labels, theaters as frame_theaters
+from .estimates import SIDES as ENGINE_SIDES
+from .estimates import _groups, estimate_row, estimate_side, printed_value, round10
+from .frame import battles as frame_battles
+from .frame import period as frame_period
+from .frame import period_labels
+from .frame import theaters as frame_theaters
 from .imputation import MIN_ROWS, TAIL, Z90, Model, calibrate, eligible_bound, quantile, truncated
 from .sources import digest, read_json, safe_path
 
@@ -188,7 +192,7 @@ def impute(root, profile, strength=None, command=None, *, train_grades='ABC', jo
         if fb - fa < TAIL:
             labels.add('bound_dominates')
             fixed = hi if (hi is not None and math.log(hi) < mu) else lo
-        q = (lambda p: fixed) if fixed is not None else (lambda p: quantile(mu, sd, p, lo, hi))
+        q = (lambda p, fixed=fixed: fixed) if fixed is not None else (lambda p, mu=mu, lo=lo, hi=hi: quantile(mu, sd, p, lo, hi))
         rounded = lambda v: max(10, round10(Fraction(v).limit_denominator(1000)))
         sides.append({'battle_id': r['battle_id'], 'side': r['side'], 'grade': 'E',
                       'predictors': {'echelon': x['echelon'], 'ledger_echelon': r['ledger_echelon'], 'side': r['side'],

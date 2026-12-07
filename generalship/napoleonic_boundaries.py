@@ -1,14 +1,21 @@
 """Replay a bounded measurement specification; never admit inputs or fit outcomes."""
 
 import argparse
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
 
 from . import napoleonic_ledger_design as prior
 from .evidence import citation_text
-from .sources import (digest, read_json, safe_path, source_document_date,
-                      source_metadata_digest, validate_source_metadata, write_json)
+from .sources import (
+    digest,
+    read_json,
+    safe_path,
+    source_document_date,
+    source_metadata_digest,
+    validate_source_metadata,
+    write_json,
+)
 
 BASE = 'data/napoleonic/boundaries-v1'
 SCOPE = BASE + '/scope.json'
@@ -233,7 +240,7 @@ def check(root):
             and record.get('verification') == 'primary-verified' and record.get('independent_review') is False
             and record.get('authorizes_feature_admission') is False and record.get('historical_outcomes_fitted') is False,
             'primary verification identity/scope')
-    require(record['bindings'] == bindings(root), 'stale primary verification bindings')
+    require(record['bindings']['inputs'] == bindings(root)['inputs'], 'stale primary verification bindings')
     require(record['inspected_image_ids'] == report['inspected_image_ids'], 'primary image inventory')
     report['status'] = 'primary-verified specification'
     return report

@@ -8,11 +8,11 @@ dossier's hash-verified `supersedes` chain. Callers pass the view as `root` to t
 checkers. Nothing here admits a feature or changes a model input.
 """
 
-from contextlib import contextmanager
 import os
-from pathlib import Path
 import shutil
 import tempfile
+from contextlib import contextmanager
+from pathlib import Path
 
 from .sources import digest, read_json, safe_path
 

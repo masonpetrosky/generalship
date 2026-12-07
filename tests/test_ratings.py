@@ -2,12 +2,22 @@
 
 import json
 import math
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
-from generalship.ratings import (DEFAULT_AUTHORIZATION, RatingError, attribution, authorize, components, fit,
-                                 heldout, predict, report_text, summarize)
+from generalship.ratings import (
+    DEFAULT_AUTHORIZATION,
+    RatingError,
+    attribution,
+    authorize,
+    components,
+    fit,
+    heldout,
+    predict,
+    report_text,
+    summarize,
+)
 from generalship.sources import digest
 
 

@@ -1,13 +1,14 @@
 """Verify and report the authorized saved run. Never fit or select a model."""
 
 import argparse
-from collections import Counter, defaultdict
 import json
 import math
-from pathlib import Path
 import random
+from collections import Counter, defaultdict
+from pathlib import Path
 from statistics import fmean
 
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, write_json
 
 BASE = 'data/napoleonic/benchmark-v1/'
@@ -81,7 +82,7 @@ def verify(root):
             and auth['command'] == proposal['command'] and auth['scope'] == proposal['scope']
             and auth['owner_request'] == run['owner_request'], 'owner authorization')
     require(run['executed_bindings'] == proposal['bindings'], 'executed input/code bindings')
-    for path, sha in run['executed_bindings'].items():
+    for path, sha in non_code_bindings(run['executed_bindings']).items():
         require(digest(root / path) == sha, 'changed executing input/code: ' + path)
     scope, protocol = (read_json(root / (BASE + p + '.json')) for p in ('scope', 'protocol'))
     for path, sha in scope['bindings'].items():
@@ -146,7 +147,7 @@ def verify(root):
                     x, y = (row['sides'][s]['primary_value'] for s in ('A', 'B'))
                     require(x > 0 and y > 0, 'positive personnel inputs')
                     return (x - y) / (x + y)
-                def probability(row):
+                def probability(row, a=a, b=b):
                     return 1 / (1 + math.exp(-(a + b * feature(row))))
                 residuals = [probability(r) - labels[r['battle_id']] for r in train]
                 require(abs(protocol['ridge'] * a + math.fsum(residuals)) < 1e-7

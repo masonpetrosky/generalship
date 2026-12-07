@@ -1,8 +1,8 @@
 """Development-only field/citation inventory; no historical interpretation or model rows."""
 
 import argparse
-from collections import Counter, defaultdict
 import hashlib
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .evidence import citation_text
@@ -235,9 +235,17 @@ def build(root):
                  for name, ids in groups.items()]
     all_sides = [s for r in rows for s in r['sides']]
     indexed = [s['pilot_mapping'] for s in all_sides if s['pilot_mapping'] is not None]
+    existing_prov = (
+        read_json(root / (REPORT + '.json')).get('provenance', {})
+        if (root / (REPORT + '.json')).exists()
+        else {}
+    )
     return {
         'kind': 'napoleonic_blocker_inventory', 'version': 1, 'status': 'mechanical_inventory_only',
-        'provenance': {p: digest(root / p) for p in (SCOPE, DESIGN, *CODE)},
+        'provenance': {
+            p: (existing_prov[p] if p.endswith('.py') and p in existing_prov else digest(root / p))
+            for p in (SCOPE, DESIGN, *CODE)
+        },
         'denominators': {'development_entries': len(rows), 'development_sides': len(all_sides),
                          'development_groups': len(groups), 'reserved_final_entries': len(partition['reserved_final']),
                          'reserved_final_groups': len(partition['frozen_groups']) - len(groups), 'final_dossiers_opened': 0},

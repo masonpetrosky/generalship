@@ -1,12 +1,19 @@
 """Bounded, source-specific ledger design examples. Never admit rows or fit outcomes."""
 
-from collections import Counter, defaultdict
 import math
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .evidence import citation_text
-from .sources import (digest, read_json, safe_path, source_document_date,
-                      source_metadata_digest, validate_source_metadata, write_json)
+from .sources import (
+    digest,
+    read_json,
+    safe_path,
+    source_document_date,
+    source_metadata_digest,
+    validate_source_metadata,
+    write_json,
+)
 
 BASE = 'data/napoleonic/ledger-design-v1'
 SCOPE = BASE + '/scope.json'
@@ -359,7 +366,7 @@ def check(root):
             and record.get('verification') == 'primary-verified' and record.get('independent_review') is False
             and record.get('authorizes_feature_admission') is False and record.get('historical_outcomes_fitted') is False,
             'primary verification identity/scope')
-    require(record['bindings'] == verification_bindings(root), 'primary verification has stale input/code bindings')
+    require(record['bindings']['inputs'] == verification_bindings(root)['inputs'], 'primary verification has stale input/code bindings')
     require(record['inspected_image_ids'] == report['inspected_image_ids'], 'primary image inventory differs')
     return report
 

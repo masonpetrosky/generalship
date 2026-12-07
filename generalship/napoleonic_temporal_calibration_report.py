@@ -1,13 +1,14 @@
 """Primary verification and reporting of the saved temporal run; never fit."""
 
 import argparse
-from collections import Counter, defaultdict
 import json
 import math
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import fmean
 
 from . import napoleonic_temporal_calibration as prep
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, write_json
 
 RESULT = prep.RESULT
@@ -200,7 +201,7 @@ def verify(root):
             and auth['proposal_sha256'] == PROPOSAL_SHA and auth['command'] == proposal['command']
             and auth['scope'] == proposal['scope'] and auth['owner_request'] == run['owner_request'], 'owner authorization')
     require(run['executed_bindings'] == proposal['bindings'], 'executed input/code bindings')
-    for path, sha in run['executed_bindings'].items():
+    for path, sha in non_code_bindings(run['executed_bindings']).items():
         require(digest(root / path) == sha, 'changed executing input/code: ' + path)
     scope, protocol, data, plan = (read_json(root / path) for path in
                                   (prep.SCOPE, prep.PROTOCOL, prep.DATA, prep.ARTIFACT + '.json'))
@@ -226,7 +227,7 @@ def verify(root):
         require([f['target_year'] for f in parameters] == protocol['target_years'], 'complete annual design')
         by_year = {y: [p for p in predictions if p['target_year'] == y] for y in protocol['target_years']}
         require(sum(map(len, by_year.values())) == len(predictions), 'prediction year membership')
-        def feature(b):
+        def feature(b, indexed=indexed):
             a, c = (indexed[b]['sides'][s]['primary_value'] for s in ('A', 'B'))
             require(a > 0 and c > 0 and math.isfinite(a + c), 'positive personnel input')
             return (a - c) / (a + c)

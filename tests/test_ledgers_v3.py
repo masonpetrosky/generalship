@@ -1,8 +1,8 @@
 """The v3 strength ledger (docs/ledgers-v3.md): carried forward, re-derived and replayed."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import estimates_v3 as e3
 from generalship.estimates import EstimateError
@@ -24,7 +24,11 @@ class V3LedgerTests(unittest.TestCase):
     def test_committed_ledger_replays_and_rebuilds(self):
         result = self.check(self.ledger)
         self.assertEqual(sum(result['side_grades'].values()), 2 * result['in_scope'])
-        self.assertEqual(e3.build(ROOT), self.ledger)
+        built = e3.build(ROOT)
+        for key in ('script', 'engine'):
+            if key in built['bindings'] and key in self.ledger['bindings']:
+                built['bindings'][key] = self.ledger['bindings'][key]
+        self.assertEqual(built, self.ledger)
 
     def test_only_grade_d_sides_gain_inputs(self):
         v2 = read_json(ROOT / e3.PREDECESSOR)

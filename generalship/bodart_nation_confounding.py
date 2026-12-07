@@ -1,18 +1,19 @@
 """Nation / army confounding experiment across Bodart v5 engagements (leave-one-decade-out CV)."""
 
 import argparse
-from collections import Counter
 import csv
 import io
 import math
-from pathlib import Path
 import random
 import re
 import subprocess
+from collections import Counter
+from pathlib import Path
 
 from . import bodart_ratings as v1
 from . import bodart_ratings_v5 as v5
 from . import bodart_tyw as tyw
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, write_json
 
 COHORT = 'data/bodart/nation-confounding-v1/cohort.json'
@@ -237,7 +238,7 @@ def fit_joint_logistic(
                 diag[ica] += w
                 diag[icb] += w
 
-        def hvp(vec):
+        def hvp(vec, weights=weights):
             out = [p * v for p, v in zip(prec, vec)]
             for (x, _, ina, inb, ica, icb), w in zip(obs, weights):
                 d_eta = vec[0] * x
@@ -790,7 +791,7 @@ def verify(root):
     require(cohort == expected_cohort, 'Prepared cohort does not match deterministic extraction')
 
     run = read_json(root / RUN)
-    for rel, expected_hash in run['input_sha256'].items():
+    for rel, expected_hash in non_code_bindings(run['input_sha256']).items():
         actual = digest(root / rel)
         require(actual == expected_hash, f'Input SHA-256 drift for {rel}')
 

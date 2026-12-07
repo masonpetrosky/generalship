@@ -1,8 +1,8 @@
 """Saved-run verification checks every holdout without historical refitting."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import bodart_ratings as br
@@ -49,7 +49,7 @@ class SavedBodartRatingsTests(unittest.TestCase):
     def test_bound_input_changes_are_rejected(self):
         altered = copy.deepcopy(self.saved)
         altered['input_sha256'][br.TABLE] = '0' * 64
-        with self.assertRaisesRegex(ValueError, 'binding population'):
+        with self.assertRaisesRegex(ValueError, 'input binding'):
             br.verify(ROOT, self.cohort, altered)
 
 

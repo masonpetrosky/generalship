@@ -1,20 +1,33 @@
 import copy
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from generalship.evidence import validate_dossier
-from generalship.sources import (read_json, source_document_date, source_registry,
-                                validate_source_metadata, verify_sources, write_json)
-from tests.helpers import copy_data_tree
-from scripts.migrate_shiloh_review_corrections import (
-    ARCHIVE, BUNDLE, DOSSIER, LEDGER, REGISTRY, REVIEW, SOURCE_IDS,
-    expected_outputs, migrate,
+from generalship.sources import (
+    read_json,
+    source_document_date,
+    source_registry,
+    validate_source_metadata,
+    verify_sources,
+    write_json,
 )
+from scripts.migrate_shiloh_review_corrections import (
+    ARCHIVE,
+    BUNDLE,
+    DOSSIER,
+    LEDGER,
+    REGISTRY,
+    REVIEW,
+    SOURCE_IDS,
+    expected_outputs,
+    migrate,
+)
+from tests.helpers import copy_data_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 

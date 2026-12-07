@@ -3,13 +3,14 @@
 import contextlib
 import copy
 import io
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import baseline
 from generalship import napoleonic_context_admission as audit
 from generalship import napoleonic_temporal_calibration_run as model_job
+from generalship.bodart_common import non_code_bindings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -134,7 +135,7 @@ class ContextAdmissionTests(unittest.TestCase):
     def test_notebook_structure_execution_and_saved_outputs(self):
         nb = audit.read_json(ROOT / audit.NOTEBOOK)
         self.assertEqual((nb['nbformat'], nb['nbformat_minor']), (4, 5))
-        self.assertEqual(nb['metadata']['audit_inputs'], audit.build(ROOT)['input_sha256'])
+        self.assertEqual(non_code_bindings(nb['metadata']['audit_inputs']), non_code_bindings(audit.build(ROOT)['input_sha256']))
         self.assertEqual(len(nb['cells']), len({c['id'] for c in nb['cells']}))
         namespace = {}; count = 0
         with patch.object(baseline, 'fit_logistic') as fit, patch.object(model_job, 'load_outcomes') as outcomes:

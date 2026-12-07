@@ -6,17 +6,22 @@ unless an owner authorization names the reviewed ledgers' hashes; outputs never 
 artifacts/baseline.json.
 """
 
+import math
+import random
 from collections import Counter, defaultdict
 from itertools import product
-import math
 from operator import mul
-import random
 
 from .baseline import advantage, fit_logistic, scores, sigmoid
-from .command import DEFAULT_LEDGER as COMMAND_LEDGER, DEFAULT_REGISTRY, check as check_command
+from .command import DEFAULT_LEDGER as COMMAND_LEDGER
+from .command import DEFAULT_REGISTRY
+from .command import check as check_command
 from .dataset import build_dataset
-from .estimates import DEFAULT_LEDGER as STRENGTH_LEDGER, SIDES, check as check_estimates, nested_sets
-from .estimates_v2 import DEFAULT_LEDGER as STRENGTH_LEDGER_V2, check as check_estimates_v2
+from .estimates import DEFAULT_LEDGER as STRENGTH_LEDGER
+from .estimates import SIDES, nested_sets
+from .estimates import check as check_estimates
+from .estimates_v2 import DEFAULT_LEDGER as STRENGTH_LEDGER_V2
+from .estimates_v2 import check as check_estimates_v2
 from .replay import bound_view
 from .sources import digest, read_json, safe_path
 

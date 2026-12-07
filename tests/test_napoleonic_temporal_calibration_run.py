@@ -2,16 +2,17 @@
 
 import copy
 import math
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
+
+from test_napoleonic_temporal_calibration import constructed
 
 from generalship import napoleonic_temporal_calibration as prep
 from generalship import napoleonic_temporal_calibration_run as run
 from generalship.baseline import sigmoid
 from generalship.sources import digest, write_json
-from test_napoleonic_temporal_calibration import constructed
 
 ROOT = Path(__file__).resolve().parents[1]
 

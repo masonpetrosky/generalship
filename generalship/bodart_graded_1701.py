@@ -1,14 +1,15 @@
 """Cross-era graded-outcome replication on 38 primary image-checked 1701-1714 battles."""
 
 import argparse
+import subprocess
 from collections import Counter
 from pathlib import Path
-import subprocess
 
 from . import bodart_1701_1714 as w1701
 from . import bodart_graded as graded
 from . import bodart_ratings as v1
 from . import bodart_syw as syw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 LOSSES = 'data/bodart/graded-1701-v1/losses.json'
@@ -114,9 +115,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 1 and run['kind'] == 'bodart-graded-1701-replication', 'run identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart graded 1701')
     rows = cohort['rows']
     for tkey in ('m_loss', 'g_comp'):
         block = run['targets'][tkey]
@@ -231,11 +230,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted graded 1701 cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted graded 1701 cohort')
         write_json(root / COHORT, cohort)
         print('Graded 1701 cohort prepared:', cohort['summary'], '; no fit')
         return
-    require(cohort == read_json(root / COHORT), 'graded 1701 cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'graded 1701 cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

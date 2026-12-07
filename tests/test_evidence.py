@@ -1,8 +1,7 @@
 import copy
-from pathlib import Path
-import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
 from generalship.dataset import build_dataset, number, unique
 from generalship.evidence import validate_all, validate_dossier

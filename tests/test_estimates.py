@@ -1,9 +1,9 @@
 """Best-estimate rules (docs/strength-estimates.md) on invented inputs, plus the real ledger replay."""
 
 import copy
+import unittest
 from fractions import Fraction
 from pathlib import Path
-import unittest
 
 from generalship.estimates import EstimateError, check, classify, estimate_row, estimate_side, nested_sets
 from generalship.replay import bound_view

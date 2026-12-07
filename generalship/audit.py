@@ -6,10 +6,10 @@ records a verdict for each against its inspected passages, and estimates the sha
 still wrong after review. Nothing here changes a dossier, ledger or model input.
 """
 
-from collections import Counter, defaultdict
 import math
-from pathlib import Path
 import random
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from .evidence import citation_text
 from .sources import digest, read_json, safe_path

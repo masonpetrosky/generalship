@@ -1,8 +1,8 @@
 """Command-responsibility ledger checker (docs/commander-ratings.md §2)."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship.command import CommandError, check, contained_pairs, rank_level
 from generalship.replay import bound_view

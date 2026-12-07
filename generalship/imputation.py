@@ -6,9 +6,9 @@ grade D side's applicable bounds. It uses no outcome, casualty figure or source 
 ledgers and the frozen CWSAC tables. Nothing here fits a rating.
 """
 
+import math
 from collections import Counter, defaultdict
 from fractions import Fraction
-import math
 from statistics import NormalDist
 
 from .command import check as check_command
@@ -269,7 +269,7 @@ def impute(root, *, train_grades='ABC', joint_ledger_echelon=False, all_bounds=F
         if fb - fa < TAIL:
             labels.add('bound_dominates')
             fixed = hi if (hi is not None and math.log(hi) < mu) else lo
-        q = (lambda p: fixed) if fixed is not None else (lambda p: quantile(mu, sd, p, lo, hi))
+        q = (lambda p, fixed=fixed: fixed) if fixed is not None else (lambda p, mu=mu, lo=lo, hi=hi: quantile(mu, sd, p, lo, hi))
         rounded = lambda v: max(10, round10(Fraction(v).limit_denominator(1000)))
         sides.append({'battle_id': r['battle_id'], 'side': r['side'], 'grade': 'E',
                       'predictors': {'echelon': x['echelon'], 'ledger_echelon': r['ledger_echelon'], 'side': r['side'],

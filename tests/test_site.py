@@ -1,12 +1,12 @@
 """The static explorer (generalship/site.py): it builds offline and every internal link and anchor resolves."""
 
-from html.parser import HTMLParser
-from collections import Counter
 import html
-from pathlib import Path
 import re
 import tempfile
 import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from generalship.site import build_site, markdown, slug
@@ -516,7 +516,7 @@ class SiteTests(unittest.TestCase):
         count = 0
         for e in data['entries']:
             page = (self.out / f'napoleonic/outcomes/{e["battle_id"]}.html').read_text()
-            for side, r in e['sides'].items():
+            for _side, r in e['sides'].items():
                 for field in ('time_scope', 'population_scope'):
                     self.assertIn(html.escape(r[field].replace('_', ' ')), page)
                 for note in r['notes']:

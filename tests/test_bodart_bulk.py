@@ -4,8 +4,8 @@ import csv
 import gzip
 import hashlib
 import io
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import bodart_bulk as bulk

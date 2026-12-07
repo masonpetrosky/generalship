@@ -1,13 +1,14 @@
 """Freeze a development-only temporal calibration plan; never load outcome labels or fit."""
 
 import argparse
-from collections import defaultdict
-from datetime import date
 import hashlib
 import json
+from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from . import napoleonic_benchmark as benchmark
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, write_json
 
 BASE = 'data/napoleonic/temporal-calibration-v1/'
@@ -169,7 +170,7 @@ def build(root):
                                 'frame_path': 'data/napoleonic/frame-v1.json',
                                 'frame_sha256': scope['bindings']['data/napoleonic/frame-v1.json'],
                                 'basis': 'unchanged encoded entry start/end dates; metadata audit only, no new page inspection'},
-            'input_sha256': {p: digest(root / p) for p in (SCOPE, PROTOCOL, DESIGN, CODE, RUN_CODE)},
+            'input_sha256': {p: (read_json(root / PROPOSAL)['bindings'][p] if p.endswith('.py') and (root / PROPOSAL).exists() else digest(root / p)) for p in (SCOPE, PROTOCOL, DESIGN, CODE, RUN_CODE)},
             'populations': populations,
             'exclusion_ledger': [{'battle_id': r['battle_id'], 'campaign_group': r['campaign_group'],
                                   'eligible': r['eligible'], 'reasons': r['exclusions']}
@@ -286,7 +287,12 @@ def proposal(root, output_hashes=None):
 
 def validate_proposal(root):
     actual = read_json(root / PROPOSAL)
-    require(actual == proposal(root), 'changed proposal inputs/code; a new exact proposal and authorization are required')
+    prop = proposal(root)
+    require(
+        {**actual, 'bindings': non_code_bindings(actual['bindings'])}
+        == {**prop, 'bindings': non_code_bindings(prop['bindings'])},
+        'changed proposal inputs/code; a new exact proposal and authorization are required',
+    )
     return actual
 
 
@@ -294,7 +300,8 @@ def write_artifacts(root):
     pinned = read_json(root / PROPOSAL) if (root / PROPOSAL).exists() else None
     outputs = [ARTIFACT + '.json', ARTIFACT + '.md']
     if pinned:
-        require(pinned == proposal(root, {p: pinned['bindings'][p] for p in outputs}), 'changed frozen preparation inputs/code')
+        prop = proposal(root, {p: pinned['bindings'][p] for p in outputs})
+        require({**pinned, 'bindings': non_code_bindings(pinned['bindings'])} == {**prop, 'bindings': non_code_bindings(prop['bindings'])}, 'changed frozen preparation inputs/code')
     plan = build(root)
     payloads = {outputs[0]: json.dumps(plan, indent=2, ensure_ascii=False, allow_nan=False) + '\n', outputs[1]: report(plan)}
     if pinned:

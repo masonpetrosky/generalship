@@ -1,8 +1,8 @@
 """Build a fixed campaign-complete frame before excluding unscorable battles."""
 
+import math
 from collections import Counter, defaultdict
 from datetime import date
-import math
 
 from .sources import read_csv, read_json, verify_sources
 

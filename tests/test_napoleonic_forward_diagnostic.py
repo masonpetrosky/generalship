@@ -1,8 +1,8 @@
 """Diagnostic arithmetic, denominator integrity and passage tampering; no fits."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import napoleonic_benchmark_run as runner

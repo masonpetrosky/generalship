@@ -1,8 +1,8 @@
 """The verdict-uncertainty analysis (generalship/uncertainty.py) refits nothing and is deterministic."""
 
 import math
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import uncertainty as u
 

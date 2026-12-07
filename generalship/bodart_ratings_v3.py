@@ -1,15 +1,15 @@
 """Bodart ratings v3: anomalous-force image checks and 11 additional index alias groups."""
 
 import argparse
-from collections import Counter
 import math
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 from . import bodart_aliases as aliases_v1
 from . import bodart_ratings as v1
 from . import bodart_ratings_v2 as v2
+from .bodart_common import cohort_matches, verify_input_bindings
 from .bodart_syw import source_registry_with_syw
 from .sources import digest, read_json, safe_path, text_sections, validate_source_metadata, write_json
 
@@ -184,9 +184,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 3 and run['kind'] == 'bodart-provisional-ratings', 'v3 identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'v3 input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'v3 changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart v3')
     rows = cohort['rows']
     v2_rows = read_json(root / aliases_v1.COHORT)['rows']
     v2_run = read_json(root / v2.RUN)
@@ -349,11 +347,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted v3 cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted v3 cohort')
         write_json(root / COHORT, cohort)
         print('v3 prepared:', cohort['before'], '->', cohort['after'], '; force changes:', cohort['force_checks_changed'])
         return
-    require(cohort == read_json(root / COHORT), 'v3 prepared cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'v3 prepared cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

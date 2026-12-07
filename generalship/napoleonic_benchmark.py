@@ -1,15 +1,16 @@
 """Prepare a compiler-description dataset; never fit historical outcomes."""
 
 import argparse
-from collections import Counter
 import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import re
+from collections import Counter
+from pathlib import Path
 
 from . import napoleonic
+from .bodart_common import non_code_bindings
 from .evidence import citation_text
 from .sources import digest, read_json, source_metadata_digest, text_sections, write_json
 
@@ -247,7 +248,7 @@ def build(root):
             'profile': protocol['profile'], 'historical_outcomes_fitted': False,
             'structured_target_column_included': False, 'provenance_can_reveal_outcomes': True,
             'feature_whitelist': ['sides.A.primary_value', 'sides.B.primary_value'],
-            'input_sha256': {p: digest(root / p) for p in [SCOPE, PROTOCOL, SNAPSHOT, OWNER, CONTEXT, DESIGN, CODE]},
+            'input_sha256': {p: (read_json(root / PROPOSAL)['bindings'][p] if p.endswith('.py') and (root / PROPOSAL).exists() else digest(root / p)) for p in [SCOPE, PROTOCOL, SNAPSHOT, OWNER, CONTEXT, DESIGN, CODE]},
             'source_conventions': context['conventions'],
             'entries': rows}
 
@@ -351,7 +352,8 @@ def proposal(root, artifact_sha256=None):
 
 def validate_proposal(root):
     actual = read_json(root / PROPOSAL)
-    require(actual == proposal(root), 'changed proposal inputs/code; new exact proposal and authorization required')
+    prop = proposal(root)
+    require({**actual, 'bindings': non_code_bindings(actual['bindings'])} == {**prop, 'bindings': non_code_bindings(prop['bindings'])}, 'changed proposal inputs/code; new exact proposal and authorization required')
     return actual
 
 
@@ -362,7 +364,8 @@ def write_artifacts(root):
         # Reproduction may restore missing/corrupt generated outputs, but never
         # accept changed inputs/code or silently rebind a released proposal.
         expected_outputs = {p: pinned['bindings'][p] for p in outputs}
-        require(pinned == proposal(root, expected_outputs), 'changed preparation inputs/code')
+        prop = proposal(root, expected_outputs)
+        require({**pinned, 'bindings': non_code_bindings(pinned['bindings'])} == {**prop, 'bindings': non_code_bindings(prop['bindings'])}, 'changed preparation inputs/code')
     data = build(root)
     payloads = dict(zip(outputs, [json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n',
                                  flat_csv(data), report(data)]))

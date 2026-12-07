@@ -1,8 +1,8 @@
 """An Arsht-style residual summary beside saved Civil War estimates; no fitting or fetching."""
 
 import argparse
-from collections import Counter, defaultdict
 import math
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .compare import differences

@@ -17,19 +17,23 @@ refused unless an owner authorization names the exact files and code; outputs ne
 artifacts/baseline.json.
 """
 
-from collections import Counter, defaultdict
-from itertools import product
 import math
-from operator import mul
 import platform
 import random
+from collections import Counter, defaultdict
+from itertools import product
+from operator import mul
 
 from .baseline import advantage, fit_logistic, sigmoid
 from .command import check as check_command
 from .estimates_v3 import check as check_strength
-from .frame import CIVIL_WAR, battles as frame_battles, outcome, period as frame_period, theaters as frame_theaters
+from .frame import CIVIL_WAR, outcome
+from .frame import battles as frame_battles
+from .frame import period as frame_period
+from .frame import theaters as frame_theaters
 from .imputation import quantile as tn_quantile
-from .imputation_v2 import build as build_imputation, impute, prestart_view
+from .imputation_v2 import build as build_imputation
+from .imputation_v2 import impute, prestart_view
 from .parallel import pmap
 from .ratings import RatingError, attribution, chol_inverse, chol_solve, cholesky
 from .replay import bound_view

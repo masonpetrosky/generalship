@@ -1,9 +1,10 @@
 """Offline tests for the Seven Years' War (bodart-syw-v1) compact comparison."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_syw as syw
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,7 +56,7 @@ class BodartSywTests(unittest.TestCase):
         # If cohort.json is already written, prepare() reproduces it exactly
         cohort_path = ROOT / syw.COHORT
         if cohort_path.is_file():
-            self.assertEqual(cohort, read_json(cohort_path))
+            self.assertTrue(cohort_matches(cohort, read_json(cohort_path)))
 
     def test_saved_run_if_present(self):
         run_path = ROOT / syw.RUN

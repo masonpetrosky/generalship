@@ -3,10 +3,10 @@
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from generalship import ratings_v4 as r4

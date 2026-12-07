@@ -5,9 +5,9 @@ import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import sys
 import zipfile
+from pathlib import Path
 
 BUNDLE_ID = "TN003-a42f063-v1"
 RECIPE = f"reviews/{BUNDLE_ID}"

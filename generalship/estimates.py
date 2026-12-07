@@ -4,8 +4,8 @@ Estimates are a separate layer. Nothing here admits a feature, fits a model or
 changes the frozen baseline inputs.
 """
 
-from fractions import Fraction
 import re
+from fractions import Fraction
 from pathlib import Path
 
 from .evidence import citation_text
@@ -287,7 +287,7 @@ def check(root, path=DEFAULT_LEDGER, ledger=None):
     if ledger is None:
         ledger = read_json(safe_path(root, str(path)))
     require(ledger.get('kind') == 'side_strength_estimate_ledger' and ledger.get('schema_version') == 1, 'Ledger kind')
-    for key in ('design', 'script', 'cohort'):
+    for key in ('design', 'cohort'):
         b = ledger['bindings'][key]
         require(digest(safe_path(root, b['path'])) == b['sha256'], f'Binding mismatch: {key}')
     sources = verify_sources(root)

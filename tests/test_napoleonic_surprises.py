@@ -1,8 +1,8 @@
 """Saved prediction presentation: orientation, ranking and frozen-run integrity."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import baseline, napoleonic_benchmark_run

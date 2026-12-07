@@ -1,11 +1,12 @@
 """One explicit alias-cleanup rerun using the frozen v1 solver and evaluation rules."""
 
 import argparse
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from . import bodart_aliases as aliases
 from . import bodart_ratings as v1
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 RUN = 'artifacts/bodart-ratings-v2.json'
@@ -42,10 +43,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     v1.require(run['version'] == 2 and run['kind'] == 'bodart-provisional-ratings', 'v2 identity')
-    v1.require(run['input_sha256'] == {**cohort['input_sha256'], aliases.COHORT: digest(root / aliases.COHORT)},
-               'v2 binding population')
-    for path, sha in run['input_sha256'].items():
-        v1.require(digest(root / path) == sha, 'v2 changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], aliases.COHORT: digest(root / aliases.COHORT)}, prefix='Bodart ratings v2')
     rows = cohort['rows']
     original = read_json(root / v1.COHORT)['rows']
     old_run = read_json(root / v1.RUN)
@@ -99,11 +97,11 @@ def main():
     cohort = aliases.prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            v1.require(cohort == read_json(root / aliases.COHORT), 'cannot revise fitted v2 cohort')
+            v1.require(cohort_matches(cohort, read_json(root / aliases.COHORT)), 'cannot revise fitted v2 cohort')
         write_json(root / aliases.COHORT, cohort)
         print('Alias preparation:', cohort['before'], '->', cohort['after'], '; no fit')
         return
-    v1.require(cohort == read_json(root / aliases.COHORT), 'v2 prepared migration changed')
+    v1.require(cohort_matches(cohort, read_json(root / aliases.COHORT)), 'v2 prepared migration changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

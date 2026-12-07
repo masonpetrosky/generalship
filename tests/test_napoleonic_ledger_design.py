@@ -1,13 +1,13 @@
 """Contract examples use real pinned passages; positive gate fixtures below are synthetic."""
 
-from copy import deepcopy
-from pathlib import Path
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 from generalship import napoleonic_ledger_design as ledger
 from generalship.sources import digest, read_json, write_json

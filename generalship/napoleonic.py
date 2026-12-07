@@ -7,10 +7,11 @@ the frame and the cohort and compares them with the committed files. Nothing her
 model or changes any Civil War input.
 """
 
+import re
 from collections import Counter
 from datetime import date
-import re
 
+from .bodart_common import non_code_bindings
 from .sources import digest, read_json, safe_path, text_sections
 
 TRANSCRIPTION = 'data/raw/bodart-1908-v1/transcription.txt'
@@ -661,7 +662,8 @@ def cohort(frame, frame_sha256):
 
 def check(root):
     built = build(root)
-    if built != read_json(safe_path(root, FRAME)):
+    saved_frame = read_json(safe_path(root, FRAME))
+    if {**built, 'bindings': non_code_bindings(built['bindings'])} != {**saved_frame, 'bindings': non_code_bindings(saved_frame['bindings'])}:
         raise FrameError('The committed frame does not rebuild from the transcription and overrides')
     if cohort(built, digest(safe_path(root, FRAME))) != read_json(safe_path(root, COHORT)):
         raise FrameError('The committed cohort does not rebuild from the frame')

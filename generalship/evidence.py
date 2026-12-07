@@ -1,7 +1,7 @@
 """Validate claim provenance, preserving unknowns and alternative accounts."""
 
-from datetime import date
 import math
+from datetime import date
 
 from .sources import digest, read_csv, read_json, safe_path, text_sections, verify_sources
 

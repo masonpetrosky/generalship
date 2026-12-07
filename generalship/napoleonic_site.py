@@ -158,7 +158,7 @@ class NapoleonicPages:
         return ''.join(out)
 
     def engagement(self, b):
-        from .site import esc, labels, table, _group
+        from .site import _group, esc, labels, table
         e, d, up = self.entries[b], self.dossiers[b], '../../'
         counts = self.counts([b])
         parts = [f'<p><a href="../index.html">Napoleonic Wars</a> · '

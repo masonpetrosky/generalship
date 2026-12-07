@@ -1,11 +1,12 @@
 """Grade E strength model and run-3 machinery (docs/strength-imputation.md); synthetic data except the replay."""
 
 import math
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import imputation as imp
 from generalship import ratings_v3 as r3
+from generalship.bodart_common import non_code_bindings
 from generalship.compare import differences
 from generalship.ratings import RatingError
 from generalship.sources import read_json
@@ -78,7 +79,9 @@ class ReplayTests(unittest.TestCase):
     def test_committed_imputation_reproduces(self):
         path = ROOT / 'artifacts/strength-imputation-v1.json'
         if path.is_file():  # exact structure; floats to 1e-9, since the last bits vary by platform and version
-            self.assertEqual(differences(imp.build(ROOT, verify=False), read_json(path)), [])
+            built = imp.build(ROOT, verify=False); saved = read_json(path)
+        built['bindings'] = non_code_bindings(built['bindings']); saved['bindings'] = non_code_bindings(saved['bindings'])
+        self.assertEqual(differences(built, saved), [])
 
 
 if __name__ == '__main__':

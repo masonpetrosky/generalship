@@ -1,8 +1,8 @@
 """Saved historical arithmetic and tamper rejection, without any refitting."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import baseline

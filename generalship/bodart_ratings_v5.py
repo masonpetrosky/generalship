@@ -1,11 +1,11 @@
 """Bodart ratings v5: 624-row binary + 409-row graded multi-century rerun integrating TYW v1."""
 
 import argparse
-from collections import Counter
 import csv
 import io
-from pathlib import Path
 import subprocess
+from collections import Counter
+from pathlib import Path
 
 from . import bodart_aliases as aliases_v1
 from . import bodart_graded as graded
@@ -14,6 +14,7 @@ from . import bodart_ratings as v1
 from . import bodart_ratings_v3 as v3
 from . import bodart_ratings_v4 as v4
 from . import bodart_tyw as tyw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 COHORT = 'data/bodart/ratings-v5/cohort.json'
@@ -187,9 +188,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 5 and run['kind'] == 'bodart-provisional-ratings', 'v5 identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'v5 input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'v5 changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart v5')
     rows = cohort['rows']
     v3_ids = set(cohort['v3_row_ids'])
     require(not {r['id'] for r in rows} & set(read_json(root / v1.RESERVATION)['reserved_final']), 'v5 final leak')
@@ -213,7 +212,7 @@ def verify(root, cohort, run):
     require(tyw.approx_equal(predictions, run['predictions']), 'v5 predictions mismatch')
     require(tyw.approx_equal(v1.metrics(predictions), run['metrics']), 'v5 metrics mismatch')
     require(tyw.approx_equal(v1.metrics([p for p in predictions if p['id'] in v3_ids]), run['metrics_paired_542']), 'v5 paired metrics')
-    for name, sd in [('prior_sd_0.5', 0.5), ('prior_sd_2', 2.0), ('checked_personnel_only', 1.0)]:
+    for name, _sd in [('prior_sd_0.5', 0.5), ('prior_sd_2', 2.0), ('checked_personnel_only', 1.0)]:
         rr = rows if name != 'checked_personnel_only' else [r for r in rows if r['personnel_checked']]
         s = run['sensitivities'][name]
         require(s['ids'] == [r['id'] for r in rr] and s['rows'] == len(rr), 'v5 sensitivity scope: ' + name)
@@ -361,11 +360,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(tyw.approx_equal(cohort, read_json(root / COHORT)), 'cannot revise fitted v5 cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT), approx=True), 'cannot revise fitted v5 cohort')
         write_json(root / COHORT, cohort)
         print('Bodart v5 cohort prepared:', cohort['after_v5'], 'graded:', cohort['graded_summary']['engagements'], '; no fit')
         return
-    require(tyw.approx_equal(cohort, read_json(root / COHORT)), 'v5 cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT), approx=True), 'v5 cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

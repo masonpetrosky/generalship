@@ -3,36 +3,59 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import platform
 import sys
+from pathlib import Path
 
+from .admission import DEFAULT_PROPOSAL
+from .admission import check as check_admission
 from .baseline import evaluate
-from .admission import DEFAULT_PROPOSAL, check as check_admission
-from .strength_admission import DEFAULT_PROPOSAL as STRENGTH_PROPOSAL, check as check_strength
-from .estimates import DEFAULT_LEDGER, check as check_estimates
-from .estimates_v2 import DEFAULT_LEDGER as ESTIMATE_LEDGER_V2, check as check_estimates_v2
-from .estimates_v3 import DEFAULT_LEDGER as ESTIMATE_LEDGER_V3, agreement as compilation_agreement, check as check_estimates_v3
-from .estimate_eval import RUNS as EVAL_RUNS, evaluate_estimates, report_text as estimate_report
-from .command import DEFAULT_LEDGER as COMMAND_LEDGER, check as check_command
+from .command import DEFAULT_LEDGER as COMMAND_LEDGER
+from .command import check as check_command
+from .estimate_eval import RUNS as EVAL_RUNS
+from .estimate_eval import evaluate_estimates
+from .estimate_eval import report_text as estimate_report
+from .estimates import DEFAULT_LEDGER
+from .estimates import check as check_estimates
+from .estimates_v2 import DEFAULT_LEDGER as ESTIMATE_LEDGER_V2
+from .estimates_v2 import check as check_estimates_v2
+from .estimates_v3 import DEFAULT_LEDGER as ESTIMATE_LEDGER_V3
+from .estimates_v3 import agreement as compilation_agreement
+from .estimates_v3 import check as check_estimates_v3
+from .strength_admission import DEFAULT_PROPOSAL as STRENGTH_PROPOSAL
+from .strength_admission import check as check_strength
+
 COMMAND_LEDGER_V2 = 'data/command/responsibility-v2.json'
-from .ratings import RUNS as RATING_RUNS, rate, report_text as ratings_report
-from .ratings_v3 import rate3, report_text as ratings3_report
-from .ratings_v4 import OUTPUT as RATINGS4_OUTPUT, rate4, report_text as ratings4_report
-from .uncertainty import analyse as rating_uncertainty, report_text as uncertainty_report
-from .imputation import COMMAND as IMPUTATION_COMMAND, STRENGTH as IMPUTATION_STRENGTH, build as build_imputation
-from .imputation_v2 import OUTPUT as IMPUTATION_V2_OUTPUT, build as build_imputation_v2
-from .frame import CIVIL_WAR
-from .napoleonic import COHORT as NAPOLEONIC_COHORT, FRAME as NAPOLEONIC_FRAME, build as build_napoleonic, \
-    check as check_napoleonic, cohort as napoleonic_cohort
+from . import napoleonic_ledger_design, napoleonic_methods
+from .audit import AUDIT, AuditError, check_audit, review_index
+from .audit import report_text as audit_report
 from .dataset import build_dataset
 from .evidence import validate_all, validate_napoleonic
+from .frame import CIVIL_WAR
+from .imputation import COMMAND as IMPUTATION_COMMAND
+from .imputation import STRENGTH as IMPUTATION_STRENGTH
+from .imputation import build as build_imputation
+from .imputation_v2 import OUTPUT as IMPUTATION_V2_OUTPUT
+from .imputation_v2 import build as build_imputation_v2
+from .napoleonic import COHORT as NAPOLEONIC_COHORT
+from .napoleonic import FRAME as NAPOLEONIC_FRAME
+from .napoleonic import build as build_napoleonic
+from .napoleonic import check as check_napoleonic
+from .napoleonic import cohort as napoleonic_cohort
 from .napoleonic_packet import write_packet as write_napoleonic_packet
-from . import napoleonic_methods, napoleonic_ledger_design
-from .audit import AUDIT, AuditError, check_audit, report_text as audit_report, review_index
+from .ratings import RUNS as RATING_RUNS
+from .ratings import rate
+from .ratings import report_text as ratings_report
+from .ratings_v3 import rate3
+from .ratings_v3 import report_text as ratings3_report
+from .ratings_v4 import OUTPUT as RATINGS4_OUTPUT
+from .ratings_v4 import rate4
+from .ratings_v4 import report_text as ratings4_report
 from .replay import bound_view, repository_text
 from .site import build_site
 from .sources import digest, fetch_sources, read_json, verify_sources, write_json
+from .uncertainty import analyse as rating_uncertainty
+from .uncertainty import report_text as uncertainty_report
 
 
 def report_text(root, profile, evaluation, dossiers, admission):

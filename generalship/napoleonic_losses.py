@@ -1,13 +1,13 @@
 """Verify the bounded 1805 source-loss pilot and regenerate its measurement report."""
 
 import argparse
+import json
+import math
+import re
 from collections import Counter
 from decimal import Decimal
 from fractions import Fraction
-import json
-import math
 from pathlib import Path
-import re
 
 from . import napoleonic
 from .sources import digest, read_json, source_metadata_digest, text_sections, write_json

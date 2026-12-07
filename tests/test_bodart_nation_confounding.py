@@ -1,7 +1,7 @@
 """Unit tests for generalship.bodart_nation_confounding."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_nation_confounding as nc
 

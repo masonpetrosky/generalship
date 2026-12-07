@@ -2,13 +2,14 @@
 
 import copy
 import math
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import bodart_aliases as aliases
 from generalship import bodart_ratings as v1
 from generalship import bodart_ratings_v2 as v2
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ class AliasTests(unittest.TestCase):
         with patch.object(v1, 'fit', side_effect=AssertionError('no historical fit')), \
                 patch('urllib.request.urlopen', side_effect=AssertionError('no fetch')):
             prepared = aliases.prepare(ROOT)
-        self.assertEqual(prepared, read_json(ROOT / aliases.COHORT))
+        self.assertTrue(cohort_matches(prepared, read_json(ROOT / aliases.COHORT)))
         original = read_json(ROOT / v1.COHORT)
         self.assertEqual(prepared['ledger'], original['ledger'])
         self.assertEqual(len(prepared['rows']), 542)

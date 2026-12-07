@@ -1,12 +1,13 @@
 """Toy numerical checks and source-cohort contracts; no historical fitting jobs."""
 
 import math
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import bodart_ratings as br
-from generalship.ratings import cholesky, chol_solve
+from generalship.bodart_common import cohort_matches
+from generalship.ratings import chol_solve, cholesky
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,7 +110,7 @@ class BodartRatingsTests(unittest.TestCase):
         with patch.object(br, 'fit', side_effect=AssertionError('no historical fit')), \
                 patch('urllib.request.urlopen', side_effect=AssertionError('no network')):
             cohort = br.prepare(ROOT)
-        self.assertEqual(cohort, read_json(ROOT / br.COHORT))
+        self.assertTrue(cohort_matches(cohort, read_json(ROOT / br.COHORT)))
         reserved = set(read_json(ROOT / br.RESERVATION)['reserved_final'])
         self.assertEqual(len(cohort['ledger']), 1682)
         self.assertEqual(sum(d['included'] for d in cohort['ledger']), len(cohort['rows']))

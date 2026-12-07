@@ -5,8 +5,15 @@ import math
 from pathlib import Path
 
 from .evidence import citation_text
-from .sources import (digest, read_json, safe_path, source_document_date,
-                      source_metadata_digest, validate_source_metadata, write_json)
+from .sources import (
+    digest,
+    read_json,
+    safe_path,
+    source_document_date,
+    source_metadata_digest,
+    validate_source_metadata,
+    write_json,
+)
 
 BASE = 'data/napoleonic/peninsula-1812-measurement-v1'
 SCOPE = BASE + '/scope.json'

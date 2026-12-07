@@ -2,12 +2,12 @@
 
 import argparse
 import math
-from pathlib import Path
 import platform
+from pathlib import Path
 
-from .baseline import advantage, fit_logistic, sigmoid
 from . import napoleonic_benchmark_run as scoring
 from . import napoleonic_temporal_calibration as prep
+from .baseline import advantage, fit_logistic, sigmoid
 from .sources import digest, read_json, write_json
 
 

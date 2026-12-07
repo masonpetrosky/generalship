@@ -1,16 +1,17 @@
 """Multi-era graded-outcome model across checked Bodart engagements (1701-1815, zero new downloads)."""
 
 import argparse
-from collections import Counter
-from pathlib import Path
 import re
 import subprocess
+from collections import Counter
+from pathlib import Path
 
 from . import bodart_graded as graded
 from . import bodart_graded_1701 as g1701
 from . import bodart_ratings as v1
 from . import bodart_ratings_v4 as v4
 from . import bodart_syw as syw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 NAP_FRAME = 'data/napoleonic/frame-v1.json'
@@ -221,9 +222,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 1 and run['kind'] == 'bodart-graded-multi-v1', 'run identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart graded multi')
     rows = cohort['rows']
     for tkey in ('m_loss', 'g_comp'):
         block = run['targets'][tkey]
@@ -259,7 +258,6 @@ def report(cohort, run):
     ml = run['targets']['m_loss']
     gc = run['targets']['g_comp']
     b_map = {e['unit']: e for e in run['binary_same_rows']['estimates']}
-    g_map = {e['unit']: e for e in gc['estimates']}
     gv_map = {e['unit']: e for e in run['gesamt_verlust_only']['estimates']}
 
     # Identify top pyrrhic wins and decisive routs
@@ -355,11 +353,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted graded multi cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted graded multi cohort')
         write_json(root / COHORT, cohort)
         print('Graded multi cohort prepared:', cohort['summary'], '; no fit')
         return
-    require(cohort == read_json(root / COHORT), 'graded multi cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'graded multi cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

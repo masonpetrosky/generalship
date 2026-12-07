@@ -1,14 +1,14 @@
 """Outcome-unused contracts and preparation checks; no experiment is run here."""
 
 import copy
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import napoleonic_methods as methods
 from generalship.research_checks import calibration, completion, numbers, write_json
-from generalship.sources import read_json, digest
+from generalship.sources import digest, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 

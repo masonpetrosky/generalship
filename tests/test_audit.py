@@ -1,8 +1,8 @@
 """Review-record index and extraction audit (generalship/audit.py)."""
 
 import copy
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import audit as a
 from generalship.sources import read_json

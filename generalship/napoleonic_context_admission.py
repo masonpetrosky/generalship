@@ -1,11 +1,9 @@
 """Offline, non-promoting audit of the complete 1805 context-code group."""
 
 import argparse
-from collections import Counter
 from pathlib import Path
 
-from .sources import (digest, read_json, source_document_date,
-                      source_metadata_digest, text_sections, write_json)
+from .sources import digest, read_json, source_document_date, source_metadata_digest, text_sections, write_json
 
 BASE = 'data/napoleonic/context-admission-v1/'
 SCOPE, PROTOCOL, SNAPSHOT, OBSERVATIONS = (BASE + name + '.json' for name in

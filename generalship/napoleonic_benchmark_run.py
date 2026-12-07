@@ -1,14 +1,14 @@
 """Future development-only diagnostic. Exact owner authorization is mandatory."""
 
 import argparse
-from collections import defaultdict
 import math
-from pathlib import Path
 import platform
 import random
+from collections import defaultdict
+from pathlib import Path
 
-from .baseline import advantage, fit_logistic
 from . import napoleonic_benchmark as prep
+from .baseline import advantage, fit_logistic
 from .sources import digest, read_json, write_json
 
 OUTPUT = 'artifacts/napoleonic-benchmark-run-v1.json'

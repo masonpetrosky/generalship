@@ -11,9 +11,19 @@ from itertools import product
 
 from .baseline import advantage, feature, fit_logistic, scores
 from .dataset import build_dataset
-from .estimates import (DEFAULT_LEDGER, OPPONENT_FACTOR, SIDES, EstimateError, check, estimate_row,
-                        estimate_side, nested_sets, upper_median)
-from .estimates_v2 import DEFAULT_LEDGER as LEDGER_V2, check as check_v2
+from .estimates import (
+    DEFAULT_LEDGER,
+    OPPONENT_FACTOR,
+    SIDES,
+    EstimateError,
+    check,
+    estimate_row,
+    estimate_side,
+    nested_sets,
+    upper_median,
+)
+from .estimates_v2 import DEFAULT_LEDGER as LEDGER_V2
+from .estimates_v2 import check as check_v2
 from .replay import bound_view
 from .sources import digest, read_json, safe_path
 

@@ -1,12 +1,11 @@
 """Explicitly invented, test-only evidence. Never a historical review or release."""
 
+import shutil
 from copy import deepcopy
 from pathlib import Path
-import shutil
 
-from generalship.admission import (IMPLEMENTATION, SCOPE, canonical_hash,
-                                  review_bindings, validate_proposal)
-from generalship.sources import read_json, write_json, digest, source_metadata_digest
+from generalship.admission import IMPLEMENTATION, SCOPE, canonical_hash, review_bindings, validate_proposal
+from generalship.sources import digest, read_json, source_metadata_digest, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 

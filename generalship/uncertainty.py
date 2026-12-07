@@ -8,9 +8,9 @@ committed predictions, so it shows where the gain sits, not what a refit without
 would give. Sums use math.fsum, so results do not depend on the Python version.
 """
 
-from collections import defaultdict
 import math
 import random
+from collections import defaultdict
 
 from .sources import digest, read_json, safe_path
 

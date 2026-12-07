@@ -1,12 +1,12 @@
 """Run offline unit tests and CLI checks in parallel using only the Python standard library."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 

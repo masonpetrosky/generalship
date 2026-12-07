@@ -1,15 +1,15 @@
 """Direct, provisional whole-volume Bodart extraction. Offline; no model fit or commander credit."""
 
 import argparse
-from collections import Counter, defaultdict
 import csv
 import gzip
 import io
 import json
-from pathlib import Path
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from . import napoleonic
 from .napoleonic_benchmark import encode_strength, number

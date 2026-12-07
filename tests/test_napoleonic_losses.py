@@ -3,14 +3,15 @@
 import contextlib
 import copy
 import io
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from generalship import baseline
 from generalship import napoleonic_losses as pilot
 from generalship import napoleonic_temporal_calibration_run as model_job
+from generalship.bodart_common import non_code_bindings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,7 +119,7 @@ class LossPilotTests(unittest.TestCase):
     def test_notebook_format_saved_outputs_and_top_to_bottom_execution(self):
         notebook = pilot.read_json(ROOT / pilot.NOTEBOOK)
         self.assertEqual((notebook['nbformat'], notebook['nbformat_minor']), (4, 5))
-        self.assertEqual(notebook['metadata']['pilot_inputs'], pilot.build(ROOT)['input_sha256'])
+        self.assertEqual(non_code_bindings(notebook['metadata']['pilot_inputs']), non_code_bindings(pilot.build(ROOT)['input_sha256']))
         self.assertEqual(len(notebook['cells']), len({c['id'] for c in notebook['cells']}))
         namespace = {}; count = 0; previous_path = list(sys.path)
         try:

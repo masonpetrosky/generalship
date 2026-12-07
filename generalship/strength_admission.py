@@ -9,9 +9,21 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from .admission import (AdmissionError, SIDES, _citations, _snapshot, _status, binding,
-                        canonical_hash, indexed, iso, load_json, require, shape, text,
-                        unique_strings)
+from .admission import (
+    SIDES,
+    _citations,
+    _snapshot,
+    _status,
+    binding,
+    canonical_hash,
+    indexed,
+    iso,
+    load_json,
+    require,
+    shape,
+    text,
+    unique_strings,
+)
 from .evidence import citation_text
 from .sources import digest, read_csv, safe_path, source_metadata_digest
 
@@ -309,7 +321,7 @@ def validate_proposal(root, path=DEFAULT_PROPOSAL, *, allow_test_only=False):
     generated = generate_scenarios(frame, decisions)
     declared = indexed(proposal['scenarios'], 'scenarios')
     issues = []
-    for sid, s in declared.items():
+    for _sid, s in declared.items():
         shape(s, 'id assignments rationale', 'scenario')
         text(s['rationale'], 'Scenario rationale')
     if set(declared) != set(generated) or any(declared[s]['assignments'] != generated[s] for s in generated if s in declared):

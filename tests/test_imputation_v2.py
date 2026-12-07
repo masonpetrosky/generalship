@@ -1,11 +1,11 @@
 """Profile-driven grade E (docs/commander-ratings-v4.md §2): reproduction of run 3 and the pre-start view."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import imputation as v1
-from generalship.compare import differences
 from generalship import imputation_v2 as v2
+from generalship.compare import differences
 from generalship.estimates import input_rows
 from generalship.frame import CIVIL_WAR
 from generalship.sources import read_json

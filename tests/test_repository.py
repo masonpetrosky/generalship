@@ -1,7 +1,7 @@
 """Repository-level limits that keep the project pushable and reproducible."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # GitHub warns on files over 50 MiB and rejects files over 100 MiB; fail well before either.

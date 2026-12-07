@@ -1,8 +1,8 @@
 """Bodart ratings v4: expanded 589-row multi-century rerun integrating verified SYW & 1701-1714 cohorts."""
 
 import argparse
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from . import bodart_1701_1714 as w1701
 from . import bodart_aliases as aliases_v1
@@ -10,6 +10,7 @@ from . import bodart_ratings as v1
 from . import bodart_ratings_v2 as v2
 from . import bodart_ratings_v3 as v3
 from . import bodart_syw as syw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 COHORT = 'data/bodart/ratings-v4/cohort.json'
@@ -148,9 +149,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 4 and run['kind'] == 'bodart-provisional-ratings', 'v4 identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'v4 input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'v4 changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart v4')
     rows = cohort['rows']
     v3_ids = set(cohort['v3_row_ids'])
     require(not ({r['id'] for r in rows} & set(read_json(root / v1.RESERVATION)['reserved_final'])), 'v4 final leak')
@@ -235,7 +234,7 @@ def report(root, cohort, run):
         f'{m1["battle_weighted"]["commander"]["brier"]:.6f} | '
         f'{m1["decade_weighted"]["commander"]["log_loss"]:.6f} | '
         f'{m1["decade_weighted"]["commander"]["brier"]:.6f} | {r1["model"]["beta"]:.6f} |',
-        f'| Equal odds (0.5) | — | 0.693147 | 0.250000 | 0.693147 | 0.250000 | — |',
+        '| Equal odds (0.5) | — | 0.693147 | 0.250000 | 0.693147 | 0.250000 | — |',
         '',
         '## Coverage and connectivity changes (v3 → v4)',
         '',
@@ -287,11 +286,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted v4 cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted v4 cohort')
         write_json(root / COHORT, cohort)
         print('v4 prepared:', cohort['before_v3'], '->', cohort['after_v4'])
         return
-    require(cohort == read_json(root / COHORT), 'v4 prepared cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'v4 prepared cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)

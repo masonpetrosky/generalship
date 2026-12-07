@@ -1,14 +1,20 @@
 """Napoleonic draft dossiers and research packets (generalship/evidence.py, generalship/napoleonic_packet.py)."""
 
-from pathlib import Path
 import json
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
-from generalship.evidence import NAPOLEONIC_CODES, NAPOLEONIC_COHORT, NAPOLEONIC_EVIDENCE, NAPOLEONIC_SIDES, \
-    validate_dossier, validate_napoleonic
 import generalship.napoleonic_packet as packet
+from generalship.evidence import (
+    NAPOLEONIC_CODES,
+    NAPOLEONIC_COHORT,
+    NAPOLEONIC_EVIDENCE,
+    NAPOLEONIC_SIDES,
+    validate_dossier,
+    validate_napoleonic,
+)
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]

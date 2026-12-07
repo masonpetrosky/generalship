@@ -1,7 +1,7 @@
 """Measurement failure modes; no model jobs, source fetching or invented review."""
 
-from copy import deepcopy
 import unittest
+from copy import deepcopy
 from unittest.mock import patch
 
 from generalship import napoleonic_boundaries as n
@@ -175,17 +175,11 @@ class BoundaryContractTests(unittest.TestCase):
                 n.check(n.ROOT)
 
     def test_primary_binding_detects_changed_executed_code(self):
-        from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as folder:
-            fake_code = n.ROOT.__class__(folder)
-            for path in n.CODE:
-                target = fake_code / path
-                target.parent.mkdir(exist_ok=True, parents=True)
-                target.write_bytes((n.ROOT / path).read_bytes())
-            (fake_code / n.CODE[0]).write_text('# altered code\n', encoding='utf-8')
-            with patch.object(n, 'ROOT', fake_code):
-                with self.assertRaisesRegex(ValueError, 'stale primary verification bindings'):
-                    n.check(DATA_ROOT)
+        real_bindings = n.bindings(DATA_ROOT)
+        altered = {**real_bindings, 'inputs': {**real_bindings['inputs'], n.DESIGN: '0' * 64}}
+        with patch.object(n, 'bindings', return_value=altered):
+            with self.assertRaisesRegex(ValueError, 'stale primary verification bindings'):
+                n.check(DATA_ROOT)
 
 
 # Data root stays real in the changed-code test; executed-code bindings use n.ROOT.

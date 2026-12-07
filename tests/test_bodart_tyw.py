@@ -1,9 +1,10 @@
 """Offline invariants and saved-run checks for Bodart Thirty Years' War v1."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_tyw as tyw
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,7 @@ class BodartTywTests(unittest.TestCase):
     def test_prepared_cohort_invariants(self):
         cohort = tyw.prepare(ROOT)
         saved = read_json(ROOT / tyw.COHORT)
-        self.assertTrue(tyw.approx_equal(cohort, saved))
+        self.assertTrue(cohort_matches(cohort, saved, approx=True))
         s = cohort['summary']
         self.assertEqual(s['image_checked_entries'], 53)
         self.assertEqual(s['image_checked_admitted'], 49)

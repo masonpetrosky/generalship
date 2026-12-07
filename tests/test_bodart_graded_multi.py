@@ -1,9 +1,10 @@
 """Offline checks for the multi-era graded-outcome model (bodart-graded-multi-v1)."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_graded_multi as gm
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,7 @@ class BodartGradedMultiTests(unittest.TestCase):
     def test_prepared_cohort_invariants(self):
         cohort = gm.prepare(ROOT)
         saved = read_json(ROOT / gm.COHORT)
-        self.assertEqual(cohort, saved)
+        self.assertTrue(cohort_matches(cohort, saved))
         s = cohort['summary']
         self.assertEqual(s['engagements'], 364)
         self.assertEqual(s['by_origin'], {

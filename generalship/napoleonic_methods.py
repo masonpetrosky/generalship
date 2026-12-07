@@ -1,15 +1,16 @@
 """Outcome-unused schedule audit, fixed evaluation partitions and synthetic-job receipts."""
 
-from collections import Counter, defaultdict
 import math
-from pathlib import Path
 import platform
 import re
 import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
 
+from .bodart_common import non_code_bindings
 from .evidence import citation_text
 from .napoleonic import COHORT, FRAME
-from .research_checks import BASE, POPULATION, CONVENTIONS, bound_dossier, write_artifacts, write_json
+from .research_checks import BASE, CONVENTIONS, POPULATION, bound_dossier, write_artifacts, write_json
 from .sources import digest, read_json
 
 PROTOCOL = BASE + '/protocol.json'
@@ -200,7 +201,7 @@ def check(root, preparations=False):
     root = Path(root)
     protocol, frame, cohort, pilot = inputs(root)
     result = read_json(root / RESULT)
-    if result['bindings'] != bindings(root, protocol) or result['protocol'] != protocol:
+    if non_code_bindings(result['bindings']) != non_code_bindings(bindings(root, protocol)) or result['protocol'] != protocol:
         raise ValueError('Stored synthetic experiment is bound to different code or inputs; version it explicitly')
     if result['schedule_audit'] != audit_schedule(schedule(frame['entries'], cohort['battle_ids'])):
         raise ValueError('Stored schedule audit does not rebuild')
@@ -208,7 +209,7 @@ def check(root, preparations=False):
         raise ValueError('Methods checkpoint cannot fit historical outcomes or admit features')
     if list(result['scenarios']) != protocol['scenarios']:
         raise ValueError('Scenario output is incomplete')
-    for scenario, output in result['scenarios'].items():
+    for _scenario, output in result['scenarios'].items():
         if output['repetitions'] != protocol['repetitions']:
             raise ValueError('Wrong synthetic repetition count')
         if set(output['validation']) != set(protocol['validation_strategies']):

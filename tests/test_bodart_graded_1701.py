@@ -1,9 +1,10 @@
 """Offline tests for the 1701-1714 graded-outcome replication (bodart-graded-1701-v1)."""
 
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from generalship import bodart_graded_1701 as g17
+from generalship.bodart_common import cohort_matches
 from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ class BodartGraded1701Tests(unittest.TestCase):
             self.assertTrue(-1.0 <= r['g_comp'] <= 1.0)
         cohort_path = ROOT / g17.COHORT
         if cohort_path.is_file():
-            self.assertEqual(cohort, read_json(cohort_path))
+            self.assertTrue(cohort_matches(cohort, read_json(cohort_path)))
 
     def test_saved_run_if_present(self):
         run_path = ROOT / g17.RUN

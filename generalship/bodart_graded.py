@@ -1,15 +1,16 @@
 """Exploratory graded-outcome paired-comparison pilot on 31 image-checked SYW battles."""
 
 import argparse
-from collections import Counter, defaultdict
 import csv
 import io
 import math
-from pathlib import Path
 import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from . import bodart_ratings as v1
 from . import bodart_syw as syw
+from .bodart_common import cohort_matches, verify_input_bindings
 from .sources import digest, read_json, write_json
 
 LOSSES = 'data/bodart/graded-v1/losses.json'
@@ -295,9 +296,7 @@ def execute(root, cohort):
 
 def verify(root, cohort, run):
     require(run['version'] == 1 and run['kind'] == 'bodart-graded-outcome-pilot', 'run identity')
-    require(run['input_sha256'] == {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, 'input binding')
-    for path, sha in run['input_sha256'].items():
-        require(digest(root / path) == sha, 'changed bound file: ' + path)
+    verify_input_bindings(root, run['input_sha256'], {**cohort['input_sha256'], COHORT: digest(root / COHORT)}, prefix='Bodart graded')
     rows = cohort['rows']
     for tkey in ('m_loss', 'g_comp'):
         block = run['targets'][tkey]
@@ -380,7 +379,7 @@ def report(cohort, run):
         f'- **Pyrrhic wins (`winner loss % > loser loss %`):** **{s["pyrrhic_wins"]}** battles — '
         'Lobositz (`11.3%` vs `9.1%`, `-2.2 pp`), Prag (`22.5%` vs `22.3%`, `-0.2 pp`), and '
         'Torgau 1760 (`31.8%` vs `24.2%`, `-7.6 pp`), all three won by Friedrich II.',
-        f'- **Largest decisive routs:** Landeshut (`+77.4 pp`, Laudon over Fouqué), Breslau '
+        '- **Largest decisive routs:** Landeshut (`+77.4 pp`, Laudon over Fouqué), Breslau '
         '(`+42.8 pp`, Karl von Lothringen over Bevern), Langensalza (`+44.1 pp`), Kolin '
         '(`+27.6 pp`, Daun over Friedrich II), and Leuthen (`+23.8 pp`, Friedrich II over Karl).',
         f'- **Fitted force slope (`beta`):** `{ml["model"]["beta"]:+.4f}` (`m_loss`), '
@@ -443,11 +442,11 @@ def main():
     cohort = prepare(root)
     if args.prepare:
         if (root / RUN).exists():
-            require(cohort == read_json(root / COHORT), 'cannot revise fitted graded cohort')
+            require(cohort_matches(cohort, read_json(root / COHORT)), 'cannot revise fitted graded cohort')
         write_json(root / COHORT, cohort)
         print('Graded cohort prepared:', cohort['summary'], '; no fit')
         return
-    require(cohort == read_json(root / COHORT), 'graded prepared cohort changed')
+    require(cohort_matches(cohort, read_json(root / COHORT)), 'graded prepared cohort changed')
     if args.run:
         write_json(root / RUN, execute(root, cohort))
     run = read_json(root / RUN)
