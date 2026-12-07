@@ -226,6 +226,16 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
 
+    def test_era_slope_experiment_shows_results_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-era-slope-v1.html').read_text()
+        for text in ('624', '0.676997', '0.685216', '0.622718', '0.621892', '17th_c_1619_1699', 'napoleonic_1791_1815'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-era-slope-v1.csv', 'bodart-era-slope-v1.csv'),
+                             ('data/bodart/era-slope-v1/cohort.json', 'bodart-era-slope-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-era-slope-v1.html', (self.out / 'index.html').read_text())
+
     def test_graded_vs_binary_shows_head_to_head_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-graded-vs-binary-v1.html').read_text()
         for text in ('409', '0.592355', '0.602918', '0.7498', '0.7358', '0.659032', 'g_comp_nested'):

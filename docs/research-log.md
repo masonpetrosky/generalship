@@ -5878,3 +5878,22 @@ calibration severely overfits (`0.992475` log loss), while pure `m_loss_nested` 
 AUC) beats `force_only` (`0.659032`, `0.6683` AUC) but trails both `binary` and `g_comp_nested`.
 Disposition: keep binary `1/0` as the primary win/loss probability model and `g_comp` as a
 complementary quality-of-victory diagnostic. Primary-verified with `make reproduce` and `make check`.
+
+## Era-varying force-slope experiment (`bodart-era-slope-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-era-slope-v1](../artifacts/bodart-era-slope-v1.md) across
+all **624** `bodart-ratings-v5` engagements (28 calendar-decade folds, zero new downloads). Fixed
+design (`docs/bodart-era-slope-v1.md`), cohort (`data/bodart/era-slope-v1/cohort.json`),
+implementation (`generalship/bodart_era_slope.py`), and offline tests
+(`tests/test_bodart_era_slope.py`) were committed (`735dbee`) before running the single historical
+fit.
+
+Full-cohort effective slopes at `delta_sd = 0.5` vary sharply across eras (`+0.3746` in 17th c.,
+`+0.8208` in 18th c., `+1.1505` Napoleonic, `+0.5394` post-1815 vs pooled `+0.8795`). Across 28
+leave-one-decade-out folds, `era_sd = 0.5` improves point equal-decade log loss from **0.685216**
+to **0.676997** (improving 3 of 4 eras: 17th c. `0.7133 → 0.6935`, Napoleonic `0.5782 → 0.5766`,
+post-1815 `0.6746 → 0.6650`, while 18th c. worsens `0.6556 → 0.6892`), with battle-weighted log
+loss essentially tied (`0.622718` vs `0.621892`) and paired decade-cluster bootstrap 95% CIs
+spanning zero (`[-0.0257, +0.0087]` decade, `[-0.0081, +0.0138]` battle). Disposition: retain as
+diagnostic; keep pooled `v5` as the simpler default baseline. Primary-verified with `make reproduce`
+and `make check`.

@@ -27,6 +27,8 @@ COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 REPORTS = (('README.md', 'Overview'),
+           ('artifacts/bodart-era-slope-v1.md', 'Bodart: era-varying force-slope experiment (624 battles)'),
+           ('docs/bodart-era-slope-v1.md', 'Bodart era-varying force slope: fixed design and admission'),
            ('artifacts/bodart-graded-vs-binary-v1.md', 'Bodart: head-to-head graded g_comp vs binary 1/0 (409 battles)'),
            ('docs/bodart-graded-vs-binary-v1.md', 'Bodart graded vs binary: fixed design and admission'),
            ('artifacts/bodart-ratings-v5.md', 'Bodart v5: 624-row binary & 409-row graded multi-century rerun'),
@@ -64,6 +66,9 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-era-slope-v1.csv': 'downloads/bodart-era-slope-v1.csv',
+             'artifacts/bodart-era-slope-v1.json': 'downloads/bodart-era-slope-v1.json',
+             'data/bodart/era-slope-v1/cohort.json': 'downloads/bodart-era-slope-v1-cohort.json',
              'artifacts/bodart-graded-vs-binary-v1.csv': 'downloads/bodart-graded-vs-binary-v1.csv',
              'artifacts/bodart-graded-vs-binary-v1.json': 'downloads/bodart-graded-vs-binary-v1.json',
              'data/bodart/graded-vs-binary-v1/cohort.json': 'downloads/bodart-graded-vs-binary-v1-cohort.json',

@@ -208,6 +208,18 @@ Both binary `1/0` and `g_comp_nested` decisively beat `force_only` (`0.659032`, 
 and `m_loss_nested` (`0.638127`, `0.6942` AUC). Disposition: retain binary `1/0` as the primary
 win/loss probability model and `g_comp` as a complementary quality-of-victory diagnostic.
 
+**Completed (2026-12-06):** the pre-registered [era-varying force-slope experiment](../artifacts/bodart-era-slope-v1.md)
+tests hierarchical era-specific force slopes (`(beta_0 + delta_era) * x` across `17th c.`,
+`18th c.`, `Napoleonic`, and `post-1815`) on all **624** `v5` engagements (28 decade folds, zero
+new downloads). Fitted slopes differ substantially by era (`+0.37` in 17th c., `+0.82` in 18th c.,
+`+1.15` Napoleonic, `+0.54` post-1815 at `delta_sd = 0.5`). Moderate shrinkage (`delta_sd = 0.5`)
+improves point equal-decade log loss from **0.685216** to **0.676997** (and decade Brier `0.2461`
+to `0.2421`, improving 3 of 4 eras: 17th c. `-0.020`, Napoleonic `-0.002`, post-1815 `-0.010`),
+while battle-weighted log loss is essentially tied (`0.622718` vs `0.621892`) and paired
+decade-cluster bootstrap 95% CIs span zero (`[-0.0257, +0.0087]` decade, `[-0.0081, +0.0138]`
+battle). Disposition: retain as a promising diagnostic while keeping pooled `v5` as the simpler
+default baseline.
+
 **Next:** add a fourth pre-Napoleonic compact war comparison — the Wars of Louis XIV (1650–1697,
 Bodart pp. 78–123; Turenne, Condé, Luxembourg, Montecuccoli, Sobieski, William of Orange) — to
 bridge 1648 directly to our 1701–1714 cohort. Further general audits and per-entry dossiers are

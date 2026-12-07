@@ -110,6 +110,15 @@ binary `1/0` at predicting win/loss:** binary `1/0` achieves **0.592355** battle
 primary win/loss probability model, while `g_comp` serves as a complementary quality-of-victory
 diagnostic. [Download comparison](artifacts/bodart-graded-vs-binary-v1.csv).
 
+A pre-registered [era-varying force-slope experiment (`bodart-era-slope-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-era-slope-v1.html)
+tests hierarchical era-specific force slopes (`17th c.`, `18th c.`, `Napoleonic`, `post-1815`)
+across all **624** `v5` engagements (28 decade folds). Moderate shrinkage (`delta_sd = 0.5`)
+improves point equal-decade log loss from **0.685216** to **0.676997** (improving 3 of 4 eras,
+notably 17th-century `0.7133 → 0.6935` and post-1815 `0.6746 → 0.6650`), while battle-weighted
+log loss is essentially tied (`0.622718` vs `0.621892`) and paired decade-cluster bootstrap
+95% intervals span zero (`[-0.0257, +0.0087]`), so the simpler pooled `v5` model remains the
+default baseline. [Download results](artifacts/bodart-era-slope-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -182,6 +191,7 @@ make bodart-graded-multi                # regenerate the 364-row multi-era grade
 make bodart-tyw                         # regenerate the Thirty Years' War report; no fit
 make bodart-ratings-v5                  # regenerate the v5 report (624 binary + 409 graded); no fit
 make bodart-graded-vs-binary            # regenerate the 409-row graded vs binary head-to-head report; no fit
+make bodart-era-slope                   # regenerate the 624-row era-slope experiment report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
