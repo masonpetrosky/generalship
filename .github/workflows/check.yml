@@ -24,4 +24,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m generalship.bodart_ratings
       - run: python -m generalship.bodart_ratings_v2
+      - run: python -m generalship.bodart_syw
       - run: make check

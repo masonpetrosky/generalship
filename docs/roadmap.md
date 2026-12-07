@@ -55,12 +55,28 @@ battle and from 0.701488 to 0.696562 per decade, still worse than equal odds und
 weighting. The fitting engine, settings, raw readings, v1 records and final reservation
 are unchanged. This is scoped compiler identity, not independent historical adjudication.
 
-**Next:** use the existing bulk table for a compact comparison outside the Napoleonic core,
-starting with the Seven Years' War (1756–1763); 19 current model rows fall in those years,
-without claiming they form a complete war cohort. Reuse the extraction and alias-map pattern,
-keep missing force/name readings visible, and inspect consequential exceptions selectively.
-Further general audits and per-entry dossiers are not queued. The 1814–1815 final
-reservation remains protected; historical causal identification is a longer-term question.
+**Completed (2026-12-06):** the [Seven Years' War compact comparison](../artifacts/bodart-syw-v1.md)
+covers all 112 candidate entries (59 single-field engagements) in Bodart's *Siebenjähriger Krieg*
+section (printed pp. 214–249). Selective primary image checks across all 20 `SCHLACHT` pages plus
+p. 238 (36 field entries checked) and five Bodart alphabetic-index alias groups (pp. 921, 928,
+933, 950; zero omissions) expand admitted rows from **19 unverified v2 rows to 40** (32 primary
+image-checked, 8 unchanged OCR candidates; 57 labels across 20 components; 11 ordered labels
+with `≥ 2` appearances, 6 with `≥ 3`). Image checking fixed major OCR force reversals (Breslau
+90,000→30,000, Krefeld 81,000→31,000, Landeshut 88,700→38,700, Zorndorf 88,000→33,000, Torgau
+68,000→66,000), doubling the fitted force slope (`beta` 1.105→2.182; 2.339 image-checked-only),
+while keeping genuine joint commands (Rossbach, Kunersdorf, Vellinghausen) and Warburg's missing
+winner commander excluded. Leave-one-year-out log loss (7 folds, 1756–1762) improves from
+0.567333 (force-only) to 0.513290 (force + command) per battle and 0.591144 to 0.496896
+year-weighted (equal odds 0.693147), with 19/40 held-out rows having zero seen labels and wide
+conditional intervals spanning zero. Earlier frozen cohorts, runs and the 52 reserved-final
+entries remain unchanged.
+
+**Next:** either (a) extend this selective image-check and index-alias cleanup across the next
+tier of high-frequency non-Napoleonic commanders in `bodart-ratings-v3` to test whether cleaner
+force/identity readings push equal-decade log loss below equal odds (0.693147), or (b) decide on
+a graded-outcome design beyond binary win/loss. Further general audits and per-entry dossiers are
+not queued. The 1814–1815 final reservation remains protected; historical causal identification
+is a longer-term question.
 
 ## Napoleonic work already completed
 

@@ -28,6 +28,18 @@ retains all 1,682 candidate entries, source pages, commander strings, personnel 
 unknowns. It combines 708 checked transcription entries with 974 OCR candidates, including
 34 with scoped image checks. [Download the source CSV](artifacts/bodart-bulk-v1.csv).
 
+A [compact Seven Years’ War comparison](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-syw-v1.html)
+(Bodart pp. 214–249, 112 candidate entries / 59 field engagements) tests the same solver
+outside the Napoleonic core using 21 inspected page images (36 checked field entries) and
+five Bodart index alias groups. Admitted rows rise from **19 unverified v2 rows to 40**
+(32 primary image-checked, 8 OCR candidates), fixing major OCR force reversals (Breslau
+90k→30k, Krefeld 81k→31k, Landeshut 88.7k→38.7k, Zorndorf 88k→33k) while keeping genuine
+joint commands (Rossbach, Kunersdorf, Vellinghausen) and Warburg’s missing commander excluded.
+Leave-one-year-out log loss improves from **0.567333 (force-only) to 0.513290 (force +
+command)** per battle and **0.591144 to 0.496896** year-weighted (equal odds: 0.693147),
+with Friedrich II leading Component 1 across all sensitivities and wide conditional intervals
+spanning zero. [Download estimates](artifacts/bodart-syw-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -90,6 +102,7 @@ Python 3.11 or newer; standard library only. From the repository root:
 make bodart-bulk                        # regenerate the broad source table; no fit or fetch
 make bodart-ratings                     # regenerate the broad ratings report from its saved run
 make bodart-ratings-v2                  # regenerate the alias-cleanup report; no historical fit
+make bodart-syw                         # regenerate the Seven Years' War report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline

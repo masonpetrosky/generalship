@@ -5635,3 +5635,34 @@ scrolling, dark mode and JavaScript-disabled access. No document overflow, conso
 warning/error or page error occurred. Screenshots were inspected and retained outside
 the repository. The report preserves broad intervals, all source qualifiers and the
 unsuccessful equal-decade comparison against equal odds.
+
+## Seven Years' War compact comparison (`bodart-syw-v1`), 2026-12-06
+
+Completed and primary-verified the standalone [Seven Years' War compact comparison](../artifacts/bodart-syw-v1.md)
+on Bodart's *Siebenjähriger Krieg* section (printed pp. 214–249, 112 candidate entries, 59
+single-field engagements). Fixed design (`docs/bodart-syw-v1.md`), companion source registry
+(`data/bodart/syw-v1/sources.json`, 28 records), primary image checks (`image-checks.json`,
+36 field engagements across all 20 `SCHLACHT` pages plus p. 238), five Bodart alphabetic-index
+alias groups (`aliases.json`, pp. 921, 928, 933, 950; zero index omissions), prepared cohort
+(`cohort.json`), implementation (`generalship/bodart_syw.py`) and offline unit tests
+(`tests/test_bodart_syw.py`) were committed before running the single historical fit.
+
+Admitted engagements increase from **19 unverified `bodart-ratings-v2` rows to 40** (32 primary
+image-checked, 8 unchanged OCR candidates; 57 canonical labels in 20 connected opponent
+components; 11 ordered labels with `≥ 2` appearances, 6 with `≥ 3`). Primary image inspection
+fixed major OCR force-size reversals at Breslau (`90,000 → 30,000`), Krefeld (`81,000 → 31,000`),
+Landeshut (`88,700 → 38,700`), Zorndorf (`88,000 → 33,000`), and Torgau (`68,000 → 66,000`),
+lifting the fitted force slope `beta` from `1.104845` (unverified 19-row baseline) to `2.182361`
+(`2.338597` on the 32 image-checked-only rows). Genuine joint commands (`BL220-016` Rossbach,
+`BL232-001` Kunersdorf, `BL244-014` Vellinghausen) and Warburg's genuine missing winner commander
+(`BL240-002`) remain transparently excluded, along with 16 unchecked OCR field entries on the other
+13 pages.
+
+On leave-one-year-out evaluation (7 folds, 1756–1762), force + command achieves **0.513290**
+battle log loss (**0.171677** Brier) and **0.496896** year-weighted log loss (**0.163413** Brier),
+improving on force-only (**0.567333** / **0.591144** log loss) and equal odds (**0.693147**).
+Cold-label coverage is 4 rows with both labels seen, 17 with one seen, and 19 with neither seen.
+Friedrich II (`6–2`, `8/8` checked, `theta = +1.112`, 95% CI `[-0.229, +2.452]`) leads Component 1
+across all sensitivities (`prior_sd_0.5`, `prior_sd_2`, `image_checked_only`). All conditional
+intervals span zero. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries
+remain unchanged. Primary-verified with `make reproduce` and `make check`.

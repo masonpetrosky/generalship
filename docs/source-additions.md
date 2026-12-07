@@ -2364,3 +2364,19 @@ independent witnesses. Primary verification supports the bounded compiler-identi
 mapping, not universal person resolution or command-role adjudication. V2 applies
 the map only to the original 542 admitted rows; v1, raw inputs, old registries and
 the 52 reserved-final entries remain unchanged.
+
+## Seven Years' War compact comparison companion sources (`bodart-syw-v1`), 2026-12-06
+
+Companion registry `data/bodart/syw-v1/sources.json` adds **28 records** without modifying
+`data/sources.json`, `data/bodart/sources-v1.json`, or `data/bodart/aliases-v1/sources.json`:
+21 unmodified Internet Archive page images covering all 20 `SCHLACHT` pages in Bodart's
+*Siebenjähriger Krieg* section plus p. 238 (`p215`, `p216`, `p217`, `p218`, `p219`, `p220`,
+`p221`, `p222`, `p224`, `p227`, `p228`, `p230`, `p231`, `p232`, `p234`, `p238`, `p240`, `p243`,
+`p244`, `p246`, `p249`), 3 new alphabetic-index page images (`p921`, `p928`, `p950`), and 4
+primary manual index selections (`p921.txt`, `p928.txt`, `p933.txt` reusing the pinned
+`bodart-1908-alias-p933-image-v1` facsimile, and `p950.txt`).
+
+IDs are `bodart-1908-syw-pNNN-image-v1` and `bodart-1908-syw-pNNN-manual-v1`, stored under
+`data/raw/bodart-syw-v1/`. Every record binds its exact SHA-256 and `bodart-1908-ocr-v1` parent.
+These are additional page-image representations of the same 1908 Bodart compilation, not
+independent historical witnesses.
