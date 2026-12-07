@@ -15,7 +15,7 @@ import re
 import shutil
 
 from .sources import read_csv, read_json
-from .bodart_ratings_v3 import source_registry_with_v3
+from .bodart_1701_1714 import source_registry_with_1701_1714
 from .napoleonic_site import NapoleonicPages
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 
@@ -28,6 +28,8 @@ RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # t
 REPORTS = (('README.md', 'Overview'),
            ('artifacts/bodart-ratings-v3.md', 'Bodart v3: anomalous-force checks & 19 alias groups'),
            ('docs/bodart-ratings-v3.md', 'Bodart ratings v3: fixed design and admission'),
+           ('artifacts/bodart-1701-1714-v1.md', 'Bodart: Spanish Succession & Great Northern War (1701–1714)'),
+           ('docs/bodart-1701-1714-v1.md', 'Bodart 1701–1714: fixed design and admission'),
            ('artifacts/bodart-syw-v1.md', "Bodart: Seven Years' War compact comparison"),
            ('docs/bodart-syw-v1.md', "Bodart Seven Years' War: fixed design and admission"),
            ('artifacts/bodart-ratings-v2.md', 'Bodart: names consolidated, same battles'),
@@ -47,6 +49,11 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-1701-1714-v1.csv': 'downloads/bodart-1701-1714-v1.csv',
+             'artifacts/bodart-1701-1714-v1.json': 'downloads/bodart-1701-1714-v1.json',
+             'data/bodart/1701-1714-v1/image-checks.json': 'downloads/bodart-1701-1714-v1-image-checks.json',
+             'data/bodart/1701-1714-v1/aliases.json': 'downloads/bodart-1701-1714-v1-aliases.json',
+             'data/bodart/1701-1714-v1/cohort.json': 'downloads/bodart-1701-1714-v1-cohort.json',
              'artifacts/bodart-ratings-v3.csv': 'downloads/bodart-ratings-v3.csv',
              'artifacts/bodart-ratings-v3.json': 'downloads/bodart-ratings-v3.json',
              'data/bodart/ratings-v3/force-checks.json': 'downloads/bodart-ratings-v3-force-checks.json',
@@ -224,7 +231,7 @@ class Site:
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
-        self.sources = source_registry_with_v3(self.root)
+        self.sources = source_registry_with_1701_1714(self.root)
         self.strength = {e['battle_id']: e for e in read_json(self.root / STRENGTH)['engagements']}
         command = read_json(self.root / COMMAND)
         self.command = {e['battle_id']: e for e in command['engagements']}
@@ -528,7 +535,8 @@ class Site:
                    'and the companion bulk-table registry <code>data/bodart/sources-v1.json</code>, '
                    'plus alias evidence in <code>data/bodart/aliases-v1/sources.json</code>, '
                    'Seven Years’ War checks in <code>data/bodart/syw-v1/sources.json</code>, '
-                   'and v3 force/alias checks in <code>data/bodart/ratings-v3/sources.json</code>, '
+                   'and v3 force/alias checks in <code>data/bodart/ratings-v3/sources.json</code> '
+                   'and 1701–1714 checks in <code>data/bodart/1701-1714-v1/sources.json</code>, '
                    'with pinned snapshots and full SHA-256. Dossier citation counts include both the Civil War '
                    'and Napoleonic cohorts. Copies and reprints share an '
                    'independence group and are not independent families.</p>'

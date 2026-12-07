@@ -5685,3 +5685,27 @@ for the first time**: **0.614992** per battle (`0.214283` Brier) and **0.688337*
 (`0.247158` Brier), versus `0.662347` / `0.718457` for v3 force-only and `0.618308` / `0.696562`
 for v2. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain unchanged.
 Primary-verified with `make reproduce` and `make check`.
+
+## 1701–1714 Spanish Succession & Great Northern War compact comparison (`bodart-1701-1714-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-1701-1714-v1](../artifacts/bodart-1701-1714-v1.md) on
+Bodart's contiguous *Nordischer Krieg — Spanischer Erbfolgekrieg* section (pp. 124–171, 140
+candidate entries, 55 single-field engagements). Fixed design (`docs/bodart-1701-1714-v1.md`),
+companion source registry (`data/bodart/1701-1714-v1/sources.json`, 31 records), primary image
+checks (`image-checks.json`, 41 field entries across all 24 `SCHLACHT` pages), six Bodart
+alphabetic-index alias groups (`aliases.json`, pp. 933, 944, 946, 949, 950, 953; zero omissions),
+prepared cohort (`cohort.json`), implementation (`generalship/bodart_1701_1714.py`) and offline
+tests (`tests/test_bodart_1701_1714.py`) were committed before running the single historical fit.
+
+Admitted engagements rose from **16 v3 rows to 42** (38 primary image-checked, 4 unchanged OCR
+candidates; 54 labels across 15 components; 18 ordered labels `≥ 2`, 7 `≥ 3`). Image inspection
+fixed OCR force errors at Ramillies (`80,000 → 60,000`), Turin (`48,000 → 42,000`), Propoisk
+(`18,000 → 13,000`), and Schellenberg (`26,000 → 25,000`), while keeping genuine joint commands
+(Blenheim `BL137-012`, Oudenarde `BL154-002`) and printed-indecisive Luzzara (`BL127-012`)
+excluded. Because outnumbered armies won frequently in 1701–1714, fitted force slope is near
+zero (`0.019381`, vs `2.182361` in 1756–1762), and force-only loses to equal odds on 12-fold
+leave-one-year-out log loss (`0.714240` per battle / `0.730928` year-weighted vs `0.693147`).
+Force + command improves on force-only under both weightings (`0.688222` per battle, beating
+equal odds; `0.710621` year-weighted, still behind equal odds), with all conditional 95%
+intervals spanning zero. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final
+entries remain unchanged. Primary-verified with `make reproduce` and `make check`.

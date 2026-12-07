@@ -2392,3 +2392,14 @@ v2 rows outside the Seven Years' War (`p094`, `p095`, `p115`, `p122`, `p130`, `p
 already-pinned facsimiles on pp. 928, 933, and 935). Four Seven Years' War battle images
 (`p221`, `p224`, `p238`, `p243`) and `p921`/`p933` manual index readings are reused from
 `bodart-syw-v1` and `bodart-aliases-v1`. All snapshots remain one Bodart source family.
+
+## 1701–1714 compact comparison companion sources (`bodart-1701-1714-v1`), 2026-12-06
+
+Companion registry `data/bodart/1701-1714-v1/sources.json` adds **31 records** without modifying
+earlier registries: 22 unmodified Internet Archive page images covering the newly inspected
+`SCHLACHT` pages in pp. 124–171 (`p126`, `p127`, `p128`, `p133`, `p134`, `p136`, `p137`, `p140`,
+`p143`, `p144`, `p145`, `p147`, `p149`, `p151`, `p154`, `p155`, `p156`, `p159`, `p161`, `p162`,
+`p164`, `p169`, reusing `p124` from `bodart-bulk-v1` and `p165` from `bodart-ratings-v3`), 4 new
+alphabetic-index page images (`p944`, `p946`, `p949`, `p953`), and 5 primary manual index
+selections (`p944.txt`, `p946.txt`, `p949.txt`, `p950.txt` reusing `bodart-1908-syw-p950-image-v1`,
+and `p953.txt`). All snapshots remain one Bodart source family.

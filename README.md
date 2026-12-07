@@ -43,6 +43,16 @@ command)** per battle and **0.591144 to 0.496896** year-weighted (equal odds: 0.
 with Friedrich II leading Component 1 across all sensitivities and wide conditional intervals
 spanning zero. [Download estimates](artifacts/bodart-syw-v1.csv).
 
+A second compact comparison covers Bodart’s contiguous
+[1701–1714 Spanish Succession & Great Northern War section](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-1701-1714-v1.html)
+(pp. 124–171, 140 entries / 55 field engagements; 24 `SCHLACHT` pages / 41 field entries
+image-checked; 6 index alias groups), expanding admitted rows from **16 to 42** (38 checked)
+while keeping joint commands (Blenheim, Oudenarde) and indecisive Luzzara excluded. Because
+outnumbered armies won frequently in 1701–1714, force-only has near-zero slope (`0.019`) and
+loses to equal odds (**0.714240** per battle / **0.730928** year-weighted), while adding
+command labels improves both (**0.688222** per battle, beating equal odds; **0.710621**
+year-weighted, still behind equal odds). [Download estimates](artifacts/bodart-1701-1714-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -107,6 +117,7 @@ make bodart-ratings                     # regenerate the broad ratings report fr
 make bodart-ratings-v2                  # regenerate the alias-cleanup report; no historical fit
 make bodart-syw                         # regenerate the Seven Years' War report; no fit
 make bodart-ratings-v3                  # regenerate the v3 report; no historical fit
+make bodart-1701-1714                   # regenerate the 1701–1714 report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline

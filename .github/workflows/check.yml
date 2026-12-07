@@ -26,4 +26,5 @@ jobs:
       - run: python -m generalship.bodart_ratings_v2
       - run: python -m generalship.bodart_syw
       - run: python -m generalship.bodart_ratings_v3
+      - run: python -m generalship.bodart_1701_1714
       - run: make check

@@ -84,11 +84,27 @@ and **0.688337** equal-decade (0.247158 Brier), versus 0.662347 / 0.718457 for v
 and 0.618308 / 0.696562 for v2. Earlier frozen cohorts, runs and the 52 reserved-final entries
 remain unchanged.
 
-**Next:** either (a) replicate the compact war-section comparison (`bodart-syw-v1` pattern) on
-another major non-Napoleonic era such as the War of the Spanish Succession (1701–1714), or
-(b) design a graded-outcome target beyond binary win/loss (e.g., loss-ratio margin or ordinal
-decisiveness). Further general audits and per-entry dossiers are not queued. The 1814–1815 final
-reservation remains protected; historical causal identification is a longer-term question.
+**Completed (2026-12-06):** the [1701–1714 Spanish Succession & Great Northern War compact comparison](../artifacts/bodart-1701-1714-v1.md)
+covers all 140 entries (55 single-field engagements) in Bodart's contiguous *Nordischer Krieg —
+Spanischer Erbfolgekrieg* section (pp. 124–171). Primary image checks on all 24 `SCHLACHT` pages
+(41 field entries checked) and six Bodart index alias groups (pp. 933, 944, 946, 949, 950, 953;
+zero omissions) expand admitted rows from **16 v3 rows to 42** (38 primary image-checked, 4 OCR
+candidates; 54 labels in 15 components; 18 ordered labels `≥ 2`, 7 `≥ 3`), fixing OCR force
+errors at Ramillies (`80k → 60k`), Turin (`48k → 42k`), Propoisk (`18k → 13k`), and Schellenberg
+(`26k → 25k`), while keeping genuine joint commands (Blenheim, Oudenarde) and printed-indecisive
+Luzzara excluded. In sharp contrast to the Seven Years' War (`beta = 2.182`), outnumbered forces
+won frequently in 1701–1714 so force size has near-zero slope (`beta = 0.019`) and force-only
+loses to equal odds (0.714240 per battle / 0.730928 year-weighted). Adding command labels still
+improves over force-only under both weightings (**0.688222** per battle, beating equal odds;
+**0.710621** year-weighted, still behind equal odds), with Vendôme (`4–0`), Eugen (`3–1`), and
+Marlborough (`2–0`) leading Component 1 and all conditional intervals spanning zero.
+
+**Next:** either (a) run an exploratory graded-outcome pilot (loss-share differential or ordinal
+decisiveness) on our already-inspected Seven Years' War / 1701–1714 page images to address the
+open owner decision on moving beyond binary `1/0` win/loss, or (b) build an interactive static
+explorer for `bodart-ratings-v3`. Further general audits and per-entry dossiers are not queued.
+The 1814–1815 final reservation remains protected; historical causal identification is a
+longer-term question.
 
 ## Napoleonic work already completed
 
