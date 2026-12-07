@@ -1,0 +1,3411 @@
+{
+  "kind": "bodart-1701-1714-v1-cohort",
+  "section_pages": [
+    124,
+    171
+  ],
+  "parent_entries": 140,
+  "field_engagement_entries": 55,
+  "image_checked_entries": 41,
+  "reserved_final": 52,
+  "input_sha256": {
+    "artifacts/bodart-bulk-v1.csv": "4ae3eda3bacfa739fb6df6c686410c1eb842371b1697a6bda573f213b722c2d1",
+    "artifacts/bodart-bulk-v1.json": "af085ccbdb1e8c73b7979d51d31ad037d883fe1a8ea3ab2c58bbff1f897c2ede",
+    "data/napoleonic/methods-v1/evaluation.json": "eae74dfcda9e5b14653882ae6a5ff03e79b8d6dfc76b291463d4792ce4fcd927",
+    "generalship/bodart_ratings.py": "e77b39193ff0615cf5432b4fb1c949a86bd3cf176777764e693d06936fdc4928",
+    "data/bodart/ratings-v3/cohort.json": "7f790ab4d761709dbab70211943cfbe4dd0611b0f4d74fb81250baf1cb78710b",
+    "data/bodart/1701-1714-v1/sources.json": "c4b815bd371002fd78457ab0440864dcc2bef3bdbed3ffa1d767b49705029589",
+    "data/bodart/1701-1714-v1/image-checks.json": "d29f0addfc6cdd598f3e5d9fc75cbb4d6633586bf803d61e13f582a4b61c449f",
+    "data/bodart/1701-1714-v1/aliases.json": "e4bf4226de5f82c43a931fe3db0da6c8a6e1ba9aedecfb7e17a07d86d8ead930",
+    "docs/bodart-1701-1714-v1.md": "2b2e3f0832dc254492a64434ee3023b22bc38d8c61152805c116d4955839d6d1",
+    "generalship/bodart_1701_1714.py": "e99462be8bce0afc9966c79c72d8f69715da5ec9e14b5a60a2d98ff799f5baad",
+    "tests/test_bodart_1701_1714.py": "dd84a4c44f507914026d337a26ed46dc809ac3544b2b5010b95a206a3dda31c8",
+    "data/raw/bodart-1701-1714-v1/p126.jpg": "337b576acbc924cbd39bf14d204792543c13aa54fd1db9824a07f447c8516566",
+    "data/raw/bodart-1701-1714-v1/p127.jpg": "729175a80ee9baab6af899a14b7f52788f4df5a21ad082f806cdf5b698117bf1",
+    "data/raw/bodart-1701-1714-v1/p128.jpg": "5c2a097bc9e833cdc4e72f41a305832ed4d7fec9f83aef1878697a50f2c4c3ca",
+    "data/raw/bodart-1701-1714-v1/p133.jpg": "257c520ccd7064b8492f9061c85f3bbe19eb7d3e6c631ed206d7ba33d4fb4181",
+    "data/raw/bodart-1701-1714-v1/p134.jpg": "4f4c53f688773d63b725a89f8da2ef182d0d0f9025e017a7a440a99f1ef1841f",
+    "data/raw/bodart-1701-1714-v1/p136.jpg": "d04af1ffde5ce9fc20ff2f81006f11f3ebec33da8de699893eb6b00daeed7b0c",
+    "data/raw/bodart-1701-1714-v1/p137.jpg": "939b0dd7dbaf59751b391db23120c1ada218d570453025786e77d26e6d2b5f78",
+    "data/raw/bodart-1701-1714-v1/p140.jpg": "3296442ed86134f23b497b755c11bb73c0715f8a90334429add4b8a85761db46",
+    "data/raw/bodart-1701-1714-v1/p143.jpg": "b4268f8f4619ff1cb156b425fc3e0495229b27febc2faac60e218bf80586cbe7",
+    "data/raw/bodart-1701-1714-v1/p144.jpg": "04a9451e1f00361bb961c3e0be9c37b9d823d8e452b4d7c69f09af5a5df3f80f",
+    "data/raw/bodart-1701-1714-v1/p145.jpg": "ea7abb68241465e05ffc81203cffc43efb7fbcc01b4447f0db56b7c72188fe34",
+    "data/raw/bodart-1701-1714-v1/p147.jpg": "22a92f73d3c38c5c0a390364370ed298fde0e063ad4631a947e391afeb59a4dd",
+    "data/raw/bodart-1701-1714-v1/p149.jpg": "bebc0a29db69cc756285e66d227f16a8811e6a0b22f7ec8d1648886b3c2b4a3b",
+    "data/raw/bodart-1701-1714-v1/p151.jpg": "b9450e300928bac3dca6c4c0de6ea15e86513c5f0ec72d07c871d96673ec2583",
+    "data/raw/bodart-1701-1714-v1/p154.jpg": "ff1f7d04d3fa9f20e92af421d1bb87fe52090ab6360e3122eec7c2966467ab6c",
+    "data/raw/bodart-1701-1714-v1/p155.jpg": "61b50a953145a57ddbc5db196195d33a1c76be4eb35c6e50285824673bb80f60",
+    "data/raw/bodart-1701-1714-v1/p156.jpg": "6e8ec0e54b5d363f742d813dfd77766e3233b84fcc7c9c2daff0ec9e9d12b2f5",
+    "data/raw/bodart-1701-1714-v1/p159.jpg": "2b7eed3cabacd24f9ccd19f29dbf4b13fbb9662488d8a29c3c3eb66625115b17",
+    "data/raw/bodart-1701-1714-v1/p161.jpg": "8d81fffeef493de6f5bad0b0716c327111647790f1c2bc1dfab400ac8e6c84eb",
+    "data/raw/bodart-1701-1714-v1/p162.jpg": "aa52bbd7053ccb6f66dfa8965b04d243724c8a1d6045b86b1526c42d3a872873",
+    "data/raw/bodart-1701-1714-v1/p164.jpg": "b6e9c544912ddc449f9c1c39e575131120d08aa9db97f2bbe9e8f2b5a243e836",
+    "data/raw/bodart-1701-1714-v1/p169.jpg": "cd8de493da7f57e6b77ae4b046a932601a421710240d519fbed501f2e83aaaa5",
+    "data/raw/bodart-1701-1714-v1/p944.jpg": "1e611b46467fc641a7f10f96bab8bd37e718708bd05f42bcfa6b1da2002fd41f",
+    "data/raw/bodart-1701-1714-v1/p946.jpg": "9419f812d58be96f20d57f4d2cc6daba50267b21e09600be88102d48ec549107",
+    "data/raw/bodart-1701-1714-v1/p949.jpg": "d6c377e247e047a533209f46a47dd2a0cc0df9a8cac14e08b2d370a0a60532c1",
+    "data/raw/bodart-1701-1714-v1/p953.jpg": "d7060b2eb55495259ac3581dd8f8f836f0da89905e9ce2ab496aa649f3618b80",
+    "data/raw/bodart-1701-1714-v1/p944.txt": "fc8630b17f00bf6df75aeaeafb9c1bac70f25c5d44d79c0e0c6d4af86601eeee",
+    "data/raw/bodart-1701-1714-v1/p946.txt": "eb5286911c3a03f615167ea8b3ae7e32943a3551ff348110380b644e9900a68f",
+    "data/raw/bodart-1701-1714-v1/p949.txt": "51abece9719416055d92cd187c5d7085bdd0027e90db132281f2dc5fa1f65e92",
+    "data/raw/bodart-1701-1714-v1/p950.txt": "aa18f505edd6ac5e4add6d3a05a363ed4aea92a33211b4304a81d7f305be7d3d",
+    "data/raw/bodart-1701-1714-v1/p953.txt": "dc72fbc64c076c09593b19fdf15bd081ac7b5d4a95a1449316f843d0d5bfa242"
+  },
+  "summary": {
+    "engagements": 42,
+    "image_checked_engagements": 38,
+    "ocr_candidate_engagements": 4,
+    "labels": 54,
+    "labels_ge_2": 18,
+    "labels_ge_3": 7,
+    "components": 15,
+    "largest_component_labels": 13,
+    "years": [
+      1701,
+      1702,
+      1703,
+      1704,
+      1705,
+      1706,
+      1707,
+      1708,
+      1709,
+      1710,
+      1711,
+      1712
+    ]
+  },
+  "v3_baseline_summary": {
+    "engagements": 16,
+    "ids": [
+      "BL124-013",
+      "BL126-022",
+      "BL128-025",
+      "BL130-023",
+      "BL133-001",
+      "BL143-001",
+      "BL146-001",
+      "BL149-003",
+      "BL154-034",
+      "BL155-001",
+      "BL155-030",
+      "BL158-016",
+      "BL159-003",
+      "BL164-014",
+      "BL165-017",
+      "BL169-024"
+    ],
+    "labels": 27,
+    "components": 11
+  },
+  "alias_groups": [
+    {
+      "id": "w1701-karl-xii",
+      "name": "Karl XII. von Schweden",
+      "canonical_unit": "könig karl xii",
+      "members": [
+        "könig karl xii",
+        "karl xii"
+      ],
+      "appearances": 6
+    },
+    {
+      "id": "w1701-peter-i",
+      "name": "Czar Peter I.",
+      "canonical_unit": "peter i",
+      "members": [
+        "peter i",
+        "czar peter i"
+      ],
+      "appearances": 2
+    },
+    {
+      "id": "w1701-rakoczi",
+      "name": "Fürst Rákóczi",
+      "canonical_unit": "fst rákóczi",
+      "members": [
+        "fst rákóczi",
+        "fürst rákóczi"
+      ],
+      "appearances": 3
+    },
+    {
+      "id": "w1701-schulenburg",
+      "name": "Gen.-Lt. Gf. v. d. Schulenburg",
+      "canonical_unit": "gf v d schulenburg",
+      "members": [
+        "gf v d schulenburg",
+        "gf von der schulenburg"
+      ],
+      "appearances": 2
+    },
+    {
+      "id": "w1701-starhemberg",
+      "name": "FM. Gf. Guido Starhemberg",
+      "canonical_unit": "gf starhemberg",
+      "members": [
+        "gf starhemberg",
+        "gf guido starhemberg"
+      ],
+      "appearances": 3
+    },
+    {
+      "id": "w1701-vendome",
+      "name": "Hz. v. Vendôme",
+      "canonical_unit": "hz v vendôme",
+      "members": [
+        "hz v vendôme",
+        "herzog v vendôme",
+        "hz v ven dorne"
+      ],
+      "appearances": 4
+    }
+  ],
+  "rows": [
+    {
+      "id": "BL124-003",
+      "page": 124,
+      "year": 1701,
+      "place": "Carpi",
+      "type": "TREFFEN",
+      "a": "gf tessé",
+      "b": "pz eugen v savoyen",
+      "a_raw": "Gen.-Lt. Gf. Tessé",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "a_pre_alias": "gf tessé",
+      "b_pre_alias": "pz eugen v savoyen",
+      "personnel_a": 5000,
+      "personnel_b": 15000,
+      "x": -1.0986122886681098,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-bulk-p124-image-v1",
+      "source_sha256": "19388643ddded9021bc1080d42ad2a6c63bcae0e037f03f3fe8edf16f3b2d786",
+      "locator": "printed p.124, TREFFEN Carpi; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n125/mode/1up"
+    },
+    {
+      "id": "BL124-013",
+      "page": 124,
+      "year": 1701,
+      "place": "Riga (= an der Düna)",
+      "type": "SCHLACHT",
+      "a": "gf steinau",
+      "b": "könig karl xii",
+      "a_raw": "FM. Gf. Steinau",
+      "b_raw": "König Karl XII.",
+      "a_pre_alias": "gf steinau",
+      "b_pre_alias": "könig karl xii",
+      "personnel_a": 20000,
+      "personnel_b": 8000,
+      "x": 0.9162907318741551,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-bulk-p124-image-v1",
+      "source_sha256": "19388643ddded9021bc1080d42ad2a6c63bcae0e037f03f3fe8edf16f3b2d786",
+      "locator": "printed p.124, SCHLACHT Riga (= an der Düna); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n125/mode/1up"
+    },
+    {
+      "id": "BL124-022",
+      "page": 124,
+      "year": 1701,
+      "place": "Chiari",
+      "type": "TREFFEN",
+      "a": "hz v villeroi",
+      "b": "pz eugen v savoyen",
+      "a_raw": "M. Hz. v. Villeroi",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "a_pre_alias": "hz v villeroi",
+      "b_pre_alias": "pz eugen v savoyen",
+      "personnel_a": 38000,
+      "personnel_b": 22000,
+      "x": 0.5465437063680699,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-bulk-p124-image-v1",
+      "source_sha256": "19388643ddded9021bc1080d42ad2a6c63bcae0e037f03f3fe8edf16f3b2d786",
+      "locator": "printed p.124, TREFFEN Chiari; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n125/mode/1up"
+    },
+    {
+      "id": "BL124-034",
+      "page": 124,
+      "year": 1701,
+      "place": "Kasaritsch",
+      "type": "TREFFEN",
+      "a": "gf scheremetjew",
+      "b": "gf schlippenbach",
+      "a_raw": "FM. Gf. Scheremetjew",
+      "b_raw": "GM. Gf. Schlippenbach",
+      "a_pre_alias": "gf scheremetjew",
+      "b_pre_alias": "gf schlippenbach",
+      "personnel_a": 8000,
+      "personnel_b": 6000,
+      "x": 0.28768207245178085,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-bulk-p124-image-v1",
+      "source_sha256": "19388643ddded9021bc1080d42ad2a6c63bcae0e037f03f3fe8edf16f3b2d786",
+      "locator": "printed p.124, TREFFEN Kasaritsch; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n125/mode/1up"
+    },
+    {
+      "id": "BL126-001",
+      "page": 126,
+      "year": 1702,
+      "place": "Nimwegen",
+      "type": "TREFFEN",
+      "a": "gf ginckel",
+      "b": "hz v burgund",
+      "a_raw": "FM. Gf. Ginckel",
+      "b_raw": "A.-K. Hz. v. Burgund",
+      "a_pre_alias": "gf ginckel",
+      "b_pre_alias": "hz v burgund",
+      "personnel_a": 23000,
+      "personnel_b": 25000,
+      "x": -0.08338160893905101,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p126-image-v1",
+      "source_sha256": "337b576acbc924cbd39bf14d204792543c13aa54fd1db9824a07f447c8516566",
+      "locator": "printed p.126, TREFFEN Nimwegen; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n127/mode/1up"
+    },
+    {
+      "id": "BL126-011",
+      "page": 126,
+      "year": 1702,
+      "place": "Klissow (Kletschow)",
+      "type": "SCHLACHT",
+      "a": "gf steinau",
+      "b": "könig karl xii",
+      "a_raw": "FM. Gf. Steinau",
+      "b_raw": "Karl XII.",
+      "a_pre_alias": "gf steinau",
+      "b_pre_alias": "karl xii",
+      "personnel_a": 22000,
+      "personnel_b": 12000,
+      "x": 0.6061358035703155,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p126-image-v1",
+      "source_sha256": "337b576acbc924cbd39bf14d204792543c13aa54fd1db9824a07f447c8516566",
+      "locator": "printed p.126, SCHLACHT Klissow (Kletschow); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n127/mode/1up"
+    },
+    {
+      "id": "BL126-022",
+      "page": 126,
+      "year": 1702,
+      "place": "Hummelshof",
+      "type": "TREFFEN",
+      "a": "gf scheremetjew",
+      "b": "gf schlippenbach",
+      "a_raw": "FM. Gf. Scheremetjew",
+      "b_raw": "GM. Gf. Schlippenbach",
+      "a_pre_alias": "gf scheremetjew",
+      "b_pre_alias": "gf schlippenbach",
+      "personnel_a": 15000,
+      "personnel_b": 4000,
+      "x": 1.3217558399823195,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p126-image-v1",
+      "source_sha256": "337b576acbc924cbd39bf14d204792543c13aa54fd1db9824a07f447c8516566",
+      "locator": "printed p.126, TREFFEN Hummelshof; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n127/mode/1up"
+    },
+    {
+      "id": "BL127-002",
+      "page": 127,
+      "year": 1702,
+      "place": "Santa Vittoria (= am Tassone)",
+      "type": "GEFECHT",
+      "a": "gf viscomti",
+      "b": "hz v vendôme",
+      "a_raw": "GFWM. Gf. Viscomti",
+      "b_raw": "A.-K. Hz. v. Vendôme",
+      "a_pre_alias": "gf viscomti",
+      "b_pre_alias": "hz v vendôme",
+      "personnel_a": 2800,
+      "personnel_b": 4000,
+      "x": -0.35667494393873245,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p127-image-v1",
+      "source_sha256": "729175a80ee9baab6af899a14b7f52788f4df5a21ad082f806cdf5b698117bf1",
+      "locator": "printed p.127, GEFECHT Santa Vittoria (= am Tassone); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n128/mode/1up"
+    },
+    {
+      "id": "BL128-025",
+      "page": 128,
+      "year": 1702,
+      "place": "Friedlingen",
+      "type": "SCHLACHT",
+      "a": "markgf ludwig v baden",
+      "b": "mqs de villars",
+      "a_raw": "Gen.-Lt. Markgf. Ludwig v. Baden",
+      "b_raw": "Gen.-Lt. Mqs. de Villars",
+      "a_pre_alias": "markgf ludwig v baden",
+      "b_pre_alias": "mqs de villars",
+      "personnel_a": 14000,
+      "personnel_b": 17000,
+      "x": -0.1941560144409575,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p128-image-v1",
+      "source_sha256": "5c2a097bc9e833cdc4e72f41a305832ed4d7fec9f83aef1878697a50f2c4c3ca",
+      "locator": "printed p.128, SCHLACHT Friedlingen; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n129/mode/1up"
+    },
+    {
+      "id": "BL130-023",
+      "page": 130,
+      "year": 1703,
+      "place": "Schagarin",
+      "type": "TREFFEN",
+      "a": "gf lewen haupt",
+      "b": "oginski",
+      "a_raw": "GM. Gf. Lewen- haupt",
+      "b_raw": "Gen. Oginski",
+      "a_pre_alias": "gf lewen haupt",
+      "b_pre_alias": "oginski",
+      "personnel_a": 1300,
+      "personnel_b": 8700,
+      "x": -1.900958761193047,
+      "y": 1,
+      "image_checked": false,
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p130: XML OBJECT 131, LINE 23,24,25,26,27,28,29",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n131/mode/1up"
+    },
+    {
+      "id": "BL131-020",
+      "page": 131,
+      "year": 1703,
+      "place": "Eeckeren",
+      "type": "TREFFEN",
+      "a": "baron obdam",
+      "b": "hz v bouffiers",
+      "a_raw": "Gcn.-Lt. Baron Obdam",
+      "b_raw": "M. Hz. v. Bouffiers",
+      "a_pre_alias": "baron obdam",
+      "b_pre_alias": "hz v bouffiers",
+      "personnel_a": 15000,
+      "personnel_b": 19000,
+      "x": -0.2363887780642304,
+      "y": 0,
+      "image_checked": false,
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p131: XML OBJECT 132, LINE 20,21,22,23,24,25,26,27,28,29,30",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n132/mode/1up"
+    },
+    {
+      "id": "BL133-001",
+      "page": 133,
+      "year": 1703,
+      "place": "Höchstädt",
+      "type": "SCHLACHT",
+      "a": "gf limburg styrum",
+      "b": "kurfürst max emmanuel",
+      "a_raw": "FM. Gf. Limburg-Styrum",
+      "b_raw": "Kurfürst Max Emmanuel",
+      "a_pre_alias": "gf limburg styrum",
+      "b_pre_alias": "kurfürst max emmanuel",
+      "personnel_a": 18000,
+      "personnel_b": 23000,
+      "x": -0.24512245803298496,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p133-image-v1",
+      "source_sha256": "257c520ccd7064b8492f9061c85f3bbe19eb7d3e6c631ed206d7ba33d4fb4181",
+      "locator": "printed p.133, SCHLACHT Höchstädt; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n134/mode/1up"
+    },
+    {
+      "id": "BL134-001",
+      "page": 134,
+      "year": 1703,
+      "place": "Speyer (= am Speyerbach)",
+      "type": "SCHLACHT",
+      "a": "erbpz v hessen kassel",
+      "b": "hz v tallard",
+      "a_raw": "G. d. K. Erbpz. v. Hessen-Kassel",
+      "b_raw": "M. Hz. v. Tallard",
+      "a_pre_alias": "erbpz v hessen kassel",
+      "b_pre_alias": "hz v tallard",
+      "personnel_a": 22000,
+      "personnel_b": 18000,
+      "x": 0.20067069546215124,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p134-image-v1",
+      "source_sha256": "4f4c53f688773d63b725a89f8da2ef182d0d0f9025e017a7a440a99f1ef1841f",
+      "locator": "printed p.134, SCHLACHT Speyer (= am Speyerbach); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n135/mode/1up"
+    },
+    {
+      "id": "BL136-011",
+      "page": 136,
+      "year": 1704,
+      "place": "Raab (= Győr)",
+      "type": "TREFFEN",
+      "a": "gf forgach",
+      "b": "gf heister",
+      "a_raw": "Gf. Forgach",
+      "b_raw": "FM. Gf. Heister",
+      "a_pre_alias": "gf forgach",
+      "b_pre_alias": "gf heister",
+      "personnel_a": 7400,
+      "personnel_b": 3600,
+      "x": 0.7205461547480596,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p136-image-v1",
+      "source_sha256": "d04af1ffde5ce9fc20ff2f81006f11f3ebec33da8de699893eb6b00daeed7b0c",
+      "locator": "printed p.136, TREFFEN Raab (= Győr); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n137/mode/1up"
+    },
+    {
+      "id": "BL136-020",
+      "page": 136,
+      "year": 1704,
+      "place": "Schellenberg (= Donauwörth)",
+      "type": "SCHLACHT",
+      "a": "gf arco",
+      "b": "hz v marlborough",
+      "a_raw": "bayr. FM. Gf. Arco",
+      "b_raw": "Gen.-Cpt. Hz. v. Marlborough",
+      "a_pre_alias": "gf arco",
+      "b_pre_alias": "hz v marlborough",
+      "personnel_a": 11000,
+      "personnel_b": 25000,
+      "x": -0.8209805520698302,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p136-image-v1",
+      "source_sha256": "d04af1ffde5ce9fc20ff2f81006f11f3ebec33da8de699893eb6b00daeed7b0c",
+      "locator": "printed p.136, SCHLACHT Schellenberg (= Donauwörth); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n137/mode/1up"
+    },
+    {
+      "id": "BL140-002",
+      "page": 140,
+      "year": 1704,
+      "place": "Punitz",
+      "type": "TREFFEN",
+      "a": "gf v d schulenburg",
+      "b": "könig karl xii",
+      "a_raw": "sächs. Gen.-Lt. Gf. von der Schulenburg",
+      "b_raw": "König Karl XII.",
+      "a_pre_alias": "gf von der schulenburg",
+      "b_pre_alias": "könig karl xii",
+      "personnel_a": 6500,
+      "personnel_b": 9000,
+      "x": -0.325422400434628,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p140-image-v1",
+      "source_sha256": "3296442ed86134f23b497b755c11bb73c0715f8a90334429add4b8a85761db46",
+      "locator": "printed p.140, TREFFEN Punitz; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n141/mode/1up"
+    },
+    {
+      "id": "BL140-028",
+      "page": 140,
+      "year": 1704,
+      "place": "Tyrnau (= Nagy-Szombat)",
+      "type": "SCHLACHT",
+      "a": "fst rákóczi",
+      "b": "gf heister",
+      "a_raw": "Fürst Rákóczi",
+      "b_raw": "FM. Gf. Heister",
+      "a_pre_alias": "fürst rákóczi",
+      "b_pre_alias": "gf heister",
+      "personnel_a": 20000,
+      "personnel_b": 7000,
+      "x": 1.0498221244986776,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p140-image-v1",
+      "source_sha256": "3296442ed86134f23b497b755c11bb73c0715f8a90334429add4b8a85761db46",
+      "locator": "printed p.140, SCHLACHT Tyrnau (= Nagy-Szombat); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n141/mode/1up"
+    },
+    {
+      "id": "BL143-001",
+      "page": 143,
+      "year": 1705,
+      "place": "Gemauerthof",
+      "type": "SCHLACHT",
+      "a": "gf lewenhaupt",
+      "b": "gf scheremetjew",
+      "a_raw": "GM. Gf. Lewenhaupt",
+      "b_raw": "FM. Gf. Scheremetjew",
+      "a_pre_alias": "gf lewenhaupt",
+      "b_pre_alias": "gf scheremetjew",
+      "personnel_a": 7000,
+      "personnel_b": 20000,
+      "x": -1.0498221244986778,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p143-image-v1",
+      "source_sha256": "b4268f8f4619ff1cb156b425fc3e0495229b27febc2faac60e218bf80586cbe7",
+      "locator": "printed p.143, SCHLACHT Gemauerthof; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n144/mode/1up"
+    },
+    {
+      "id": "BL143-008",
+      "page": 143,
+      "year": 1705,
+      "place": "Cassano",
+      "type": "SCHLACHT",
+      "a": "hz v vendôme",
+      "b": "pz eugen v savoyen",
+      "a_raw": "A.-K. Herzog v. Vendôme",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "a_pre_alias": "herzog v vendôme",
+      "b_pre_alias": "pz eugen v savoyen",
+      "personnel_a": 22000,
+      "personnel_b": 24000,
+      "x": -0.08701137698962981,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p143-image-v1",
+      "source_sha256": "b4268f8f4619ff1cb156b425fc3e0495229b27febc2faac60e218bf80586cbe7",
+      "locator": "printed p.143, SCHLACHT Cassano; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n144/mode/1up"
+    },
+    {
+      "id": "BL144-013",
+      "page": 144,
+      "year": 1705,
+      "place": "Zsibó",
+      "type": "SCHLACHT",
+      "a": "fst rákóczi",
+      "b": "gf herbeville",
+      "a_raw": "Fst. Rákóczi",
+      "b_raw": "GFZM. Gf. Herbeville",
+      "a_pre_alias": "fst rákóczi",
+      "b_pre_alias": "gf herbeville",
+      "personnel_a": 24000,
+      "personnel_b": 13000,
+      "x": 0.6131044728864089,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p144-image-v1",
+      "source_sha256": "04a9451e1f00361bb961c3e0be9c37b9d823d8e452b4d7c69f09af5a5df3f80f",
+      "locator": "printed p.144, SCHLACHT Zsibó; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n145/mode/1up"
+    },
+    {
+      "id": "BL144-022",
+      "page": 144,
+      "year": 1705,
+      "place": "Sendling (= Untersendling)",
+      "type": "TREFFEN",
+      "a": "fh v kriechbaum",
+      "b": "mayer",
+      "a_raw": "GWM. Fh. v. Kriechbaum",
+      "b_raw": "Hptm. Mayer",
+      "a_pre_alias": "fh v kriechbaum",
+      "b_pre_alias": "mayer",
+      "personnel_a": 2000,
+      "personnel_b": 4000,
+      "x": -0.6931471805599453,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p144-image-v1",
+      "source_sha256": "04a9451e1f00361bb961c3e0be9c37b9d823d8e452b4d7c69f09af5a5df3f80f",
+      "locator": "printed p.144, TREFFEN Sendling (= Untersendling); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n145/mode/1up"
+    },
+    {
+      "id": "BL145-002",
+      "page": 145,
+      "year": 1706,
+      "place": "Fraustadt",
+      "type": "SCHLACHT",
+      "a": "gf rhenskjöld",
+      "b": "gf v d schulenburg",
+      "a_raw": "FM. Gf. Rhenskjöld",
+      "b_raw": "Gen.-Lt. Gf. v. d. Schulenburg",
+      "a_pre_alias": "gf rhenskjöld",
+      "b_pre_alias": "gf v d schulenburg",
+      "personnel_a": 12000,
+      "personnel_b": 18000,
+      "x": -0.40546510810816444,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p145-image-v1",
+      "source_sha256": "ea7abb68241465e05ffc81203cffc43efb7fbcc01b4447f0db56b7c72188fe34",
+      "locator": "printed p.145, SCHLACHT Fraustadt; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n146/mode/1up"
+    },
+    {
+      "id": "BL146-001",
+      "page": 146,
+      "year": 1706,
+      "place": "Calcinato",
+      "type": "TREFFEN",
+      "a": "gf rcventlow",
+      "b": "hz v vendôme",
+      "a_raw": "FML. Gf. Rcventlow",
+      "b_raw": "A.-K. Hz. v. Ven dorne",
+      "a_pre_alias": "gf rcventlow",
+      "b_pre_alias": "hz v ven dorne",
+      "personnel_a": 19000,
+      "personnel_b": 41000,
+      "x": -0.7691330875378672,
+      "y": 0,
+      "image_checked": false,
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p146: XML OBJECT 147, LINE 1,2,3,4,5,6,7,8,9",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n147/mode/1up"
+    },
+    {
+      "id": "BL147-002",
+      "page": 147,
+      "year": 1706,
+      "place": "Ramillies",
+      "type": "SCHLACHT",
+      "a": "hz v marlborough",
+      "b": "hz v villeroi",
+      "a_raw": "Gen.-Kpt. Hz. v. Marlborough",
+      "b_raw": "M. Hz. v. Villeroi",
+      "a_pre_alias": "hz v marlborough",
+      "b_pre_alias": "hz v villeroi",
+      "personnel_a": 60000,
+      "personnel_b": 62000,
+      "x": -0.03278982282299084,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p147-image-v1",
+      "source_sha256": "22a92f73d3c38c5c0a390364370ed298fde0e063ad4631a947e391afeb59a4dd",
+      "locator": "printed p.147, SCHLACHT Ramillies; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n148/mode/1up"
+    },
+    {
+      "id": "BL149-003",
+      "page": 149,
+      "year": 1706,
+      "place": "Turin",
+      "type": "SCHLACHT",
+      "a": "hz v burgund",
+      "b": "pz eugen v savoyen",
+      "a_raw": "A.-K. Hz. v. Burgund",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "a_pre_alias": "hz v burgund",
+      "b_pre_alias": "pz eugen v savoyen",
+      "personnel_a": 42000,
+      "personnel_b": 30000,
+      "x": 0.3364722366212129,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p149-image-v1",
+      "source_sha256": "bebc0a29db69cc756285e66d227f16a8811e6a0b22f7ec8d1648886b3c2b4a3b",
+      "locator": "printed p.149, SCHLACHT Turin; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n150/mode/1up"
+    },
+    {
+      "id": "BL151-001",
+      "page": 151,
+      "year": 1706,
+      "place": "Kalisch",
+      "type": "TREFFEN",
+      "a": "fürst menczikoff",
+      "b": "von mardefeld",
+      "a_raw": "FM. Fürst Menczikoff",
+      "b_raw": "GM. von Mardefeld",
+      "a_pre_alias": "fürst menczikoff",
+      "b_pre_alias": "von mardefeld",
+      "personnel_a": 36000,
+      "personnel_b": 12000,
+      "x": 1.0986122886681098,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p151-image-v1",
+      "source_sha256": "b9450e300928bac3dca6c4c0de6ea15e86513c5f0ec72d07c871d96673ec2583",
+      "locator": "printed p.151, TREFFEN Kalisch; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n152/mode/1up"
+    },
+    {
+      "id": "BL151-013",
+      "page": 151,
+      "year": 1707,
+      "place": "Almansa",
+      "type": "SCHLACHT",
+      "a": "hz v berwick",
+      "b": "lord galway",
+      "a_raw": "fz. M. Hz. v. Berwick",
+      "b_raw": "engl. Gen.-Lt. Lord Galway",
+      "a_pre_alias": "hz v berwick",
+      "b_pre_alias": "lord galway",
+      "personnel_a": 21000,
+      "personnel_b": 16000,
+      "x": 0.27193371548364176,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p151-image-v1",
+      "source_sha256": "b9450e300928bac3dca6c4c0de6ea15e86513c5f0ec72d07c871d96673ec2583",
+      "locator": "printed p.151, SCHLACHT Almansa; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n152/mode/1up"
+    },
+    {
+      "id": "BL154-034",
+      "page": 154,
+      "year": 1708,
+      "place": "Golowtschin (= Holowczyn)",
+      "type": "SCHLACHT",
+      "a": "fst repnin",
+      "b": "könig karl xii",
+      "a_raw": "FM. Fst. Repnin",
+      "b_raw": "König Karl XII.",
+      "a_pre_alias": "fst repnin",
+      "b_pre_alias": "könig karl xii",
+      "personnel_a": 33000,
+      "personnel_b": 7000,
+      "x": 1.550597412411167,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p154-image-v1",
+      "source_sha256": "ff1f7d04d3fa9f20e92af421d1bb87fe52090ab6360e3122eec7c2966467ab6c",
+      "locator": "printed p.154, SCHLACHT Golowtschin (= Holowczyn); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n155/mode/1up"
+    },
+    {
+      "id": "BL155-001",
+      "page": 155,
+      "year": 1708,
+      "place": "Trentschin (= Trencsén)",
+      "type": "SCHLACHT",
+      "a": "fst rákóczi",
+      "b": "gf heister",
+      "a_raw": "Fst. Rákóczi",
+      "b_raw": "FM. Gf. Heister",
+      "a_pre_alias": "fst rákóczi",
+      "b_pre_alias": "gf heister",
+      "personnel_a": 16000,
+      "personnel_b": 10000,
+      "x": 0.47000362924573563,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p155-image-v1",
+      "source_sha256": "61b50a953145a57ddbc5db196195d33a1c76be4eb35c6e50285824673bb80f60",
+      "locator": "printed p.155, SCHLACHT Trentschin (= Trencsén); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n156/mode/1up"
+    },
+    {
+      "id": "BL155-022",
+      "page": 155,
+      "year": 1708,
+      "place": "Kölesd",
+      "type": "TREFFEN",
+      "a": "a balogh",
+      "b": "pflueg",
+      "a_raw": "A. Balogh",
+      "b_raw": "Major Pflueg",
+      "a_pre_alias": "a balogh",
+      "b_pre_alias": "pflueg",
+      "personnel_a": 7000,
+      "personnel_b": 3500,
+      "x": 0.6931471805599453,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p155-image-v1",
+      "source_sha256": "61b50a953145a57ddbc5db196195d33a1c76be4eb35c6e50285824673bb80f60",
+      "locator": "printed p.155, TREFFEN Kölesd; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n156/mode/1up"
+    },
+    {
+      "id": "BL155-030",
+      "page": 155,
+      "year": 1708,
+      "place": "Dobroje (= Moljatitschi)",
+      "type": "SCHLACHT",
+      "a": "fst galytzyn",
+      "b": "könig karl xii",
+      "a_raw": "FM. Fst. Galytzyn",
+      "b_raw": "König Karl XII.",
+      "a_pre_alias": "fst galytzyn",
+      "b_pre_alias": "könig karl xii",
+      "personnel_a": 6000,
+      "personnel_b": 12000,
+      "x": -0.6931471805599453,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p155-image-v1",
+      "source_sha256": "61b50a953145a57ddbc5db196195d33a1c76be4eb35c6e50285824673bb80f60",
+      "locator": "printed p.155, SCHLACHT Dobroje (= Moljatitschi); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n156/mode/1up"
+    },
+    {
+      "id": "BL156-002",
+      "page": 156,
+      "year": 1708,
+      "place": "Wynendaele",
+      "type": "TREFFEN",
+      "a": "graf la mothe",
+      "b": "webb",
+      "a_raw": "Gen.-Lt. Graf La Mothe",
+      "b_raw": "engl. Gen.-Lt. Webb",
+      "a_pre_alias": "graf la mothe",
+      "b_pre_alias": "webb",
+      "personnel_a": 22000,
+      "personnel_b": 11000,
+      "x": 0.6931471805599453,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p156-image-v1",
+      "source_sha256": "6e8ec0e54b5d363f742d813dfd77766e3233b84fcc7c9c2daff0ec9e9d12b2f5",
+      "locator": "printed p.156, TREFFEN Wynendaele; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n157/mode/1up"
+    },
+    {
+      "id": "BL156-014",
+      "page": 156,
+      "year": 1708,
+      "place": "Propoisk (= Ljesna, Liskowatka)",
+      "type": "SCHLACHT",
+      "a": "fürst menczikoff",
+      "b": "gf lewenhaupt",
+      "a_raw": "FM. Fürst Menczikoff",
+      "b_raw": "Gen.-Lt. Gf. Lewenhaupt",
+      "a_pre_alias": "fürst menczikoff",
+      "b_pre_alias": "gf lewenhaupt",
+      "personnel_a": 17000,
+      "personnel_b": 13000,
+      "x": 0.26826398659467937,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p156-image-v1",
+      "source_sha256": "6e8ec0e54b5d363f742d813dfd77766e3233b84fcc7c9c2daff0ec9e9d12b2f5",
+      "locator": "printed p.156, SCHLACHT Propoisk (= Ljesna, Liskowatka); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n157/mode/1up"
+    },
+    {
+      "id": "BL158-016",
+      "page": 158,
+      "year": 1709,
+      "place": "Campo Maior (= La Gudina)",
+      "type": "TREFFEN",
+      "a": "lord galway",
+      "b": "marqs de bay",
+      "a_raw": "Gcn.-Lt. Lord Galway",
+      "b_raw": "Gen. -Lt. Marqs. de Bay",
+      "a_pre_alias": "lord galway",
+      "b_pre_alias": "marqs de bay",
+      "personnel_a": 20000,
+      "personnel_b": 16000,
+      "x": 0.22314355131420976,
+      "y": 0,
+      "image_checked": false,
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p158: XML OBJECT 159, LINE 16,17,18,19,20,21,22,23,24,25,26,27,28",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n159/mode/1up"
+    },
+    {
+      "id": "BL159-003",
+      "page": 159,
+      "year": 1709,
+      "place": "Poltawa",
+      "type": "SCHLACHT",
+      "a": "könig karl xii",
+      "b": "peter i",
+      "a_raw": "Karl XII.",
+      "b_raw": "Peter I.",
+      "a_pre_alias": "karl xii",
+      "b_pre_alias": "peter i",
+      "personnel_a": 26000,
+      "personnel_b": 54000,
+      "x": -0.7308875085427924,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p159-image-v1",
+      "source_sha256": "2b7eed3cabacd24f9ccd19f29dbf4b13fbb9662488d8a29c3c3eb66625115b17",
+      "locator": "printed p.159, SCHLACHT Poltawa; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n160/mode/1up"
+    },
+    {
+      "id": "BL159-049",
+      "page": 159,
+      "year": 1709,
+      "place": "Rumersheim",
+      "type": "TREFFEN",
+      "a": "gf mercy",
+      "b": "graf du bourg",
+      "a_raw": "FML. Gf. Mercy",
+      "b_raw": "Gen.-Lt. Graf Du Bourg",
+      "a_pre_alias": "gf mercy",
+      "b_pre_alias": "graf du bourg",
+      "personnel_a": 7000,
+      "personnel_b": 6000,
+      "x": 0.15415067982725836,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p159-image-v1",
+      "source_sha256": "2b7eed3cabacd24f9ccd19f29dbf4b13fbb9662488d8a29c3c3eb66625115b17",
+      "locator": "printed p.159, TREFFEN Rumersheim; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n160/mode/1up"
+    },
+    {
+      "id": "BL161-024",
+      "page": 161,
+      "year": 1710,
+      "place": "Helsingborg",
+      "type": "SCHLACHT",
+      "a": "gf rantzau",
+      "b": "gf steenbock",
+      "a_raw": "Gen.-Lt. Gf. Rantzau",
+      "b_raw": "FM. Gf. Steenbock",
+      "a_pre_alias": "gf rantzau",
+      "b_pre_alias": "gf steenbock",
+      "personnel_a": 11000,
+      "personnel_b": 14000,
+      "x": -0.2411620568168881,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p161-image-v1",
+      "source_sha256": "8d81fffeef493de6f5bad0b0716c327111647790f1c2bc1dfab400ac8e6c84eb",
+      "locator": "printed p.161, SCHLACHT Helsingborg; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n162/mode/1up"
+    },
+    {
+      "id": "BL162-014",
+      "page": 162,
+      "year": 1710,
+      "place": "Almenara",
+      "type": "TREFFEN",
+      "a": "gf starhemberg",
+      "b": "mqs de villadarias",
+      "a_raw": "FM. Gf. Guido Starhemberg",
+      "b_raw": "span. Gen.-Kpt. Mqs. de Villadarias",
+      "a_pre_alias": "gf guido starhemberg",
+      "b_pre_alias": "mqs de villadarias",
+      "personnel_a": 24000,
+      "personnel_b": 22000,
+      "x": 0.0870113769896297,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p162-image-v1",
+      "source_sha256": "aa52bbd7053ccb6f66dfa8965b04d243724c8a1d6045b86b1526c42d3a872873",
+      "locator": "printed p.162, TREFFEN Almenara; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n163/mode/1up"
+    },
+    {
+      "id": "BL162-027",
+      "page": 162,
+      "year": 1710,
+      "place": "Saragossa",
+      "type": "SCHLACHT",
+      "a": "gf starhemberg",
+      "b": "mqs de bay",
+      "a_raw": "FM. Gf. Starhemberg",
+      "b_raw": "Gen.-Kpt. Mqs. de Bay",
+      "a_pre_alias": "gf starhemberg",
+      "b_pre_alias": "mqs de bay",
+      "personnel_a": 22000,
+      "personnel_b": 20000,
+      "x": 0.09531017980432493,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p162-image-v1",
+      "source_sha256": "aa52bbd7053ccb6f66dfa8965b04d243724c8a1d6045b86b1526c42d3a872873",
+      "locator": "printed p.162, SCHLACHT Saragossa; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n163/mode/1up"
+    },
+    {
+      "id": "BL164-014",
+      "page": 164,
+      "year": 1710,
+      "place": "Villaviciosa",
+      "type": "SCHLACHT",
+      "a": "gf starhemberg",
+      "b": "hz v vendôme",
+      "a_raw": "FM. Gf. Starhemberg",
+      "b_raw": "A.-K. Hz. v. Vendôme",
+      "a_pre_alias": "gf starhemberg",
+      "b_pre_alias": "hz v vendôme",
+      "personnel_a": 13600,
+      "personnel_b": 21000,
+      "x": -0.4344526449814166,
+      "y": 0,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p164-image-v1",
+      "source_sha256": "b6e9c544912ddc449f9c1c39e575131120d08aa9db97f2bbe9e8f2b5a243e836",
+      "locator": "printed p.164, SCHLACHT Villaviciosa; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n165/mode/1up"
+    },
+    {
+      "id": "BL165-017",
+      "page": 165,
+      "year": 1711,
+      "place": "Faltschi (= am Pruth)",
+      "type": "SCHLACHT",
+      "a": "grossvezier mehmet pascha",
+      "b": "peter i",
+      "a_raw": "Großvezier Mehmet Pascha",
+      "b_raw": "Czar Peter I.",
+      "a_pre_alias": "grossvezier mehmet pascha",
+      "b_pre_alias": "czar peter i",
+      "personnel_a": 260000,
+      "personnel_b": 40000,
+      "x": 1.8718021769015913,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-v3-p165-image-v1",
+      "source_sha256": "cf7e33026549e5405108916fe4e582ff4201a547c3953ea47bc95808472d2a6a",
+      "locator": "printed p.165, SCHLACHT Faltschi (= am Pruth); header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n166/mode/1up"
+    },
+    {
+      "id": "BL169-024",
+      "page": 169,
+      "year": 1712,
+      "place": "Gadebusch",
+      "type": "SCHLACHT",
+      "a": "gf steenbock",
+      "b": "v scholten",
+      "a_raw": "FM. Gf. Steenbock",
+      "b_raw": "Gen.-Lt. v. Scholten",
+      "a_pre_alias": "gf steenbock",
+      "b_pre_alias": "v scholten",
+      "personnel_a": 14000,
+      "personnel_b": 12000,
+      "x": 0.15415067982725836,
+      "y": 1,
+      "image_checked": true,
+      "source_id": "bodart-1908-1701-1714-p169-image-v1",
+      "source_sha256": "cd8de493da7f57e6b77ae4b046a932601a421710240d519fbed501f2e83aaaa5",
+      "locator": "printed p.169, SCHLACHT Gadebusch; header, commander line(s), and Streitkräfte/strength total",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n170/mode/1up"
+    }
+  ],
+  "v3_baseline_rows": [
+    {
+      "id": "BL124-013",
+      "year": 1701,
+      "decade": 1700,
+      "place": "Riga (= an der Düna)",
+      "a": "gf steinau",
+      "b": "könig karl xii",
+      "a_raw": "FM. Gf. Steinau",
+      "b_raw": "König Karl XII",
+      "personnel_a": 20000,
+      "personnel_b": 8000,
+      "x": 0.9162907318741551,
+      "y": 0,
+      "personnel_checked": true,
+      "record_status": "ocr_candidate_with_checked_fields",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p124: XML OBJECT 125, LINE 13,14,15,16,17,18,19,20,21",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n125/mode/1up",
+      "original_units": {
+        "a": "gf steinau",
+        "b": "könig karl xii"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gf steinau",
+        "b": "könig karl xii"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL126-022",
+      "year": 1702,
+      "decade": 1700,
+      "place": "Hummelshof",
+      "a": "gf scheremetjew",
+      "b": "gf schlippenbach",
+      "a_raw": "FM. Gf. Scheremetjew",
+      "b_raw": "GM. Gf. Schlippenbach",
+      "personnel_a": 15000,
+      "personnel_b": 4000,
+      "x": 1.3217558399823195,
+      "y": 1,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p126: XML OBJECT 127, LINE 22,23,24,25,26,27,28,29,30",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n127/mode/1up",
+      "original_units": {
+        "a": "gf scheremetjew",
+        "b": "gf schlippenbach"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gf scheremetjew",
+        "b": "gf schlippenbach"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL128-025",
+      "year": 1702,
+      "decade": 1700,
+      "place": "Friedlingen",
+      "a": "gen lt markgf ludwig v baden",
+      "b": "lt mqs de villars",
+      "a_raw": "Gen.-Lt Markgf. Ludwig v. Baden",
+      "b_raw": "Gen. -Lt. Mqs. de Villars",
+      "personnel_a": 14000,
+      "personnel_b": 17000,
+      "x": -0.1941560144409575,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p128: XML OBJECT 129, LINE 25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n129/mode/1up",
+      "original_units": {
+        "a": "gen lt markgf ludwig v baden",
+        "b": "lt mqs de villars"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gen lt markgf ludwig v baden",
+        "b": "lt mqs de villars"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL130-023",
+      "year": 1703,
+      "decade": 1700,
+      "place": "Schagarin",
+      "a": "gf lewen haupt",
+      "b": "oginski",
+      "a_raw": "GM. Gf. Lewen- haupt",
+      "b_raw": "Gen. Oginski",
+      "personnel_a": 1300,
+      "personnel_b": 8700,
+      "x": -1.900958761193047,
+      "y": 1,
+      "personnel_checked": true,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p130: XML OBJECT 131, LINE 23,24,25,26,27,28,29",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n131/mode/1up",
+      "original_units": {
+        "a": "gf lewen haupt",
+        "b": "oginski"
+      },
+      "orientation_flipped": false,
+      "v3_force_check_source_id": "bodart-1908-v3-p130-image-v1",
+      "v2_units": {
+        "a": "gf lewen haupt",
+        "b": "oginski"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL133-001",
+      "year": 1703,
+      "decade": 1700,
+      "place": "# Höchstädt",
+      "a": "gf limburg styrum",
+      "b": "kurfürst max emmanuel",
+      "a_raw": "FM. Gf. Limburg-Styrum",
+      "b_raw": "Kurfürst Max Emmanuel",
+      "personnel_a": 18000,
+      "personnel_b": 23000,
+      "x": -0.24512245803298496,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p133: XML OBJECT 134, LINE 1,2,3,4,5,6,7,8,9,10,11",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n134/mode/1up",
+      "original_units": {
+        "a": "gf limburg styrum",
+        "b": "kurfürst max emmanuel"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gf limburg styrum",
+        "b": "kurfürst max emmanuel"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL143-001",
+      "year": 1705,
+      "decade": 1700,
+      "place": "Gemauerthof",
+      "a": "gf lewenhaupt",
+      "b": "gf scheremetjew",
+      "a_raw": "GM. Gf. Lewenhaupt",
+      "b_raw": "FM. Gf. Scheremetjew",
+      "personnel_a": 7000,
+      "personnel_b": 20000,
+      "x": -1.0498221244986778,
+      "y": 1,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p143: XML OBJECT 144, LINE 1,2,3,4,5,6,7",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n144/mode/1up",
+      "original_units": {
+        "a": "gf lewenhaupt",
+        "b": "gf scheremetjew"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gf lewenhaupt",
+        "b": "gf scheremetjew"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL146-001",
+      "year": 1706,
+      "decade": 1700,
+      "place": "Calcinato",
+      "a": "a k hz v ven dorne",
+      "b": "gf rcventlow",
+      "a_raw": "A.-K. Hz. v. Ven dorne",
+      "b_raw": "FML. Gf. Rcventlow",
+      "personnel_a": 41000,
+      "personnel_b": 19000,
+      "x": 0.7691330875378674,
+      "y": 1,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p146: XML OBJECT 147, LINE 1,2,3,4,5,6,7,8,9",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n147/mode/1up",
+      "original_units": {
+        "a": "a k hz v ven dorne",
+        "b": "gf rcventlow"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "a k hz v ven dorne",
+        "b": "gf rcventlow"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL149-003",
+      "year": 1706,
+      "decade": 1700,
+      "place": "Turin",
+      "a": "a k hz v burgund",
+      "b": "pz eugen v savoyen",
+      "a_raw": "A.-K. Hz. v. Burgund",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "personnel_a": 48000,
+      "personnel_b": 30000,
+      "x": 0.47000362924573563,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p149: XML OBJECT 150, LINE 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n150/mode/1up",
+      "original_units": {
+        "a": "a k hz v burgund",
+        "b": "pz eugen v savoyen"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "a k hz v burgund",
+        "b": "pz eugen v savoyen"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL154-034",
+      "year": 1708,
+      "decade": 1700,
+      "place": "Golowtschin (= Holowczyn)",
+      "a": "fst repnin",
+      "b": "könig karl xii",
+      "a_raw": "FM. Fst. Repnin",
+      "b_raw": "König Karl XII",
+      "personnel_a": 33000,
+      "personnel_b": 7000,
+      "x": 1.550597412411167,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p154: XML OBJECT 155, LINE 34,35,36,37,38,39,40,41,42,43,44,45,46,47",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n155/mode/1up",
+      "original_units": {
+        "a": "fst repnin",
+        "b": "könig karl xii"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "fst repnin",
+        "b": "könig karl xii"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL155-001",
+      "year": 1708,
+      "decade": 1700,
+      "place": "Trentschin (= Trencsen)",
+      "a": "fst räkoczi",
+      "b": "gf heister",
+      "a_raw": "Fst. Räkoczi",
+      "b_raw": "FM. Gf. Heister",
+      "personnel_a": 16000,
+      "personnel_b": 10000,
+      "x": 0.47000362924573563,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p155: XML OBJECT 156, LINE 1,2,3,4,5,6,7,8,9,10,11,12,13",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n156/mode/1up",
+      "original_units": {
+        "a": "fst räkoczi",
+        "b": "gf heister"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "fst räkoczi",
+        "b": "gf heister"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL155-030",
+      "year": 1708,
+      "decade": 1700,
+      "place": "Dobroje (= Moljatitschi)",
+      "a": "fst galytzyn",
+      "b": "könig karl xii",
+      "a_raw": "FM. Fst. Galytzyn",
+      "b_raw": "König Karl XII",
+      "personnel_a": 6000,
+      "personnel_b": 12000,
+      "x": -0.6931471805599453,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p155: XML OBJECT 156, LINE 30,31,32,33,34,35,36,37",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n156/mode/1up",
+      "original_units": {
+        "a": "fst galytzyn",
+        "b": "könig karl xii"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "fst galytzyn",
+        "b": "könig karl xii"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL158-016",
+      "year": 1709,
+      "decade": 1700,
+      "place": "Campo Maior (= La Gudina)",
+      "a": "gcn lt lord galway",
+      "b": "lt marqs de bay",
+      "a_raw": "Gcn.-Lt. Lord Galway",
+      "b_raw": "Gen. -Lt. Marqs. de Bay",
+      "personnel_a": 20000,
+      "personnel_b": 16000,
+      "x": 0.22314355131420976,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p158: XML OBJECT 159, LINE 16,17,18,19,20,21,22,23,24,25,26,27,28",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n159/mode/1up",
+      "original_units": {
+        "a": "gcn lt lord galway",
+        "b": "lt marqs de bay"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gcn lt lord galway",
+        "b": "lt marqs de bay"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL159-003",
+      "year": 1709,
+      "decade": 1700,
+      "place": "Poltawa",
+      "a": "könig karl xii",
+      "b": "peter i",
+      "a_raw": "Karl XII.",
+      "b_raw": "Peter I.",
+      "personnel_a": 26000,
+      "personnel_b": 54000,
+      "x": -0.7308875085427924,
+      "y": 0,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p159: XML OBJECT 160, LINE 3,4,5,6,7,8,21,9,22,23,10,13,24,28,11,14,25,29,12,15,26,30,31,27,16,32,17,33,18,34,39,35,40,19,36,41,37,38,20",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n160/mode/1up",
+      "original_units": {
+        "a": "karl xii",
+        "b": "peter i"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "karl xii",
+        "b": "peter i"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL164-014",
+      "year": 1710,
+      "decade": 1710,
+      "place": "Villaviciosa",
+      "a": "a k hz v ven dorne",
+      "b": "gf sturhemberg",
+      "a_raw": "A.-K. Hz. v. Ven dorne",
+      "b_raw": "FM. Gf. Sturhemberg",
+      "personnel_a": 21000,
+      "personnel_b": 13600,
+      "x": 0.4344526449814167,
+      "y": 1,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p164: XML OBJECT 165, LINE 14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n165/mode/1up",
+      "original_units": {
+        "a": "a k hz v ven dorne",
+        "b": "gf sturhemberg"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "a k hz v ven dorne",
+        "b": "gf sturhemberg"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL165-017",
+      "year": 1711,
+      "decade": 1710,
+      "place": "Faltschi (= am Pruth)",
+      "a": "grossvezier mehmet",
+      "b": "pascha czar peter i",
+      "a_raw": "Großvezier Mehmet",
+      "b_raw": "Pascha Czar Peter I.",
+      "personnel_a": 260000,
+      "personnel_b": 40000,
+      "x": 1.8718021769015913,
+      "y": 1,
+      "personnel_checked": true,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p165: XML OBJECT 166, LINE 17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n166/mode/1up",
+      "original_units": {
+        "a": "grossvezier mehmet",
+        "b": "pascha czar peter i"
+      },
+      "orientation_flipped": false,
+      "v3_force_check_source_id": "bodart-1908-v3-p165-image-v1",
+      "v2_units": {
+        "a": "grossvezier mehmet",
+        "b": "pascha czar peter i"
+      },
+      "v3_orientation_flipped": false
+    },
+    {
+      "id": "BL169-024",
+      "year": 1712,
+      "decade": 1710,
+      "place": "Gadebusch",
+      "a": "gf steen bock",
+      "b": "v scho iten",
+      "a_raw": "FM. Gf. Steen- bock",
+      "b_raw": "Gen.-Lt. v. Scho Iten",
+      "personnel_a": 14000,
+      "personnel_b": 12000,
+      "x": 0.15415067982725836,
+      "y": 1,
+      "personnel_checked": false,
+      "record_status": "ocr_candidate_not_image_verified",
+      "source_id": "bodart-1908-layout-xml-v1",
+      "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+      "locator": "p169: XML OBJECT 170, LINE 24,25,26,27,28,29,30,31,32,33,34; p170: XML OBJECT 171, LINE 2",
+      "scan_url": "https://archive.org/details/bub_gb_A0kNAAAAYAAJ/page/n170/mode/1up",
+      "original_units": {
+        "a": "gf steen bock",
+        "b": "v scho iten"
+      },
+      "orientation_flipped": false,
+      "v2_units": {
+        "a": "gf steen bock",
+        "b": "v scho iten"
+      },
+      "v3_orientation_flipped": false
+    }
+  ],
+  "ledger": [
+    {
+      "id": "BL124-003",
+      "page": 124,
+      "year": 1701,
+      "type": "TREFFEN",
+      "place": "Carpi",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser 5.000 Reiter."
+    },
+    {
+      "id": "BL124-013",
+      "page": 124,
+      "year": 1701,
+      "type": "SCHLACHT",
+      "place": "Riga (= an der Düna)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL124-022",
+      "page": 124,
+      "year": 1701,
+      "type": "TREFFEN",
+      "place": "Chiari",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; M. rank normalized."
+    },
+    {
+      "id": "BL124-034",
+      "page": 124,
+      "year": 1701,
+      "type": "TREFFEN",
+      "place": "Kasaritsch",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser 8.000 Reiter and split Scheremetjew."
+    },
+    {
+      "id": "BL125-001",
+      "page": 125,
+      "year": null,
+      "type": "TREFFEN",
+      "place": "Erastjähr (= Erestfer)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "unknown_year"
+      ]
+    },
+    {
+      "id": "BL125-009",
+      "page": 125,
+      "year": 1702,
+      "type": "ÜBERFALL / TREFFEN",
+      "place": "Cremona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL125-028",
+      "page": 125,
+      "year": 1702,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Kaiserswerth",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL126-001",
+      "page": 126,
+      "year": 1702,
+      "type": "TREFFEN",
+      "place": "Nimwegen",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser FM. Gf. Ginckel and 23.000 M."
+    },
+    {
+      "id": "BL126-011",
+      "page": 126,
+      "year": 1702,
+      "type": "SCHLACHT",
+      "place": "Klissow (Kletschow)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed winner Karl XII. and 12.000 M., and misread Klissow as KÜSSOW."
+    },
+    {
+      "id": "BL126-022",
+      "page": 126,
+      "year": 1702,
+      "type": "TREFFEN",
+      "place": "Hummelshof",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL127-002",
+      "page": 127,
+      "year": 1702,
+      "type": "GEFECHT",
+      "place": "Santa Vittoria (= am Tassone)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed 4.000 M., loser GFWM. Gf. Viscomti, and 2.800 Reiter."
+    },
+    {
+      "id": "BL127-012",
+      "page": 127,
+      "year": 1702,
+      "type": "SCHLACHT",
+      "place": "Luzzara",
+      "image_checked": true,
+      "included": false,
+      "reasons": [
+        "indecisive"
+      ],
+      "check_note": "Genuine printed indecisive battle (Unentschiedene Schlacht); remains excluded from binary win/loss model."
+    },
+    {
+      "id": "BL127-027",
+      "page": 127,
+      "year": 1702,
+      "type": "BELAGERUNO / EINNAHME",
+      "place": "Guastalla",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL128-001",
+      "page": 128,
+      "year": 1702,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Landau",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL128-015",
+      "page": 128,
+      "year": 1702,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Venloo",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL128-025",
+      "page": 128,
+      "year": 1702,
+      "type": "SCHLACHT",
+      "place": "Friedlingen",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL129-002",
+      "page": 129,
+      "year": 1702,
+      "type": "SEESCHLACHT",
+      "place": "Vigo",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "naval",
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL129-040",
+      "page": 129,
+      "year": 1702,
+      "type": "EINNAHME",
+      "place": "Schlüsselburg (= Nöteborg)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL129-047",
+      "page": 129,
+      "year": 1702,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Lüttich",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL130-002",
+      "page": 130,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Kehl",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL130-012",
+      "page": 130,
+      "year": 1703,
+      "type": "ÜBERFALL / TREFFEN",
+      "place": "Siegharding (= Eiscnbirn)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL130-023",
+      "page": 130,
+      "year": 1703,
+      "type": "TREFFEN",
+      "place": "Schagarin",
+      "image_checked": false,
+      "included": true,
+      "reasons": []
+    },
+    {
+      "id": "BL130-030",
+      "page": 130,
+      "year": 1703,
+      "type": "ANGRIFF",
+      "place": "Stollhofen— Bühler Linien",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL131-001",
+      "page": 131,
+      "year": null,
+      "type": "TREFFEN",
+      "place": "Pultusk",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "unknown_year"
+      ]
+    },
+    {
+      "id": "BL131-010",
+      "page": 131,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Bonn",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL131-020",
+      "page": 131,
+      "year": 1703,
+      "type": "TREFFEN",
+      "place": "Eeckeren",
+      "image_checked": false,
+      "included": true,
+      "reasons": []
+    },
+    {
+      "id": "BL132-001",
+      "page": 132,
+      "year": 1703,
+      "type": "TREFFEN",
+      "place": "Steckene (6 )",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL132-008",
+      "page": 132,
+      "year": 1703,
+      "type": "GEFECHT",
+      "place": "Munderkingen",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL132-017",
+      "page": 132,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Huy",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL132-026",
+      "page": 132,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Breisach",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL133-001",
+      "page": 133,
+      "year": 1703,
+      "type": "SCHLACHT",
+      "place": "Höchstädt",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL133-012",
+      "page": 133,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Limburg",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label"
+      ]
+    },
+    {
+      "id": "BL133-021",
+      "page": 133,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Thorn",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL134-001",
+      "page": 134,
+      "year": 1703,
+      "type": "SCHLACHT",
+      "place": "Speyer (= am Speyerbach)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both Gesamt-Stärke totals (18.000 and 22.000)."
+    },
+    {
+      "id": "BL134-023",
+      "page": 134,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Landau",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL135-001",
+      "page": 135,
+      "year": 1703,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Augsburg",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL135-011",
+      "page": 135,
+      "year": 1704,
+      "type": "GEFECHT",
+      "place": "Castelnuovo di Bormida",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL135-022",
+      "page": 135,
+      "year": 1704,
+      "type": "TREFFEN",
+      "place": "Eisenstadt (Kis-Marton)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL135-029",
+      "page": 135,
+      "year": 1704,
+      "type": "TREFFEN",
+      "place": "Schmöllnitz (= Szomolyän, Nadas)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL136-002",
+      "page": 136,
+      "year": null,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Susa",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "unknown_year",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL136-011",
+      "page": 136,
+      "year": 1704,
+      "type": "TREFFEN",
+      "place": "Raab (= Győr)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser 7.400 M."
+    },
+    {
+      "id": "BL136-020",
+      "page": 136,
+      "year": 1704,
+      "type": "SCHLACHT",
+      "place": "Schellenberg (= Donauwörth)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR correction: winner Gesamt-Stärke is 25.000 (20.000 + 5.000), not OCR 26000."
+    },
+    {
+      "id": "BL137-002",
+      "page": 137,
+      "year": null,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Vercelli",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "unknown_year"
+      ]
+    },
+    {
+      "id": "BL137-012",
+      "page": 137,
+      "year": 1704,
+      "type": "SCHLACHT",
+      "place": "Höchstädt (= Blindheim)",
+      "image_checked": true,
+      "included": false,
+      "reasons": [
+        "winner:joint_or_complex_command_label",
+        "loser:joint_or_complex_command_label"
+      ],
+      "check_note": "Genuine joint command on both sides (Marlborough & Eugen vs Tallard & Max Emmanuel); remains excluded."
+    },
+    {
+      "id": "BL138-003",
+      "page": 138,
+      "year": 1704,
+      "type": "BELAGERUNG / ERSTÜRMUNG",
+      "place": "",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL138-015",
+      "page": 138,
+      "year": 1704,
+      "type": "SEESCHLACHT",
+      "place": "Velez- Malaga",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "naval",
+        "indecisive",
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL139-002",
+      "page": 139,
+      "year": 1704,
+      "type": "EINNAHME",
+      "place": "Lemberg",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label"
+      ]
+    },
+    {
+      "id": "BL139-008",
+      "page": 139,
+      "year": 1704,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Ulm",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL139-017",
+      "page": 139,
+      "year": null,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Ivrea",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "unknown_year"
+      ]
+    },
+    {
+      "id": "BL139-026",
+      "page": 139,
+      "year": 1704,
+      "type": "TREFFEN",
+      "place": "Päta",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL140-002",
+      "page": 140,
+      "year": 1704,
+      "type": "TREFFEN",
+      "place": "Punitz",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both strengths (6.500 M. and 9.000 Reiter) and misread Gen.-Lt. as Gen.-U."
+    },
+    {
+      "id": "BL140-012",
+      "page": 140,
+      "year": 1704,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Landau",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL140-028",
+      "page": 140,
+      "year": 1704,
+      "type": "SCHLACHT",
+      "place": "Tyrnau (= Nagy-Szombat)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both strengths (7.000 M. and 20.000 M.)."
+    },
+    {
+      "id": "BL141-002",
+      "page": 141,
+      "year": 1705,
+      "type": "SEETREFFEN",
+      "place": "Gibraltar",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "naval",
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL141-021",
+      "page": 141,
+      "year": 1704,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Verrua",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL142-002",
+      "page": 142,
+      "year": 1704,
+      "type": "BELAGERUNG",
+      "place": "Gibraltar",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL142-015",
+      "page": 142,
+      "year": 1705,
+      "type": "ERSTÜRMUNG / EINNAHME",
+      "place": "Mirandola",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL142-024",
+      "page": 142,
+      "year": 1705,
+      "type": "ÜBERFALL / TREFFEN",
+      "place": "Wanghe",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL143-001",
+      "page": 143,
+      "year": 1705,
+      "type": "SCHLACHT",
+      "place": "Gemauerthof",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL143-008",
+      "page": 143,
+      "year": 1705,
+      "type": "SCHLACHT",
+      "place": "Cassano",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser 24.000 M."
+    },
+    {
+      "id": "BL143-025",
+      "page": 143,
+      "year": 1705,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Barcelona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL144-002",
+      "page": 144,
+      "year": 1705,
+      "type": "BELAGERUNG",
+      "place": "Badajoz",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL144-013",
+      "page": 144,
+      "year": 1705,
+      "type": "SCHLACHT",
+      "place": "Zsibó",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both commanders and both strengths (13.000 M. and 24.000 M.)."
+    },
+    {
+      "id": "BL144-022",
+      "page": 144,
+      "year": 1705,
+      "type": "TREFFEN",
+      "place": "Sendling (= Untersendling)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Printed 1.500 Inft., 500 Reiter (= 2.000) vs 4.000 bewaffnete Bauern; OCR missed both."
+    },
+    {
+      "id": "BL145-002",
+      "page": 145,
+      "year": 1706,
+      "type": "SCHLACHT",
+      "place": "Fraustadt",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed winner Gesamt-Stärke 12.000 (7.000 + 5.000)."
+    },
+    {
+      "id": "BL145-018",
+      "page": 145,
+      "year": 1705,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Nizza",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL145-029",
+      "page": 145,
+      "year": 1706,
+      "type": "KAPITULATION",
+      "place": "Alcantara",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL146-001",
+      "page": 146,
+      "year": 1706,
+      "type": "TREFFEN",
+      "place": "Calcinato",
+      "image_checked": false,
+      "included": true,
+      "reasons": []
+    },
+    {
+      "id": "BL146-010",
+      "page": 146,
+      "year": 1706,
+      "type": "BELAGERUNG",
+      "place": "Barcelona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL146-022",
+      "page": 146,
+      "year": 1706,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Hagenau",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL147-002",
+      "page": 147,
+      "year": 1706,
+      "type": "SCHLACHT",
+      "place": "Ramillies",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Major OCR correction: winner Gesamt-Stärke is 60.000 (44.000 + 16.000), not OCR 80000."
+    },
+    {
+      "id": "BL147-055",
+      "page": 147,
+      "year": 1706,
+      "type": "KAPITULATION",
+      "place": "Antwerpen",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "no_combat",
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL148-002",
+      "page": 148,
+      "year": 1706,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Ostende",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL148-013",
+      "page": 148,
+      "year": 1706,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Menin",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL148-025",
+      "page": 148,
+      "year": 1706,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Dendermonde (-= Termonde)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL149-003",
+      "page": 149,
+      "year": 1706,
+      "type": "SCHLACHT",
+      "place": "Turin",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR correction: loser Gesamt-Stärke is 42.000 (30.000 + 12.000), not OCR 48000. Footnote 1 notes +5.000 garrison."
+    },
+    {
+      "id": "BL149-030",
+      "page": 149,
+      "year": 1706,
+      "type": "BELAGERUNG",
+      "place": "Turin",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL150-001",
+      "page": 150,
+      "year": 1706,
+      "type": "TREFFEN",
+      "place": "Castiglione delle Stiviere",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL150-010",
+      "page": 150,
+      "year": 1706,
+      "type": "BELAGERUNO / EINNAHME",
+      "place": "Ath",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label"
+      ]
+    },
+    {
+      "id": "BL150-021",
+      "page": 150,
+      "year": 1706,
+      "type": "KAPITULATION",
+      "place": "Pavia",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL150-029",
+      "page": 150,
+      "year": 1706,
+      "type": "KAPITULATION",
+      "place": "Alessandria",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL151-001",
+      "page": 151,
+      "year": 1706,
+      "type": "TREFFEN",
+      "place": "Kalisch",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both commanders and both strengths (36.000 M. and 12.000 M.)."
+    },
+    {
+      "id": "BL151-013",
+      "page": 151,
+      "year": 1707,
+      "type": "SCHLACHT",
+      "place": "Almansa",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; fixes OCR r. -> v. in Berwick."
+    },
+    {
+      "id": "BL152-002",
+      "page": 152,
+      "year": 1707,
+      "type": "EINNAHME",
+      "place": "Stollhofener Linien",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL152-011",
+      "page": 152,
+      "year": 1707,
+      "type": "BELAGERUNG",
+      "place": "Toulon",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:joint_or_complex_command_label",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL152-024",
+      "page": 152,
+      "year": 1707,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Gaeta",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL153-002",
+      "page": 153,
+      "year": null,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Ciudad Rodrigo",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "unknown_year",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL153-012",
+      "page": 153,
+      "year": 1707,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Lerida",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL153-023",
+      "page": 153,
+      "year": 1708,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Tortosa",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL154-002",
+      "page": 154,
+      "year": 1708,
+      "type": "SCHLACHT",
+      "place": "Oudenarde",
+      "image_checked": true,
+      "included": false,
+      "reasons": [
+        "winner:joint_or_complex_command_label"
+      ],
+      "check_note": "Genuine joint command on winning side (Marlborough, Eugen); remains excluded."
+    },
+    {
+      "id": "BL154-034",
+      "page": 154,
+      "year": 1708,
+      "type": "SCHLACHT",
+      "place": "Golowtschin (= Holowczyn)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL155-001",
+      "page": 155,
+      "year": 1708,
+      "type": "SCHLACHT",
+      "place": "Trentschin (= Trencsén)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; restores accents in Rákóczi."
+    },
+    {
+      "id": "BL155-014",
+      "page": 155,
+      "year": 1708,
+      "type": "EINNAHME",
+      "place": "Port Mahon",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL155-022",
+      "page": 155,
+      "year": 1708,
+      "type": "TREFFEN",
+      "place": "Kölesd",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Printed 7.000 M. Kuruczen vs 2.500 Inft., 1.000 Reiter (= 3.500); OCR missed loser strength."
+    },
+    {
+      "id": "BL155-030",
+      "page": 155,
+      "year": 1708,
+      "type": "SCHLACHT",
+      "place": "Dobroje (= Moljatitschi)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL156-002",
+      "page": 156,
+      "year": 1708,
+      "type": "TREFFEN",
+      "place": "Wynendaele",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; fixes La Mothe."
+    },
+    {
+      "id": "BL156-014",
+      "page": 156,
+      "year": 1708,
+      "type": "SCHLACHT",
+      "place": "Propoisk (= Ljesna, Liskowatka)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Major OCR correction: winner is FM. Fürst Menczikoff (missed by OCR) and loser Gesamt-Stärke is 13.000 (6.000 + 7.000), not OCR 18000."
+    },
+    {
+      "id": "BL157-002",
+      "page": 157,
+      "year": 1708,
+      "type": "SEETREFFEN",
+      "place": "beim",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "naval",
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL157-015",
+      "page": 157,
+      "year": 1708,
+      "type": "ÜBERFALL / TREFFEN",
+      "place": "Hondschoote",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL157-027",
+      "page": 157,
+      "year": 1708,
+      "type": "ANGRIFF",
+      "place": "Brüssel",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL158-001",
+      "page": 158,
+      "year": 1708,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Lille",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL158-016",
+      "page": 158,
+      "year": 1709,
+      "type": "TREFFEN",
+      "place": "Campo Maior (= La Gudina)",
+      "image_checked": false,
+      "included": true,
+      "reasons": []
+    },
+    {
+      "id": "BL158-029",
+      "page": 158,
+      "year": 1709,
+      "type": "BELAGERUNG",
+      "place": "Poltawa",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL159-003",
+      "page": 159,
+      "year": 1709,
+      "type": "SCHLACHT",
+      "place": "Poltawa",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR."
+    },
+    {
+      "id": "BL159-042",
+      "page": 159,
+      "year": 1709,
+      "type": "KAPITULATION",
+      "place": "Perewolotscha",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL159-049",
+      "page": 159,
+      "year": 1709,
+      "type": "TREFFEN",
+      "place": "Rumersheim",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed year 1709 and split Du Bourg / Mercy."
+    },
+    {
+      "id": "BL160-002",
+      "page": 160,
+      "year": 1709,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Tournay",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL161-002",
+      "page": 161,
+      "year": 1709,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Möns",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL161-012",
+      "page": 161,
+      "year": 1709,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Gent",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL161-024",
+      "page": 161,
+      "year": 1710,
+      "type": "SCHLACHT",
+      "place": "Helsingborg",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed loser 11.000 M. and misread Helsingborg as Heisingborg."
+    },
+    {
+      "id": "BL162-002",
+      "page": 162,
+      "year": 1710,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Douai",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL162-014",
+      "page": 162,
+      "year": 1710,
+      "type": "TREFFEN",
+      "place": "Almenara",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed winner 24.000 M."
+    },
+    {
+      "id": "BL162-027",
+      "page": 162,
+      "year": 1710,
+      "type": "SCHLACHT",
+      "place": "Saragossa",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "OCR missed both Gesamt-Stärke totals (22.000 and 20.000)."
+    },
+    {
+      "id": "BL163-002",
+      "page": 163,
+      "year": 1710,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "BtMhune",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL163-014",
+      "page": 163,
+      "year": 1710,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Saint- Venant",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL163-027",
+      "page": 163,
+      "year": 1710,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Aire",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL164-001",
+      "page": 164,
+      "year": 1710,
+      "type": "TREFFEN / KAPITULATION",
+      "place": "Brihuega",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL164-014",
+      "page": 164,
+      "year": 1710,
+      "type": "SCHLACHT",
+      "place": "Villaviciosa",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; fixes Vendôme and Starhemberg."
+    },
+    {
+      "id": "BL164-031",
+      "page": 164,
+      "year": 1710,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Gerona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL165-001",
+      "page": 165,
+      "year": 1711,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Kaschau (= Kassa)",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL165-010",
+      "page": 165,
+      "year": 1711,
+      "type": "KAPITULATION",
+      "place": "Nagy - Majt6ny",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL165-017",
+      "page": 165,
+      "year": 1711,
+      "type": "SCHLACHT",
+      "place": "Faltschi (= am Pruth)",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Major OCR correction (reused from v3): Turkish Gesamt-Stärke is 260.000 (140.000 + 120.000), not OCR 860000; fixes Pascha placement."
+    },
+    {
+      "id": "BL166-001",
+      "page": 166,
+      "year": 1711,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Bouchain",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL166-013",
+      "page": 166,
+      "year": 1711,
+      "type": "EINNAHME",
+      "place": "Rio de Janeiro",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL166-022",
+      "page": 166,
+      "year": 1711,
+      "type": "TREFFEN",
+      "place": "Tortosa",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "loser:joint_or_complex_command_label",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL166-030",
+      "page": 166,
+      "year": 1711,
+      "type": "BELAGERUNG",
+      "place": "Cardona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL167-001",
+      "page": 167,
+      "year": 1712,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Le Quesnoy",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL167-013",
+      "page": 167,
+      "year": 1712,
+      "type": "ÜBERFALL / TREFFEN",
+      "place": "Denain",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL168-001",
+      "page": 168,
+      "year": 1712,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Marchiennes",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL168-016",
+      "page": 168,
+      "year": 1712,
+      "type": "BELAGERUNG",
+      "place": "Landr&cies",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:joint_or_complex_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL168-028",
+      "page": 168,
+      "year": 1712,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Douai",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL169-002",
+      "page": 169,
+      "year": 1712,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Le Quesnoy",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL169-014",
+      "page": 169,
+      "year": 1712,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Bouchain",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types"
+      ]
+    },
+    {
+      "id": "BL169-024",
+      "page": 169,
+      "year": 1712,
+      "type": "SCHLACHT",
+      "place": "Gadebusch",
+      "image_checked": true,
+      "included": true,
+      "reasons": [],
+      "check_note": "Matches OCR personnel; fixes Steenbock and Scholten."
+    },
+    {
+      "id": "BL170-003",
+      "page": 170,
+      "year": 1713,
+      "type": "BELAGERUNO",
+      "place": "Gerona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL170-013",
+      "page": 170,
+      "year": 1713,
+      "type": "KAPITULATION",
+      "place": "Tönning",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL170-023",
+      "page": 170,
+      "year": 1713,
+      "type": "BELAGERUNO / EINNAHME",
+      "place": "Landau",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:joint_or_complex_command_label"
+      ]
+    },
+    {
+      "id": "BL171-001",
+      "page": 171,
+      "year": 1713,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "■ von Freiburg",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL171-013",
+      "page": 171,
+      "year": null,
+      "type": "SEETREFFEN",
+      "place": "Hangöudd",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "naval",
+        "outside_single_field_engagement_types",
+        "unknown_year",
+        "winner:joint_or_complex_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    },
+    {
+      "id": "BL171-027",
+      "page": 171,
+      "year": 1714,
+      "type": "BELAGERUNG / EINNAHME",
+      "place": "Barcelona",
+      "image_checked": false,
+      "included": false,
+      "reasons": [
+        "outside_single_field_engagement_types",
+        "winner:missing_command_label",
+        "winner:missing_positive_personnel",
+        "winner:ambiguous_personnel_flags",
+        "loser:missing_command_label",
+        "loser:missing_positive_personnel",
+        "loser:ambiguous_personnel_flags"
+      ]
+    }
+  ]
+}
