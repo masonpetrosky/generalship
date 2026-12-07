@@ -5838,3 +5838,24 @@ paired-loss rows bounded `g_comp` beats both force-only and zero baseline (**0.8
 **0.8681** battle RMSE; **0.8032** vs **0.8638** year-weighted) while `m_loss` loses (`0.3342` vs
 `0.3206`). Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
 unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Bodart ratings v5 (624 binary + 409 graded rows) and explorer upgrade, 2026-12-06
+
+Completed and primary-verified [Bodart ratings v5](../artifacts/bodart-ratings-v5.md), integrating
+`bodart-tyw-v1` (+35 rescued 17th-century rows, 10 index alias groups, and the pinned `p924.jpg`
+Condé bridge `a k fürst conde → a k prinz conde`) into `bodart-ratings-v4`. Fixed design
+(`docs/bodart-ratings-v5.md`), prepared cohort (`data/bodart/ratings-v5/cohort.json`),
+implementation (`generalship/bodart_ratings_v5.py`, with cross-platform `approx_equal`
+verification), and offline tests (`tests/test_bodart_ratings_v5.py`) were committed (`de2fc9a`)
+before running the single historical fit.
+
+Coverage expanded to **624 binary engagements** (**480/624 checked = 76.9%**, 721 labels, **93
+provisional orders** across 201 components) and **409 checked graded-outcome engagements**
+(1619–1815: 45 TYW, 38 1701–1714, 31 SYW, 295 Napoleonic/1791–1815). Across 28 decade folds, v5
+achieves our best equal-decade log loss to date (**0.685216** vs v3's `0.688337`, v4's `0.692401`,
+force-only `0.709647`, equal odds `0.693147`) alongside **0.621892** battle log loss; across all
+409 graded rows (63 leave-one-year-out folds), bounded `g_comp` beats force-only and zero
+baseline on all four metrics (**0.7046** vs **0.7392** battle RMSE; **0.7120** vs **0.7635**
+year-weighted). Upgraded `generalship/bodart_explorer.py` to serve all 93 v5 orders and the
+409-row `g_comp` toggle. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final
+entries remain unchanged. Primary-verified with `make reproduce` and `make check`.

@@ -226,20 +226,20 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
 
-    def test_bodart_v4_interactive_explorer_builds_with_all_82_orders_and_assets(self):
+    def test_bodart_v5_interactive_explorer_builds_with_all_93_orders_and_assets(self):
         page = (self.out / 'bodart/explorer.html').read_text()
-        for text in ('Bodart v4 interactive explorer', '82 of 82 provisional orders',
-                     '0.6190', '0.6924', 'napoleon i', 'lord wellington', 'friedrich ii', 'pz eugen v savoyen',
-                     'Prior SD 0.5', 'Checked-only (435 rows)', 'Graded g_comp (364 rows)',
-                     '0.6905', 'Loss margin', 'bx-pyrrhic', '../downloads/bodart-ratings-v4.csv'):
+        for text in ('Bodart v5 interactive explorer', '93 of 93 provisional orders',
+                     '0.6219', '0.6852', 'napoleon i', 'lord wellington', 'friedrich ii', 'gustav ii adolf',
+                     'a k prinz conde', 'Prior SD 0.5', 'Checked-only (480 rows)', 'Graded g_comp (409 rows)',
+                     '0.7046', 'Loss margin', 'bx-pyrrhic', '../downloads/bodart-ratings-v5.csv'):
             self.assertIn(text, page)
-        self.assertEqual(page.count('class="bx-card"'), 82)
+        self.assertEqual(page.count('class="bx-card"'), 93)
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())
         self.assertTrue((self.out / 'bodart/explorer.js').is_file())
         self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
-        v4_page = (self.out / 'results/artifacts-bodart-ratings-v4.html').read_text()
-        for text in ('589', '0.619021', '0.692401', '0.616504', '0.697089'):
-            self.assertIn(text, v4_page)
+        v5_page = (self.out / 'results/artifacts-bodart-ratings-v5.html').read_text()
+        for text in ('624', '0.621892', '0.685216', '0.7046', '409'):
+            self.assertIn(text, v5_page)
 
     def test_surprise_explorer_links_only_scored_engagements_and_works_as_static_html(self):
         from generalship.napoleonic_surprises import RUN

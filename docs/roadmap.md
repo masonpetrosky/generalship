@@ -182,12 +182,24 @@ Condé (`4–0`), Torstenson (`4–0`), and Banér (`3–0`) lead Component 1 an
 (`4–1`) and Wallenstein (`2–1`) lead Component 2 across all sensitivities, with wide conditional
 intervals spanning zero.
 
-**Next:** integrate `bodart-tyw-v1` (+35 rescued primary-checked 17th-century engagements) into
-`bodart-ratings-v5` (expanding the multi-century binary model past 620 rows and the multi-era
-`g_comp` graded model past 400 checked rows across four full centuries, 1619–1904) and update
-the interactive explorer (`bodart/explorer.html`). Further general audits and per-entry dossiers
-are not queued. The 1814–1815 final reservation remains protected; historical causal
-identification is a longer-term question.
+**Completed (2026-12-06):** [Bodart ratings v5](../artifacts/bodart-ratings-v5.md) integrates
+`bodart-tyw-v1` (+35 rescued 17th-century rows and 10 index alias groups, plus the pinned
+`p924.jpg` Condé bridge linking Seneffe 1674 to the Thirty Years' War) into `v4`, expanding the
+multi-century model to **624 binary engagements** (**480/624 checked = 76.9%**, 721 labels,
+**93 provisional orders** across 201 components) and **409 checked graded-outcome engagements**
+spanning four centuries (1619–1815). Across 28 decade folds, v5 achieves our best equal-decade
+log loss to date (**0.685216** vs v3's `0.688337`, v4's `0.692401`, force-only `0.709647`, equal
+odds `0.693147`) alongside **0.621892** battle log loss (paired 542-row subset improves over v4:
+`0.615285 / 0.691724` vs `0.616504 / 0.697089`). Across all 409 graded rows (63 leave-one-year-out
+folds), bounded `g_comp` decisively beats force-only and zero baseline (**0.7046** vs **0.7392**
+battle RMSE; **0.7120** vs **0.7635** year-weighted). Updated the interactive explorer
+(`bodart/explorer.html`) to serve all 93 v5 orders and the 409-row `g_comp` graded toggle.
+
+**Next:** add a fourth pre-Napoleonic compact war comparison — the Wars of Louis XIV (1650–1697,
+Bodart pp. 78–123; Turenne, Condé, Luxembourg, Montecuccoli, Sobieski, William of Orange) — to
+bridge 1648 directly to our 1701–1714 cohort. Further general audits and per-entry dossiers are
+not queued. The 1814–1815 final reservation remains protected; historical causal identification
+is a longer-term question.
 
 ## Napoleonic work already completed
 

@@ -27,6 +27,8 @@ COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 REPORTS = (('README.md', 'Overview'),
+           ('artifacts/bodart-ratings-v5.md', 'Bodart v5: 624-row binary & 409-row graded multi-century rerun'),
+           ('docs/bodart-ratings-v5.md', 'Bodart ratings v5: fixed design and admission'),
            ('artifacts/bodart-ratings-v4.md', 'Bodart v4: expanded 589-engagement multi-century rerun'),
            ('docs/bodart-ratings-v4.md', 'Bodart ratings v4: fixed design and admission'),
            ('artifacts/bodart-ratings-v3.md', 'Bodart v3: anomalous-force checks & 19 alias groups'),
@@ -60,6 +62,9 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-ratings-v5.csv': 'downloads/bodart-ratings-v5.csv',
+             'artifacts/bodart-ratings-v5.json': 'downloads/bodart-ratings-v5.json',
+             'data/bodart/ratings-v5/cohort.json': 'downloads/bodart-ratings-v5-cohort.json',
              'artifacts/bodart-ratings-v4.csv': 'downloads/bodart-ratings-v4.csv',
              'artifacts/bodart-ratings-v4.json': 'downloads/bodart-ratings-v4.json',
              'data/bodart/ratings-v4/cohort.json': 'downloads/bodart-ratings-v4-cohort.json',

@@ -1,9 +1,8 @@
-"""Interactive static explorer for saved Bodart v4 ratings; read-only, no fitting."""
+"""Interactive static explorer for saved Bodart v5 ratings (624 binary + 409 graded); read-only, no fitting."""
 
 from collections import defaultdict
 
-from . import bodart_graded_multi as gm
-from . import bodart_ratings_v4 as v4
+from . import bodart_ratings_v5 as v5
 from .sources import read_json
 
 CSS = """
@@ -149,15 +148,15 @@ def _pct(val, lo=-3.5, hi=3.5):
 class BodartExplorer:
     def __init__(self, site):
         self.site = site
-        self.available = (site.root / v4.RUN).is_file() and (site.root / v4.COHORT).is_file()
+        self.available = (site.root / v5.RUN).is_file() and (site.root / v5.COHORT).is_file()
 
     def build(self):
         if not self.available:
             return
         from .site import esc
 
-        cohort = read_json(self.site.root / v4.COHORT)
-        run = read_json(self.site.root / v4.RUN)
+        cohort = read_json(self.site.root / v5.COHORT)
+        run = read_json(self.site.root / v5.RUN)
         by_id = {r['id']: r for r in cohort['rows']}
         ordered = sorted(
             [e for e in run['estimates'] if e['rank'] is not None],
@@ -166,12 +165,8 @@ class BodartExplorer:
         s05 = {e['unit']: e for e in run['sensitivities']['prior_sd_0.5']['estimates']}
         s2 = {e['unit']: e for e in run['sensitivities']['prior_sd_2']['estimates']}
         schk = {e['unit']: e for e in run['sensitivities']['checked_personnel_only']['estimates']}
-        gm_ok = (self.site.root / gm.RUN).is_file() and (self.site.root / gm.COHORT).is_file()
-        gm_run = read_json(self.site.root / gm.RUN) if gm_ok else None
-        gm_cohort = read_json(self.site.root / gm.COHORT) if gm_ok else None
-        sgc = ({e['unit']: e for e in gm_run['targets']['g_comp']['estimates'] if e['appearances'] >= 3}
-               if gm_run else {})
-        gm_rows = ({r['id']: r for r in gm_cohort['rows']} if gm_cohort else {})
+        sgc = {e['unit']: e for e in run['graded']['g_comp']['estimates'] if e['appearances'] >= 3}
+        gm_rows = {r['id']: r for r in cohort['rows'] if r.get('has_paired_losses')}
 
         comp_counts = defaultdict(int)
         for e in ordered:
@@ -273,37 +268,33 @@ class BodartExplorer:
                 '</article>'
             )
 
-        m4 = run['metrics']
+        m5 = run['metrics']
         chk_n = run['sensitivities']['checked_personnel_only']['rows']
         gm_n = len(gm_rows)
         gm_stat = (
-            f'<span><strong>{gm_run["targets"]["g_comp"]["metrics"]["battle_weighted"]["commander"]["rmse"]:.4f}</strong> '
-            f'graded <code>g_comp</code> RMSE (<a href="../results/artifacts-bodart-graded-multi-v1.html">{gm_n} rows</a>)</span>'
-            if gm_run else ''
+            f'<span><strong>{run["graded"]["g_comp"]["metrics"]["battle_weighted"]["commander"]["rmse"]:.4f}</strong> '
+            f'graded <code>g_comp</code> RMSE (<a href="../results/artifacts-bodart-ratings-v5.html">{gm_n} rows</a>)</span>'
         )
-        gm_btn = (
-            f'<button type="button" data-mode="gcomp" aria-pressed="false">Graded g_comp ({gm_n} rows)</button>'
-            if gm_run else ''
-        )
+        gm_btn = f'<button type="button" data-mode="gcomp" aria-pressed="false">Graded g_comp ({gm_n} rows)</button>'
         body = (
             '<div class="bx-shell">'
-            '<p class="bx-kicker">Bodart v4 interactive explorer · 1619–1904</p>'
+            '<p class="bx-kicker">Bodart v5 interactive explorer · 1619–1904</p>'
             '<h1 class="bx-title">Provisional commander estimates across three centuries.</h1>'
             f'<p class="bx-intro">Browse all {len(ordered)} provisional within-component orders (≥ 3 appearances) from '
-            '<a href="../results/artifacts-bodart-ratings-v4.html">Bodart ratings v4</a>: '
-            f'{len(cohort["rows"])} field engagements, {cohort["after_v4"]["labels"]} command labels, '
-            f'and {chk_n}/{len(cohort["rows"])} checked force pairs (integrating verified Seven Years’ War '
-            'and 1701–1714 cohorts).</p>'
+            '<a href="../results/artifacts-bodart-ratings-v5.html">Bodart ratings v5</a>: '
+            f'{len(cohort["rows"])} field engagements, {cohort["after_v5"]["labels"]} command labels, '
+            f'and {chk_n}/{len(cohort["rows"])} checked force pairs (integrating verified Thirty Years’ War, '
+            '1701–1714, and Seven Years’ War cohorts).</p>'
             '<p class="bx-caution">Development diagnostic only—not causal WAR or a ranking of record. '
             'Disconnected opponent components have no common historical scale, conditional 95% intervals '
             'overlap widely, OCR uncertainty remains on unchecked rows, and all 52 reserved-final 1814–1815 '
             'entries remain excluded.</p>'
             '<div class="bx-stats">'
-            f'<span><strong>{m4["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m4["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
-            f'<span><strong>{m4["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
+            f'<span><strong>{m5["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m5["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
+            f'<span><strong>{m5["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
             f'{gm_stat}'
             f'<span><strong>{len(ordered)}</strong> provisional orders</span>'
-            '<span><a href="../downloads/bodart-ratings-v4.csv">Download CSV</a></span>'
+            '<span><a href="../downloads/bodart-ratings-v5.csv">Download CSV</a></span>'
             '</div>'
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
             '<div class="bx-modes" role="group" aria-label="Sensitivity mode">'
@@ -340,7 +331,7 @@ class BodartExplorer:
         (self.site.out / 'bodart/explorer.js').write_text(JS.lstrip(), encoding='utf-8')
         self.site.write(
             'bodart/explorer.html',
-            'Bodart v4 interactive explorer',
+            'Bodart v5 interactive explorer',
             body,
             1,
             styles=('bodart/explorer.css',),

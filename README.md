@@ -8,27 +8,28 @@ use his ranking as a target. This is an exploratory project for fun. Provisional
 inputs and unsuccessful experiments stay visible; the estimates do not establish causal
 wins above replacement.
 
-**[Explore the broader provisional ratings (v4)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
-([full report](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v4.html)):
-589 field engagements from 1619–1904, 691 command labels, and 82 provisional orders
-within connected opponent groups, integrating our verified Seven Years’ War (+21 rows)
-and 1701–1714 (+26 rows) sections into [v3](artifacts/bodart-ratings-v3.md) (435/589
-force pairs checked = 73.9%). Napoleon I (38 engagements) and Wellington (10) lead
-Component 1; Vendôme (4) and Eugen von Savoyen (7) lead Component 2; Friedrich II (9)
-leads Component 3; Karl XII (7) leads Component 5. Most conditional intervals overlap
-widely; other identities remain unresolved.
-[Download estimates](artifacts/bodart-ratings-v4.csv).
+**[Explore the broader provisional ratings (v5)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+([full report](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v5.html)):
+624 field engagements from 1619–1904, 721 command labels, and **93 provisional orders**
+within connected opponent groups, integrating our verified Thirty Years’ War (+35 rows),
+Seven Years’ War (+21 rows), and 1701–1714 (+26 rows) sections into [v3](artifacts/bodart-ratings-v3.md)
+(480/624 force pairs checked = **76.9%**), plus **409 checked engagements** with paired graded
+`g_comp` loss outcomes spanning 1619–1815. Napoleon I (`36–2`) and Wellington (`10–0`) lead
+Component 1; Condé (`6–0`) and Torstenson (`4–0`) lead Component 2; Vendôme (`4–0`) and Eugen
+(`6–1`) lead Component 3; Friedrich II (`7–2`) leads Component 4; Gustav II. Adolf (`4–1`) and
+Wallenstein (`2–1`) lead Component 5. Most conditional intervals overlap widely; other identities
+remain unresolved. [Download estimates](artifacts/bodart-ratings-v5.csv).
 
-Across all 589 rows and 28 decade folds, the unchanged solver beats both force-only and
-equal odds (0.693147) under **both** weightings: **0.619021 versus 0.662247 per battle**
-and **0.692401 versus 0.715116 with equal decade weights** (lower is better). On the
-paired 542-row subset, [v3](artifacts/bodart-ratings-v3.md) remains slightly tighter
-(**0.614992 / 0.688337** vs v4’s paired **0.616504 / 0.697089**), improving over
-[v2](artifacts/bodart-ratings-v2.md) (0.618308 / 0.696562) and
-[v1](artifacts/bodart-ratings-v1.md) (0.638346 / 0.701488). This remains a development
-diagnostic, not causal WAR or proof of correct personal skill rankings; OCR and
-command-label uncertainty remain on unchecked rows, and all 52 reserved-final entries
-stay excluded.
+Across all 624 rows and 28 decade folds, the unchanged solver achieves our best equal-decade
+performance to date and beats both force-only and equal odds (`0.693147`) under **both**
+weightings: **0.621892 versus 0.664921 per battle** and **0.685216 versus 0.709647 with equal
+decade weights** (improving over [v4](artifacts/bodart-ratings-v4.md)’s 0.692401,
+[v3](artifacts/bodart-ratings-v3.md)’s 0.688337, [v2](artifacts/bodart-ratings-v2.md)’s 0.696562,
+and [v1](artifacts/bodart-ratings-v1.md)’s 0.701488). Across all 409 checked graded rows (63
+leave-one-year-out folds), bounded `g_comp` beats force-only and zero baseline under all four
+metrics (**0.7046** vs **0.7392** battle RMSE; **0.7120** vs **0.7635** year-weighted). This
+remains a development diagnostic, not causal WAR; OCR and command-label uncertainty remain on
+unchecked rows, and all 52 reserved-final entries stay excluded.
 
 The [source table](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-bulk-v1.html)
 retains all 1,682 candidate entries, source pages, commander strings, personnel readings and
@@ -168,6 +169,7 @@ make bodart-ratings-v4                  # regenerate the v4 report; no historica
 make bodart-graded-1701                 # regenerate the 1701–1714 graded replication; no fit
 make bodart-graded-multi                # regenerate the 364-row multi-era graded report; no fit
 make bodart-tyw                         # regenerate the Thirty Years' War report; no fit
+make bodart-ratings-v5                  # regenerate the v5 report (624 binary + 409 graded); no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
