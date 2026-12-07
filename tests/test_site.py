@@ -710,6 +710,18 @@ class SiteTests(unittest.TestCase):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
 
+    def test_nation_era_shows_results_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-nation-era-v1.html').read_text()
+        for text in ('611 / 624', '0.577792', '0.586807', '0.565779', '86.2%', 'friedrich ii'):
+            self.assertIn(text, page)
+        for source, name in [
+            ('artifacts/bodart-nation-era-v1.csv', 'bodart-nation-era-v1.csv'),
+            ('artifacts/bodart-nation-era-v1.json', 'bodart-nation-era-v1.json'),
+            ('data/bodart/nation-era-v1/cohort.json', 'bodart-nation-era-v1-cohort.json'),
+        ]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+
 
 class MarkdownTests(unittest.TestCase):
     def test_tables_lists_and_links(self):

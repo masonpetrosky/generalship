@@ -30,7 +30,14 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   adds significant battle-level accuracy after controlling for nation (`-0.01805`, 95% CI
   `[-0.03023, -0.00142]`), and **86.9%** of RMS commander `theta` survives (`r = 0.9189`), while
   sovereign-built armies (Sweden, Prussia) illustrate the mediator caveat.
-- **Other completed diagnostics (2026-12-06):**
+- **Other completed diagnostics (2026-12-06 / 2026-12-07):**
+  - [Time-varying army quality (`nation × era`) & era force slope](../artifacts/bodart-nation-era-v1.md)
+    (`611` rows, `82` nation-era cells, `28` decades): neither adding era-varying force slope
+    (`0.583290` / `0.569180`) nor hierarchical `nation × era` (`0.586807` / `0.565779` at
+    `phi_sd=0.5`) beats simpler `static_joint` (`0.577792` / `0.569362`) significantly (all paired
+    bootstrap CIs span zero), while commanders still beat era-specific army quality decisively
+    (`-0.01907`, 95% CI `[-0.03210, -0.00156]`). **Conclusion:** static `force + nation + command`
+    is the parsimonious candidate for `bodart-ratings-v6`.
   - [Head-to-head graded vs binary](../artifacts/bodart-graded-vs-binary-v1.md) (`409` rows):
     binary `1/0` (`0.592355`, `0.7498` AUC) beats nested-calibrated `g_comp` (`0.602918`, `0.7358`
     AUC); keep binary `1/0` as primary probability model and `g_comp` as victory-quality diagnostic.

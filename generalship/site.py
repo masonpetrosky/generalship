@@ -27,6 +27,8 @@ COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 REPORTS = (('README.md', 'Overview'),
+           ('artifacts/bodart-nation-era-v1.md', 'Bodart: time-varying army quality (nation × era) & era force-slope test'),
+           ('docs/bodart-nation-era-v1.md', 'Bodart nation × era: fixed design'),
            ('artifacts/bodart-nation-confounding-v1.md', 'Bodart: nation / army confounding experiment (611 battles)'),
            ('docs/bodart-nation-confounding-v1.md', 'Bodart nation confounding: fixed design and admission'),
            ('artifacts/bodart-era-slope-v1.md', 'Bodart: era-varying force-slope experiment (624 battles)'),
@@ -68,6 +70,9 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-nation-era-v1.csv': 'downloads/bodart-nation-era-v1.csv',
+             'artifacts/bodart-nation-era-v1.json': 'downloads/bodart-nation-era-v1.json',
+             'data/bodart/nation-era-v1/cohort.json': 'downloads/bodart-nation-era-v1-cohort.json',
              'artifacts/bodart-nation-confounding-v1.csv': 'downloads/bodart-nation-confounding-v1.csv',
              'artifacts/bodart-nation-confounding-v1.json': 'downloads/bodart-nation-confounding-v1.json',
              'data/bodart/nation-confounding-v1/cohort.json': 'downloads/bodart-nation-confounding-v1-cohort.json',

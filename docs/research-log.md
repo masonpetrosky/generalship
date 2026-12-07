@@ -12,6 +12,12 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart time-varying army quality (`nation × era`) & era force-slope test (`bodart-nation-era-v1`), 2026-12-07
+
+Pre-registered Milestone 3 specification test ([design](bodart-nation-era-v1.md), [report](../artifacts/bodart-nation-era-v1.md)) on the exact `611 / 624` mapped `bodart-ratings-v5` engagements (`28` decade folds, `39` nations, `82` nation-era cells, zero new downloads) comparing `static_joint` (`force + nation + command`) against hierarchical `nation + nation×era` (`phi_sd = 0.5, 1.0`), era-varying force slope (`delta_sd = 0.5`), and their combination.
+
+Primary-verified results (`2,000` paired decade-cluster bootstrap resamples, seed `20261207`): `static_joint` achieves the best battle log loss (`0.577792`, decade `0.569362`) versus `static_joint + era_slope` (`0.583290` / `0.569180`), `hier_nation_era_0.5` (`0.586807` / `0.565779`), `hier_nation_era_1.0` (`0.596760` / `0.559014`), and `full_combined` (`0.592302` / `0.564066`); every contrast vs `static_joint` has paired 95% CIs spanning zero. Once nation effects are included, era force slopes converge (`+0.91` to `+1.42`). Commander skill still beats era-specific army quality decisively on battle log loss (`-0.01907`, 95% CI `[-0.03210, -0.00156]`; `86.2%` RMS `theta` retention). Historically, Prussia/Germany rises monotonically (`+0.77 → +0.89 → +1.10 → +1.34`, rebounding Friedrich II from `+0.627` to `+0.756`), while Austria declines (`+0.62 → +0.21`) and France drops post-1815 (`+0.74 → +0.37`). Disposition: select parsimonious `static_joint` (`force + nation + command`) as the leading candidate for `bodart-ratings-v6`.
+
 ## Bodart nation / army confounding experiment (`bodart-nation-confounding-v1`), 2026-12-06
 
 Pre-registered Milestone 3 diagnostic ([design](bodart-nation-confounding-v1.md), [report](../artifacts/bodart-nation-confounding-v1.md)) testing army/state confounding across `bodart-ratings-v5` with zero new downloads. Deterministic extraction from `data/napoleonic/frame-v1.json` (`VEN` verified as `france_vendee`, `ALLIES`-only retained as `allied_coalition`) and `artifacts/bodart-bulk-v1.csv` mapped **611 / 624 (`97.9%`)** engagements on both sides across 39 belligerents and 28 calendar-decade folds; 13 rows with empty, strength-only, commander-only, or severely garbled OCR side text remain explicitly excluded.
