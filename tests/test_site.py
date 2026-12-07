@@ -188,6 +188,17 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-graded-v1.html', (self.out / 'index.html').read_text())
 
+    def test_bodart_v3_interactive_explorer_builds_with_all_73_orders_and_assets(self):
+        page = (self.out / 'bodart/explorer.html').read_text()
+        for text in ('Bodart v3 interactive explorer', '73 of 73 provisional orders',
+                     '0.6150', '0.6883', 'napoleon i', 'lord wellington', 'gouvion st cyr',
+                     'Prior SD 0.5', 'Checked-only (372 rows)', '../downloads/bodart-ratings-v3.csv'):
+            self.assertIn(text, page)
+        self.assertEqual(page.count('class="bx-card"'), 73)
+        self.assertTrue((self.out / 'bodart/explorer.css').is_file())
+        self.assertTrue((self.out / 'bodart/explorer.js').is_file())
+        self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
+
     def test_surprise_explorer_links_only_scored_engagements_and_works_as_static_html(self):
         from generalship.napoleonic_surprises import RUN
         ids = {p['battle_id'] for p in read_json(ROOT / RUN)['populations']['primary']['leave_campaign_out']['predictions']}

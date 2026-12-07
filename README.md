@@ -8,7 +8,8 @@ use his ranking as a target. This is an exploratory project for fun. Provisional
 inputs and unsuccessful experiments stay visible; the estimates do not establish causal
 wins above replacement.
 
-**[Explore the broader provisional ratings (v3)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v3.html)**:
+**[Explore the broader provisional ratings (v3)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+([full report](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-ratings-v3.html)):
 542 field engagements from 1619–1904, 637 command labels, and 73 provisional orders
 within connected opponent groups. Nineteen source-backed Bodart index name groups now
 consolidate aliases (8 from v2 plus 11 added in v3), and 18 flagged anomalous-force rows

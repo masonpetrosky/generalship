@@ -110,11 +110,19 @@ cleanly (**0.5726** vs **0.6277** battle RMSE; **0.4878** vs **0.5966** year-wei
 discounting Friedrich II's three pyrrhic victories (Lobositz `-2.2 pp`, Prag `-0.2 pp`, Torgau
 1760 `-7.6 pp`). Earlier frozen cohorts, runs and the 52 reserved-final entries remain unchanged.
 
-**Next:** either (a) build an interactive static explorer for `bodart-ratings-v3`, or (b) expand
-the multi-century model (`bodart-ratings-v4`) by folding in our newly checked Seven Years' War
-and 1701–1714 engagements. Further general audits and per-entry dossiers are not queued. The
-1814–1815 final reservation remains protected; historical causal identification is a longer-term
-question.
+**Completed (2026-12-06):** the [Bodart v3 interactive static explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)
+(`generalship/bodart_explorer.py`, built by `python3 -m generalship site`) presents all **73
+provisional within-component orders** (`≥ 3` appearances) from `bodart-ratings-v3` with commander/
+opponent/battle search, component/century/minimum-battle filters, live sensitivity toggles
+(`Main SD 1.0`, `Prior SD 0.5`, `Prior SD 2.0`, `Checked-only 372 rows`), visual 95% Laplace
+interval bars, and expandable per-commander engagement tables linked to Bodart scans—working
+without JavaScript as well. Read-only interface; no model is refitted.
+
+**Next:** either (a) expand the multi-century model (`bodart-ratings-v4`) by folding in our newly
+checked Seven Years' War and 1701–1714 engagements, or (b) replicate the `g_comp` graded-outcome
+pilot on our 38 checked 1701–1714 battles. Further general audits and per-entry dossiers are not
+queued. The 1814–1815 final reservation remains protected; historical causal identification is a
+longer-term question.
 
 ## Napoleonic work already completed
 

@@ -16,6 +16,7 @@ import shutil
 
 from .sources import read_csv, read_json
 from .bodart_1701_1714 import source_registry_with_1701_1714
+from .bodart_explorer import BodartExplorer
 from .napoleonic_site import NapoleonicPages
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 
@@ -245,6 +246,7 @@ class Site:
         self.registry = {c['id']: c for c in read_json(self.root / REGISTRY)['commanders']}
         self.dossiers = {b: read_json(p) for b in self.cohort if (p := self.root / f'data/evidence/{b}.json').is_file()}
         self.napoleonic = NapoleonicPages(self)
+        self.bodart_explorer = BodartExplorer(self)
         self.run_path = next((p for p in RUNS if (self.root / f'{p}.json').is_file()), None)
         self.run = read_json(self.root / f'{self.run_path}.json') if self.run_path else None
         self.by_campaign = defaultdict(list)
@@ -290,7 +292,8 @@ class Site:
     def write(self, rel, title, body, depth, *, styles=(), scripts=()):
         up = '../' * depth
         nap_nav = f'<a href="{up}napoleonic/index.html">Napoleonic Wars</a>' if self.napoleonic.cohort else ''
-        nav = (f'<a class="brand" href="{up}index.html">Generalship</a>{nap_nav}'
+        bodart_nav = f'<a href="{up}bodart/explorer.html">Bodart explorer</a>' if self.bodart_explorer.available else ''
+        nav = (f'<a class="brand" href="{up}index.html">Generalship</a>{bodart_nav}{nap_nav}'
                f'<a href="{up}commanders/index.html">Civil War commanders</a>'
                f'<a href="{up}campaigns/index.html">Civil War campaigns</a><a href="{up}engagements/index.html">Civil War engagements</a>'
                f'<a href="{up}sources.html">Sources</a><a href="{up}results/index.html">Results</a><a href="{REPOSITORY}">GitHub</a>')
@@ -355,6 +358,7 @@ class Site:
         self.campaign_pages()
         self.engagements()
         self.napoleonic.build()
+        self.bodart_explorer.build()
         self.source_page()
         return {'pages': self.pages, 'output': str(self.out), 'commit': self.commit, 'run': self.run_path}
 

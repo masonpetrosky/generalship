@@ -5729,3 +5729,13 @@ both force-only and zero baseline under both weightings (**0.5726** vs **0.6277*
 **0.4878** vs **0.5966** year-weighted RMSE) while discounting pyrrhic wins (Lobositz, Prag,
 Torgau 1760). Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
 unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Bodart v3 interactive static explorer, 2026-12-06
+
+Added a read-only interactive static explorer (`generalship/bodart_explorer.py`, published at
+`bodart/explorer.html` by `python3 -m generalship site`) for `bodart-ratings-v3`. Displays all 73
+provisional within-component orders (`≥ 3` appearances) with search, component/century/minimum-battle
+filters, sensitivity toggles (`Main SD 1.0`, `Prior SD 0.5`, `Prior SD 2.0`, `Checked-only 372 rows`),
+visual 95% interval bars, and expandable engagement tables linked to Bodart scans. Progressive
+enhancement preserves all 73 cards and battle tables without JavaScript. Verified via
+`tests/test_site.py`, `make reproduce`, and `make check`. No model is refitted.
