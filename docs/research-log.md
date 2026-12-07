@@ -5804,3 +5804,13 @@ year-weighted MAE), whereas unclipped `m_loss` remains outlier-driven per battle
 `+0.662`, Davoust `+0.643`, Wittgenstein `+0.609`, and Wellington `+0.543`), while pairwise
 intervals among top commanders still overlap. Earlier frozen cohorts, runs, raw inputs and the
 52 reserved-final entries remain unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Graded `g_comp` mode in interactive Bodart explorer, 2026-12-06
+
+Upgraded `generalship/bodart_explorer.py` (`bodart/explorer.html`) with a **`Graded g_comp (364 rows)`**
+mode toggle powered by `artifacts/bodart-graded-multi-v1.json` and `data/bodart/graded-multi-v1/cohort.json`.
+Commander cards now display `g_comp` rank/estimate tags and switch smoothly between binary `v4` and
+graded `g_comp` ranks, estimates, and 95% CIs; expandable engagement tables now include a `Loss margin`
+column (`m_loss` in percentage points) and `Pyrrhic` badges for victories where the winner suffered a
+higher loss rate. Read-only presentation; no model is refitted. Verified via `tests/test_site.py` and
+`make check`.

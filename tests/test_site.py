@@ -213,7 +213,8 @@ class SiteTests(unittest.TestCase):
         page = (self.out / 'bodart/explorer.html').read_text()
         for text in ('Bodart v4 interactive explorer', '82 of 82 provisional orders',
                      '0.6190', '0.6924', 'napoleon i', 'lord wellington', 'friedrich ii', 'pz eugen v savoyen',
-                     'Prior SD 0.5', 'Checked-only (435 rows)', '../downloads/bodart-ratings-v4.csv'):
+                     'Prior SD 0.5', 'Checked-only (435 rows)', 'Graded g_comp (364 rows)',
+                     '0.6905', 'Loss margin', 'bx-pyrrhic', '../downloads/bodart-ratings-v4.csv'):
             self.assertIn(text, page)
         self.assertEqual(page.count('class="bx-card"'), 82)
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())

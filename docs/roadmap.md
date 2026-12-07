@@ -158,11 +158,17 @@ Wittgenstein `+0.609`, and Wellington `+0.543`; Vendôme `+0.640` in Comp 2; Dau
 Friedrich II `+0.469` in Comp 3), though top pairwise intervals still overlap. Earlier frozen
 cohorts, runs and the 52 reserved-final entries remain unchanged.
 
-**Next:** either (a) add a third pre-Napoleonic compact war comparison (Thirty Years' War,
-1618–1648, Bodart pp. 49–91, 139 entries / 37 `SCHLACHT` pages), or (b) add a `g_comp` graded-outcome
-toggle to the interactive static Bodart explorer (`bodart/explorer.html`). Further general audits
-and per-entry dossiers are not queued. The 1814–1815 final reservation remains protected;
-historical causal identification is a longer-term question.
+**Completed (2026-12-06):** upgraded the interactive static Bodart explorer
+(`generalship/bodart_explorer.py`, `bodart/explorer.html`) with a **`Graded g_comp (364 rows)`**
+sensitivity toggle, per-commander `g_comp` rank/estimate tags and 95% CIs, and per-battle
+net loss-share margins (`m_loss`) with `Pyrrhic` win badges inside every commander's expandable
+engagement table (progressive enhancement; works without JavaScript; read-only, zero refits).
+
+**Next:** add a third pre-Napoleonic compact war comparison (Thirty Years' War, 1618–1648,
+Bodart pp. 49–91, 139 entries / 37 `SCHLACHT` pages) to fill out 17th-century coverage and set up
+a future `v5` multi-century expansion. Further general audits and per-entry dossiers are not
+queued. The 1814–1815 final reservation remains protected; historical causal identification is a
+longer-term question.
 
 ## Napoleonic work already completed
 

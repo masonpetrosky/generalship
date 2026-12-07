@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 
+from . import bodart_graded_multi as gm
 from . import bodart_ratings_v4 as v4
 from .sources import read_json
 
@@ -37,6 +38,8 @@ CSS = """
 .bx-axis-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-top: .15rem; font-variant-numeric: tabular-nums; }
 .bx-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0 .3rem; font-size: .78rem; }
 .bx-tag { padding: .15rem .45rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.bx-tag-graded { border-color: var(--link, #2563eb); color: var(--fg); }
+.bx-pyrrhic { display: inline-block; font-size: .72rem; padding: .05rem .35rem; margin-left: .25rem; border: 1px solid #b45309; border-radius: 999px; color: #b45309; }
 .bx-details summary { cursor: pointer; font-size: .86rem; color: var(--link, #2563eb); margin-top: .35rem; }
 .bx-table-wrap { overflow-x: auto; margin-top: .5rem; }
 .bx-battles { width: 100%; border-collapse: collapse; font-size: .84rem; }
@@ -61,10 +64,11 @@ JS = """
   let mode = 'main';
 
   const modeAttr = {
-    main: ['data-rank-main', 'data-theta-main'],
-    sd05: ['data-rank-sd05', 'data-theta-sd05'],
-    sd2: ['data-rank-sd2', 'data-theta-sd2'],
-    checked: ['data-rank-chk', 'data-theta-chk'],
+    main: ['data-rank-main', 'data-theta-main', 'data-ci-main', 'data-comp'],
+    sd05: ['data-rank-sd05', 'data-theta-sd05', 'data-ci-main', 'data-comp'],
+    sd2: ['data-rank-sd2', 'data-theta-sd2', 'data-ci-main', 'data-comp'],
+    checked: ['data-rank-chk', 'data-theta-chk', 'data-ci-main', 'data-comp'],
+    gcomp: ['data-rank-gcomp', 'data-theta-gcomp', 'data-ci-gcomp', 'data-comp-gcomp'],
   };
 
   function render() {
@@ -72,12 +76,12 @@ JS = """
     const cVal = comp.value;
     const eVal = era.value;
     const mVal = parseInt(minApp.value, 10) || 3;
-    const [rAttr, tAttr] = modeAttr[mode];
+    const [rAttr, tAttr, ciAttr, compAttr] = modeAttr[mode];
 
     const visible = [];
     for (const card of cards) {
       const rank = card.getAttribute(rAttr);
-      const okMode = mode !== 'checked' || rank !== '';
+      const okMode = (mode !== 'checked' && mode !== 'gcomp') || rank !== '';
       const okQ = !q || card.dataset.search.includes(q);
       const okC = !cVal || card.dataset.comp === cVal;
       const okE = !eVal || card.dataset.centuries.split(',').includes(eVal);
@@ -87,17 +91,23 @@ JS = """
       if (show) {
         const rankSpan = card.querySelector('.bx-rank-num');
         const thetaSpan = card.querySelector('.bx-theta');
+        const ciSpan = card.querySelector('.bx-ci');
         if (rankSpan) rankSpan.textContent = rank ? '#' + rank : '—';
         if (thetaSpan) {
           const tv = parseFloat(card.getAttribute(tAttr));
           thetaSpan.textContent = Number.isFinite(tv) ? (tv >= 0 ? '+' : '') + tv.toFixed(3) : '—';
+        }
+        if (ciSpan) {
+          const ci = card.getAttribute(ciAttr);
+          ciSpan.textContent = ci || '—';
         }
         visible.push(card);
       }
     }
 
     visible.sort((a, b) => {
-      const ca = parseInt(a.dataset.comp, 10), cb = parseInt(b.dataset.comp, 10);
+      const ca = parseInt(a.getAttribute(compAttr) || '9999', 10);
+      const cb = parseInt(b.getAttribute(compAttr) || '9999', 10);
       if (ca !== cb) return ca - cb;
       const ra = parseInt(a.getAttribute(rAttr) || '9999', 10);
       const rb = parseInt(b.getAttribute(rAttr) || '9999', 10);
@@ -156,6 +166,12 @@ class BodartExplorer:
         s05 = {e['unit']: e for e in run['sensitivities']['prior_sd_0.5']['estimates']}
         s2 = {e['unit']: e for e in run['sensitivities']['prior_sd_2']['estimates']}
         schk = {e['unit']: e for e in run['sensitivities']['checked_personnel_only']['estimates']}
+        gm_ok = (self.site.root / gm.RUN).is_file() and (self.site.root / gm.COHORT).is_file()
+        gm_run = read_json(self.site.root / gm.RUN) if gm_ok else None
+        gm_cohort = read_json(self.site.root / gm.COHORT) if gm_ok else None
+        sgc = ({e['unit']: e for e in gm_run['targets']['g_comp']['estimates'] if e['appearances'] >= 3}
+               if gm_run else {})
+        gm_rows = ({r['id']: r for r in gm_cohort['rows']} if gm_cohort else {})
 
         comp_counts = defaultdict(int)
         for e in ordered:
@@ -170,13 +186,19 @@ class BodartExplorer:
         for e in ordered:
             u = e['unit']
             lo, hi = e['interval_95']
-            e05, e2, ec = s05.get(u, {}), s2.get(u, {}), schk.get(u, {})
+            e05, e2, ec, eg = s05.get(u, {}), s2.get(u, {}), schk.get(u, {}), sgc.get(u, {})
             r05 = e05.get('rank') or ''
             r2 = e2.get('rank') or ''
             rc = ec.get('rank') or ''
+            rg = eg.get('component_rank') or ''
+            cg = eg.get('component') or ''
             t05 = e05.get('theta')
             t2 = e2.get('theta')
             tc = ec.get('theta')
+            tg = eg.get('theta')
+            ci_main = f'95% CI [{lo:+.2f}, {hi:+.2f}]'
+            ci_gcomp = (f'g_comp CI [{eg["ci95_low"]:+.2f}, {eg["ci95_high"]:+.2f}]'
+                        if eg.get('ci95_low') is not None else '')
 
             centuries = sorted({str(by_id[bid]['year'] // 100 + 1) for bid in e['battle_ids']})
             battle_rows_html = []
@@ -191,11 +213,19 @@ class BodartExplorer:
                 search_bits.extend([r['place'], opp, str(r['year'])])
                 status = 'Checked' if r['personnel_checked'] else 'OCR'
                 scan = f'<a href="{esc(r["scan_url"])}">scan</a>' if r.get('scan_url') else '—'
+                gr = gm_rows.get(bid)
+                if gr:
+                    margin = gr['m_loss'] if is_a else -gr['m_loss']
+                    pyrrhic = '<span class="bx-pyrrhic">Pyrrhic</span>' if (won and margin < 0) else ''
+                    loss_cell = f'{margin * 100:+.1f} pp{pyrrhic}'
+                else:
+                    loss_cell = '—'
                 battle_rows_html.append(
                     f'<tr><td>{r["year"]}</td><td>{esc(r["place"])}</td>'
                     f'<td><strong>{"W" if won else "L"}</strong></td>'
                     f'<td><code>{esc(opp)}</code></td>'
                     f'<td class="num">{own_p:,} vs {opp_p:,}</td>'
+                    f'<td class="num">{loss_cell}</td>'
                     f'<td>{status}</td><td>{scan}</td></tr>'
                 )
 
@@ -205,11 +235,15 @@ class BodartExplorer:
             data_attrs = (
                 f'data-unit="{esc(u)}" data-comp="{e["component"]}" data-battles="{e["battles"]}" '
                 f'data-centuries="{",".join(centuries)}" data-search="{esc(" ".join(search_bits).lower())}" '
-                f'data-rank-main="{e["rank"]}" data-theta-main="{e["theta"]:.6f}" '
+                f'data-rank-main="{e["rank"]}" data-theta-main="{e["theta"]:.6f}" data-ci-main="{ci_main}" '
                 f'data-rank-sd05="{r05}" data-theta-sd05="{"" if t05 is None else f"{t05:.6f}"}" '
                 f'data-rank-sd2="{r2}" data-theta-sd2="{"" if t2 is None else f"{t2:.6f}"}" '
-                f'data-rank-chk="{rc}" data-theta-chk="{"" if tc is None else f"{tc:.6f}"}"'
+                f'data-rank-chk="{rc}" data-theta-chk="{"" if tc is None else f"{tc:.6f}"}" '
+                f'data-rank-gcomp="{rg}" data-comp-gcomp="{cg}" '
+                f'data-theta-gcomp="{"" if tg is None else f"{tg:.6f}"}" data-ci-gcomp="{ci_gcomp}"'
             )
+            graded_tag = (f'<span class="bx-tag bx-tag-graded">Graded g_comp: #{rg} ({tg:+.3f})</span>'
+                          if rg else '<span class="bx-tag">Graded g_comp: —</span>')
             cards.append(
                 f'<article class="bx-card" id="unit-{esc(u.replace(" ", "-"))}" {data_attrs}>'
                 '<div class="bx-top"><div>'
@@ -219,7 +253,7 @@ class BodartExplorer:
                 f'{e["years"][0]}–{e["years"][1]}) · {e["checked_personnel_battles"]}/{e["battles"]} force-checked</p>'
                 '</div><div class="bx-score">'
                 f'<span class="bx-theta">{e["theta"]:+.3f}</span>'
-                f'<span class="bx-ci">95% CI [{lo:+.2f}, {hi:+.2f}]</span>'
+                f'<span class="bx-ci">{ci_main}</span>'
                 '</div></div>'
                 '<div class="bx-axis-wrap" aria-hidden="true">'
                 '<div class="bx-axis"><span class="bx-zero"></span>'
@@ -229,17 +263,28 @@ class BodartExplorer:
                 '<div class="bx-tags">'
                 f'<span class="bx-tag">SD 0.5 rank: {r05 or "—"}</span>'
                 f'<span class="bx-tag">SD 2.0 rank: {r2 or "—"}</span>'
-                f'<span class="bx-tag">Checked-only rank: {rc or "—"}</span></div>'
+                f'<span class="bx-tag">Checked-only rank: {rc or "—"}</span>'
+                f'{graded_tag}</div>'
                 f'<details class="bx-details"><summary>Inspect {e["battles"]} engagements &amp; Bodart scans</summary>'
                 '<div class="bx-table-wrap"><table class="bx-battles">'
                 '<thead><tr><th>Year</th><th>Place</th><th>Res</th><th>Opponent</th>'
-                '<th class="num">Forces</th><th>Status</th><th>Scan</th></tr></thead>'
+                '<th class="num">Forces</th><th class="num">Loss margin</th><th>Status</th><th>Scan</th></tr></thead>'
                 f'<tbody>{"".join(battle_rows_html)}</tbody></table></div></details>'
                 '</article>'
             )
 
         m4 = run['metrics']
         chk_n = run['sensitivities']['checked_personnel_only']['rows']
+        gm_n = len(gm_rows)
+        gm_stat = (
+            f'<span><strong>{gm_run["targets"]["g_comp"]["metrics"]["battle_weighted"]["commander"]["rmse"]:.4f}</strong> '
+            f'graded <code>g_comp</code> RMSE (<a href="../results/artifacts-bodart-graded-multi-v1.html">{gm_n} rows</a>)</span>'
+            if gm_run else ''
+        )
+        gm_btn = (
+            f'<button type="button" data-mode="gcomp" aria-pressed="false">Graded g_comp ({gm_n} rows)</button>'
+            if gm_run else ''
+        )
         body = (
             '<div class="bx-shell">'
             '<p class="bx-kicker">Bodart v4 interactive explorer · 1619–1904</p>'
@@ -256,6 +301,7 @@ class BodartExplorer:
             '<div class="bx-stats">'
             f'<span><strong>{m4["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m4["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
             f'<span><strong>{m4["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
+            f'{gm_stat}'
             f'<span><strong>{len(ordered)}</strong> provisional orders</span>'
             '<span><a href="../downloads/bodart-ratings-v4.csv">Download CSV</a></span>'
             '</div>'
@@ -266,6 +312,7 @@ class BodartExplorer:
             '<button type="button" data-mode="sd05" aria-pressed="false">Prior SD 0.5</button>'
             '<button type="button" data-mode="sd2" aria-pressed="false">Prior SD 2.0</button>'
             f'<button type="button" data-mode="checked" aria-pressed="false">Checked-only ({chk_n} rows)</button>'
+            f'{gm_btn}'
             '<button type="reset" class="bx-reset">Clear</button>'
             '</div>'
             '<div class="bx-fields">'
