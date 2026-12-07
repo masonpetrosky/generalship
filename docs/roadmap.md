@@ -195,6 +195,19 @@ folds), bounded `g_comp` decisively beats force-only and zero baseline (**0.7046
 battle RMSE; **0.7120** vs **0.7635** year-weighted). Updated the interactive explorer
 (`bodart/explorer.html`) to serve all 93 v5 orders and the 409-row `g_comp` graded toggle.
 
+**Completed (2026-12-06):** the pre-registered [head-to-head graded vs binary test](../artifacts/bodart-graded-vs-binary-v1.md)
+evaluates `g_comp` and `m_loss` training directly against binary `1/0` logistic training on
+held-out binary win/loss prediction across all **409** checked engagements (63 leave-one-year-out
+folds and 11 leave-one-decade-out folds, strictly in-fold nested calibration, zero test-loss
+leakage). **Negative result on binary win prediction:** binary `1/0` outperforms nested-calibrated
+`g_comp` on every metric (**0.592355** vs **0.602918** battle log loss; **0.202875** vs
+**0.206713** Brier; **0.7498** vs **0.7358** AUC; paired year-cluster bootstrap Δ `+0.0104`,
+95% CI `[-0.0019, +0.0243]`, and `0.614378` vs `0.624146` on decade-held-out CV). Naive in-fold
+calibration blows up to `0.992475` log loss, confirming why nested OOF calibration is essential.
+Both binary `1/0` and `g_comp_nested` decisively beat `force_only` (`0.659032`, `0.6683` AUC)
+and `m_loss_nested` (`0.638127`, `0.6942` AUC). Disposition: retain binary `1/0` as the primary
+win/loss probability model and `g_comp` as a complementary quality-of-victory diagnostic.
+
 **Next:** add a fourth pre-Napoleonic compact war comparison — the Wars of Louis XIV (1650–1697,
 Bodart pp. 78–123; Turenne, Condé, Luxembourg, Montecuccoli, Sobieski, William of Orange) — to
 bridge 1648 directly to our 1701–1714 cohort. Further general audits and per-entry dossiers are

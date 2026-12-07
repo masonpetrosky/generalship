@@ -5859,3 +5859,22 @@ baseline on all four metrics (**0.7046** vs **0.7392** battle RMSE; **0.7120** v
 year-weighted). Upgraded `generalship/bodart_explorer.py` to serve all 93 v5 orders and the
 409-row `g_comp` toggle. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final
 entries remain unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Head-to-head graded `g_comp` vs binary `1/0` win-prediction test (`bodart-graded-vs-binary-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-graded-vs-binary-v1](../artifacts/bodart-graded-vs-binary-v1.md)
+across all **409** checked paired-loss Bodart engagements (`1619–1815`, zero new downloads). Fixed
+design (`docs/bodart-graded-vs-binary-v1.md`), cohort (`data/bodart/graded-vs-binary-v1/cohort.json`),
+implementation (`generalship/bodart_graded_vs_binary.py`), and offline tests
+(`tests/test_bodart_graded_vs_binary.py`) were committed (`c16f5ba`) before running the single
+historical fit.
+
+Across 63 leave-one-year-out folds (and 11 leave-one-decade-out folds), **graded `g_comp` training
+does not beat binary `1/0` logistic training at predicting held-out binary win/loss**: binary `1/0`
+achieves **0.592355** battle log loss (`0.202875` Brier, `0.7498` AUC, `0.636421` year-weighted) vs
+**0.602918** (`0.206713` Brier, `0.7358` AUC, `0.645135` year-weighted) for nested-calibrated
+`g_comp` (paired bootstrap Δ `+0.010432`, 95% CI `[-0.001889, +0.024339]`). Naive in-fold
+calibration severely overfits (`0.992475` log loss), while pure `m_loss_nested` (`0.638127`, `0.6942`
+AUC) beats `force_only` (`0.659032`, `0.6683` AUC) but trails both `binary` and `g_comp_nested`.
+Disposition: keep binary `1/0` as the primary win/loss probability model and `g_comp` as a
+complementary quality-of-victory diagnostic. Primary-verified with `make reproduce` and `make check`.

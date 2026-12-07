@@ -226,6 +226,16 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
 
+    def test_graded_vs_binary_shows_head_to_head_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-graded-vs-binary-v1.html').read_text()
+        for text in ('409', '0.592355', '0.602918', '0.7498', '0.7358', '0.659032', 'g_comp_nested'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-graded-vs-binary-v1.csv', 'bodart-graded-vs-binary-v1.csv'),
+                             ('data/bodart/graded-vs-binary-v1/cohort.json', 'bodart-graded-vs-binary-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-graded-vs-binary-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v5_interactive_explorer_builds_with_all_93_orders_and_assets(self):
         page = (self.out / 'bodart/explorer.html').read_text()
         for text in ('Bodart v5 interactive explorer', '93 of 93 provisional orders',

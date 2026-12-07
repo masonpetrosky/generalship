@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-serial reproduce bodart-ratings-v5 bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check check-serial reproduce bodart-graded-vs-binary bodart-ratings-v5 bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) scripts/run_checks.py
 
@@ -19,6 +19,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_graded_multi
 	$(PYTHON) -m generalship.bodart_tyw
 	$(PYTHON) -m generalship.bodart_ratings_v5
+	$(PYTHON) -m generalship.bodart_graded_vs_binary
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -46,6 +47,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_graded_multi --write
 	$(PYTHON) -m generalship.bodart_tyw --write
 	$(PYTHON) -m generalship.bodart_ratings_v5 --write
+	$(PYTHON) -m generalship.bodart_graded_vs_binary --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -99,6 +101,9 @@ bodart-tyw:
 
 bodart-ratings-v5:
 	$(PYTHON) -m generalship.bodart_ratings_v5 --write
+
+bodart-graded-vs-binary:
+	$(PYTHON) -m generalship.bodart_graded_vs_binary --write
 
 napoleonic-methods:
 	$(PYTHON) -m generalship napoleonic-methods

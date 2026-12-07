@@ -99,6 +99,17 @@ force-only and zero baseline (**0.8221** vs **0.8681** battle RMSE), with Condé
 and Banér leading Component 1 and Gustav II. Adolf and Wallenstein leading Component 2.
 [Download estimates](artifacts/bodart-tyw-v1.csv).
 
+A pre-registered [head-to-head test (`bodart-graded-vs-binary-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-graded-vs-binary-v1.html)
+directly compares graded `g_comp` training against binary `1/0` logistic training on held-out
+binary win/loss prediction across all **409** checked engagements (63 leave-one-year-out folds,
+strictly in-fold nested calibration, zero test-loss leakage). **Graded training does not beat
+binary `1/0` at predicting win/loss:** binary `1/0` achieves **0.592355** battle log loss
+(`0.7498` AUC) vs **0.602918** (`0.7358` AUC) for nested-calibrated `g_comp` (paired bootstrap
+Δ `+0.0104`, 95% CI `[-0.0019, +0.0243]`), while both decisively beat force-only (`0.659032`,
+`0.6683` AUC) and pure `m_loss` (`0.638127`, `0.6942` AUC). Binary `1/0` therefore remains the
+primary win/loss probability model, while `g_comp` serves as a complementary quality-of-victory
+diagnostic. [Download comparison](artifacts/bodart-graded-vs-binary-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -170,6 +181,7 @@ make bodart-graded-1701                 # regenerate the 1701–1714 graded repl
 make bodart-graded-multi                # regenerate the 364-row multi-era graded report; no fit
 make bodart-tyw                         # regenerate the Thirty Years' War report; no fit
 make bodart-ratings-v5                  # regenerate the v5 report (624 binary + 409 graded); no fit
+make bodart-graded-vs-binary            # regenerate the 409-row graded vs binary head-to-head report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline
