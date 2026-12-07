@@ -73,6 +73,18 @@ Succession & Great Northern War battles: force + command improves over force-onl
 Peter I above Karl XII (whose wins at Golowtschin and Riga were pyrrhic), though conditional
 intervals still overlap widely. [Download comparison](artifacts/bodart-graded-1701-v1.csv).
 
+A [multi-era graded-outcome comparison](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-graded-multi-v1.html)
+scales the same fixed `m_loss`/`g_comp` solver to **364** checked Bodart engagements
+(295 double-transcribed Napoleonic/1791–1815 rows from `frame-v1.json`, 31 Seven Years’ War,
+38 1701–1714; 100 full `Gesamt-Verlust` pairs; all 52 reserved-final 1814–1815 French-war
+entries excluded). Across 41 leave-one-year-out folds, bounded `g_comp` decisively beats
+force-only and zero baseline under both weightings (**0.6905** vs **0.7235** battle RMSE;
+**0.6703** vs **0.7221** year-weighted; MAE **0.5868** vs **0.6721**), while unclipped
+`m_loss` remains outlier-dominated (`0.2256` vs `0.2246` battle RMSE). Fourteen commanders
+separate strictly above zero on `g_comp` (led in Component 1 by Suworow, Napoleon, Davoust,
+Wittgenstein, and Wellington), while pairwise intervals among top commanders still overlap.
+[Download multi-era comparison](artifacts/bodart-graded-multi-v1.csv).
+
 ## Results so far
 
 The [Civil War comparison](artifacts/commander-comparison-v1.md) covers **301 battles in 108 source campaign groups** and shows
@@ -141,6 +153,7 @@ make bodart-1701-1714                   # regenerate the 1701–1714 report; no 
 make bodart-graded                      # regenerate the graded-outcome pilot; no fit
 make bodart-ratings-v4                  # regenerate the v4 report; no historical fit
 make bodart-graded-1701                 # regenerate the 1701–1714 graded replication; no fit
+make bodart-graded-multi                # regenerate the 364-row multi-era graded report; no fit
 make commander-comparison              # regenerate the comparison from saved results; no fit
 make check                             # offline tests and data-contract checks
 make reproduce                         # regenerate committed derived artifacts offline

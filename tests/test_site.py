@@ -199,6 +199,16 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-graded-1701-v1.html', (self.out / 'index.html').read_text())
 
+    def test_graded_multi_shows_comparison_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-graded-multi-v1.html').read_text()
+        for text in ('364', '0.6905', '0.7235', '0.6703', '0.7221', 'Suworow', 'Gen. Bonaparte', 'Beresina'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-graded-multi-v1.csv', 'bodart-graded-multi-v1.csv'),
+                             ('data/bodart/graded-multi-v1/cohort.json', 'bodart-graded-multi-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-graded-multi-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v4_interactive_explorer_builds_with_all_82_orders_and_assets(self):
         page = (self.out / 'bodart/explorer.html').read_text()
         for text in ('Bodart v4 interactive explorer', '82 of 82 provisional orders',

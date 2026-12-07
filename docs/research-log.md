@@ -5781,3 +5781,26 @@ Component 2, Peter I (`1–1`, Poltava) moves from `#2` (binary) to `#1` on both
 Saragossa `+42.7 pp`) moves from `#4` to `#2` on `m_loss`. Conditional 95% intervals overlap
 widely. Earlier frozen cohorts, runs, raw inputs and the 52 reserved-final entries remain
 unchanged. Primary-verified with `make reproduce` and `make check`.
+
+## Multi-era graded-outcome comparison (`bodart-graded-multi-v1`), 2026-12-06
+
+Completed and primary-verified [bodart-graded-multi-v1](../artifacts/bodart-graded-multi-v1.md),
+scaling `bodart-graded-v1` with zero new downloads across **364** checked Bodart engagements
+(295 double-transcribed Napoleonic/1791–1815 rows from `data/napoleonic/frame-v1.json`, 31 Seven
+Years' War rows from `graded-v1`, and 38 1701–1714 rows from `graded-1701-v1`; 100 full
+`Gesamt-Verlust` pairs, 264 mixed; 52 checked candidates excluded for missing/unquantified
+losses; zero overlap with the 52 reserved-final 1814–1815 French-war entries). Fixed design
+(`docs/bodart-graded-multi-v1.md`), deterministic loss parser (`generalship/bodart_graded_multi.py`),
+prepared cohort (`data/bodart/graded-multi-v1/cohort.json`), and offline tests
+(`tests/test_bodart_graded_multi.py`) were committed (`4f2be6c`) before running the single
+historical fit.
+
+Across 41 leave-one-year-out folds (364 rows), bounded `g_comp` decisively beats both force-only
+and zero baseline under all four metrics (**0.6905** vs **0.7235** battle RMSE, **0.5868** vs
+**0.6721** battle MAE; **0.6703** vs **0.7221** year-weighted RMSE, **0.6095** vs **0.6919**
+year-weighted MAE), whereas unclipped `m_loss` remains outlier-driven per battle (`0.2256` vs
+`0.2246` force-only; `0.2227` vs `0.2257` year-weighted). Fourteen commanders have conditional
+95% CIs strictly above zero on `g_comp` (led in Component 1 by Suworow `+0.765`, Napoleon
+`+0.662`, Davoust `+0.643`, Wittgenstein `+0.609`, and Wellington `+0.543`), while pairwise
+intervals among top commanders still overlap. Earlier frozen cohorts, runs, raw inputs and the
+52 reserved-final entries remain unchanged. Primary-verified with `make reproduce` and `make check`.

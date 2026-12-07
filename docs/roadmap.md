@@ -142,11 +142,27 @@ in Component 2, and Starhemberg moves from `#4` to `#2` in Component 1, while co
 intervals still overlap widely. Earlier frozen cohorts, runs and the 52 reserved-final entries
 remain unchanged.
 
+**Completed (2026-12-06):** the [multi-era graded-outcome comparison](../artifacts/bodart-graded-multi-v1.md)
+scales `bodart-graded-v1` with zero new downloads across **364** checked Bodart engagements
+(295 double-transcribed Napoleonic/1791–1815 rows from `frame-v1.json`, 31 Seven Years' War,
+38 1701–1714; 100 full `Gesamt-Verlust` pairs, 264 mixed; 31 pyrrhic wins; 366 canonical `v4`
+labels across 78 components, 66 with `≥ 3` appearances; 52 checked candidates excluded for
+missing/unquantified losses; all 52 reserved-final 1814–1815 French-war entries excluded).
+Across 41 leave-one-year-out folds, bounded `g_comp` decisively beats both force-only and zero
+baseline under all four metrics (**0.6905** vs **0.7235** battle RMSE, **0.5868** vs **0.6721**
+battle MAE; **0.6703** vs **0.7221** year-weighted RMSE, **0.6095** vs **0.6919** year-weighted
+MAE), whereas unclipped `m_loss` remains noisy per battle (`0.2256` vs `0.2246` force-only;
+`0.2227` vs `0.2257` year-weighted). Fourteen commanders have conditional 95% CIs strictly above
+zero on `g_comp` (led in Component 1 by Suworow `+0.765`, Napoleon `+0.662`, Davoust `+0.643`,
+Wittgenstein `+0.609`, and Wellington `+0.543`; Vendôme `+0.640` in Comp 2; Daun `+0.537` and
+Friedrich II `+0.469` in Comp 3), though top pairwise intervals still overlap. Earlier frozen
+cohorts, runs and the 52 reserved-final entries remain unchanged.
+
 **Next:** either (a) add a third pre-Napoleonic compact war comparison (Thirty Years' War,
-1618–1648, Bodart pp. 49–91), or (b) run a multi-century `g_comp` graded-outcome model across
-all checked Bodart engagements with paired losses. Further general audits and per-entry dossiers
-are not queued. The 1814–1815 final reservation remains protected; historical causal
-identification is a longer-term question.
+1618–1648, Bodart pp. 49–91, 139 entries / 37 `SCHLACHT` pages), or (b) add a `g_comp` graded-outcome
+toggle to the interactive static Bodart explorer (`bodart/explorer.html`). Further general audits
+and per-entry dossiers are not queued. The 1814–1815 final reservation remains protected;
+historical causal identification is a longer-term question.
 
 ## Napoleonic work already completed
 

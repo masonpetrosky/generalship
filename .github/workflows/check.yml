@@ -30,4 +30,5 @@ jobs:
       - run: python -m generalship.bodart_graded
       - run: python -m generalship.bodart_ratings_v4
       - run: python -m generalship.bodart_graded_1701
+      - run: python -m generalship.bodart_graded_multi
       - run: make check
