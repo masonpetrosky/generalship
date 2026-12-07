@@ -68,37 +68,50 @@ def fit_regularized_logistic(
     rows,
     *,
     include_nation=False,
+    include_nation_era=False,
     include_command=False,
     era_key=None,
     eras=(),
     beta_sd=10.0,
     era_sd=0.5,
     nation_sd=1.0,
+    nation_era_sd=0.5,
     theta_sd=1.0,
 ):
     """Unified L2-regularized logistic solver via Newton-CG.
 
     Linear predictor:
-        eta = (beta + delta_era) * x + (gamma_na - gamma_nb) + (theta_a - theta_b)
-    Any subset of era, nation, and command terms may be enabled.
+        eta = (beta + delta_era) * x
+              + (gamma_na - gamma_nb)
+              + (phi_nea - phi_neb)
+              + (theta_a - theta_b)
+    Any subset of era, nation, nation×era, and command terms may be enabled.
     """
     era_list = tuple(eras) if era_key else ()
     nations = sorted({r[s] for r in rows for s in ('nation_a', 'nation_b')}) if include_nation else []
+    nation_eras = (
+        sorted({r[s] for r in rows for s in ('nation_era_a', 'nation_era_b')})
+        if include_nation_era
+        else []
+    )
     commanders = sorted({r[s] for r in rows for s in ('a', 'b')}) if include_command else []
 
     era_offset = 1
     nat_offset = era_offset + len(era_list)
-    cmd_offset = nat_offset + len(nations)
+    ne_offset = nat_offset + len(nations)
+    cmd_offset = ne_offset + len(nation_eras)
     n_params = cmd_offset + len(commanders)
 
     era_idx = {e: era_offset + i for i, e in enumerate(era_list)}
     nat_idx = {k: nat_offset + i for i, k in enumerate(nations)}
+    ne_idx = {k: ne_offset + i for i, k in enumerate(nation_eras)}
     cmd_idx = {k: cmd_offset + i for i, k in enumerate(commanders)}
 
     prec = (
         [1.0 / (beta_sd ** 2)]
         + [1.0 / (era_sd ** 2)] * len(era_list)
         + [1.0 / (nation_sd ** 2)] * len(nations)
+        + [1.0 / (nation_era_sd ** 2)] * len(nation_eras)
         + [1.0 / (theta_sd ** 2)] * len(commanders)
     )
 
@@ -110,6 +123,8 @@ def fit_regularized_logistic(
             era_idx[r[era_key]] if era_key else None,
             nat_idx[r['nation_a']] if include_nation else None,
             nat_idx[r['nation_b']] if include_nation else None,
+            ne_idx[r['nation_era_a']] if include_nation_era else None,
+            ne_idx[r['nation_era_b']] if include_nation_era else None,
             cmd_idx[r['a']] if include_command else None,
             cmd_idx[r['b']] if include_command else None,
         ))
@@ -118,11 +133,13 @@ def fit_regularized_logistic(
         obj = 0.5 * math.fsum(p * c * c for p, c in zip(prec, coef))
         grad = [p * c for p, c in zip(prec, coef)]
         weights = []
-        for x, y, ie, ina, inb, ica, icb in obs:
+        for x, y, ie, ina, inb, inea, ineb, ica, icb in obs:
             slope = coef[0] + (coef[ie] if ie is not None else 0.0)
             eta = slope * x
             if include_nation:
                 eta += coef[ina] - coef[inb]
+            if include_nation_era:
+                eta += coef[inea] - coef[ineb]
             if include_command:
                 eta += coef[ica] - coef[icb]
             obj += softplus(eta) - y * eta
@@ -137,6 +154,9 @@ def fit_regularized_logistic(
             if include_nation:
                 grad[ina] += diff
                 grad[inb] -= diff
+            if include_nation_era:
+                grad[inea] += diff
+                grad[ineb] -= diff
             if include_command:
                 grad[ica] += diff
                 grad[icb] -= diff
@@ -148,7 +168,7 @@ def fit_regularized_logistic(
         if max(abs(g) for g in grad) < 1e-8:
             break
         diag = list(prec)
-        for (x, _, ie, ina, inb, ica, icb), w in zip(obs, weights):
+        for (x, _, ie, ina, inb, inea, ineb, ica, icb), w in zip(obs, weights):
             wx2 = w * x * x
             diag[0] += wx2
             if ie is not None:
@@ -156,16 +176,21 @@ def fit_regularized_logistic(
             if include_nation and ina != inb:
                 diag[ina] += w
                 diag[inb] += w
+            if include_nation_era and inea != ineb:
+                diag[inea] += w
+                diag[ineb] += w
             if include_command and ica != icb:
                 diag[ica] += w
                 diag[icb] += w
 
         def hvp(vec, weights=weights):
             out = [p * v for p, v in zip(prec, vec)]
-            for (x, _, ie, ina, inb, ica, icb), w in zip(obs, weights):
+            for (x, _, ie, ina, inb, inea, ineb, ica, icb), w in zip(obs, weights):
                 d_eta = (vec[0] + (vec[ie] if ie is not None else 0.0)) * x
                 if include_nation:
                     d_eta += vec[ina] - vec[inb]
+                if include_nation_era:
+                    d_eta += vec[inea] - vec[ineb]
                 if include_command:
                     d_eta += vec[ica] - vec[icb]
                 wd = w * d_eta
@@ -176,6 +201,9 @@ def fit_regularized_logistic(
                 if include_nation:
                     out[ina] += wd
                     out[inb] -= wd
+                if include_nation_era:
+                    out[inea] += wd
+                    out[ineb] -= wd
                 if include_command:
                     out[ica] += wd
                     out[icb] -= wd
@@ -203,6 +231,7 @@ def fit_regularized_logistic(
         'era_key': era_key,
         'delta_era': {k: coef[i] for k, i in era_idx.items()},
         'gamma': {k: coef[i] for k, i in nat_idx.items()},
+        'phi': {k: coef[i] for k, i in ne_idx.items()},
         'theta': {k: coef[i] for k, i in cmd_idx.items()},
     }
 
@@ -214,6 +243,8 @@ def predict_regularized_logistic(fit, row):
     eta = slope * row['x']
     if fit['gamma']:
         eta += fit['gamma'].get(row['nation_a'], 0.0) - fit['gamma'].get(row['nation_b'], 0.0)
+    if fit.get('phi'):
+        eta += fit['phi'].get(row['nation_era_a'], 0.0) - fit['phi'].get(row['nation_era_b'], 0.0)
     if fit['theta']:
         eta += fit['theta'].get(row['a'], 0.0) - fit['theta'].get(row['b'], 0.0)
     return sigmoid(eta)
