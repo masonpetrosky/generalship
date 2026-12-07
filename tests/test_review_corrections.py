@@ -9,7 +9,8 @@ import unittest
 
 from generalship.evidence import validate_dossier
 from generalship.sources import (read_json, source_document_date, source_registry,
-                                validate_source_metadata, write_json)
+                                validate_source_metadata, verify_sources, write_json)
+from tests.helpers import copy_data_tree
 from scripts.migrate_shiloh_review_corrections import (
     ARCHIVE, BUNDLE, DOSSIER, LEDGER, REGISTRY, REVIEW, SOURCE_IDS,
     expected_outputs, migrate,
@@ -19,6 +20,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReviewCorrectionTests(unittest.TestCase):
+    sources = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = verify_sources(ROOT)
+
     def test_estimation_status_is_distinct_from_printed_precision(self):
         dossier = read_json(ROOT / DOSSIER)
         q = next(q for q in dossier['quantities'] if q['id'] == 'reed-mccook-detail-engaged')
@@ -27,10 +34,10 @@ class ReviewCorrectionTests(unittest.TestCase):
         for status in ['explicit_estimate', 'aggregate_includes_estimates',
                        'reported_without_explicit_estimation_qualifier', 'unknown']:
             q['estimation_status'] = status
-            validate_dossier(ROOT, dossier)
+            validate_dossier(ROOT, dossier, sources=self.sources)
         q['estimation_status'] = 'unknown'
         q['estimation_citations'] = []
-        validate_dossier(ROOT, dossier)  # An unknown needs a rationale, not an invented quote.
+        validate_dossier(ROOT, dossier, sources=self.sources)  # An unknown needs a rationale, not an invented quote.
 
     def test_estimation_provenance_cannot_be_dropped_or_fabricated(self):
         for changes in [{'estimation_status': None}, {'estimation_status': 'measured_exact'},
@@ -38,17 +45,17 @@ class ReviewCorrectionTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 dossier = read_json(ROOT / DOSSIER)
                 dossier['quantities'][0].update(changes)
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
         dossier = read_json(ROOT / DOSSIER)
         q = next(q for q in dossier['quantities'] if q['id'] == 'reed-eighteenth-wisconsin-estimate')
         q['estimation_citations'][-1]['section'] = 'p93'  # Its asterisk means detachment, not Estimated.
-        with self.assertRaisesRegex(ValueError, 'Estimation qualifier passage'): validate_dossier(ROOT, dossier)
+        with self.assertRaisesRegex(ValueError, 'Estimation qualifier passage'): validate_dossier(ROOT, dossier, sources=self.sources)
         dossier = read_json(ROOT / DOSSIER)
         dossier['schema_version'] = 2
-        with self.assertRaisesRegex(ValueError, 'schema version 3'): validate_dossier(ROOT, dossier)
+        with self.assertRaisesRegex(ValueError, 'schema version 3'): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_legacy_dossier_still_validates_without_new_fields(self):
-        validate_dossier(ROOT, read_json(ROOT / ARCHIVE))
+        validate_dossier(ROOT, read_json(ROOT / ARCHIVE), sources=self.sources)
 
     def test_section_dates_preserve_nulls_and_do_not_fall_back(self):
         sources = source_registry(ROOT)
@@ -120,7 +127,7 @@ class ReviewCorrectionTests(unittest.TestCase):
         del predecessor_missing['or-ammen-crossing-v2']['supersedes']
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / 'data', root / 'data')
+            copy_data_tree(ROOT / 'data', root / 'data')
             for malformed in [sources, predecessor_missing]:
                 registry = read_json(ROOT / REGISTRY)
                 registry['sources'] = list(malformed.values())
@@ -173,7 +180,7 @@ class ReviewCorrectionTests(unittest.TestCase):
     def test_migration_is_idempotent_and_rejects_divergence_before_writing(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / 'data', root / 'data')
+            copy_data_tree(ROOT / 'data', root / 'data')
             config_path = f'reviews/{BUNDLE}/config.json'
             config = read_json(ROOT / config_path)
             paths = [config_path, config['snapshot_copies'][DOSSIER], config['snapshot_copies'][REGISTRY],

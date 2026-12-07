@@ -7,11 +7,18 @@ import unittest
 from generalship.dataset import build_dataset, number, unique
 from generalship.evidence import validate_all, validate_dossier
 from generalship.sources import digest, read_json, safe_path, source_registry, validate_source_metadata, verify_sources
+from tests.helpers import copy_data_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class EvidenceTests(unittest.TestCase):
+    sources = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = verify_sources(ROOT)
+
     def test_repository_dossiers_have_resolvable_passages(self):
         dossiers = validate_all(ROOT)
         found = {d['battle_id'] for d in dossiers}
@@ -23,45 +30,45 @@ class EvidenceTests(unittest.TestCase):
     def test_invented_quote_fails(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['claims'][0]['citations'][0]['quote'] = 'This is not a historical quotation.'
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_unsupported_known_claim_fails(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['claims'][0]['citations'] = []
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_unknown_is_null_not_zero(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         unknown = next(c for c in dossier['claims'] if c['status']=='unknown')
         unknown['value'] = 0
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_incomplete_dimension_coverage_fails(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['claims'] = [c for c in dossier['claims'] if c['dimension'] != 'logistics']
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_review_requires_an_actual_record(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['status'] = 'reviewed'
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_citation_requires_full_key(self):
         dossier = read_json(ROOT / 'data/evidence/MS009.json')
         dossier['claims'][0]['citations'][0]['row_key'] = {}
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_duplicate_claim_ids_fail(self):
         dossier = read_json(ROOT / 'data/evidence/MS009.json')
         dossier['claims'].append(copy.deepcopy(dossier['claims'][0]))
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_quote_on_another_page_is_not_valid_support(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         claim = next(c for c in dossier['claims'] if c['id'] == 'command-transfer')
         citation = next(c for c in claim['citations'] if c['source_id'] == 'or-beauregard-shiloh-report')
         citation['section'] = 'p385'  # Correct document, wrong page.
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_section_cannot_be_missing_or_invented(self):
         for section in (None, '', 'p999', 'p387\n## p385'):
@@ -69,7 +76,7 @@ class EvidenceTests(unittest.TestCase):
                 dossier = read_json(ROOT / 'data/evidence/TN003.json')
                 citation = next(c for c in dossier['claims'] if c['id'] == 'union-return-strength')['citations'][0]
                 citation['section'] = section
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_quantity_requires_specific_evidenced_strength_claim(self):
         for changes in ({'claim_id': 'missing'}, {'claim_id': 'logistics-unknown'},
@@ -78,7 +85,7 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 dossier = read_json(ROOT / 'data/evidence/TN003.json')
                 dossier['quantities'][0].update(changes)
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_quantity_cannot_erase_population_or_precision(self):
         for changes in ({'basis': 'troops'}, {'scope': ''}, {'location': ''}, {'note': ''},
@@ -87,7 +94,7 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 dossier = read_json(ROOT / 'data/evidence/TN003.json')
                 dossier['quantities'][0].update(changes)
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_unstated_muster_date_stays_unknown(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
@@ -95,14 +102,14 @@ class EvidenceTests(unittest.TestCase):
         self.assertIsNone(q['period']['start'])
         self.assertIsNone(q['period']['end'])
         self.assertEqual(q['recorded_at'], '1862-04-21')
-        validate_dossier(ROOT, dossier)
+        validate_dossier(ROOT, dossier, sources=self.sources)
         q['period']['start'] = '1862-04-07'
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_reversed_quantity_dates_fail(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['quantities'][0]['period']['end'] = '1862-04-05'
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_events_require_evidence_and_known_entities(self):
         for changes in ({'claim_ids': ['missing']}, {'claim_ids': ['logistics-unknown']},
@@ -110,19 +117,19 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 dossier = read_json(ROOT / 'data/evidence/TN003.json')
                 dossier['events'][0].update(changes)
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_phase_records_cannot_silently_downgrade_schema(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
         dossier['schema_version'] = 1
-        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+        with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_duplicate_phase_record_ids_fail(self):
         for key in ('entities', 'events', 'quantities'):
             with self.subTest(key=key):
                 dossier = read_json(ROOT / 'data/evidence/TN003.json')
                 dossier[key].append(copy.deepcopy(dossier[key][0]))
-                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier)
+                with self.assertRaises(ValueError): validate_dossier(ROOT, dossier, sources=self.sources)
 
     def test_archived_dossier_is_preserved_and_bound_to_revision(self):
         dossier = read_json(ROOT / 'data/evidence/TN003.json')
@@ -144,7 +151,7 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len(revision['claims']), 7)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / 'data', root / 'data')
+            copy_data_tree(ROOT / 'data', root / 'data')
             path = root / dossier['supersedes']['path']
             path.write_bytes(path.read_bytes()+b'\n')
             with self.assertRaises(ValueError): validate_dossier(root, dossier)
@@ -152,7 +159,7 @@ class EvidenceTests(unittest.TestCase):
     def test_checksum_tampering_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / 'data', root / 'data')
+            copy_data_tree(ROOT / 'data', root / 'data')
             path = root / 'data/raw/cwsac_forces.csv'
             path.write_bytes(path.read_bytes()+b'\n')
             with self.assertRaises(ValueError): verify_sources(root)
@@ -177,7 +184,7 @@ class EvidenceTests(unittest.TestCase):
     def test_frozen_cohort_tampering_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / 'data', root / 'data')
+            copy_data_tree(ROOT / 'data', root / 'data')
             path = root / 'data/pilot/cohort.json'
             path.write_text(path.read_text().replace('"IN001",', ''))
             with self.assertRaises(ValueError): build_dataset(root)
