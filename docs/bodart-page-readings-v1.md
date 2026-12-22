@@ -82,6 +82,10 @@ The table marks each battle in its `use` column:
 | `mixed_kind` | The same, but the heading adds another word, such as `ÜBERFALL` or `KAPITULATION`. The lists read from the pages for 1618–1697 took such battles |
 | `not_usable` | Something is missing. The `reason` column says what |
 
+For battles already in v6, a [separate list](../artifacts/bodart-page-readings-v1-v6-changes.csv) gives every
+old and new place, commander, troop number and loss under v6's own field names. The code checks that
+applying it to v6 gives exactly these readings.
+
 Whether to let in mixed kinds is a choice for the next version. So is matching these names to commanders
 already rated, which has not been done here.
 

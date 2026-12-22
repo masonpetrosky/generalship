@@ -22,6 +22,7 @@ DOC = 'docs/bodart-page-readings-v1.md'
 REPORT = 'artifacts/bodart-page-readings-v1.md'
 TABLE = 'artifacts/bodart-page-readings-v1.csv'
 CORRECTIONS = 'artifacts/bodart-page-readings-v1-corrections.csv'
+V6_CHANGES = 'artifacts/bodart-page-readings-v1-v6-changes.csv'
 
 PERIODS = (('1716–1748', 1716, 1748), ('1764–1791', 1764, 1791), ('1816–1904', 1816, 1904), ('1905', 1905, 1905))
 PAGES = ((172, 212), (249, 268), (489, 599))
@@ -159,8 +160,25 @@ def machine_corrections(checks, machine):
     return out
 
 
+def v6_changes(check, row):
+    """Every value of a battle in v6 that the page changes or fills in, under v6's own field names. Errata are applied."""
+    fields = [('', 'place', 'place')]
+    for side, letter in zip(SIDES, 'ab' if row['y'] else 'ba'):
+        fields += [(side, letter + '_raw', side + '_commander'), (side, 'personnel_' + letter, side + '_personnel'),
+                   (side, 'loss_' + letter, side + '_loss')]
+    out = []
+    for side, column, field in fields:
+        old, new = row[column], check[field]
+        if old != new:
+            spacing = isinstance(old, str) and not differs(field, old, new)
+            out.append({'id': check['id'], 'page': check['page'], 'year': check['year'], 'place': check['place'], 'side': side,
+                        'field': column, 'change': 'filled' if old is None else 'spacing' if spacing else 'corrected',
+                        'v6': old, 'reading': new, 'loss_type': check[field + '_type'] if field.endswith('_loss') else ''})
+    return out
+
+
 def compare_v6(checks, root):
-    """v6's names and numbers for each battle it shares with these readings, and its list of battles it missed."""
+    """v6's values for each battle it shares with these readings, and its list of battles it missed."""
     rows = {r['id']: r for r in read_json(root / V6_COHORT)['rows']}
     left_out = read_json(root / V6_LEFT_OUT)
     shared = []
@@ -168,13 +186,10 @@ def compare_v6(checks, root):
         if c['id'] in rows:
             old = rows[c['id']]
             require(old['year'] == c['year'], 'year in v6: ' + c['id'])
-            names = (old['a_raw'], old['b_raw']) if old['y'] else (old['b_raw'], old['a_raw'])
             shared.append({
                 'id': c['id'], 'year': c['year'], 'place': c['place'], 'v6_checked': old['personnel_checked'],
                 'v6_forces': lx.winner_loser_forces(old), 'forces': [c['winner_personnel'], c['loser_personnel']],
-                'v6_losses': bool(old['loss_a'] and old['loss_b']),
-                'garbled_names': sum(differs(side + '_commander', name, printed(c, side + '_commander'))
-                                     for side, name in zip(SIDES, names)),
+                'v6_losses': bool(old['loss_a'] and old['loss_b']), 'changes': v6_changes(c, old),
                 'reason': exclusion_reason(c)})
     ids = {c['id'] for c in checks}
     return {'shared': shared,
@@ -223,6 +238,11 @@ def render_corrections(data):
     return as_csv(data['corrections'], ['id', 'page', 'year', 'place', 'field', 'change', 'machine', 'reading'])
 
 
+def render_v6_changes(data):
+    return as_csv((f for s in data['v6']['shared'] for f in s['changes']),
+                  ['id', 'page', 'year', 'place', 'side', 'field', 'change', 'v6', 'reading', 'loss_type'])
+
+
 def number(value):
     return 'not printed' if value is None else f'{value:,}'
 
@@ -252,6 +272,9 @@ def render_report(data):
     shared = v6['shared']
     wrong = [s for s in shared if s['forces'] != s['v6_forces']]
     checked = sum(s['v6_checked'] for s in shared)
+    changes = [f for s in shared for f in s['changes']]
+    kinds = Counter(f['change'] for f in changes)
+    garbled = [f for f in changes if f['field'].endswith('_raw') and f['change'] == 'corrected' and not by_id[f['id']]['joint_command']]
     with_losses = {i for i, c in by_id.items() if c['winner_loss'] and c['loser_loss']}
     origins = Counter(origin(c, data['machine']) for c in checks)
     counts = Counter((f['field'].rpartition('_')[2], f['change']) for f in fixes)
@@ -318,11 +341,14 @@ def render_report(data):
           for s in shared if s['reason']),
         *(f'- **One is a mixed kind.** {name(by_id[s["id"]])} is headed `{by_id[s["id"]]["type"]}`; the machine read only '
           f'`{data["machine"][s["id"]]["type_reading"]}`.' for s in shared if use(by_id[s['id']]) == 'mixed_kind'),
-        f'- **Names:** {sum(s["garbled_names"] for s in shared)} of the {2 * len(shared)} commander names in v6\'s list for these '
-        'battles have letters that the machine misread. The table has the printed names.',
+        f'- **Names:** {len(garbled)} of the {2 * len(shared)} commander names in v6\'s list for these battles have misread or '
+        'stray letters. The table has the printed names.',
         f'- **Losses:** v6 has losses for {sum(s["v6_losses"] for s in shared)} of its {len(shared)} battles here. The pages give '
         f'both sides\' losses for {sum(s["id"] in with_losses for s in shared)} of them, and for '
         f'{sum(c["id"] in with_losses for c in ready)} of the {len(ready)} new ones.',
+        f'- **Every change:** [this file]({Path(V6_CHANGES).name}) lists the old and new value of each place, commander, troop '
+        f'number and loss that the pages change in v6: {kinds["corrected"]} corrected, {kinds["filled"]} filled in, and '
+        f'{kinds["spacing"]} where only spaces or punctuation differ. Bodart\'s errata are applied.',
         f'- **Left-out list:** {len(v6["left_out"])} of its {v6["left_out_total"]} battles fall in these years, and the pages '
         f'confirm that v6 should have had all {len(v6["left_out"])}. They also confirm {len(v6["joint"])} of the '
         f'{v6["joint_total"]} battles it rightly refused for two commanders: '
@@ -408,6 +434,7 @@ def render_report(data):
         '',
         '- [The table](bodart-page-readings-v1.csv), one row per battle with its page and scan',
         '- [Every change to the machine table](bodart-page-readings-v1-corrections.csv)',
+        f'- [Every change to v6\'s values]({Path(V6_CHANGES).name})',
         f'- [Full readings](../{CHECKS}) with force and loss parts, printed percentages and errata',
         f'- [How the pages were read](../{DOC})',
         f'- [Page scans added](../{SOURCES}): {data["sources"]}. The readings use {len(pages)} battle pages, '
@@ -416,7 +443,7 @@ def render_report(data):
     ])
 
 
-OUTPUTS = {REPORT: render_report, TABLE: render_table, CORRECTIONS: render_corrections}
+OUTPUTS = {REPORT: render_report, TABLE: render_table, CORRECTIONS: render_corrections, V6_CHANGES: render_v6_changes}
 
 
 def write(root):
@@ -434,7 +461,7 @@ def verify(root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', default='.', help='Repository root')
-    parser.add_argument('--write', action='store_true', help='Rewrite the report and both tables')
+    parser.add_argument('--write', action='store_true', help='Rewrite the report and the tables')
     args = parser.parse_args(argv)
     (write if args.write else verify)(args.root)
     print(('Wrote ' if args.write else 'Verified ') + ', '.join(OUTPUTS) + '.')

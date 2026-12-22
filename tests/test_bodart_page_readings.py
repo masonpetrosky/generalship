@@ -119,6 +119,26 @@ class BodartPageReadingTests(unittest.TestCase):
         self.assertEqual(self.data['v6']['joint'], {'BL265-001', 'BL514-012', 'BL515-009'})
         self.assertTrue(all(self.checks[i]['joint_command'] for i in self.data['v6']['joint']))
 
+    def test_listed_changes_turn_v6_into_the_page_readings(self):
+        rows = {r['id']: dict(r) for r in read_json(ROOT / pr.V6_COHORT)['rows']}
+        changes = [f for s in self.data['v6']['shared'] for f in s['changes']]
+        for f in changes:
+            self.assertEqual(rows[f['id']][f['field']], f['v6'])
+            rows[f['id']][f['field']] = f['reading']
+        for i in (s['id'] for s in self.data['v6']['shared']):
+            row, check = rows[i], self.checks[i]
+            self.assertEqual((row['year'], row['place']), (check['year'], check['place']))
+            for side, letter in zip(pr.SIDES, 'ab' if row['y'] else 'ba'):
+                self.assertEqual([row[k] for k in (letter + '_raw', 'personnel_' + letter, 'loss_' + letter)],
+                                 [check[side + k] for k in ('_commander', '_personnel', '_loss')], i)
+        self.assertEqual(Counter((f['field'].strip('ab').strip('_'), f['change']) for f in changes), {
+            ('place', 'corrected'): 17, ('place', 'spacing'): 14, ('raw', 'corrected'): 61, ('raw', 'spacing'): 31,
+            ('personnel', 'corrected'): 23, ('loss', 'filled'): 250})
+        self.assertTrue(all(bool(f['loss_type']) == f['field'].startswith('loss') for f in changes))
+        matschin = next(r for r in rows.values() if r['id'] == 'B268c')  # The one battle here whose losses v6 already has.
+        self.assertEqual({matschin['loss_type_a'], matschin['loss_type_b']},
+                         {self.checks['B268c'][side + '_loss_type'] for side in pr.SIDES})
+
     def test_corrections_to_the_machine_table(self):
         fixes = self.data['corrections']
         self.assertEqual(Counter((f['field'], f['change']) for f in fixes if f['field'] in ('entry', 'year', 'type', 'place')), {

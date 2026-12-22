@@ -250,6 +250,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(text, page)
         for source, name in [('artifacts/bodart-page-readings-v1.csv', 'bodart-page-readings-v1.csv'),
                              ('artifacts/bodart-page-readings-v1-corrections.csv', 'bodart-page-readings-v1-corrections.csv'),
+                             ('artifacts/bodart-page-readings-v1-v6-changes.csv', 'bodart-page-readings-v1-v6-changes.csv'),
                              ('data/bodart/page-readings-v1/image-checks.json', 'bodart-page-readings-v1-image-checks.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())

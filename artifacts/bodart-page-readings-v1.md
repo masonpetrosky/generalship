@@ -48,8 +48,9 @@ v6 has 127 of these battles, all in the right year. It had 12 of them with check
 
 - **One battle should leave.** For Mentana 1867, Bodart names two commanders on the winning side.
 - **One is a mixed kind.** Velletri 1744 (11./8.) is headed `MISSGLÜCKTER ÜBERFALL / TREFFEN`; the machine read only `TREFFEN`.
-- **Names:** 61 of the 254 commander names in v6's list for these battles have letters that the machine misread. The table has the printed names.
+- **Names:** 60 of the 254 commander names in v6's list for these battles have misread or stray letters. The table has the printed names.
 - **Losses:** v6 has losses for 1 of its 127 battles here. The pages give both sides' losses for 125 of them, and for 125 of the 129 new ones.
+- **Every change:** [this file](bodart-page-readings-v1-v6-changes.csv) lists the old and new value of each place, commander, troop number and loss that the pages change in v6: 101 corrected, 250 filled in, and 45 where only spaces or punctuation differ. Bodart's errata are applied.
 - **Left-out list:** 41 of its 66 battles fall in these years, and the pages confirm that v6 should have had all 41. They also confirm 3 of the 12 battles it rightly refused for two commanders: Martineštie 1789, Alma 1854, Inkerman 1854.
 - **Named only by office:** Pascha von Travnik (Ostrovica 1737, not in v6); Seraskier von Widdin (Boileštie 1828, in v6); Pascha von Aleppo (Homs 1832, in v6).
 
@@ -186,6 +187,7 @@ Only two touch what the ratings use: Melegnano loses its single commander, and L
 
 - [The table](bodart-page-readings-v1.csv), one row per battle with its page and scan
 - [Every change to the machine table](bodart-page-readings-v1-corrections.csv)
+- [Every change to v6's values](bodart-page-readings-v1-v6-changes.csv)
 - [Full readings](../data/bodart/page-readings-v1/image-checks.json) with force and loss parts, printed percentages and errata
 - [How the pages were read](../docs/bodart-page-readings-v1.md)
 - [Page scans added](../data/bodart/page-readings-v1/sources.json): 137. The readings use 150 battle pages, 15 of them already in the repository, and errata pp. 915–916.
