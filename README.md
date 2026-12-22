@@ -28,8 +28,9 @@ stay visible, and estimates do not establish causal wins above replacement.
   battle from earlier years alone. In the 299 battles in which a commander already had three or more behind him, names
   improve the predictions (log loss `0.5185` instead of `0.5666`), also without Napoleon's battles (`0.5547`
   instead of `0.5795`), and about as much as expected if `v8` is right. Ratings from earlier years promised 35.9
-  wins above average, and 35.6 came. Nearly the whole gain comes from battles since 1789; there are too few
-  earlier ones to tell.
+  wins above average, and 35.6 came. Nearly the whole gain comes from battles since 1789. There are too few
+  earlier ones to tell, and a second book, Harbottle's *Dictionary of Battles* (1904), would add only two
+  ([check](artifacts/harbottle-check-v1.md)).
 - **[How many wins was each commander worth? (`bodart-wins-above-average-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-wins-above-average-v1.html)**
   ([report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv),
   [design](docs/bodart-wins-above-average-v1.md)): **Napoleon was worth about 21 wins more than an average commander**

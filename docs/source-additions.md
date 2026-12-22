@@ -5,6 +5,19 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Harbottle's *Dictionary of Battles*, 2026-12-22
+
+T. B. Harbottle, *Dictionary of Battles, from the Earliest Date to the Present Time* (London: Swan
+Sonnenschein, 1904), as the complete text of
+[Project Gutenberg eBook 60156](https://www.gutenberg.org/ebooks/60156) in
+`data/raw/harbottle-1904-v1/pg60156.txt` (912,828 bytes, unchanged). Volunteers produced it from
+Internet Archive page images and corrected errors they put down to the printer; it was not compared with the
+pages here. The preface says that the author died before the proofs were corrected. With few exceptions the
+entries name no sources. Bodart's complete OCR text does not contain Harbottle's name, but both may go back to
+the same older works, so their agreement is not independent proof. Hash, link and limits are in
+`data/harbottle/v1/sources.json`, not in `data/sources.json`. The owner approved the download on 2026-12-22.
+What the book could add is in [its check](../artifacts/harbottle-check-v1.md).
+
 ## Bodart page scans for ratings v8, 2026-12-22
 
 30 page images of Bodart (1908) in `data/raw/bodart-ratings-v8/`, the last battle pages that had no scan:

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from .bodart_explorer import BodartExplorer
 from .bodart_last_pages import source_registry
+from .harbottle_check import source_registry_with_harbottle
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 from .napoleonic_site import NapoleonicPages
 from .sources import read_csv, read_json
@@ -33,6 +34,7 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/bodart-wins-above-average-v1.md', 'Bodart wins above average: fixed design'),
            ('artifacts/bodart-forward-test-v1.md', 'Bodart: do commander names help when only earlier years are known?'),
            ('docs/bodart-forward-test-v1.md', 'Bodart forward test: fixed design'),
+           ('artifacts/harbottle-check-v1.md', 'Harbottle 1904: is a second book enough to judge commanders before 1789?'),
            ('artifacts/bodart-final-test-v1.md', 'Bodart: one test on 107 battles the model had never seen'),
            ('docs/bodart-final-test-v1.md', 'Bodart final test: fixed design'),
            ('artifacts/bodart-nation-drift-v1.md', "Bodart: may a nation's rating change over time?"),
@@ -106,6 +108,8 @@ DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'artifacts/bodart-forward-test-v1.csv': 'downloads/bodart-forward-test-v1.csv',
              'artifacts/bodart-forward-test-v1.json': 'downloads/bodart-forward-test-v1.json',
              'data/bodart/forward-test-v1/simulation.json': 'downloads/bodart-forward-test-v1-simulation.json',
+             'artifacts/harbottle-check-v1.csv': 'downloads/harbottle-check-v1.csv',
+             'data/harbottle/v1/battles.json': 'downloads/harbottle-check-v1-battles.json',
              'artifacts/bodart-ratings-v7.csv': 'downloads/bodart-ratings-v7.csv',
              'artifacts/bodart-ratings-v7.json': 'downloads/bodart-ratings-v7.json',
              'data/bodart/ratings-v7/cohort.json': 'downloads/bodart-ratings-v7-cohort.json',
@@ -362,7 +366,7 @@ class Site:
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
-        self.sources = source_registry(self.root)
+        self.sources = source_registry(self.root) | source_registry_with_harbottle(self.root)
         self.strength = {e['battle_id']: e for e in read_json(self.root / STRENGTH)['engagements']}
         command = read_json(self.root / COMMAND)
         self.command = {e['battle_id']: e for e in command['engagements']}
@@ -674,7 +678,8 @@ class Site:
                    'and Thirty Years’ War checks in <code>data/bodart/tyw-v1/sources.json</code> '
                    'and Wars of Louis XIV checks in <code>data/bodart/louis-xiv-v1/sources.json</code> '
                    'and page readings for 1716–1905 in <code>data/bodart/page-readings-v1/sources.json</code> '
-                   'and scans for the last two versions of the ratings in <code>data/bodart/ratings-v7/sources.json</code> and <code>data/bodart/ratings-v8/sources.json</code>, '
+                   'and scans for the last two versions of the ratings in <code>data/bodart/ratings-v7/sources.json</code> and <code>data/bodart/ratings-v8/sources.json</code> '
+                   'and T. B. Harbottle’s dictionary in <code>data/harbottle/v1/sources.json</code>, '
                    'with pinned snapshots and full SHA-256. Dossier citation counts include both the Civil War '
                    'and Napoleonic cohorts. Copies and reprints share an '
                    'independence group and are not independent families.</p>'

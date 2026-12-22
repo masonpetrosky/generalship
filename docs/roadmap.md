@@ -43,6 +43,14 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Worked out after the run: `+13.5` of the `+14.3` comes from battles since 1789. The 78 earlier ones are too few to
     tell. Ratings below average again show nothing: they are rare (72 of 389 cases), because men with a poor record
     rarely got another battle, and these men did no worse than average ones.
+- **A second book is not enough for the time before 1789 (`harbottle-check-v1`):**
+  [report](../artifacts/harbottle-check-v1.md). T. B. Harbottle's *Dictionary of Battles* (1904) has `31` usable
+  battles from 1618 to 1788 that Bodart lacks, but only `2` have a commander with at least 3 earlier ones. That makes
+  80 battles that would count instead of 78, and a clear answer needs about 300 (a rough estimate). From before 1618
+  it has `86` usable battles, and none would count. Where both books name a winner, it is the same one in 101 of 103
+  compared battles, but in 22 of 97 they disagree on which army was larger. In the new battles the larger army won only
+  51 of 157 times, on Bodart's list 610 of 967, so they would distort what the model learns about army sizes. No rating
+  changed.
 - **Wins above an average commander (`bodart-wins-above-average-v1`):**
   [report](../artifacts/bodart-wins-above-average-v1.md), [design](bodart-wins-above-average-v1.md). `v8`'s ratings
   turned into wins, without a new fit: how many more wins each of the `186` ranked commanders was worth in his battles
@@ -136,15 +144,17 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **A second source, for a fresh test and for commanders before 1789.** Bodart's book has no unseen battle left, and
-   before 1789 it has too few battles of the same men to show whether ratings hold. T. B. Harbottle's *Dictionary of
-   Battles* (1904) reportedly gives the commanders and troop numbers of about 1,500 battles of all ages (a review of
-   1904, not checked yet). Its text is in the public domain in the USA
-   ([Project Gutenberg no. 60156](https://www.gutenberg.org/ebooks/60156), one text file of 0.9 MB). It has not been
-   downloaded, and every download needs the owner's yes.
-2. **A fresh test on the project's own Civil War list** needs no download but would be too weak. Only `64` of its
-   battles that are new to `v8` have troop numbers for both sides and a commander whom `v8` knows. If the model is right,
-   commander names would show a clear gain on them in only 19% of cases.
+1. **How much do the ratings depend on exact army sizes?** `v8` takes Bodart's troop numbers as exact. In 97 battles
+   compared with Harbottle, the ratio of the armies typically differs 1.28 times
+   ([comparison](../artifacts/harbottle-check-v1.md#how-far-the-two-books-agree)). A study could fit `v8` again with
+   troop numbers that vary as much as the two books do, and show which ratings hold. It should also allow for sizes that
+   lean to one side: Harbottle makes the winner look outnumbered more often than Bodart. It needs no new data.
+2. **Commanders before 1789 need a much larger source.** About 300 battles would have to count, and there are 78, or 80
+   with Harbottle. Bodart's sieges have not been tried. His machine-read table has 228 of them before 1789 (unchecked),
+   but in about 85% the fortress fell, so each says little about its commanders.
+3. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
+   are new to `v8`, with troop numbers for both sides and a commander whom `v8` knows. If the model is right, names
+   would show a clear gain on them in only 19% of cases, and Harbottle's new battles hardly change that.
 
 ## Open owner decisions
 

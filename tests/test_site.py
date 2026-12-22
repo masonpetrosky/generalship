@@ -350,6 +350,19 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<a href="../results/artifacts-bodart-forward-test-v1.html">A test without this hint</a>, which predicts every battle from earlier years only,', (self.out / 'bodart/explorer.html').read_text())
         self.assertIn('id="a-closer-look"', page)
 
+    def test_harbottle_check_report_downloads_and_source(self):
+        page = (self.out / 'results/artifacts-harbottle-check-v1.html').read_text()
+        for text in ('enough to judge commanders before 1789?', 'New and usable', 'Battles that would count', 'How far the two books agree', 'Werben', 'Primary-verified'):
+            self.assertIn(text, page)
+        self.assertIn('../downloads/harbottle-check-v1.csv', page)
+        for source, name in (('artifacts/harbottle-check-v1.csv', 'harbottle-check-v1.csv'), ('data/harbottle/v1/battles.json', 'harbottle-check-v1-battles.json')):
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        for source in read_json(ROOT / 'data/harbottle/v1/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+            self.assertIn(source['sha256'], sources)
+        self.assertIn('artifacts-harbottle-check-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v8_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v8.html').read_text()
         for text in ('Commander names help to predict battles the model had never seen', '95% range of ranks', 'Napoleon', 'Marlborough', '995', '1,042', 'other decades', 'Commanders v7 did not rank'):

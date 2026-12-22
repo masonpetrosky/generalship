@@ -66,6 +66,15 @@ These works are historical government publications or were published before 1929
 inclusion here does not imply that their accounts are accurate or independent of one another;
 dependence is recorded through each source's `independence_group`.
 
+## Harbottle's *Dictionary of Battles*
+
+`data/raw/harbottle-1904-v1/pg60156.txt` is the unmodified text file of
+[Project Gutenberg eBook 60156](https://www.gutenberg.org/ebooks/60156): Thomas Benfield Harbottle,
+*Dictionary of Battles* (London: Swan Sonnenschein & Co., 1904), produced by KD Weeks, deaurider and the
+Online Distributed Proofreading Team from Internet Archive images. The book is in the public domain in the
+United States. The file keeps its Project Gutenberg License, under which it is passed on here. The readings in
+`data/harbottle/v1/` and the check built on them are Generalship's work and are not endorsed by Project Gutenberg.
+
 ## Inspiration
 
 Ethan Arsht's [military_rankings](https://github.com/ethanarsht/military_rankings)
