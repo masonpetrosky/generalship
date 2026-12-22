@@ -15,6 +15,7 @@ from generalship import bodart_nation_drift as nd
 from generalship import bodart_ratings_v8 as v8
 from generalship import bodart_spreads as sp
 from generalship import bodart_wins_above_average as waa
+from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -208,6 +209,64 @@ class WorldTests(unittest.TestCase):
         flat = sp.imagine(rows, 1.5, dict.fromkeys(sp.PARTS, 0.0), 8, random.Random(3))[1]
         self.assertEqual(flat, [1.5 * r['x'] for r in rows])
         self.assertNotEqual(odds, flat)
+
+
+
+class PublishedRunTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.run_file, cls.old = read_json(ROOT / waa.RUN), read_json(ROOT / v8.RUN)
+        cls.rows = {r['id']: r for r in read_json(ROOT / v8.COHORT)['rows']}
+        cls.report = (ROOT / waa.REPORT).read_text(encoding='utf-8')
+        cls.table = list(csv.DictReader((ROOT / waa.CSV_OUT).read_text(encoding='utf-8').splitlines()))
+
+    def test_every_ranked_commander_has_his_record_of_v8_in_three_parts(self):
+        ranked = {e['unit']: e for e in self.old['estimates'] if e['rank'] is not None}
+        self.assertEqual((len(self.run_file['commanders']), {e['unit'] for e in self.run_file['commanders']}), (186, set(ranked)))
+        for e in self.run_file['commanders']:
+            self.assertEqual([e[k] for k in ('battles', 'wins', 'network')], [ranked[e['unit']][k] for k in ('battles', 'wins', 'network')])
+            self.assertAlmostEqual(e['average'] + e['above'] + e['rest'], e['wins'])
+            self.assertTrue(0 < e['average'] < e['battles'] and e['range_95'][0] <= e['above'] <= e['range_95'][1], e['name'])
+        self.assertEqual(sum(int(row['battles']) for row in self.table), len(self.run_file['chances']))
+
+    def test_the_chances_of_the_two_sides_add_up_to_one(self):
+        sides = {}
+        for i, u, own, _ in self.run_file['chances']:
+            sides.setdefault(i, {})['a' if u in sp.team(self.rows[i], 'a') else 'b'] = own
+        both = [own for own in sides.values() if len(own) == 2]
+        self.assertGreater(len(both), 200)
+        for own in both:
+            self.assertAlmostEqual(own['a'] + own['b'], 1, delta=2e-6)
+
+    def test_hidden_battles_count_only_men_with_three_other_battles(self):
+        for scheme, chances in self.run_file['hidden'].items():
+            folds = nd.folds_of(list(self.rows.values()), scheme)
+            ids = list(self.rows)
+            fold_of = {ids[i]: n for n, fold in enumerate(folds) for i in fold}
+            seen = {}
+            for i, r in self.rows.items():
+                for u in v8.everyone(r):
+                    seen.setdefault(u, []).append(fold_of[i])
+            expected = {(i, u) for i, r in self.rows.items() for u in v8.everyone(r) if sum(n != fold_of[i] for n in seen[u]) >= v8.MIN_BATTLES}
+            self.assertEqual({(i, u) for i, u, *_ in chances}, expected)
+            self.assertEqual(len(chances), len(expected))
+
+    def test_the_opening_names_the_first_and_then_follows_the_rule(self):
+        _, first, second = self.report.split('\n\n')[:3]
+        self.assertTrue(first.startswith(f"**{waa.ranking(self.run_file)[0]['name']} comes first"), first)
+        self.assertTrue(second.startswith(f"**{waa.HOLDS[waa.outcome(self.run_file['held_up']['year']['all'])]}**"), second)
+        self.assertEqual('The chains are long enough' in self.report, self.run_file['largest_error'] <= waa.PRECISE)
+
+    def test_the_table_ranks_every_commander_by_wins_above_average(self):
+        self.assertEqual(len(self.table), 186)
+        for n in {row['network'] for row in self.table}:
+            own = [row for row in self.table if row['network'] == n]
+            self.assertEqual([int(row['rank']) for row in own], list(range(1, len(own) + 1)))
+            self.assertEqual(own, sorted(own, key=lambda row: -float(row['wins_above_average'])))
+
+    def test_the_run_is_made_once(self):
+        with self.assertRaisesRegex(Exception, 'already exists'):
+            waa.run_experiment(ROOT)
 
 
 if __name__ == '__main__':
