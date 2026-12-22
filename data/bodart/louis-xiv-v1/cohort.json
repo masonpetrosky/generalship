@@ -1,0 +1,3540 @@
+{
+  "kind": "bodart-louis-xiv-v1-cohort",
+  "version": 1,
+  "input_sha256": {
+    "artifacts/bodart-bulk-v1.csv": "4ae3eda3bacfa739fb6df6c686410c1eb842371b1697a6bda573f213b722c2d1",
+    "data/bodart/louis-xiv-v1/sources.json": "dd50acbd02896ee414d43fbb6b2153d7ee7ee1a7f6d7b679e5fb56d15feb9e55",
+    "data/bodart/louis-xiv-v1/image-checks.json": "ee04b3f7fca0c960de7a5c4abbb972ac24ece11b3421033594e65ea9e5b1163b",
+    "data/bodart/louis-xiv-v1/aliases.json": "8f4ce122428121b99da2e43087247f240527c9d941d8a6d4397f1cac1970c6b5",
+    "data/bodart/ratings-v5/cohort.json": "f036ed77163ad4c43894c0ae8c165e4c23da204090f00a45b72ac63ae0d3620b",
+    "data/napoleonic/methods-v1/evaluation.json": "eae74dfcda9e5b14653882ae6a5ff03e79b8d6dfc76b291463d4792ce4fcd927",
+    "docs/bodart-louis-xiv-v1.md": "29f368fcbd5eeb11d4de43c3a8149bada92cd1f5722fbffa6ada5b92e194090b"
+  },
+  "summary": {
+    "section_entries": 139,
+    "naval_entries": 37,
+    "land_field_entries": 72,
+    "land_field_pages": 38,
+    "schlacht_entries": 46,
+    "schlacht_pages": 35,
+    "ocr_paired_totals": 31,
+    "image_checked_entries": 72,
+    "admitted_rows": 63,
+    "excluded_by_reason": {
+      "joint_command": 3,
+      "missing_commander": 5,
+      "missing_personnel": 1
+    },
+    "alias_groups": 29,
+    "alias_groups_joining_labels": 10,
+    "alias_groups_linked_to_v5": 8,
+    "index_page_omissions": 6,
+    "kept_apart": 8,
+    "labels": 72,
+    "labels_ge_2": 25,
+    "labels_ge_3": 8,
+    "components": 21,
+    "years": [
+      1649,
+      1650,
+      1651,
+      1652,
+      1654,
+      1656,
+      1657,
+      1659,
+      1660,
+      1662,
+      1663,
+      1664,
+      1665,
+      1666,
+      1667,
+      1673,
+      1674,
+      1675,
+      1676,
+      1677,
+      1678,
+      1683,
+      1684,
+      1685,
+      1686,
+      1687,
+      1688,
+      1689,
+      1690,
+      1691,
+      1692,
+      1693,
+      1694,
+      1695,
+      1696,
+      1697
+    ],
+    "graded_paired_rows": 46,
+    "graded_both_gesamt_verlust": 16,
+    "graded_pyrrhic_wins": 1
+  },
+  "excluded": [
+    {
+      "id": "BL083-028",
+      "year": 1656,
+      "place": "Warschau",
+      "reason": "joint_command"
+    },
+    {
+      "id": "BL084-024",
+      "year": 1658,
+      "place": "Dunkerque (= Dünen bei Dünkirchen)",
+      "reason": "joint_command"
+    },
+    {
+      "id": "BL085-002",
+      "year": 1658,
+      "place": "Lippa",
+      "reason": "missing_personnel"
+    },
+    {
+      "id": "BL087-016",
+      "year": 1663,
+      "place": "Párkány",
+      "reason": "missing_commander"
+    },
+    {
+      "id": "BL103-018",
+      "year": 1679,
+      "place": "Bothwell",
+      "reason": "missing_commander"
+    },
+    {
+      "id": "BL108-001",
+      "year": 1686,
+      "place": "Zenta",
+      "reason": "missing_commander"
+    },
+    {
+      "id": "BL110-002",
+      "year": 1689,
+      "place": "Kastanovic (Kostajnica)",
+      "reason": "missing_commander"
+    },
+    {
+      "id": "BL111-032",
+      "year": 1690,
+      "place": "Kačanik",
+      "reason": "missing_commander"
+    },
+    {
+      "id": "BL120-001",
+      "year": 1694,
+      "place": "Camaret",
+      "reason": "joint_command"
+    }
+  ],
+  "v5_overlap": [
+    {
+      "id": "BL077-017",
+      "place": "Charenton",
+      "year": 1649,
+      "v5_year": 1649,
+      "forces": [
+        10000,
+        20000
+      ],
+      "v5_forces": [
+        10000,
+        20000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL087-002",
+      "place": "Almexial",
+      "year": 1663,
+      "v5_year": 1663,
+      "forces": [
+        14000,
+        16000
+      ],
+      "v5_forces": [
+        14000,
+        16000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL087-022",
+      "place": "Heiligenkreuz (Szent-Kereszt)",
+      "year": 1664,
+      "v5_year": 1664,
+      "forces": [
+        12000,
+        14000
+      ],
+      "v5_forces": [
+        12000,
+        14000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL090-001",
+      "place": "Montwy",
+      "year": 1666,
+      "v5_year": 1666,
+      "forces": [
+        18000,
+        26000
+      ],
+      "v5_forces": [
+        18000,
+        26000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL094-022",
+      "place": "Choczim",
+      "year": 1673,
+      "v5_year": 1673,
+      "forces": [
+        50000,
+        80000
+      ],
+      "v5_forces": [
+        50000,
+        80000
+      ],
+      "v5_personnel_checked": true,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL095-009",
+      "place": "Seneffe",
+      "year": 1674,
+      "v5_year": 1674,
+      "forces": [
+        50000,
+        70000
+      ],
+      "v5_forces": [
+        50000,
+        70000
+      ],
+      "v5_personnel_checked": true,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL097-001",
+      "place": "Altenheim",
+      "year": 1675,
+      "v5_year": 1675,
+      "forces": [
+        22000,
+        14000
+      ],
+      "v5_forces": [
+        22000,
+        14000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL102-032",
+      "place": "Landskrona",
+      "year": 1677,
+      "v5_year": 1677,
+      "forces": [
+        8000,
+        7000
+      ],
+      "v5_forces": [
+        8000,
+        7000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL103-025",
+      "place": "Bisamberg",
+      "year": 1683,
+      "v5_year": 1683,
+      "forces": [
+        13000,
+        25000
+      ],
+      "v5_forces": [
+        13000,
+        25000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL110-009",
+      "place": "Batočina (Patačin)",
+      "year": 1689,
+      "v5_year": 1689,
+      "forces": [
+        18000,
+        32000
+      ],
+      "v5_forces": [
+        18000,
+        32000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL113-002",
+      "place": "Boyne-Fluß (= Drogheda)",
+      "year": 1690,
+      "v5_year": 1690,
+      "forces": [
+        35000,
+        23000
+      ],
+      "v5_forces": [
+        35000,
+        23000
+      ],
+      "v5_personnel_checked": false,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL115-002",
+      "place": "Szlankamen",
+      "year": 1691,
+      "v5_year": 1691,
+      "forces": [
+        50000,
+        100000
+      ],
+      "v5_forces": [
+        50000,
+        100000
+      ],
+      "v5_personnel_checked": true,
+      "same_year_and_forces": true
+    },
+    {
+      "id": "BL122-017",
+      "place": "Zenta",
+      "year": 1697,
+      "v5_year": 1697,
+      "forces": [
+        50000,
+        100000
+      ],
+      "v5_forces": [
+        50000,
+        100000
+      ],
+      "v5_personnel_checked": true,
+      "same_year_and_forces": true
+    }
+  ],
+  "v5_union": {
+    "v5_rows": 624,
+    "replaced_rows": 13,
+    "new_rows": 50,
+    "union_rows": 674,
+    "v5_commanders": 721,
+    "union_commanders": 765,
+    "v5_multi_decade": 63,
+    "union_multi_decade": 76,
+    "v5_rows_with_multi_decade_commander": 301,
+    "union_rows_with_multi_decade_commander": 343,
+    "gained": [
+      "cromwell",
+      "furst georg ii rakoczi",
+      "gen lt mqs de caracenne",
+      "generalissimus gf montecuccoli",
+      "gf ginckel",
+      "karl v hz v lothringen",
+      "konig johann iii sobieski",
+      "m gf schomberg",
+      "m hz v luxemburg",
+      "m mqs de crequi",
+      "m mqs du plessis",
+      "m vicomte de turenne",
+      "sidi achmed pascha von ofen",
+      "wilhelm iii v england"
+    ],
+    "dropped": [
+      "hz karl v lothringen"
+    ],
+    "only_through_doubtful_v5_years": [
+      "ibrahim pascha",
+      "r lee"
+    ],
+    "rows_by_decade": [
+      {
+        "decade": 1640,
+        "v5": 22,
+        "union": 22
+      },
+      {
+        "decade": 1650,
+        "v5": 0,
+        "union": 9
+      },
+      {
+        "decade": 1660,
+        "v5": 3,
+        "union": 9
+      },
+      {
+        "decade": 1670,
+        "v5": 4,
+        "union": 16
+      },
+      {
+        "decade": 1680,
+        "v5": 2,
+        "union": 14
+      },
+      {
+        "decade": 1690,
+        "v5": 3,
+        "union": 14
+      }
+    ],
+    "commanders": [
+      {
+        "unit": "a k prinz conde",
+        "decades": [
+          1640,
+          1650,
+          1670
+        ],
+        "years": [
+          1643,
+          1674
+        ],
+        "rows": 9,
+        "rows_here": 5,
+        "decades_of_v5_rows": [
+          1640,
+          1670
+        ]
+      },
+      {
+        "unit": "barclay de tolly",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1807,
+          1813
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "baron melas",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1800
+        ],
+        "rows": 8,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "blake",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1808,
+          1811
+        ],
+        "rows": 8,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "cromwell",
+        "decades": [
+          1640,
+          1650
+        ],
+        "years": [
+          1648,
+          1651
+        ],
+        "rows": 3,
+        "rows_here": 2,
+        "decades_of_v5_rows": [
+          1640
+        ]
+      },
+      {
+        "unit": "cronje",
+        "decades": [
+          1890,
+          1900
+        ],
+        "years": [
+          1899,
+          1900
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1890,
+          1900
+        ]
+      },
+      {
+        "unit": "davoust",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1805,
+          1812
+        ],
+        "rows": 7,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "de la cuesta",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1793,
+          1809
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "erzhz karl v österreich",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1793,
+          1809
+        ],
+        "rows": 22,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "fh v elsnitz",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1800
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "fh v gottesheim",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1800
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "fh v kray",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1794,
+          1800
+        ],
+        "rows": 10,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "fm furst piccolomini",
+        "decades": [
+          1630,
+          1640
+        ],
+        "years": [
+          1639,
+          1641
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1630,
+          1640
+        ]
+      },
+      {
+        "unit": "fm gf hatzfeld",
+        "decades": [
+          1630,
+          1640
+        ],
+        "years": [
+          1636,
+          1645
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1630,
+          1640
+        ]
+      },
+      {
+        "unit": "fm prinz karl v lothringen",
+        "decades": [
+          1740,
+          1750
+        ],
+        "years": [
+          1742,
+          1757
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1740,
+          1750
+        ]
+      },
+      {
+        "unit": "friedrich ii",
+        "decades": [
+          1740,
+          1750,
+          1760
+        ],
+        "years": [
+          1742,
+          1760
+        ],
+        "rows": 9,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1740,
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "furst georg ii rakoczi",
+        "decades": [
+          1650,
+          1660
+        ],
+        "years": [
+          1659,
+          1660
+        ],
+        "rows": 2,
+        "rows_here": 2,
+        "decades_of_v5_rows": []
+      },
+      {
+        "unit": "fürst bagration",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1799,
+          1812
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "fürst kutusow",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1805,
+          1812
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "fürst schwarzenberg",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1805,
+          1813
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "gen lt gf buquoy",
+        "decades": [
+          1610,
+          1620
+        ],
+        "years": [
+          1619,
+          1621
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1610,
+          1620
+        ]
+      },
+      {
+        "unit": "gen lt gf tilly",
+        "decades": [
+          1620,
+          1630
+        ],
+        "years": [
+          1622,
+          1632
+        ],
+        "rows": 7,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1620,
+          1630
+        ]
+      },
+      {
+        "unit": "gen lt marquis de lleganez",
+        "decades": [
+          1630,
+          1640
+        ],
+        "years": [
+          1636,
+          1646
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1630,
+          1640
+        ]
+      },
+      {
+        "unit": "gen lt mqs de caracenne",
+        "decades": [
+          1640,
+          1660
+        ],
+        "years": [
+          1648,
+          1665
+        ],
+        "rows": 2,
+        "rows_here": 1,
+        "decades_of_v5_rows": [
+          1640
+        ]
+      },
+      {
+        "unit": "generalissimus gf montecuccoli",
+        "decades": [
+          1660,
+          1670
+        ],
+        "years": [
+          1664,
+          1675
+        ],
+        "rows": 2,
+        "rows_here": 2,
+        "decades_of_v5_rows": [
+          1670
+        ]
+      },
+      {
+        "unit": "generalissimus hz wallenstein",
+        "decades": [
+          1620,
+          1630
+        ],
+        "years": [
+          1626,
+          1632
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1620,
+          1630
+        ]
+      },
+      {
+        "unit": "gf baraguay d hilliers",
+        "decades": [
+          1810,
+          1850
+        ],
+        "years": [
+          1811,
+          1859
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1810,
+          1850
+        ]
+      },
+      {
+        "unit": "gf daun",
+        "decades": [
+          1750,
+          1760
+        ],
+        "years": [
+          1757,
+          1760
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "gf fermor",
+        "decades": [
+          1750,
+          1760
+        ],
+        "years": [
+          1758,
+          1761
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "gf ginckel",
+        "decades": [
+          1690,
+          1700
+        ],
+        "years": [
+          1691,
+          1702
+        ],
+        "rows": 2,
+        "rows_here": 1,
+        "decades_of_v5_rows": [
+          1700
+        ]
+      },
+      {
+        "unit": "gf hohenzollern",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1800
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "gf mannsfeld",
+        "decades": [
+          1610,
+          1620
+        ],
+        "years": [
+          1619,
+          1626
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1610,
+          1620
+        ]
+      },
+      {
+        "unit": "gf suworow",
+        "decades": [
+          1770,
+          1790
+        ],
+        "years": [
+          1773,
+          1799
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1770,
+          1790
+        ]
+      },
+      {
+        "unit": "gf sztarray",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1796,
+          1800
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "gouvion st cyr",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1799,
+          1812
+        ],
+        "rows": 10,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "gustav ii adolf",
+        "decades": [
+          1620,
+          1630
+        ],
+        "years": [
+          1626,
+          1632
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1620,
+          1630
+        ]
+      },
+      {
+        "unit": "hz ferdinand v braunschweig",
+        "decades": [
+          1750,
+          1760
+        ],
+        "years": [
+          1758,
+          1762
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "hz v braunschweig",
+        "decades": [
+          1750,
+          1760,
+          1790,
+          1800
+        ],
+        "years": [
+          1759,
+          1806
+        ],
+        "rows": 6,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760,
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "hz v vendôme",
+        "decades": [
+          1700,
+          1710
+        ],
+        "years": [
+          1702,
+          1710
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1700,
+          1710
+        ]
+      },
+      {
+        "unit": "ibrahim pascha",
+        "decades": [
+          1830,
+          1880
+        ],
+        "years": [
+          1832,
+          1882
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1830,
+          1880
+        ]
+      },
+      {
+        "unit": "karl v hz v lothringen",
+        "decades": [
+          1670,
+          1680
+        ],
+        "years": [
+          1674,
+          1687
+        ],
+        "rows": 9,
+        "rows_here": 9,
+        "decades_of_v5_rows": [
+          1680
+        ]
+      },
+      {
+        "unit": "konig johann iii sobieski",
+        "decades": [
+          1670,
+          1680
+        ],
+        "years": [
+          1673,
+          1683
+        ],
+        "rows": 4,
+        "rows_here": 4,
+        "decades_of_v5_rows": [
+          1670
+        ]
+      },
+      {
+        "unit": "könig joseph",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1809,
+          1813
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "könig karl xii",
+        "decades": [
+          1700,
+          1710
+        ],
+        "years": [
+          1701,
+          1715
+        ],
+        "rows": 7,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1700,
+          1710
+        ]
+      },
+      {
+        "unit": "lecourbe",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1800
+        ],
+        "rows": 8,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "lefebvre",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1796,
+          1809
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "loison",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1808
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "lord wellington",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1808,
+          1813
+        ],
+        "rows": 10,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "m gf schomberg",
+        "decades": [
+          1660,
+          1670
+        ],
+        "years": [
+          1663,
+          1674
+        ],
+        "rows": 3,
+        "rows_here": 3,
+        "decades_of_v5_rows": [
+          1660
+        ]
+      },
+      {
+        "unit": "m gf v harcourt",
+        "decades": [
+          1630,
+          1640
+        ],
+        "years": [
+          1639,
+          1646
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1630,
+          1640
+        ]
+      },
+      {
+        "unit": "m hz v chatillon",
+        "decades": [
+          1630,
+          1640
+        ],
+        "years": [
+          1635,
+          1641
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1630,
+          1640
+        ]
+      },
+      {
+        "unit": "m hz v luxemburg",
+        "decades": [
+          1670,
+          1690
+        ],
+        "years": [
+          1677,
+          1693
+        ],
+        "rows": 6,
+        "rows_here": 6,
+        "decades_of_v5_rows": []
+      },
+      {
+        "unit": "m mqs de crequi",
+        "decades": [
+          1660,
+          1670
+        ],
+        "years": [
+          1667,
+          1675
+        ],
+        "rows": 2,
+        "rows_here": 2,
+        "decades_of_v5_rows": []
+      },
+      {
+        "unit": "m mqs du plessis",
+        "decades": [
+          1640,
+          1650
+        ],
+        "years": [
+          1648,
+          1650
+        ],
+        "rows": 2,
+        "rows_here": 1,
+        "decades_of_v5_rows": [
+          1640
+        ]
+      },
+      {
+        "unit": "m vicomte de turenne",
+        "decades": [
+          1640,
+          1650,
+          1670
+        ],
+        "years": [
+          1645,
+          1675
+        ],
+        "rows": 9,
+        "rows_here": 8,
+        "decades_of_v5_rows": [
+          1640
+        ]
+      },
+      {
+        "unit": "macdonald",
+        "decades": [
+          1790,
+          1810
+        ],
+        "years": [
+          1794,
+          1813
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1810
+        ]
+      },
+      {
+        "unit": "markgf ludwig v baden",
+        "decades": [
+          1680,
+          1690,
+          1700
+        ],
+        "years": [
+          1688,
+          1702
+        ],
+        "rows": 5,
+        "rows_here": 4,
+        "decades_of_v5_rows": [
+          1680,
+          1690,
+          1700
+        ]
+      },
+      {
+        "unit": "masséna",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1794,
+          1811
+        ],
+        "rows": 23,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "moreau",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1796,
+          1800
+        ],
+        "rows": 16,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "napoleon i",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1796,
+          1813
+        ],
+        "rows": 38,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "ney",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1799,
+          1812
+        ],
+        "rows": 8,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "oudinot",
+        "decades": [
+          1790,
+          1810
+        ],
+        "years": [
+          1799,
+          1813
+        ],
+        "rows": 5,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1810
+        ]
+      },
+      {
+        "unit": "peter i",
+        "decades": [
+          1700,
+          1710
+        ],
+        "years": [
+          1709,
+          1711
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1700,
+          1710
+        ]
+      },
+      {
+        "unit": "pz eugen v savoyen",
+        "decades": [
+          1690,
+          1700,
+          1710
+        ],
+        "years": [
+          1697,
+          1717
+        ],
+        "rows": 7,
+        "rows_here": 1,
+        "decades_of_v5_rows": [
+          1690,
+          1700,
+          1710
+        ]
+      },
+      {
+        "unit": "pz friedrich karl von preussen",
+        "decades": [
+          1860,
+          1870
+        ],
+        "years": [
+          1866,
+          1870
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1860,
+          1870
+        ]
+      },
+      {
+        "unit": "pz heinrich v preussen",
+        "decades": [
+          1750,
+          1760
+        ],
+        "years": [
+          1759,
+          1762
+        ],
+        "rows": 3,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "r lee",
+        "decades": [
+          1800,
+          1860
+        ],
+        "years": [
+          1803,
+          1862
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1860
+        ]
+      },
+      {
+        "unit": "sidi achmed pascha von ofen",
+        "decades": [
+          1650,
+          1660
+        ],
+        "years": [
+          1659,
+          1660
+        ],
+        "rows": 2,
+        "rows_here": 2,
+        "decades_of_v5_rows": []
+      },
+      {
+        "unit": "sir abercrombie",
+        "decades": [
+          1790,
+          1800
+        ],
+        "years": [
+          1799,
+          1801
+        ],
+        "rows": 4,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800
+        ]
+      },
+      {
+        "unit": "soult",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1799,
+          1813
+        ],
+        "rows": 13,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "suchet",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1800,
+          1813
+        ],
+        "rows": 11,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "v fouqué",
+        "decades": [
+          1750,
+          1760
+        ],
+        "years": [
+          1757,
+          1760
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1750,
+          1760
+        ]
+      },
+      {
+        "unit": "v steinmetz",
+        "decades": [
+          1860,
+          1870
+        ],
+        "years": [
+          1866,
+          1870
+        ],
+        "rows": 2,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1860,
+          1870
+        ]
+      },
+      {
+        "unit": "victor",
+        "decades": [
+          1790,
+          1800,
+          1810
+        ],
+        "years": [
+          1797,
+          1812
+        ],
+        "rows": 6,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1790,
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "vizekönig pz eugen beauharnais",
+        "decades": [
+          1800,
+          1810
+        ],
+        "years": [
+          1809,
+          1813
+        ],
+        "rows": 7,
+        "rows_here": 0,
+        "decades_of_v5_rows": [
+          1800,
+          1810
+        ]
+      },
+      {
+        "unit": "wilhelm iii v england",
+        "decades": [
+          1670,
+          1690
+        ],
+        "years": [
+          1674,
+          1693
+        ],
+        "rows": 6,
+        "rows_here": 6,
+        "decades_of_v5_rows": [
+          1670,
+          1690
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "BL077-017",
+      "page": 77,
+      "year": 1649,
+      "decade": 1640,
+      "place": "Charenton",
+      "a": "a k prinz conde",
+      "b": "hz v beaufort",
+      "a_raw": "A.-K. Prinz Condé",
+      "b_raw": "Hz. v. Beaufort",
+      "personnel_a": 10000,
+      "personnel_b": 20000,
+      "x": -0.6931471805599453,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 2000,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-tyw-p077-image-v1",
+      "source_sha256": "e2a823abedbbb988f47c90bbd08faf0fe923fb9f8205759458f1b44ec74b0b81",
+      "locator": "printed p. 77, Charenton",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n78.jpg"
+    },
+    {
+      "id": "BL077-028",
+      "page": 77,
+      "year": 1650,
+      "decade": 1650,
+      "place": "Dunbar",
+      "a": "cromwell",
+      "b": "lord leslie",
+      "a_raw": "Oliver Cromwell",
+      "b_raw": "Lord Leslie",
+      "personnel_a": 11000,
+      "personnel_b": 23000,
+      "x": -0.7375989431307791,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1000,
+      "loss_b": 13000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.47430830039525684,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-tyw-p077-image-v1",
+      "source_sha256": "e2a823abedbbb988f47c90bbd08faf0fe923fb9f8205759458f1b44ec74b0b81",
+      "locator": "printed p. 77, Dunbar",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n78.jpg"
+    },
+    {
+      "id": "BL078-001",
+      "page": 78,
+      "year": 1650,
+      "decade": 1650,
+      "place": "Réthel",
+      "a": "m mqs du plessis",
+      "b": "m vicomte de turenne",
+      "a_raw": "M. Marquis Du Plessis-Praslin",
+      "b_raw": "M. Vicomte de Turenne",
+      "personnel_a": 11000,
+      "personnel_b": 9000,
+      "x": 0.20067069546215124,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1000,
+      "loss_b": 5000,
+      "loss_type_a": "tot_u_verw",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.46464646464646464,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p078-image-v1",
+      "source_sha256": "a69728e7694d869dd08dc2e20a611b149036d106b150c3ffba3e845880c0fae1",
+      "locator": "printed p. 78, Réthel",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n79.jpg"
+    },
+    {
+      "id": "BL078-022",
+      "page": 78,
+      "year": 1651,
+      "decade": 1650,
+      "place": "Worcester",
+      "a": "cromwell",
+      "b": "karl ii stuart",
+      "a_raw": "Oliver Cromwell",
+      "b_raw": "Karl II. Stuart",
+      "personnel_a": 28000,
+      "personnel_b": 16000,
+      "x": 0.5596157879354227,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1000,
+      "loss_b": 9000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.5267857142857143,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p078-image-v1",
+      "source_sha256": "a69728e7694d869dd08dc2e20a611b149036d106b150c3ffba3e845880c0fae1",
+      "locator": "printed p. 78, Worcester",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n79.jpg"
+    },
+    {
+      "id": "BL079-002",
+      "page": 79,
+      "year": 1652,
+      "decade": 1650,
+      "place": "Saint Antoine",
+      "a": "a k prinz conde",
+      "b": "m vicomte de turenne",
+      "a_raw": "Prinz Condé",
+      "b_raw": "M. Vicomte de Turenne",
+      "personnel_a": 6000,
+      "personnel_b": 12000,
+      "x": -0.6931471805599453,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2000,
+      "loss_b": 4000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.0,
+      "g_comp": -0.5,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p079-image-v1",
+      "source_sha256": "31e340668e0848f00d969862839595be6f7e2c7d22ef0dc995090213d708e121",
+      "locator": "printed p. 79, Saint Antoine",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n80.jpg"
+    },
+    {
+      "id": "BL082-029",
+      "page": 82,
+      "year": 1654,
+      "decade": 1650,
+      "place": "Arras",
+      "a": "a k prinz conde",
+      "b": "m vicomte de turenne",
+      "a_raw": "Prinz Condé",
+      "b_raw": "M. Vicomte de Turenne",
+      "personnel_a": 25000,
+      "personnel_b": 15000,
+      "x": 0.5108256237659907,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 7000,
+      "loss_b": 1000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "tot_u_verw",
+      "m_loss": -0.21333333333333337,
+      "g_comp": -0.9266666666666667,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p082-image-v1",
+      "source_sha256": "4da7a360aa6a34b2db9b94b789aa38aea69d5c17167cdc1fb96cbedcdc877732",
+      "locator": "printed p. 82, Arras",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n83.jpg"
+    },
+    {
+      "id": "BL083-017",
+      "page": 83,
+      "year": 1656,
+      "decade": 1650,
+      "place": "Valenciennes",
+      "a": "a k prinz conde",
+      "b": "m vicomte de turenne",
+      "a_raw": "Prinz Condé",
+      "b_raw": "M. Vicomte de Turenne",
+      "personnel_a": 22000,
+      "personnel_b": 25000,
+      "x": -0.12783337150988489,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1500,
+      "loss_b": 6000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.17181818181818181,
+      "g_comp": 0.8436363636363636,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p083-image-v1",
+      "source_sha256": "fea3c6fd54bb89bd84a3d2e003788757c3e59e1056f615938164bb26102686ae",
+      "locator": "printed p. 83, Valenciennes",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n84.jpg"
+    },
+    {
+      "id": "BL084-008",
+      "page": 84,
+      "year": 1657,
+      "decade": 1650,
+      "place": "Wolkowysk",
+      "a": "gm von lowen",
+      "b": "wojwoden von pleskow gf scheremetjew",
+      "a_raw": "GM. von Löwen",
+      "b_raw": "Wojwoden von Pleskow Gf. Scheremetjew",
+      "personnel_a": 2500,
+      "personnel_b": 10000,
+      "x": -1.3862943611198906,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 200,
+      "loss_b": 3000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.21999999999999997,
+      "g_comp": 0.94,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p084-image-v1",
+      "source_sha256": "5e9f07ae1cc1f7ae932ca4304eac752cf0d59a3477575331e6c40a2bcf31581e",
+      "locator": "printed p. 84, Wolkowysk",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n85.jpg"
+    },
+    {
+      "id": "BL085-019",
+      "page": 85,
+      "year": 1659,
+      "decade": 1650,
+      "place": "Zajkány",
+      "a": "furst georg ii rakoczi",
+      "b": "sidi achmed pascha von ofen",
+      "a_raw": "Fürst Georg II. Rákóczi",
+      "b_raw": "Sidi-Achmed, Pascha von Ofen",
+      "personnel_a": 12000,
+      "personnel_b": 20000,
+      "x": -0.5108256237659907,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 3000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-bulk-p085-image-v1",
+      "source_sha256": "017f77c76996cb53a70549d7b25c6b7782fa5ed8464e8f241257bd7732bab80c",
+      "locator": "printed p. 85, Zajkány",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n86.jpg"
+    },
+    {
+      "id": "BL085-028",
+      "page": 85,
+      "year": 1659,
+      "decade": 1650,
+      "place": "Nyborg",
+      "a": "fm gf eberstein",
+      "b": "gen fm pfalzgraf von sulzbach",
+      "a_raw": "FM. Gf. Eberstein",
+      "b_raw": "Gen.-FM. Pfalzgraf von Sulzbach",
+      "personnel_a": 9000,
+      "personnel_b": 6000,
+      "x": 0.4054651081081644,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2000,
+      "loss_b": 6000,
+      "loss_type_a": "tot_u_verw",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.7777777777777778,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-bulk-p085-image-v1",
+      "source_sha256": "017f77c76996cb53a70549d7b25c6b7782fa5ed8464e8f241257bd7732bab80c",
+      "locator": "printed p. 85, Nyborg",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n86.jpg"
+    },
+    {
+      "id": "BL086-001",
+      "page": 86,
+      "year": 1660,
+      "decade": 1660,
+      "place": "Gyalu",
+      "a": "furst georg ii rakoczi",
+      "b": "sidi achmed pascha von ofen",
+      "a_raw": "Fürst Georg II. Rákóczi",
+      "b_raw": "Sidi-Achmed, Pascha von Ofen",
+      "personnel_a": 8000,
+      "personnel_b": 15000,
+      "x": -0.6286086594223742,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 5000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p086-image-v1",
+      "source_sha256": "1ad054e086242fa5ee82345c3b7b6cec922320a41b0965623d0ebd3cc02800cd",
+      "locator": "printed p. 86, Gyalu",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n87.jpg"
+    },
+    {
+      "id": "BL086-015",
+      "page": 86,
+      "year": 1662,
+      "decade": 1660,
+      "place": "Schäßburg (Segesvár)",
+      "a": "furst kemeny",
+      "b": "muhammed bey von jeno",
+      "a_raw": "Fürst Kémény",
+      "b_raw": "Muhammed, Bey von Jenö",
+      "personnel_a": 6000,
+      "personnel_b": 6000,
+      "x": 0.0,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 4000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p086-image-v1",
+      "source_sha256": "1ad054e086242fa5ee82345c3b7b6cec922320a41b0965623d0ebd3cc02800cd",
+      "locator": "printed p. 86, Schäßburg (Segesvár)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n87.jpg"
+    },
+    {
+      "id": "BL087-002",
+      "page": 87,
+      "year": 1663,
+      "decade": 1660,
+      "place": "Almexial",
+      "a": "gen kpt don juan d austria ii",
+      "b": "m gf schomberg",
+      "a_raw": "Gen.-Kpt. Don Juan d'Austria II.",
+      "b_raw": "Marschall Gf. Schomberg",
+      "personnel_a": 16000,
+      "personnel_b": 14000,
+      "x": 0.13353139262452257,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 10000,
+      "loss_b": 2000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.48214285714285715,
+      "g_comp": -1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p087-image-v1",
+      "source_sha256": "94b26083c9a3424be108a5a4cf86ce7fa77b184f8fbba7495b29eb99e9714d0c",
+      "locator": "printed p. 87, Almexial",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n88.jpg"
+    },
+    {
+      "id": "BL087-022",
+      "page": 87,
+      "year": 1664,
+      "decade": 1660,
+      "place": "Heiligenkreuz (Szent-Kereszt)",
+      "a": "fzm gf de souches",
+      "b": "kutschuk mohammed",
+      "a_raw": "FZM. Gf. de Souches",
+      "b_raw": "Kutschuk Mohammed",
+      "personnel_a": 12000,
+      "personnel_b": 14000,
+      "x": -0.15415067982725836,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 1500,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p087-image-v1",
+      "source_sha256": "94b26083c9a3424be108a5a4cf86ce7fa77b184f8fbba7495b29eb99e9714d0c",
+      "locator": "printed p. 87, Heiligenkreuz (Szent-Kereszt)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n88.jpg"
+    },
+    {
+      "id": "BL087-029",
+      "page": 87,
+      "year": 1664,
+      "decade": 1660,
+      "place": "Lewencz (Léva, Szent-Benedek)",
+      "a": "ali pascha von neuhausel",
+      "b": "fzm gf de souches",
+      "a_raw": "Ali, Pascha von Neuhäusel",
+      "b_raw": "FZM. Gf. de Souches",
+      "personnel_a": 25000,
+      "personnel_b": 12000,
+      "x": 0.7339691750802005,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 6000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p087-image-v1",
+      "source_sha256": "94b26083c9a3424be108a5a4cf86ce7fa77b184f8fbba7495b29eb99e9714d0c",
+      "locator": "printed p. 87, Lewencz (Léva, Szent-Benedek)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n88.jpg"
+    },
+    {
+      "id": "BL088-002",
+      "page": 88,
+      "year": 1664,
+      "decade": 1660,
+      "place": "Sankt Gotthard",
+      "a": "generalissimus gf montecuccoli",
+      "b": "grossvezier achmed koprili",
+      "a_raw": "Generalissimus Gf. Montecuccoli",
+      "b_raw": "Großvezier Achmed Köprili",
+      "personnel_a": 30000,
+      "personnel_b": 60000,
+      "x": -0.6931471805599453,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2000,
+      "loss_b": 8000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.06666666666666667,
+      "g_comp": 0.6333333333333333,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p088-image-v1",
+      "source_sha256": "6f37af8348eea2f2dc5d06262902c2f4d8ec8ca83ef3cfee21738f21bd809a4c",
+      "locator": "printed p. 88, Sankt Gotthard",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n89.jpg"
+    },
+    {
+      "id": "BL089-002",
+      "page": 89,
+      "year": 1665,
+      "decade": 1660,
+      "place": "Villaviçosa",
+      "a": "gen lt mqs de caracenne",
+      "b": "m gf schomberg",
+      "a_raw": "Gen.-Lt. Marquis de Caracenne",
+      "b_raw": "M. Gf. Schomberg",
+      "personnel_a": 18000,
+      "personnel_b": 14000,
+      "x": 0.25131442828090617,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 10000,
+      "loss_b": 1000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.4841269841269842,
+      "g_comp": -1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p089-image-v1",
+      "source_sha256": "f60fd3f903195c97757d8ccf3e0ff7bf2263d3dbea85ffc7180abd1b2685817d",
+      "locator": "printed p. 89, Villaviçosa",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n90.jpg"
+    },
+    {
+      "id": "BL090-001",
+      "page": 90,
+      "year": 1666,
+      "decade": 1660,
+      "place": "Montwy",
+      "a": "furst lubomirski",
+      "b": "konig johann casimir",
+      "a_raw": "Fürst Lubomirski",
+      "b_raw": "König Johann Casimir",
+      "personnel_a": 18000,
+      "personnel_b": 26000,
+      "x": -0.3677247801253174,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 6000,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p090-image-v1",
+      "source_sha256": "5ae2732b014ea25725d3fee4085ceb41508e5d008e781df3d90d0095c1596b91",
+      "locator": "printed p. 90, Montwy",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n91.jpg"
+    },
+    {
+      "id": "BL091-001",
+      "page": 91,
+      "year": 1667,
+      "decade": 1660,
+      "place": "Bruges (= Brügge)",
+      "a": "gen lt gf marsin",
+      "b": "m mqs de crequi",
+      "a_raw": "Gen.-Lt. Gf. Marsin",
+      "b_raw": "Gen.-Lt. Marquis de Créqui",
+      "personnel_a": 8000,
+      "personnel_b": 15000,
+      "x": -0.6286086594223742,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 2000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p091-image-v1",
+      "source_sha256": "391df76fb670cdfb5596062ab6631a41ea20aac0a54604bf168aaced2336d4b1",
+      "locator": "printed p. 91, Bruges (= Brügge)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n92.jpg"
+    },
+    {
+      "id": "BL094-022",
+      "page": 94,
+      "year": 1673,
+      "decade": 1670,
+      "place": "Choczim",
+      "a": "konig johann iii sobieski",
+      "b": "seraskier hussein pascha",
+      "a_raw": "Großfeldherrn Sobieski",
+      "b_raw": "Seraskier Hussein Pascha",
+      "personnel_a": 50000,
+      "personnel_b": 80000,
+      "x": -0.4700036292457356,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1000,
+      "loss_b": 20000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.23,
+      "g_comp": 0.96,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-v3-p094-image-v1",
+      "source_sha256": "a4800e320d1184510ce383c2956c8838f4416d7639df9fa055fba4601b01a8b9",
+      "locator": "printed p. 94, Choczim",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n95.jpg"
+    },
+    {
+      "id": "BL094-029",
+      "page": 94,
+      "year": 1674,
+      "decade": 1670,
+      "place": "Sinsheim",
+      "a": "karl v hz v lothringen",
+      "b": "m vicomte de turenne",
+      "a_raw": "FM. Hz. Karl v. Lothringen",
+      "b_raw": "M.-G. Vicomte de Turenne",
+      "personnel_a": 7500,
+      "personnel_b": 9500,
+      "x": -0.2363887780642304,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2500,
+      "loss_b": 1500,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.17543859649122806,
+      "g_comp": -0.8508771929824561,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-v3-p094-image-v1",
+      "source_sha256": "a4800e320d1184510ce383c2956c8838f4416d7639df9fa055fba4601b01a8b9",
+      "locator": "printed p. 94, Sinsheim",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n95.jpg"
+    },
+    {
+      "id": "BL095-001",
+      "page": 95,
+      "year": 1674,
+      "decade": 1670,
+      "place": "Morillas (St. Jean de Pages)",
+      "a": "gen lt hz v san germano",
+      "b": "m gf schomberg",
+      "a_raw": "Gen.-Lt. Hz. v. San-Germano",
+      "b_raw": "M. Gf. Schomberg",
+      "personnel_a": 15000,
+      "personnel_b": 10000,
+      "x": 0.4054651081081644,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 2400,
+      "loss_type_a": "missing",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-v3-p095-image-v1",
+      "source_sha256": "05bc164a005862a8556a6cf72045ba74a2f63f1c09e9554234b7c0357cb54cac",
+      "locator": "printed p. 95, Morillas (St. Jean de Pages)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n96.jpg"
+    },
+    {
+      "id": "BL095-009",
+      "page": 95,
+      "year": 1674,
+      "decade": 1670,
+      "place": "Seneffe",
+      "a": "a k prinz conde",
+      "b": "wilhelm iii v england",
+      "a_raw": "A.-K. Fürst Condé",
+      "b_raw": "Gen.-Kpt. Pz. Wilhelm v. Oranien",
+      "personnel_a": 50000,
+      "personnel_b": 70000,
+      "x": -0.3364722366212129,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 10000,
+      "loss_b": 14000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.0,
+      "g_comp": 0.5,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-v3-p095-image-v1",
+      "source_sha256": "05bc164a005862a8556a6cf72045ba74a2f63f1c09e9554234b7c0357cb54cac",
+      "locator": "printed p. 95, Seneffe",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n96.jpg"
+    },
+    {
+      "id": "BL095-030",
+      "page": 95,
+      "year": 1674,
+      "decade": 1670,
+      "place": "Enzheim",
+      "a": "fm hz v bournonville",
+      "b": "m vicomte de turenne",
+      "a_raw": "FM. Hz. v. Bournonville",
+      "b_raw": "M. G. Vicomte de Turenne",
+      "personnel_a": 32000,
+      "personnel_b": 22000,
+      "x": 0.3746934494414107,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 2500,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.011363636363636367,
+      "g_comp": -0.5227272727272727,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-v3-p095-image-v1",
+      "source_sha256": "05bc164a005862a8556a6cf72045ba74a2f63f1c09e9554234b7c0357cb54cac",
+      "locator": "printed p. 95, Enzheim",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n96.jpg"
+    },
+    {
+      "id": "BL096-001",
+      "page": 96,
+      "year": 1674,
+      "decade": 1670,
+      "place": "Mülhausen",
+      "a": "m vicomte de turenne",
+      "b": "oberst dalemont",
+      "a_raw": "M. G. Vicomte de Turenne",
+      "b_raw": "Oberst Dalemont",
+      "personnel_a": 4000,
+      "personnel_b": 5000,
+      "x": -0.2231435513142097,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 300,
+      "loss_b": 1200,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.16499999999999998,
+      "g_comp": 0.83,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p096-image-v1",
+      "source_sha256": "b42c5f3515531d3568a9dc4f8ab2f166b951a27579dc1f10ec4f4b173e013bdb",
+      "locator": "printed p. 96, Mülhausen",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n97.jpg"
+    },
+    {
+      "id": "BL096-010",
+      "page": 96,
+      "year": 1675,
+      "decade": 1670,
+      "place": "Türkheim",
+      "a": "kurfurst friedrich wilhelm v brandenburg",
+      "b": "m vicomte de turenne",
+      "a_raw": "Kurfürst Friedrich Wilhelm v. Brandenburg",
+      "b_raw": "M. G. Vicomte de Turenne",
+      "personnel_a": 30000,
+      "personnel_b": 33000,
+      "x": -0.0953101798043249,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 3400,
+      "loss_b": 1100,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.07999999999999999,
+      "g_comp": -0.6599999999999999,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p096-image-v1",
+      "source_sha256": "b42c5f3515531d3568a9dc4f8ab2f166b951a27579dc1f10ec4f4b173e013bdb",
+      "locator": "printed p. 96, Türkheim",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n97.jpg"
+    },
+    {
+      "id": "BL096-029",
+      "page": 96,
+      "year": 1675,
+      "decade": 1670,
+      "place": "Fehrbellin",
+      "a": "gen lt w von wrangel",
+      "b": "kurfurst friedrich wilhelm v brandenburg",
+      "a_raw": "Gen.-Lt. W. von Wrangel",
+      "b_raw": "Kurfürst Friedrich Wilhelm",
+      "personnel_a": 10600,
+      "personnel_b": 6000,
+      "x": 0.5690945318899664,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2500,
+      "loss_b": 500,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "tot_u_verw",
+      "m_loss": -0.15251572327044027,
+      "g_comp": -0.8050314465408805,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p096-image-v1",
+      "source_sha256": "b42c5f3515531d3568a9dc4f8ab2f166b951a27579dc1f10ec4f4b173e013bdb",
+      "locator": "printed p. 96, Fehrbellin",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n97.jpg"
+    },
+    {
+      "id": "BL097-001",
+      "page": 97,
+      "year": 1675,
+      "decade": 1670,
+      "place": "Altenheim",
+      "a": "gen lt mqs de vaubrun",
+      "b": "generalissimus gf montecuccoli",
+      "a_raw": "Gen.-Lt. Mqs. de Vaubrun",
+      "b_raw": "Generalissimus Gf. Montecuccoli",
+      "personnel_a": 14000,
+      "personnel_b": 22000,
+      "x": -0.45198512374305727,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 3000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.14935064935064934,
+      "g_comp": -0.7987012987012987,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p097-image-v1",
+      "source_sha256": "f105101c4615b9243fd922d3092615ab9e0d002fdf980d8cb1ac3829fd20f53a",
+      "locator": "printed p. 97, Altenheim",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n98.jpg"
+    },
+    {
+      "id": "BL097-011",
+      "page": 97,
+      "year": 1675,
+      "decade": 1670,
+      "place": "Konz (Consarbrück)",
+      "a": "karl v hz v lothringen",
+      "b": "m mqs de crequi",
+      "a_raw": "Hz. Karl v. Lothringen",
+      "b_raw": "M. Mqs. de Créqui",
+      "personnel_a": 17000,
+      "personnel_b": 14000,
+      "x": 0.1941560144409574,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1100,
+      "loss_b": 4900,
+      "loss_type_a": "tot_u_verw",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.2852941176470588,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p097-image-v1",
+      "source_sha256": "f105101c4615b9243fd922d3092615ab9e0d002fdf980d8cb1ac3829fd20f53a",
+      "locator": "printed p. 97, Konz (Consarbrück)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n98.jpg"
+    },
+    {
+      "id": "BL097-023",
+      "page": 97,
+      "year": 1675,
+      "decade": 1670,
+      "place": "Lemberg",
+      "a": "konig johann iii sobieski",
+      "b": "prinz muradin",
+      "a_raw": "König Johann III. Sobieski",
+      "b_raw": "Prinz Muradin",
+      "personnel_a": 12000,
+      "personnel_b": 50000,
+      "x": -1.4271163556401458,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 15000,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p097-image-v1",
+      "source_sha256": "f105101c4615b9243fd922d3092615ab9e0d002fdf980d8cb1ac3829fd20f53a",
+      "locator": "printed p. 97, Lemberg",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n98.jpg"
+    },
+    {
+      "id": "BL100-024",
+      "page": 100,
+      "year": 1676,
+      "decade": 1670,
+      "place": "Lund",
+      "a": "konig christian v",
+      "b": "konig karl xi",
+      "a_raw": "König Christian V.",
+      "b_raw": "König Karl XI.",
+      "personnel_a": 12000,
+      "personnel_b": 16000,
+      "x": -0.2876820724517809,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 4000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.08333333333333331,
+      "g_comp": -0.6666666666666666,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p100-image-v1",
+      "source_sha256": "d46fc283994cb763339d4eeecb1bfe497ef6d97fe182ca2aff5c7ac898fba2c4",
+      "locator": "printed p. 100, Lund",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n101.jpg"
+    },
+    {
+      "id": "BL101-002",
+      "page": 101,
+      "year": 1677,
+      "decade": 1670,
+      "place": "Mont Cassel",
+      "a": "m hz v luxemburg",
+      "b": "wilhelm iii v england",
+      "a_raw": "M. Hz. v. Luxembourg",
+      "b_raw": "Gen.-Cpt. Pz. Wilhelm v. Oranien",
+      "personnel_a": 30000,
+      "personnel_b": 30000,
+      "x": 0.0,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4400,
+      "loss_b": 11000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.21999999999999997,
+      "g_comp": 0.94,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p101-image-v1",
+      "source_sha256": "57e754599c24698e9ff839b59fd4b85121b14fddad353949008023816e1d0c52",
+      "locator": "printed p. 101, Mont Cassel",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n102.jpg"
+    },
+    {
+      "id": "BL102-002",
+      "page": 102,
+      "year": 1677,
+      "decade": 1670,
+      "place": "Espouilles",
+      "a": "gen lt conde de monterey",
+      "b": "m mqs de navailles",
+      "a_raw": "Gen.-Lt. Conde de Monterey",
+      "b_raw": "M. Mqs. de Navailles",
+      "personnel_a": 12000,
+      "personnel_b": 8000,
+      "x": 0.4054651081081644,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 3700,
+      "loss_b": 1300,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "tot_u_verw",
+      "m_loss": -0.14583333333333334,
+      "g_comp": -0.7916666666666667,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p102-image-v1",
+      "source_sha256": "8a2ea0a6c1f069ddc526c5da29933f461ea1366a58168cca2e8c95313df6acc5",
+      "locator": "printed p. 102, Espouilles",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n103.jpg"
+    },
+    {
+      "id": "BL102-032",
+      "page": 102,
+      "year": 1677,
+      "decade": 1670,
+      "place": "Landskrona",
+      "a": "konig christian v",
+      "b": "konig karl xi",
+      "a_raw": "König Christian V.",
+      "b_raw": "König Karl XI.",
+      "personnel_a": 7000,
+      "personnel_b": 8000,
+      "x": -0.13353139262452263,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2000,
+      "loss_b": 1000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.1607142857142857,
+      "g_comp": -0.8214285714285714,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p102-image-v1",
+      "source_sha256": "8a2ea0a6c1f069ddc526c5da29933f461ea1366a58168cca2e8c95313df6acc5",
+      "locator": "printed p. 102, Landskrona",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n103.jpg"
+    },
+    {
+      "id": "BL103-010",
+      "page": 103,
+      "year": 1678,
+      "decade": 1670,
+      "place": "Saint-Denis",
+      "a": "m hz v luxemburg",
+      "b": "wilhelm iii v england",
+      "a_raw": "M. Hz. von Luxembourg",
+      "b_raw": "Gen.-Kpt. Pz. Wilhelm v. Oranien",
+      "personnel_a": 40000,
+      "personnel_b": 40000,
+      "x": 0.0,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 4000,
+      "loss_type_a": "tot_u_verw",
+      "loss_type_b": "tot_u_verw",
+      "m_loss": 0.0,
+      "g_comp": 0.5,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p103-image-v1",
+      "source_sha256": "44b5d1311fe8b2f6ba31c0d694789399b61a164f16987a3c9c09b2eb1ce8fd6c",
+      "locator": "printed p. 103, Saint-Denis",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n104.jpg"
+    },
+    {
+      "id": "BL103-025",
+      "page": 103,
+      "year": 1683,
+      "decade": 1680,
+      "place": "Bisamberg",
+      "a": "karl v hz v lothringen",
+      "b": "pascha von erlau",
+      "a_raw": "FM. Hz. Karl v. Lothringen",
+      "b_raw": "Pascha von Erlau",
+      "personnel_a": 13000,
+      "personnel_b": 25000,
+      "x": -0.6539264674066639,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 10000,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p103-image-v1",
+      "source_sha256": "44b5d1311fe8b2f6ba31c0d694789399b61a164f16987a3c9c09b2eb1ce8fd6c",
+      "locator": "printed p. 103, Bisamberg",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n104.jpg"
+    },
+    {
+      "id": "BL104-001",
+      "page": 104,
+      "year": 1683,
+      "decade": 1680,
+      "place": "Wien (Nußdorf, Kahlenberg)",
+      "a": "grossvezier kara mustapha",
+      "b": "konig johann iii sobieski",
+      "a_raw": "Großvezier Kara Mustapha",
+      "b_raw": "König Johann III. Sobieski",
+      "personnel_a": 107000,
+      "personnel_b": 76000,
+      "x": 0.3420954941755751,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 20000,
+      "loss_b": 5000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.12112641416625676,
+      "g_comp": -0.7422528283325135,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p104-image-v1",
+      "source_sha256": "ca769ac6f7931ce232aa3fd521ae4f593fcc987fd467d7b8a187bfe27d25521e",
+      "locator": "printed p. 104, Wien (Nußdorf, Kahlenberg)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n105.jpg"
+    },
+    {
+      "id": "BL105-001",
+      "page": 105,
+      "year": 1683,
+      "decade": 1680,
+      "place": "Párkány (7 October)",
+      "a": "kara mohammed pascha",
+      "b": "konig johann iii sobieski",
+      "a_raw": "Kara Mohammed Pascha",
+      "b_raw": "König Johann III. Sobieski",
+      "personnel_a": 18000,
+      "personnel_b": 10000,
+      "x": 0.5877866649021191,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 2200,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p105-image-v1",
+      "source_sha256": "d0114933aceb1a6410359523c193231a5787c4678b3ec5d426cfe77d548de5cd",
+      "locator": "printed p. 105, Párkány (7 October)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n106.jpg"
+    },
+    {
+      "id": "BL105-009",
+      "page": 105,
+      "year": 1683,
+      "decade": 1680,
+      "place": "Párkány (9 October)",
+      "a": "kara mohammed pascha",
+      "b": "karl v hz v lothringen",
+      "a_raw": "Kara Mohammed Pascha",
+      "b_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "personnel_a": 16000,
+      "personnel_b": 28000,
+      "x": -0.5596157879354228,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 9000,
+      "loss_b": 1000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.5267857142857143,
+      "g_comp": -1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p105-image-v1",
+      "source_sha256": "d0114933aceb1a6410359523c193231a5787c4678b3ec5d426cfe77d548de5cd",
+      "locator": "printed p. 105, Párkány (9 October)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n106.jpg"
+    },
+    {
+      "id": "BL105-027",
+      "page": 105,
+      "year": 1684,
+      "decade": 1680,
+      "place": "Waitzen",
+      "a": "karl v hz v lothringen",
+      "b": "seraskier mustafa pascha",
+      "a_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "b_raw": "Seraskier Mustafa Pascha",
+      "personnel_a": 32000,
+      "personnel_b": 18000,
+      "x": 0.5753641449035618,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 100,
+      "loss_b": 3000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.16354166666666667,
+      "g_comp": 0.8270833333333334,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p105-image-v1",
+      "source_sha256": "d0114933aceb1a6410359523c193231a5787c4678b3ec5d426cfe77d548de5cd",
+      "locator": "printed p. 105, Waitzen",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n106.jpg"
+    },
+    {
+      "id": "BL106-002",
+      "page": 106,
+      "year": 1684,
+      "decade": 1680,
+      "place": "Hamszabég (Érd)",
+      "a": "karl v hz v lothringen",
+      "b": "seraskier mustafa pascha",
+      "a_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "b_raw": "Seraskier Mustafa Pascha",
+      "personnel_a": 10000,
+      "personnel_b": 9000,
+      "x": 0.10536051565782635,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 3000,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p106-image-v1",
+      "source_sha256": "f8ef6c1a23bc1f48eaaadd362bb6c38e8e4d0ea5974462f46d10c0b9c2b1060c",
+      "locator": "printed p. 106, Hamszabég (Érd)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n107.jpg"
+    },
+    {
+      "id": "BL106-019",
+      "page": 106,
+      "year": 1685,
+      "decade": 1680,
+      "place": "Sedgemoor",
+      "a": "hz v monmouth",
+      "b": "lord feversham",
+      "a_raw": "Hz. v. Monmouth",
+      "b_raw": "Lord Feversham",
+      "personnel_a": 6000,
+      "personnel_b": 4000,
+      "x": 0.4054651081081644,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": null,
+      "loss_type_a": "missing",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p106-image-v1",
+      "source_sha256": "f8ef6c1a23bc1f48eaaadd362bb6c38e8e4d0ea5974462f46d10c0b9c2b1060c",
+      "locator": "printed p. 106, Sedgemoor",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n107.jpg"
+    },
+    {
+      "id": "BL106-025",
+      "page": 106,
+      "year": 1685,
+      "decade": 1680,
+      "place": "Gran (Esztergom)",
+      "a": "karl v hz v lothringen",
+      "b": "seraskier ibrahim scheitan",
+      "a_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "b_raw": "Seraskier Ibrahim Scheitan",
+      "personnel_a": 60000,
+      "personnel_b": 42000,
+      "x": 0.3566749439387324,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 100,
+      "loss_b": 2000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.04595238095238095,
+      "g_comp": 0.5919047619047619,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p106-image-v1",
+      "source_sha256": "f8ef6c1a23bc1f48eaaadd362bb6c38e8e4d0ea5974462f46d10c0b9c2b1060c",
+      "locator": "printed p. 106, Gran (Esztergom)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n107.jpg"
+    },
+    {
+      "id": "BL107-011",
+      "page": 107,
+      "year": 1686,
+      "decade": 1680,
+      "place": "Szegedin",
+      "a": "fml gf mercy",
+      "b": "seraskier achmed pascha",
+      "a_raw": "FML. Gf. Mercy",
+      "b_raw": "Seraskier Achmed Pascha",
+      "personnel_a": 7000,
+      "personnel_b": 12000,
+      "x": -0.5389965007326869,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": null,
+      "loss_b": 1500,
+      "loss_type_a": "missing",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p107-image-v1",
+      "source_sha256": "890f0c7685d50b26818067f459ffd1807c542ece17930430d91fe1a4634ec00d",
+      "locator": "printed p. 107, Szegedin",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n108.jpg"
+    },
+    {
+      "id": "BL107-018",
+      "page": 107,
+      "year": 1686,
+      "decade": 1680,
+      "place": "Ofen (Buda), 14 August",
+      "a": "grossvezier suleiman pascha",
+      "b": "karl v hz v lothringen",
+      "a_raw": "Großvezier Suleiman Pascha",
+      "b_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "personnel_a": 80000,
+      "personnel_b": 50000,
+      "x": 0.47000362924573563,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 2500,
+      "loss_b": 500,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.021249999999999998,
+      "g_comp": -0.5425,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p107-image-v1",
+      "source_sha256": "890f0c7685d50b26818067f459ffd1807c542ece17930430d91fe1a4634ec00d",
+      "locator": "printed p. 107, Ofen (Buda), 14 August",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n108.jpg"
+    },
+    {
+      "id": "BL108-008",
+      "page": 108,
+      "year": 1687,
+      "decade": 1680,
+      "place": "Hársány (= Mohács)",
+      "a": "grossvezier suleiman pascha",
+      "b": "karl v hz v lothringen",
+      "a_raw": "Großvezier Suleiman Pascha",
+      "b_raw": "Generalissimus Hz. Karl v. Lothringen",
+      "personnel_a": 60000,
+      "personnel_b": 50000,
+      "x": 0.1823215567939546,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 10000,
+      "loss_b": 2000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.12666666666666665,
+      "g_comp": -0.7533333333333333,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p108-image-v1",
+      "source_sha256": "ee6d0dabaa26d3e4b13a5ad5dab437ecfdb5b4aa80a4a7524b749a0390bea118",
+      "locator": "printed p. 108, Hársány (= Mohács)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n109.jpg"
+    },
+    {
+      "id": "BL108-025",
+      "page": 108,
+      "year": 1688,
+      "decade": 1680,
+      "place": "Dervent (Derbend)",
+      "a": "markgf ludwig v baden",
+      "b": "siawusch pascha von bosnien",
+      "a_raw": "FM. Markgf. Ludwig v. Baden",
+      "b_raw": "Siawusch, Pascha von Bosnien",
+      "personnel_a": 3000,
+      "personnel_b": 15000,
+      "x": -1.6094379124341003,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 200,
+      "loss_b": 7000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.4,
+      "g_comp": 1.0,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p108-image-v1",
+      "source_sha256": "ee6d0dabaa26d3e4b13a5ad5dab437ecfdb5b4aa80a4a7524b749a0390bea118",
+      "locator": "printed p. 108, Dervent (Derbend)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n109.jpg"
+    },
+    {
+      "id": "BL110-009",
+      "page": 110,
+      "year": 1689,
+      "decade": 1680,
+      "place": "Batočina (Patačin)",
+      "a": "markgf ludwig v baden",
+      "b": "seraskier arab redschid pascha",
+      "a_raw": "FM. Markgf. Ludwig v. Baden",
+      "b_raw": "Seraskier Arab Redschid Pascha",
+      "personnel_a": 18000,
+      "personnel_b": 32000,
+      "x": -0.5753641449035618,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 400,
+      "loss_b": 3000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.07152777777777777,
+      "g_comp": 0.6430555555555555,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p110-image-v1",
+      "source_sha256": "217f620359ae5f8da95cdd6568f8a0f0688088c79d54d37651ebcb85c112cef8",
+      "locator": "printed p. 110, Batočina (Patačin)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n111.jpg"
+    },
+    {
+      "id": "BL111-002",
+      "page": 111,
+      "year": 1689,
+      "decade": 1680,
+      "place": "Niš (Nissa)",
+      "a": "markgf ludwig v baden",
+      "b": "seraskier arab redschid pascha",
+      "a_raw": "FM. Markgf. Ludwig v. Baden",
+      "b_raw": "Seraskier Arab Redschid Pascha",
+      "personnel_a": 17000,
+      "personnel_b": 40000,
+      "x": -0.8556661100577202,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 400,
+      "loss_b": 10000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": 0.22647058823529412,
+      "g_comp": 0.9529411764705882,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p111-image-v1",
+      "source_sha256": "70b2e53859ac3dea66d0cfa96a3f6465feb5271a94ef3fae73fc16ccd567b2ec",
+      "locator": "printed p. 111, Niš (Nissa)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n112.jpg"
+    },
+    {
+      "id": "BL112-001",
+      "page": 112,
+      "year": 1690,
+      "decade": 1690,
+      "place": "Fleurus",
+      "a": "fm furst v waldeck",
+      "b": "m hz v luxemburg",
+      "a_raw": "FM. Fst. v. Waldeck",
+      "b_raw": "M. Hz. von Luxemburg",
+      "personnel_a": 38000,
+      "personnel_b": 50000,
+      "x": -0.2744368457017603,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 19000,
+      "loss_b": 6000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.38,
+      "g_comp": -1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p112-image-v1",
+      "source_sha256": "48e5ce67056f3f404d1b24b9d26399cf042e4af5406f7b736816823d835d6bc5",
+      "locator": "printed p. 112, Fleurus",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n113.jpg"
+    },
+    {
+      "id": "BL113-002",
+      "page": 113,
+      "year": 1690,
+      "decade": 1690,
+      "place": "Boyne-Fluß (= Drogheda)",
+      "a": "entthronten englischen konig jakob ii",
+      "b": "wilhelm iii v england",
+      "a_raw": "entthronten englischen König Jakob II.",
+      "b_raw": "König Wilhelm III.",
+      "personnel_a": 23000,
+      "personnel_b": 35000,
+      "x": -0.419853845560264,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1500,
+      "loss_b": 500,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.05093167701863354,
+      "g_comp": -0.6018633540372671,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p113-image-v1",
+      "source_sha256": "bec93c6a73c34e425cd333af02355d539d7a42470fc9218ce3d76e3867aab974",
+      "locator": "printed p. 113, Boyne-Fluß (= Drogheda)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n114.jpg"
+    },
+    {
+      "id": "BL113-010",
+      "page": 113,
+      "year": 1690,
+      "decade": 1690,
+      "place": "Staffarda",
+      "a": "hz victor amadeus v savoyen",
+      "b": "m de catinat",
+      "a_raw": "Hz. Victor Amadeus v. Savoyen",
+      "b_raw": "M. de Catinat",
+      "personnel_a": 18000,
+      "personnel_b": 12000,
+      "x": 0.4054651081081644,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 2000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.05555555555555555,
+      "g_comp": -0.6111111111111112,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p113-image-v1",
+      "source_sha256": "bec93c6a73c34e425cd333af02355d539d7a42470fc9218ce3d76e3867aab974",
+      "locator": "printed p. 113, Staffarda",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n114.jpg"
+    },
+    {
+      "id": "BL113-021",
+      "page": 113,
+      "year": 1690,
+      "decade": 1690,
+      "place": "Tohány (Zernesti)",
+      "a": "fml gf haussler",
+      "b": "gf tokoly",
+      "a_raw": "FML. Gf. Häußler",
+      "b_raw": "Gf. Tököly",
+      "personnel_a": 4000,
+      "personnel_b": 16000,
+      "x": -1.3862943611198906,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 3000,
+      "loss_b": null,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p113-image-v1",
+      "source_sha256": "bec93c6a73c34e425cd333af02355d539d7a42470fc9218ce3d76e3867aab974",
+      "locator": "printed p. 113, Tohány (Zernesti)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n114.jpg"
+    },
+    {
+      "id": "BL114-019",
+      "page": 114,
+      "year": 1691,
+      "decade": 1690,
+      "place": "Aghrim (= Kilconnel)",
+      "a": "franz gen lt gf v saint ruth",
+      "b": "gf ginckel",
+      "a_raw": "franz. Gen.-Lt. Gf. v. Saint-Ruth",
+      "b_raw": "holl. Gen.-Lt. Gf. Ginckel",
+      "personnel_a": 25000,
+      "personnel_b": 20000,
+      "x": 0.22314355131420976,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4400,
+      "loss_b": 2700,
+      "loss_type_a": "gefg_only",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.04099999999999998,
+      "g_comp": -0.582,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p114-image-v1",
+      "source_sha256": "b49a5168472ffd9ed5d184c181c2e827118d2871872e7f58abdc15a7632d282a",
+      "locator": "printed p. 114, Aghrim (= Kilconnel)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n115.jpg"
+    },
+    {
+      "id": "BL115-002",
+      "page": 115,
+      "year": 1691,
+      "decade": 1690,
+      "place": "Szlankamen",
+      "a": "grossvezier mustapha koprili",
+      "b": "markgf ludwig v baden",
+      "a_raw": "Großvezier Mustapha Köprili",
+      "b_raw": "FM. Markgf. Ludwig v. Baden",
+      "personnel_a": 100000,
+      "personnel_b": 50000,
+      "x": 0.6931471805599453,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 20000,
+      "loss_b": 8000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.04000000000000001,
+      "g_comp": -0.5800000000000001,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-v3-p115-image-v1",
+      "source_sha256": "440c2e3b317ff1149cc0765a2cded7849fa11e45974bbf8f97d9c9c1160cc4eb",
+      "locator": "printed p. 115, Szlankamen",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n116.jpg"
+    },
+    {
+      "id": "BL115-032",
+      "page": 115,
+      "year": 1691,
+      "decade": 1690,
+      "place": "Leuze",
+      "a": "fm furst v waldeck",
+      "b": "m hz v luxemburg",
+      "a_raw": "FM. Fürst v. Waldeck",
+      "b_raw": "M. Hz. v. Luxemburg",
+      "personnel_a": 12000,
+      "personnel_b": 4000,
+      "x": 1.0986122886681098,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 1900,
+      "loss_b": 700,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "tot_u_verw",
+      "m_loss": 0.016666666666666663,
+      "g_comp": -0.4666666666666667,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-v3-p115-image-v1",
+      "source_sha256": "440c2e3b317ff1149cc0765a2cded7849fa11e45974bbf8f97d9c9c1160cc4eb",
+      "locator": "printed p. 115, Leuze",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n116.jpg"
+    },
+    {
+      "id": "BL117-002",
+      "page": 117,
+      "year": 1692,
+      "decade": 1690,
+      "place": "Steenkerke",
+      "a": "m hz v luxemburg",
+      "b": "wilhelm iii v england",
+      "a_raw": "M. Hz. v. Luxemburg",
+      "b_raw": "Wilhelm III. v. England",
+      "personnel_a": 57000,
+      "personnel_b": 63000,
+      "x": -0.10008345855698253,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 7000,
+      "loss_b": 8000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.004177109440267335,
+      "g_comp": 0.5083542188805347,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p117-image-v1",
+      "source_sha256": "d3694d28b7d12087b5e025c0d2654e8d502bae46620f77b9c34c80b7233a5efa",
+      "locator": "printed p. 117, Steenkerke",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n118.jpg"
+    },
+    {
+      "id": "BL118-001",
+      "page": 118,
+      "year": 1693,
+      "decade": 1690,
+      "place": "Neerwinden (= Landen)",
+      "a": "m hz v luxemburg",
+      "b": "wilhelm iii v england",
+      "a_raw": "M. Hz. v. Luxemburg",
+      "b_raw": "König Wilhelm III. von England",
+      "personnel_a": 80000,
+      "personnel_b": 50000,
+      "x": 0.47000362924573563,
+      "y": 1,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 9000,
+      "loss_b": 14000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": 0.16750000000000004,
+      "g_comp": 0.8350000000000001,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p118-image-v1",
+      "source_sha256": "7959adc45dd711d580df584fd0e020e4820799824bcee1a9c20c5760154046fe",
+      "locator": "printed p. 118, Neerwinden (= Landen)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n119.jpg"
+    },
+    {
+      "id": "BL119-003",
+      "page": 119,
+      "year": 1693,
+      "decade": 1690,
+      "place": "La Marsaglia (= Orbassano)",
+      "a": "hz victor amadeus v savoyen",
+      "b": "m de catinat",
+      "a_raw": "Hz. Victor Amadeus v. Savoyen",
+      "b_raw": "M. de Catinat",
+      "personnel_a": 36000,
+      "personnel_b": 40000,
+      "x": -0.10536051565782628,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 11000,
+      "loss_b": 3000,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.23055555555555557,
+      "g_comp": -0.9611111111111111,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-louis-xiv-p119-image-v1",
+      "source_sha256": "024d4011be29b3fe4e6ad1a9b2860760f3592d1eec4d875555179740dd7a11d1",
+      "locator": "printed p. 119, La Marsaglia (= Orbassano)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n120.jpg"
+    },
+    {
+      "id": "BL119-027",
+      "page": 119,
+      "year": 1694,
+      "decade": 1690,
+      "place": "Toroella (= am Ter)",
+      "a": "gen lt hz v escalona",
+      "b": "m hz v noailles",
+      "a_raw": "Gen.-Lt. Hz. v. Escalona",
+      "b_raw": "M. Hz. v. Noailles",
+      "personnel_a": 20000,
+      "personnel_b": 26000,
+      "x": -0.262364264467491,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 5700,
+      "loss_b": 1300,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.235,
+      "g_comp": -0.97,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p119-image-v1",
+      "source_sha256": "024d4011be29b3fe4e6ad1a9b2860760f3592d1eec4d875555179740dd7a11d1",
+      "locator": "printed p. 119, Toroella (= am Ter)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n120.jpg"
+    },
+    {
+      "id": "BL121-001",
+      "page": 121,
+      "year": 1695,
+      "decade": 1690,
+      "place": "Lugos",
+      "a": "fm gf veterani",
+      "b": "sultan mustapha ii",
+      "a_raw": "FM. Gf. Veterani",
+      "b_raw": "Sultan Mustapha II.",
+      "personnel_a": 8000,
+      "personnel_b": 50000,
+      "x": -1.8325814637483102,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": false,
+      "loss_a": 5000,
+      "loss_b": null,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "missing",
+      "m_loss": null,
+      "g_comp": null,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p121-image-v1",
+      "source_sha256": "1546bdd5dabcc73ab3a9b857c23d2a3841283e415f0399cd4af18f4afd961dd8",
+      "locator": "printed p. 121, Lugos",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n122.jpg"
+    },
+    {
+      "id": "BL121-017",
+      "page": 121,
+      "year": 1696,
+      "decade": 1690,
+      "place": "Olaschin (= an der Bega)",
+      "a": "fm kurfurst august ii von sachsen",
+      "b": "sultan mustapha ii",
+      "a_raw": "FM. Kurfürst August II. von Sachsen",
+      "b_raw": "Sultan Mustapha II.",
+      "personnel_a": 50000,
+      "personnel_b": 60000,
+      "x": -0.1823215567939546,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 4000,
+      "loss_b": 4000,
+      "loss_type_a": "unqualified_verl",
+      "loss_type_b": "unqualified_verl",
+      "m_loss": -0.013333333333333336,
+      "g_comp": -0.5266666666666666,
+      "both_gesamt_verlust": false,
+      "source_id": "bodart-1908-louis-xiv-p121-image-v1",
+      "source_sha256": "1546bdd5dabcc73ab3a9b857c23d2a3841283e415f0399cd4af18f4afd961dd8",
+      "locator": "printed p. 121, Olaschin (= an der Bega)",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n122.jpg"
+    },
+    {
+      "id": "BL122-017",
+      "page": 122,
+      "year": 1697,
+      "decade": 1690,
+      "place": "Zenta",
+      "a": "grossvezier elmas mohammed",
+      "b": "pz eugen v savoyen",
+      "a_raw": "Großvezier Elmas Mohammed",
+      "b_raw": "FM. Pz. Eugen v. Savoyen",
+      "personnel_a": 100000,
+      "personnel_b": 50000,
+      "x": 0.6931471805599453,
+      "y": 0,
+      "image_checked": true,
+      "personnel_checked": true,
+      "has_paired_losses": true,
+      "loss_a": 30000,
+      "loss_b": 2100,
+      "loss_type_a": "gesamt_verlust",
+      "loss_type_b": "gesamt_verlust",
+      "m_loss": -0.258,
+      "g_comp": -1.0,
+      "both_gesamt_verlust": true,
+      "source_id": "bodart-1908-v3-p122-image-v1",
+      "source_sha256": "110fbe70651d1faf4f2aa724fc2b6e5a958e6a86bd7754df5c9cc8cb8169ad38",
+      "locator": "printed p. 122, Zenta",
+      "scan_url": "https://archive.org/download/bub_gb_A0kNAAAAYAAJ/page/n123.jpg"
+    }
+  ]
+}
