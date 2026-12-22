@@ -25,7 +25,9 @@ CSS = """
 .bx-bar-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin: 0 0 .6rem; }
 .bx-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .bx-card { border: 1px solid var(--line); border-radius: 6px; padding: .85rem 1rem; }
-.bx-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.bx-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.bx-top > :first-child { flex: 1 1 0; min-width: 0; }
+.bx-top > :last-child { flex: none; }
 .bx-rank { font-size: .82rem; color: var(--muted); margin: 0 0 .2rem; }
 .bx-name { margin: 0; font-size: 1.12rem; }
 .bx-sub { margin: .2rem 0 0; font-size: .86rem; color: var(--muted); }
@@ -238,7 +240,7 @@ class BodartExplorer:
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
             f'<div class="bx-modes" role="group" aria-label="View"><span class="muted">View:</span>{buttons}'
             f'<button type="reset" class="bx-reset">Clear</button></div>{notes}<div class="bx-fields">'
-            '<label>Search commander, opponent or battle<input id="bx-search" type="search" placeholder="Try Wellington, Leuthen or 1796" autocomplete="off"></label>'
+            '<label>Search name, battle or year<input id="bx-search" type="search" placeholder="Leuthen, 1796 …" autocomplete="off"></label>'
             f'<label>Network of opponents in v6<select id="bx-network"><option value="">All networks</option>'
             f'{options((n, f"Network {n} ({k} ranked)") for n, k in sorted(sizes.items()))}</select></label>'
             f'<label>Nation<select id="bx-nation"><option value="">All nations</option>'
