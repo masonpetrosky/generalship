@@ -9,18 +9,17 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 ## Current headline results
 
-- **[Commander ratings v6: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
-  ([report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv),
-  [design](docs/bodart-ratings-v6.md)): **121 commanders ranked from 674 battles (1619–1904)** by how
-  they did beyond their troop numbers and their nation's overall record. The ranking is supported for
-  predicting other years but **not shown to hold across decades**, and only Napoleon's 95% interval
-  excludes zero. Predicting other decades, log loss per battle falls from `0.6227` in v5 to
-  `0.5750` on the 623 battles both rated. v6 also corrects v5: five misread years, 50 commanders
-  split over several spellings, and two labels that each covered two men. Checks after the run found
-  66 battles missing by mistake, among them Eylau, Groß-Görschen (Lützen 1813) and four of Grant's.
-  [Reading Bodart's pages](artifacts/bodart-page-readings-v1.md) for 1716–1905 then found 88 more
-  usable battles, and 21 battles in v6 with a wrong troop number. v6 is unchanged; the next version
-  should take all of this in.
+- **[Commander ratings v7: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+  ([report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv),
+  [design](docs/bodart-ratings-v7.md)): **167 commanders ranked from 888 battles (1619–1905)** by how
+  they did beyond their troop numbers and their nation's overall record. v7 keeps v6's model and
+  completes its battle list from scans of Bodart's pages: 215 more battles, among them Leipzig,
+  Antietam and Königgrätz, with troop numbers checked in 875 of 888. Three tests fixed in advance
+  all pass. Without Napoleon, real commander names beat shuffled ones when predicting other years
+  (998 of 999) and other decades (965 of 999, where v6 fell short), and v6's ratings helped to
+  predict battles it had never seen (997 of 999). Across decades the evidence stays unsettled, because
+  most of the battles are the same. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
+  little.
 - **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
   ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
   Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
@@ -39,7 +38,8 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
-| **Ratings `v6`** | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
+| **Ratings `v7`** | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
+| Ratings `v6` (replaced by v7) | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
 | Ratings `v5` (replaced by v6) | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
 | Nation confounding `v1` | 611/624 mapped, 39 nations, 28 decades | Joint `0.577792` / `0.569362` decisively beats `v5` (`0.620371` / `0.682410`) | [Report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv) |
 | Commander & nation robustness | 573 rows without Napoleon, 572 without the Ottomans | Both pass against shuffled names; commanders for other years, not across decades | [Report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv) |
@@ -48,7 +48,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Graded `g_comp` vs binary `1/0` | 409 checked rows, 63 year folds | Binary `0.592355` (`0.7498` AUC) beats nested `g_comp` `0.602918` (`0.7358` AUC) | [Report](artifacts/bodart-graded-vs-binary-v1.md), [CSV](artifacts/bodart-graded-vs-binary-v1.csv) |
 | Multi-era graded `g_comp` | 364 checked rows (1701–1815) | `g_comp` RMSE `0.6905` vs `0.7235` force-only (`m_loss` noisy) | [Report](artifacts/bodart-graded-multi-v1.md), [CSV](artifacts/bodart-graded-multi-v1.csv) |
 | Compact wars (TYW / Louis XIV / 1701–14 / SYW) | 54 / 63 / 42 / 40 rows (49 / 63 / 38 / 32 image-checked) | Force + command beats force-only in all four pre-Napoleonic eras | [TYW](artifacts/bodart-tyw-v1.md), [Louis XIV](artifacts/bodart-louis-xiv-v1.md), [1701–14](artifacts/bodart-1701-1714-v1.md), [SYW](artifacts/bodart-syw-v1.md) |
-| Page readings, 1716–1905 | 293 battles on 150 pages, all read from the scans | No fit: 129 battles ready for the next ratings, 21 wrong troop numbers found in `v6` | [Report](artifacts/bodart-page-readings-v1.md), [CSV](artifacts/bodart-page-readings-v1.csv) |
+| Page readings, 1716–1905 | 293 battles on 150 pages, all read from the scans | No fit: 145 battles new to the ratings, 21 wrong troop numbers found in `v6`; all in `v7` | [Report](artifacts/bodart-page-readings-v1.md), [CSV](artifacts/bodart-page-readings-v1.csv) |
 | Direct Bodart bulk table | 1,682 entries, pp. 49–600 | 708 checked transcriptions + 974 OCR candidates; no fit | [Report](artifacts/bodart-bulk-v1.md), [CSV](artifacts/bodart-bulk-v1.csv) |
 
 All 52 reserved-final 1814–1815 Napoleonic entries stay excluded across every Bodart run. Earlier
@@ -96,7 +96,7 @@ python3 -m generalship site            # build the static explorer in _site/
 python3 -m generalship inspect TN003   # inspect one engagement (Shiloh)
 ```
 
-Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v6`,
+Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v7`,
 `make bodart-nation-confounding`, `make bodart-era-slope`, `make bodart-graded-vs-binary`, etc.
 (see [Makefile](Makefile)). Historical fitting jobs are explicit commands; ordinary tests and
 reproduction never rerun them.

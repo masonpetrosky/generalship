@@ -232,6 +232,39 @@ class UnseenTests(unittest.TestCase):
         self.assertLess(v6.rb.loss(rows, chances), v6.rb.loss(rows, [0.2, 0.7]))
 
 
+class SavedRunTests(unittest.TestCase):
+    """What the documents say about the single run."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.run_data, cls.rows = read_json(ROOT / v7.RUN), read_json(ROOT / v7.COHORT)['rows']
+
+    def test_the_run_simulated_what_the_design_announced(self):
+        design = ' '.join((ROOT / v7.DESIGN).read_text(encoding='utf-8').split())
+        simulated = self.run_data['unseen']['simulated']
+        self.assertIn(f"exactly right, the test would pass only {simulated['v6_is_right']:.0%} of the time", design)
+        self.assertIn(f"added nothing to nation, it would pass {simulated['nation_only']:.0%} of the time", design)
+
+    def test_the_paragraph_on_the_new_battles_repeats_the_saved_predictions(self):
+        held_out, new = self.run_data['held_out']['decade'], set(self.run_data['unseen']['ids'])
+        war = [i for i, r in enumerate(self.rows) if r['year'] in (1877, 1878) and {r['nation_a'], r['nation_b']} == {'ottoman', 'russia'}]
+        self.assertEqual(len(war), sum(r['decade'] == 1870 and 'ottoman' in (r['nation_a'], r['nation_b']) for r in self.rows))
+
+        def loss(keep, model):
+            return v6.rb.loss([self.rows[i] for i in keep], [held_out[model][i] for i in keep])
+
+        fresh = [i for i, r in enumerate(self.rows) if r['id'] in new]
+        without = [i for i in fresh if i not in war]
+        side = {i: 'a' if self.rows[i]['nation_a'] == 'ottoman' else 'b' for i in war}
+        won = sum((side[i] == 'a') == bool(self.rows[i]['y']) for i in war)
+        chance = sum(held_out['tight'][i] if side[i] == 'a' else 1 - held_out['tight'][i] for i in war) / len(war)
+        old = read_json(ROOT / v6.RUN)['scores']['decade']['tight']['battle_log_loss']
+        for text in (f"v6's `{old:.4f}`", f'The {len(fresh)} new battles', f"v7 scores `{loss(fresh, 'tight'):.4f}`, against `{loss(fresh, 'force'):.4f}`",
+                     f'won {won} of its {len(war)} battles', f'a {chance:.0%} chance',
+                     f"v7 scores `{loss(without, 'tight'):.4f}` on the new battles and troop numbers alone `{loss(without, 'force'):.4f}`"):
+            self.assertIn(text, v7.NEW_BATTLES)
+
+
 class PipelineTests(unittest.TestCase):
     """The whole analysis and both printed files, on a slice of the battle list with invented winners."""
 

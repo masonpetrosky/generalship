@@ -487,12 +487,19 @@ SETTING_NAMES = {**v6.SENSITIVITY_NAMES, 'plain_kinds_only': 'Without mixed kind
 LEDGER = {
     'listed': '**In v7**',
     'reserved_for_final_test': 'Kept back for the final test (1814–1815)',
-    'joint_command': 'Two or more commanders on one side',
     'page_not_scanned': 'On a page we have no scan of',
-    'undecided': 'Bodart calls it undecided',
+    'joint_command': 'Two or more commanders on one side',
     'missing_personnel': 'No troop number for one side',
     'missing_commander': 'No commander named for one side',
+    'undecided': 'Bodart calls it undecided',
 }
+# Worked out from the saved predictions after the fit. A test repeats every number.
+NEW_BATTLES = (
+    "v7's overall score is not as good as v6's `0.5741`, but only because the lists differ. The 215 new battles are harder: predicting them "
+    'from other decades, v7 scores `0.6899`, against `0.6755` from troop numbers alone. v7 falls behind because of one war, that of 1877–78 '
+    'between Russia and the Ottomans. The Ottomans won 9 of its 23 battles, but going by their other decades v7 gave them a 12% chance on '
+    'average. Without that war, v7 scores `0.6561` on the new battles and troop numbers alone `0.6786`. (This paragraph was worked out '
+    'after the fit.)')
 
 
 def standing_line(run):
@@ -614,10 +621,13 @@ def render_report(run):
         '|---|---:|---:|---:|---|',
         v6.shuffle_line(f"{test['battles']} new battles", test['result']),
         '',
-        f"This is a weak test, as simulations made before the fit show. If v6's estimates were exactly right, it would pass "
-        f"{simulated['v6_is_right']:.0%} of the time; if commanders added nothing to nation, {simulated['nation_only']:.0%}. A pass is modest "
-        'support, and a miss says almost nothing. The new battles come from the same decades, and often the same campaigns, as the old '
-        'ones, so the test says nothing about other decades.',
+        f"Simulations made before the fit showed this to be a weak test: if v6's estimates were exactly right, it would pass "
+        f"{simulated['v6_is_right']:.0%} of the time; if commanders added nothing to nation, {simulated['nation_only']:.0%}. "
+        + ("So the design counts a pass as modest support. It passed more clearly than that suggests, perhaps because v6 pulls its estimates "
+           'toward zero on purpose: real differences between commanders may be larger. ' if test['result']['pass']
+           else 'So a miss says almost nothing. ')
+        + 'The new battles come from the same decades, and often the same campaigns, as the old ones, so the test says nothing about '
+        'other decades.',
         '',
         '## How well v7 predicts',
         '',
@@ -629,6 +639,8 @@ def render_report(run):
         f"Against v6, on the {vs['change']['battles']} battles both rated and predicting from other decades, v7 changes log loss by "
         f"{v6._change(vs['change']['battle'])} per battle, from `{vs['v6']['battle_log_loss']:.4f}` to `{vs['v7']['battle_log_loss']:.4f}`. "
         f"With decades weighted equally the change is {v6._change(vs['change']['decade'])}.",
+        '',
+        NEW_BATTLES,
         '',
         v6.commander_gain_line(run),
         '',

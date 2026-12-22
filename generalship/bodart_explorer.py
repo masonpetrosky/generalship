@@ -1,4 +1,4 @@
-"""Interactive static explorer for the saved Bodart v6 ratings; read-only, no fitting."""
+"""Interactive static explorer for the saved Bodart v7 ratings; read-only, no fitting."""
 
 import json
 import math
@@ -6,6 +6,7 @@ import re
 from collections import Counter
 
 from . import bodart_ratings_v6 as v6
+from . import bodart_ratings_v7 as v7
 from .sources import read_json
 
 CSS = """
@@ -111,7 +112,7 @@ JS = """
 """
 
 VIEWS = {
-    'main': ('v6 ratings', 'Troop numbers, nation and commander together.'),
+    'main': ('v7 ratings', 'Troop numbers, nation and commander together.'),
     'commander_sd_1': ('Looser commander prior', "The same model with v5's commander prior (SD 1.0 instead of 0.5)."),
     'without_nation': ('Without nation', "Troop numbers and commander only, so a strong army's record goes to its commanders."),
     'checked_only': ('Checked battles only', 'Only battles whose troop numbers were checked against the page. Networks are smaller.'),
@@ -135,7 +136,7 @@ def _ranked(run):
 class BodartExplorer:
     def __init__(self, site):
         self.site = site
-        self.available = (site.root / v6.RUN).is_file() and (site.root / v6.COHORT).is_file()
+        self.available = (site.root / v7.RUN).is_file() and (site.root / v7.COHORT).is_file()
 
     def views(self, run):
         """{unit: {view: network, rank, estimate and interval}} for every view that ranks the commander."""
@@ -177,7 +178,8 @@ class BodartExplorer:
             words |= {r['place'], str(r['year']), other, names[other]}
         ranks = [('Without nation', 'without_nation'), ('Looser prior', 'commander_sd_1'), ('Checked only', 'checked_only'), ('Graded', 'graded')]
         tags = [f'{label}: {"#" + str(modes[k]["rank"]) if k in modes else "—"}' for label, k in ranks]
-        tags.append(f'v5: {"#" + str(e["v5"]["rank"]) + (" of network " + str(e["v5"]["network"])) if e["v5"] else "not ranked"}')
+        old = e['v6'] if e['v6'] and e['v6']['rank'] is not None else None
+        tags.append(f'v6: {"#" + str(old["rank"]) + " of network " + str(old["network"]) if old else "not ranked"}')
         return (
             f'<article class="bx-card" id="unit-{esc(e["unit"].replace(" ", "-"))}" data-network="{e["network"]}" '
             f'data-battles="{e["battles"]}" data-nations="{esc(",".join(e["nations"]))}" '
@@ -206,15 +208,15 @@ class BodartExplorer:
             return
         from .site import esc
 
-        run = read_json(self.site.root / v6.RUN)
-        rows = {r['id']: r for r in read_json(self.site.root / v6.COHORT)['rows']}
+        run = read_json(self.site.root / v7.RUN)
+        rows = {r['id']: r for r in read_json(self.site.root / v7.COHORT)['rows']}
         order, views, nations = _ranked(run), self.views(run), run['nation_names']
         names = {e['unit']: e['name'] for e in run['estimates']}
         limit = math.ceil(max(abs(x) for by_view in views.values() for m in by_view.values() for x in (m['estimate'], *(m['interval'] or ()))))
         cards = ''.join(self.card(e, views[e['unit']], rows, names, nations, limit, esc) for e in order)
         sizes = Counter(e['network'] for e in order)
         per_nation = Counter(n for e in order for n in e['nations'])
-        s, scores = run['summary'], run['scores']['decade']
+        s, ledger, scores = run['summary'], run['ledger'], run['scores']['decade']
 
         def options(pairs):
             return ''.join(f'<option value="{esc(str(value))}">{esc(text)}</option>' for value, text in pairs)
@@ -223,25 +225,25 @@ class BodartExplorer:
                           for k, (label, _) in VIEWS.items())
         notes = ''.join(f'<p class="muted" data-note="{k}"{"" if k == "main" else " hidden"}>{esc(note)}</p>' for k, (_, note) in VIEWS.items())
         body = (
-            f'<div class="bx-shell"><p class="bx-kicker">Bodart ratings v6 · {s["years"][0]}–{s["years"][1]}</p>'
+            f'<div class="bx-shell"><p class="bx-kicker">Bodart ratings v7 · {s["years"][0]}–{s["years"][1]}</p>'
             '<h1 class="bx-title">Which commanders did better than their numbers and nation would predict?</h1>'
             f'<p class="bx-intro">{len(order)} commanders with at least {v6.MIN_BATTLES} battles, from {s["battles"]} battles in Gaston Bodart’s '
-            '1908 lexicon. Read the <a href="../results/artifacts-bodart-ratings-v6.html">report</a> for method and limits.</p>'
-            f'<p class="bx-caution">{_bold(v6.STANDING[run["standing"]], esc)} The estimate is in log-odds of winning; zero is an average '
+            '1908 lexicon. Read the <a href="../results/artifacts-bodart-ratings-v7.html">report</a> for method and limits.</p>'
+            f'<p class="bx-caution">{_bold(v7.STANDING[run["standing"]], esc)} The estimate is in log-odds of winning; zero is an average '
             f'commander for his nation. Intervals are wide, so nearby ranks mean little: {esc(v6.interval_note(run))}. Commanders in different networks are '
             'not linked by any chain of opponents and cannot be compared. This is prediction from one source, not a causal effect or wins above replacement. '
-            'The 52 battles of 1814–1815 reserved for a final test are left out. Another 66 are missing by mistake, among them Eylau, Groß-Görschen '
-            '(Lützen 1813) and four of Grant’s; the next version should add them.</p>'
+            f'{ledger["reserved_for_final_test"]} land battles of 1814–1815 are kept back for a final test, and {ledger["page_not_scanned"]} others are '
+            'missing because we have no scans of their pages yet.</p>'
             '<div class="bx-stats">'
             f'<span>Log loss, other decades: <strong>{scores["tight"]["battle_log_loss"]:.4f}</strong> '
             f'(troop numbers only {scores["force"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'
             f'<span>Troop numbers checked in {s["force_checked"]} of {s["battles"]} battles</span>'
-            '<span><a href="../downloads/bodart-ratings-v6.csv">Download the table (CSV)</a></span></div>'
+            '<span><a href="../downloads/bodart-ratings-v7.csv">Download the table (CSV)</a></span></div>'
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
             f'<div class="bx-modes" role="group" aria-label="View"><span class="muted">View:</span>{buttons}'
             f'<button type="reset" class="bx-reset">Clear</button></div>{notes}<div class="bx-fields">'
             '<label>Search name, battle or year<input id="bx-search" type="search" placeholder="Leuthen, 1796 …" autocomplete="off"></label>'
-            f'<label>Network of opponents in v6<select id="bx-network"><option value="">All networks</option>'
+            f'<label>Network of opponents in v7<select id="bx-network"><option value="">All networks</option>'
             f'{options((n, f"Network {n} ({k} ranked)") for n, k in sorted(sizes.items()))}</select></label>'
             f'<label>Nation<select id="bx-nation"><option value="">All nations</option>'
             f'{options((n, f"{nations[n]} ({k})") for n, k in sorted(per_nation.items(), key=lambda t: nations[t[0]]))}</select></label>'
@@ -252,7 +254,7 @@ class BodartExplorer:
             f'<p id="bx-count" role="status" aria-live="polite">{len(order)} of {len(order)} ranked commanders</p></div>'
             '<p class="muted">Open a commander to see each battle. Loss margin is the opponent’s losses as a share of their troops minus the '
             'commander’s own, in percentage points.</p>'
-            f'<noscript><p>JavaScript is off, so all {len(order)} commanders are listed with their v6 rating. The battle tables and links to '
+            f'<noscript><p>JavaScript is off, so all {len(order)} commanders are listed with their v7 rating. The battle tables and links to '
             'Bodart’s pages still work.</p></noscript>'
             '<div id="bx-empty" class="card" hidden><h3>No matching commanders</h3><p>Try another search or clear the filters.</p></div>'
             f'<div id="bx-list" class="bx-list" data-limit="{limit}">{cards}</div></div>'
@@ -260,7 +262,7 @@ class BodartExplorer:
         (self.site.out / 'bodart').mkdir(parents=True, exist_ok=True)
         (self.site.out / 'bodart/explorer.css').write_text(CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'bodart/explorer.js').write_text(JS.lstrip(), encoding='utf-8')
-        self.site.write('bodart/explorer.html', 'Bodart ratings v6: interactive explorer', body, 1,
+        self.site.write('bodart/explorer.html', 'Bodart ratings v7: interactive explorer', body, 1,
                         styles=('bodart/explorer.css',), scripts=('bodart/explorer.js',))
 
 

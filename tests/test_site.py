@@ -280,22 +280,39 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-graded-vs-binary-v1.html', (self.out / 'index.html').read_text())
 
-    def test_bodart_v6_explorer_shows_every_ranked_commander_with_the_limits_first(self):
+    def test_bodart_explorer_shows_every_ranked_commander_with_the_limits_first(self):
         page = (self.out / 'bodart/explorer.html').read_text()
-        run = read_json(ROOT / 'artifacts/bodart-ratings-v6.json')
+        run = read_json(ROOT / 'artifacts/bodart-ratings-v7.json')
         ranked = [e for e in run['estimates'] if e['rank'] is not None]
         self.assertEqual(page.count('class="bx-card"'), len(ranked))
         for e in ranked:
             self.assertIn(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>', page)
         self.assertLess(page.index('class="bx-caution"'), page.index('class="bx-list"'))
         for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nation', 'Graded by losses',
-                     'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v6.csv'):
+                     'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v7.csv'):
             self.assertIn(text, page)
         for mode in ('main', 'commander_sd_1', 'without_nation', 'checked_only', 'graded'):
             self.assertIn(f'data-mode="{mode}"', page)
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())
         self.assertTrue((self.out / 'bodart/explorer.js').is_file())
         self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
+
+    def test_bodart_v7_report_downloads_and_scans(self):
+        page = (self.out / 'results/artifacts-bodart-ratings-v7.html').read_text()
+        for text in ('Napoleon', 'Rank without nation', 'Shuffles beaten', '888', '1,041', 'battles it had never seen', 'other decades'):
+            self.assertIn(text, page)
+        for source in ('artifacts/bodart-ratings-v7.csv', 'artifacts/bodart-ratings-v7.json'):
+            name = Path(source).name
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        for name in ('cohort', 'index', 'readings', 'losses', 'identities', 'nations'):
+            self.assertIn(f'../downloads/bodart-ratings-v7-{name}.json', page)
+            self.assertEqual((self.out / f'downloads/bodart-ratings-v7-{name}.json').read_bytes(),
+                             (ROOT / f'data/bodart/ratings-v7/{name}.json').read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        for source in read_json(ROOT / 'data/bodart/ratings-v7/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-ratings-v7.html', (self.out / 'index.html').read_text())
 
     def test_bodart_v6_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v6.html').read_text()

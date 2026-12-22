@@ -12,6 +12,43 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart ratings v7 (`bodart-ratings-v7`), 2026-12-22
+
+The current ratings ([design](bodart-ratings-v7.md), [report](../artifacts/bodart-ratings-v7.md), [table](../artifacts/bodart-ratings-v7.csv)). The owner chose to build v7 once the page readings were finished. The design, code, tests and battle list were pushed as `8e1bc50` before the single fit. It uses [14 new page scans](source-additions.md), downloaded with the owner's approval. After the run only the wording of the report changed, and one paragraph on the new battles was added and marked as worked out after the fit.
+
+**Battle list.** 888 battles, 1619–1905, 875 with checked troop numbers: v6's 674 without Mentana, 145 from the page readings and 70 read for v7. The other land battles found in the book are reserved (40), on pages without a scan (40), under joint command (33), without a troop number (18) or a commander (17) for one side, or undecided (5).
+
+**Corrections to earlier statements.**
+
+- v6's report, the README and the roadmap said that 66 battles were missing from v6 by mistake. That was too low. It counted only battles whose troop numbers the machine had read, and missed others such as Leipzig, Malojaroslavets and Abukir.
+- Losses for 33 battles of 1792–1815 were missing from v6 although Bodart prints them for both sides, because an extraction step had dropped them. Wolkowisk 1812 had the subtotal 1,300 instead of 1,800. Only the graded model uses losses.
+- Bodart's own index is not complete. It has no entry for Ney or Desaix, among others, and 40 of its entries leave out or misprint a page needed here. Those sides are settled by hand, each with its reason.
+
+**Primary-verified results** (log loss, lower is better; equal odds score `0.6931`):
+
+| Predicting | Model | Per battle | Decades weighted equally |
+| --- | --- | ---: | ---: |
+| Other decades | Troop numbers only | `0.6693` | `0.6917` |
+| Other decades | + nation | `0.6132` | `0.6266` |
+| Other decades | + nation and commander (v7) | `0.6006` | `0.6230` |
+| Other years | Troop numbers only | `0.6698` | `0.6916` |
+| Other years | + nation | `0.5972` | `0.6058` |
+| Other years | + nation and commander (v7) | `0.5768` | `0.5900` |
+
+On the 673 battles both rated, v7 minus v6 across decades is `-0.0007` [`-0.0131`, `+0.0151`] per battle and `-0.0005` [`-0.0355`, `+0.0330`] with decades weighted equally: a tie.
+
+**Do the names still matter?** v6's two tests were repeated on this list without Napoleon (840 battles). Real names beat 998 of 999 shuffles when predicting other years and 965 of 999 when predicting other decades. Both pass; v6 had 966 and 826. By the rule fixed in the design, the report and explorer call the evidence across decades unsettled, because most of the battles are the same.
+
+**A fresh test of v6.** The 215 new battles were predicted by v6's model, fitted to its own 674. Log loss per battle is `0.6731` from troop numbers alone, `0.6468` with nation and `0.6285` with commanders. Without Napoleon (205 battles, fitted to 636), real names beat 997 of 999 sets of shuffled ones (pass). Simulations before the fit gave this test only a 22% chance of passing if v6's estimates were exactly right, and 5% if commanders added nothing, so the design counts a pass as modest support.
+
+**Reading it.** These points were worked out after the run and decide nothing.
+
+- The clear pass suggests that commanders differ more than v6's estimates say, which the model pulls toward zero on purpose. With differences twice as large, the test would pass about half the time (52%); three times, 78%.
+- Commanders take log loss across decades from `0.6132` to `0.6006`, a change of `-0.0126` [`-0.0190`, `-0.0046`]. With decades weighted equally they add only `-0.0036` [`-0.0108`, `+0.0047`], and without Napoleon `-0.0039` per battle.
+- The new battles are harder to predict from other decades: v7 scores `0.6899` on them, troop numbers alone `0.6755` and nation without commanders `0.6980`. v7 falls behind troop numbers there because of the war of 1877–78. The Ottomans won 9 of its 23 battles, but in other decades they won 19 of 74, mostly with the larger army, so v7 gave them 12% on average. Without that war the three scores are `0.6561`, `0.6786` and `0.6634`.
+- Grant (`+0.37`) and Lee (`+0.22`) now lead the Civil War network. Osman Pasha (`+0.49`) and Mukhtar Pasha (`+0.43`) are ranked for the first time, helped by the low estimate for the Ottomans.
+- The order moved little: among the 63 commanders ranked in the largest network of both versions, the rank correlation is `0.92`.
+
 ## Bodart page readings for 1716–1905 (`bodart-page-readings-v1`), 2026-12-22
 
 All 293 land battles that Bodart prints for 1716–1748, 1764–1791 and 1816–1905, read from the page scans ([report](../artifacts/bodart-page-readings-v1.md), [method](bodart-page-readings-v1.md), [table](../artifacts/bodart-page-readings-v1.csv)). These are the years where the machine-read table is weakest: it lists 268 land battles for the three periods, and v6 has 125 of them. This was a reading job. No model was fitted, and `bodart-ratings-v6` is unchanged. The owner approved the 137 page downloads on 2026-12-22.
