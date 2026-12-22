@@ -152,6 +152,17 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(long['early'], short['early'])
         self.assertEqual(long['early'][1:3], [v8.ft.NONE] * 2)  # this fit holds both nation parts
 
+    def test_the_check_repeats_the_starts_of_the_fit(self):
+        # A ranked man whose battles all fall in one year: every draw that is kept takes random numbers for him.
+        rows = [*self.rows, *({**battle(f'X{i}', 1712, 'G', opponent, i % 2, 0.1 * i), 'year_group': 2} for i, opponent in enumerate('DEF'))]
+        short = {'FITS': {k: (1, (v8.EARLY + 6, v8.EARLY + 2), held) for k, (_, _, held) in v8.FITS.items()}, 'HELD_OUT': dict.fromkeys(v8.HELD_OUT, (v8.EARLY + 4, v8.EARLY + 1))}
+        with mock.patch.multiple(v8, **short):
+            early = {'/'.join(task): v8.chain(task, rows)['early'] for task in v8.tasks_of(rows)}
+            v8.check_starts(rows, {'early': early})
+            self.assertNotEqual(early['main/0'], v8.chain(('main', '0'), rows, (v8.EARLY, 0))['early'])
+            with self.assertRaisesRegex(ValueError, 'the start of chain main/0'):
+                v8.check_starts(rows, {'early': {**early, 'main/0': [x + 0.01 for x in early['main/0']]}})
+
     def test_one_years_battles_leave_open_how_much_of_a_rating_lasts(self):
         model, spreads, rng = mock.Mock(kinds=['force', 'both', 'commander']), {'commander': 1.0, 'campaign': 2.0}, random.Random(1)
         draws = [v8.lasting(model, [1, 2], [0.0, 3.0, 0.7], spreads, rng) for _ in range(20000)]

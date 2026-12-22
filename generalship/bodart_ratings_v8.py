@@ -384,12 +384,13 @@ def assemble(root, revision, cohort, names, old_run, test, raw):
 
 
 def check_starts(rows, run):
-    """Repeat the start of the first chain of each kind, and of each kind of fold."""
+    """Repeat the start of the first chain of each kind, and of each kind of fold. The first sweeps are thrown away, as in the fit:
+    keeping one takes random numbers for the men seen in one year only, and the chain would go another way."""
     tasks = tasks_of(rows)
     require(list(run['early']) == ['/'.join(t) for t in tasks], 'number of chains')
     first = {(kind, which.split('/')[0] if '/' in which else ''): (kind, which) for kind, which in reversed(tasks)}
     for task in first.values():
-        require(bc.approx_equal(chain(task, rows, (EARLY, 0))['early'], run['early']['/'.join(task)], TOLERANCE), 'the start of chain ' + '/'.join(task))
+        require(bc.approx_equal(chain(task, rows, (EARLY, EARLY))['early'], run['early']['/'.join(task)], TOLERANCE), 'the start of chain ' + '/'.join(task))
 
 
 def verify(root):
