@@ -1,6 +1,7 @@
 """Unit tests for generalship.bodart_common."""
 
 import math
+import random
 import unittest
 
 from generalship import bodart_common as bc
@@ -43,6 +44,24 @@ class BodartCommonTests(unittest.TestCase):
         self.assertLess(scores['battle_log_loss'], math.log(2.0))
         boot = bc.bootstrap_cluster_diff(rows, probs, [0.5] * len(rows), cluster_key='decade', reps=200, seed=42)
         self.assertLess(boot['battle_log_loss_delta']['mean'], 0.0)
+
+    def test_solver_finishes_when_rounding_error_hides_the_last_step(self):
+        # On these invented battles the last useful Newton step lowers the objective by less than its rounding
+        # error. The line search used to reject that step and the fit was reported as not converged.
+        rng, rows = random.Random(204), []
+        for _ in range(400):
+            a, b = rng.sample('abcdef', 2)
+            x = rng.gauss(0, 0.6)
+            rows.append({'nation_a': a, 'nation_b': b, 'x': x,
+                         'y': int(rng.random() < bc.sigmoid(1.2 * x + (ord(a) - ord(b)) * 0.3))})
+        fit = bc.fit_regularized_logistic(rows, include_nation=True)
+        slope = math.fsum((bc.predict_regularized_logistic(fit, r) - r['y']) * r['x'] for r in rows) + fit['beta'] / 100
+        self.assertLess(abs(slope), 1e-6)
+
+        again = bc.fit_regularized_logistic(rows, include_nation=True, start=fit)
+        self.assertAlmostEqual(again['beta'], fit['beta'], places=7)
+        for nation, value in fit['gamma'].items():
+            self.assertAlmostEqual(again['gamma'][nation], value, places=7)
 
 
 if __name__ == '__main__':

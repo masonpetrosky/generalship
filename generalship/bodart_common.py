@@ -77,6 +77,8 @@ def fit_regularized_logistic(
     nation_sd=1.0,
     nation_era_sd=0.5,
     theta_sd=1.0,
+    start=None,
+    tol=1e-8,
 ):
     """Unified L2-regularized logistic solver via Newton-CG.
 
@@ -85,7 +87,9 @@ def fit_regularized_logistic(
               + (gamma_na - gamma_nb)
               + (phi_nea - phi_neb)
               + (theta_a - theta_b)
-    Any subset of era, nation, nation×era, and command terms may be enabled.
+    Any subset of era, nation, nation×era, and command terms may be enabled. `start` is an earlier
+    fit to begin from (it changes speed, not the solution); the search stops once every gradient
+    entry is below `tol`.
     """
     era_list = tuple(eras) if era_key else ()
     nations = sorted({r[s] for r in rows for s in ('nation_a', 'nation_b')}) if include_nation else []
@@ -163,9 +167,15 @@ def fit_regularized_logistic(
         return obj, grad, weights
 
     coef = [0.0] * n_params
+    if start:
+        coef[0] = start['beta']
+        for name, index in (('delta_era', era_idx), ('gamma', nat_idx), ('phi', ne_idx), ('theta', cmd_idx)):
+            for k, i in index.items():
+                coef[i] = start[name].get(k, 0.0)
     for _ in range(40):
         obj, grad, weights = eval_obj_grad(coef)
-        if max(abs(g) for g in grad) < 1e-8:
+        steepest = max(abs(g) for g in grad)
+        if steepest < tol:
             break
         diag = list(prec)
         for (x, _, ie, ina, inb, inea, ineb, ica, icb), w in zip(obs, weights):
@@ -211,7 +221,7 @@ def fit_regularized_logistic(
 
         from . import bodart_ratings as v1
 
-        step = v1.cg(hvp, [-g for g in grad], diag, tol=1e-11)
+        step = v1.cg(hvp, [-g for g in grad], diag, tol=1e-11 if tol <= 1e-8 else tol * 1e-3)
         slope = math.fsum(g * s for g, s in zip(grad, step))
         alpha = 1.0
         while alpha > 1e-8:
@@ -222,10 +232,16 @@ def fit_regularized_logistic(
                 break
             alpha *= 0.5
         else:
-            break
+            # Close to the optimum the predicted decrease can be smaller than the objective's rounding
+            # error, so the line search rejects a good step. If the fit is not yet within tolerance,
+            # take the full step when it shrinks the gradient.
+            cand = [c + s for c, s in zip(coef, step)]
+            if steepest < 1e-6 or max(abs(g) for g in eval_obj_grad(cand)[1]) >= steepest:
+                break
+            coef = cand
 
     _, grad, _ = eval_obj_grad(coef)
-    require(max(abs(g) for g in grad) < 1e-6, 'Newton-CG failed to converge')
+    require(max(abs(g) for g in grad) < max(tol, 1e-6), 'Newton-CG failed to converge')
     return {
         'beta': coef[0],
         'era_key': era_key,
