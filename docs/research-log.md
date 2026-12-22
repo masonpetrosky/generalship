@@ -12,6 +12,22 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Joint commands ready for v8, 2026-12-22
+
+`v7` left out 33 battles because Bodart names two or more commanders for one side. 31 of them can now join the list. Nothing was fitted to them.
+
+**The model.** `bodart_spreads` now accepts a side with several commanders and counts it as the average of their ratings. Sides with one commander are calculated as before, and the saved study still verifies. The sampler stays exact: in a test where its draws have to keep the distribution they start from, all ten quantities that were followed ended within 1.6 standard errors of the right value.
+
+**The names.** Each of the 81 men was matched to Bodart's printed index by `v7`'s rule ([record](../data/bodart/ratings-v8/joint-commands.json)). Twelve needed a decision by hand: ten have no entry, one entry leaves the page out, and in one case two entries fit. For 13 of the battles there was no full reading that also gave the nations. They were read from their scans ([readings](../data/bodart/ratings-v8/joint-readings.json)) and agree with the older readings of the same pages and with the Napoleonic transcription.
+
+**Two battles stay out.** The page with Stuhm (1629) has no scan here. For Mentana (1867) the winners' printed 3,000 men are the papal troops alone, without the French brigade that fought beside them. `v6` had used that number.
+
+**One judgement.** For Melegnano (1859) the errata name "die Brigaden Boér und Roden" as the losers. The page lists the Austrian major general Boér among the dead, so the brigades are taken to be named after the men who led them.
+
+**What they add.** The list would grow from 888 to 919 battles and from 885 to 923 commanders. Eight more commanders reach the three battles needed for a ranking: Marlborough (from 2 to 4), Kléber, Laudon, Soubise, Burgundy, Frederick William of Brandenburg, Max Emanuel of Bavaria and Charles Emmanuel of Sardinia. The largest network grows from 219 to 238 commanders.
+
+**Still open.** The index has one entry for Leslie at Marston Moor (1644) and Dunbar (1650), and one for Fairfax at Marston Moor and Naseby (1645). Each may stand for two men. This has to be settled with a source before the design of `v8` is fixed.
+
 ## How much do commanders differ, and how much do nations? (`bodart-spreads-v1`), 2026-12-22
 
 `v7` assumes how far apart nations and commanders are. This study estimates it from the results of the same 888 battles ([design](bodart-spreads-v1.md), [report](../artifacts/bodart-spreads-v1.md), [table](../artifacts/bodart-spreads-v1.csv)). The owner had left the choice of work to the primary overnight. The design, code, tests and 192 invented worlds were pushed as `9074b65` before the single run on the real winners. After the run the wording of the report was improved, and a comparison with `v7` counted in troops was added and marked as worked out after the run.

@@ -110,20 +110,27 @@ def _inverse_gaussian_below_cut(z, rng):
             return x
 
 
+def team(row, side):
+    """Everyone who commanded this side: one man in v7's list, several where 'joint_a' or 'joint_b' names a joint command."""
+    return row.get('joint_' + side) or [row[side]]
+
+
 class Model:
     """A battle list as one system of unknowns: troop numbers, nations, nations by year, commanders, commanders by year.
 
     A commander seen in one year only has a single unknown, 'both', because the battles cannot tell his lasting part from
-    that year's. A part that touches one battle only is no unknown at all: it adds noise to that battle.
+    that year's. A part that touches one battle only is no unknown at all: it adds noise to that battle. A side under joint
+    command counts as the average of its commanders.
     """
 
     def __init__(self, rows):
-        battles = Counter(r[s] for r in rows for s in SIDES)
-        in_year = Counter((r[s], r['year']) for r in rows for s in SIDES)
+        battles = Counter(u for r in rows for s in SIDES for u in team(r, s))
+        in_year = Counter((u, r['year']) for r in rows for s in SIDES for u in team(r, s))
         years, active = defaultdict(set), defaultdict(set)
         for r in rows:
             for s in SIDES:
-                years[r[s]].add(r['year'])
+                for u in team(r, s):
+                    years[u].add(r['year'])
                 active[r['nation_' + s]].add(r['year'])
         self.place, self.kinds = {}, ['force']
         for nation in sorted(active):
@@ -140,14 +147,17 @@ class Model:
                 self._add('campaign', u, y)
         self.battles = []  # (its unknowns with their size, one-battle commanders, other one-battle years)
         for r in rows:
-            own, alone, single = defaultdict(float, {0: r['x']}), 0, 0
+            own, alone, single = defaultdict(float, {0: r['x']}), 0.0, 0.0
             for s, sign in zip(SIDES, (1.0, -1.0)):
-                u, nation, year = r[s], r['nation_' + s], r['year']
-                for key in (('nation', nation), ('period', nation, year), ('commander', u), ('campaign', u, year)):
+                people, nation, year = team(r, s), r['nation_' + s], r['year']
+                share = 1 / len(people)
+                parts = [(('nation', nation), sign), (('period', nation, year), sign)]
+                parts += [(key, sign * share) for u in people for key in (('commander', u), ('campaign', u, year))]
+                for key, size in parts:
                     if key in self.place:
-                        own[self.place[key]] += sign
-                alone += battles[u] == 1
-                single += battles[u] > 1 and in_year[u, year] == 1
+                        own[self.place[key]] += size
+                alone += share * share * sum(battles[u] == 1 for u in people)
+                single += share * share * sum(battles[u] > 1 and in_year[u, year] == 1 for u in people)
             self.battles.append(([(i, size) for i, size in own.items() if size], alone, single))
         self._plan(gaps)
 
@@ -304,7 +314,7 @@ def explore(model, won, seed, length, estimate=True, people=()):
 
 def blind(rows):
     """What the simulation may see of the battle list: no winners and no losses."""
-    return [{k: r[k] for k in ('x', 'year', 'a', 'b', 'nation_a', 'nation_b')} for r in rows]
+    return [{k: r[k] for k in ('x', 'year', 'a', 'b', 'nation_a', 'nation_b', 'joint_a', 'joint_b') if k in r} for r in rows]
 
 
 def invent(rows, force, spreads, half_life, rng):
@@ -329,8 +339,12 @@ def invent(rows, force, spreads, half_life, rng):
     for r in rows:
         z = force * r['x']
         for s, sign in zip(SIDES, (1, -1)):
-            nation = r['nation_' + s]
-            z += sign * (part('nation', nation) + period[nation, r['year']] + part('commander', r[s]) + part('campaign', r[s], r['year']))
+            nation, people = r['nation_' + s], team(r, s)
+            side = part('nation', nation) + period[nation, r['year']]
+            for u in people:
+                side += part('commander', u) / len(people)
+                side += part('campaign', u, r['year']) / len(people)
+            z += sign * side
         won.append(int(rng.random() < bc.sigmoid(z)))
     return won
 

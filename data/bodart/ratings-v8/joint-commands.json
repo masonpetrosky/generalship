@@ -1,0 +1,190 @@
+{
+  "kind": "bodart-ratings-v8-joint-commands",
+  "version": 1,
+  "verified_by": "primary_agent",
+  "verified_at": "2026-12-22",
+  "rule": "Bodart gives these battles to two or more commanders together, on one side or on both. Each man is matched to the printed index by v7's rule: exactly one entry lists the page and has a surname that is in the printed name. The men this rule does not settle are decided by hand below.",
+  "spellings_note": "Printed form first, the index's form second, in addition to v7's list.",
+  "spellings": {
+    "Johann Kasimir": "Johann II Kasimir"
+  },
+  "by_hand_note": "no_entry: the index has no entry for him. page_missing_from_entry: his entry does not list the page. two_entries_fit: more than one entry fits. Names without an entry follow v7.",
+  "by_hand": [
+    {
+      "id": "BL137-012",
+      "side": "loser",
+      "printed": "Kurfürst Max Emmanuel",
+      "commander": "Max Emmanuel v. Bayern",
+      "why": "no_entry",
+      "note": "v7's name for him in his two battles of 1703, printed the same way."
+    },
+    {
+      "id": "BL244-014",
+      "side": "winner",
+      "printed": "FM. Hz. Ferdinand v. Braunschweig",
+      "commander": "Braunschweig, Hz. Ferdinand, preuß. Gen.",
+      "why": "two_entries_fit",
+      "note": "The index gives p. 244 to both Brunswicks; the first name is printed."
+    },
+    {
+      "id": "BL264-023",
+      "side": "loser",
+      "printed": "Seraskier Derwisch Mehemed Pascha",
+      "commander": "Derwisch Mehemed Pascha (1789)",
+      "why": "no_entry",
+      "note": "The index's Derwisch P. is on p. 574, in 1877."
+    },
+    {
+      "id": "B292a",
+      "side": "winner",
+      "printed": "preußischen Gen.-Lt. de Favrat",
+      "commander": "Favrat",
+      "why": "no_entry"
+    },
+    {
+      "id": "B292a",
+      "side": "winner",
+      "printed": "russischen GM. Denisow",
+      "commander": "Denisow",
+      "why": "no_entry",
+      "note": "v7's name for the \"GM. Denisow\" of Raclawice, two months earlier in the same war."
+    },
+    {
+      "id": "B294a",
+      "side": "winner",
+      "printed": "B.-G. Desgranges",
+      "commander": "Desgranges",
+      "why": "no_entry"
+    },
+    {
+      "id": "B294a",
+      "side": "loser",
+      "printed": "GM. v. Pfau",
+      "commander": "Pfau",
+      "why": "no_entry"
+    },
+    {
+      "id": "B406b",
+      "side": "loser",
+      "printed": "Gen.-Lt. Gf. Deroy",
+      "commander": "Deroy",
+      "why": "no_entry"
+    },
+    {
+      "id": "B411a",
+      "side": "loser",
+      "printed": "Brig.-Gen. Rouyer",
+      "commander": "Rouyer",
+      "why": "no_entry"
+    },
+    {
+      "id": "BL520-002",
+      "side": "winner",
+      "printed": "Marschall Gf. Baraguay d'Hilliers",
+      "commander": "Baraguey d'Hilliers, franz. Gen. (2)",
+      "why": "page_missing_from_entry",
+      "note": "The index prints 529 for 520; p. 529 has two battles of the American Civil War."
+    },
+    {
+      "id": "BL520-002",
+      "side": "loser",
+      "printed": "die Brigaden Boér",
+      "commander": "Boér",
+      "why": "no_entry",
+      "note": "The errata replace FML. Gf. Stadion with \"die Brigaden Boér und Roden\". An Austrian major general Boér fell in this battle, so the brigades are taken to be named after the men who led them.",
+      "citations": [
+        {
+          "printed_page": 520,
+          "source_id": "bodart-1908-readings-p520-image-v1",
+          "source_sha256": "00287c74312897e638b08d95d8daa256518edcf9f3475ea5599950f740061e73",
+          "read_from": "scan",
+          "quote": "† österr. GM. Boér de Szkoré-Berivo."
+        },
+        {
+          "printed_page": 916,
+          "source_id": "bodart-1908-readings-p916-image-v1",
+          "source_sha256": "a0b97a9cf6664dcf908266d4b111e2f631a96433d5da7026657286a0e15876d2",
+          "read_from": "scan",
+          "quote": "bei Melegnano lies anstatt FML. Gf. Stadion „die Brigaden Boér und Roden“."
+        }
+      ]
+    },
+    {
+      "id": "BL520-002",
+      "side": "loser",
+      "printed": "Roden",
+      "commander": "Roden",
+      "why": "no_entry",
+      "note": "The errata replace FML. Gf. Stadion with \"die Brigaden Boér und Roden\". An Austrian major general Boér fell in this battle, so the brigades are taken to be named after the men who led them.",
+      "citations": [
+        {
+          "printed_page": 520,
+          "source_id": "bodart-1908-readings-p520-image-v1",
+          "source_sha256": "00287c74312897e638b08d95d8daa256518edcf9f3475ea5599950f740061e73",
+          "read_from": "scan",
+          "quote": "† österr. GM. Boér de Szkoré-Berivo."
+        },
+        {
+          "printed_page": 916,
+          "source_id": "bodart-1908-readings-p916-image-v1",
+          "source_sha256": "a0b97a9cf6664dcf908266d4b111e2f631a96433d5da7026657286a0e15876d2",
+          "read_from": "scan",
+          "quote": "bei Melegnano lies anstatt FML. Gf. Stadion „die Brigaden Boér und Roden“."
+        }
+      ]
+    }
+  ],
+  "nations_note": "As in v7: a side takes the first nation Bodart names for it, by the same tested map. The map has no pattern for these five; in a civil war the government keeps the country's code.",
+  "nations": [
+    {
+      "id": "BL071-030",
+      "side": "loser",
+      "printed": "Königliche",
+      "nation": "britain"
+    },
+    {
+      "id": "BL073-029",
+      "side": "loser",
+      "printed": "Königliche",
+      "nation": "britain"
+    },
+    {
+      "id": "B284b",
+      "side": "winner",
+      "printed": "Republikaner",
+      "nation": "france"
+    },
+    {
+      "id": "B411a",
+      "side": "winner",
+      "printed": "Tiroler",
+      "nation": "tyrol_insurgents"
+    },
+    {
+      "id": "B411a",
+      "side": "loser",
+      "printed": "Rheinbundtruppen",
+      "nation": "rhine_confederation"
+    }
+  ],
+  "left_out": [
+    {
+      "id": "BL053-030",
+      "place": "Stuhm",
+      "year": 1629,
+      "reason": "page_not_scanned",
+      "note": "P. 53 is one of the 30 pages without a scan here."
+    },
+    {
+      "id": "BL551-023",
+      "place": "Mentana",
+      "year": 1867,
+      "reason": "missing_personnel",
+      "note": "The printed 3,000 are the papal troops alone. The strength of the French brigade that fought with them is not printed."
+    }
+  ],
+  "open_questions": [
+    "Leslie: the index has one entry for Marston Moor (1644, printed \"Leslie\") and Dunbar (1650, printed \"Lord Leslie\"). The rule makes them one man. They may be two generals, Alexander and David Leslie; this is from general knowledge, and no source has been inspected. Settle it with a source before v8 is fixed.",
+    "Fairfax: the index has one entry for Marston Moor (1644, printed \"Gen.-Kap. Fairfax\") and Naseby (1645, printed \"Fairfax\"). Father and son may both have held a command at Marston Moor; the same applies."
+  ]
+}

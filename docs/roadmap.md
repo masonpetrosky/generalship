@@ -104,10 +104,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 2. **Build `v8`.** By the rule of `bodart-spreads-v1` it estimates its spreads and gives nations a part for their
    strength at the time. It can also count joint commands. `v7` leaves out 33 battles because Bodart names two or
    more commanders for one side, among them Blenheim, Oudenarde, Naseby, Marston Moor, Rossbach, Kunersdorf,
-   Valmy, Alma and Inkerman. For 32 of them the names, troop numbers and results are already read from the
-   scans; the last, Stuhm, is on one of the 30 pages. The design still has to fix how credit is shared. The
-   simplest rule is that such a side counts as the average of its commanders' ratings. `v8` is better built after
-   the pages are read, so that its battle list changes only once.
+   Valmy, Alma and Inkerman. 31 of them are ready, and the model can count such a side as the average of its
+   commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Stuhm is on one of
+   the 30 pages, and Mentana lacks a full troop number. `v8` is better built after the pages are read, so that
+   its battle list changes only once.
 3. **Final test on the 52 reserved entries of 1814–1815.** It can be done only once, and it may not settle the
    question: at most 40 of the entries are land battles. If the model of `bodart-spreads-v1` is right, 40 battles
    would clearly show that commanders improve the predictions in about 34% of cases, and that the whole model

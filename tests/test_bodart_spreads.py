@@ -33,6 +33,12 @@ FEW = [battle(0.5, 1800, 'A1', 'B1'), battle(-0.2, 1800, 'A1', 'B1'), battle(0.1
        battle(0.4, 1810, 'A1', 'C1'), battle(-0.3, 1810, 'A1', 'C1')]
 
 
+# The same with joint commands: men with other battles, one seen nowhere else (A8), and one seen only in joint commands of a single year (B5).
+JOINT = [*FEW, {**battle(0.2, 1802, 'A1 + A2', 'B1'), 'joint_a': ['A1', 'A2']}, {**battle(-0.4, 1810, 'A1', 'C1 + C2 + C3'), 'joint_b': ['C1', 'C2', 'C3']},
+         {**battle(0.1, 1811, 'A2 + A8', 'C3 + B5'), 'joint_a': ['A2', 'A8'], 'joint_b': ['C3', 'B5']},
+         {**battle(-0.7, 1811, 'A2', 'C2 + B5'), 'joint_b': ['C2', 'B5']}]
+
+
 def covariance(rows, spreads, half_life):
     """How the log-odds of the battles vary together, straight from the model's description."""
     def between(r, q):
@@ -41,8 +47,9 @@ def covariance(rows, spreads, half_life):
             for t, v in (('a', 1), ('b', -1)):
                 if r['nation_' + s] == q['nation_' + t]:
                     total += u * v * (spreads['nation'] ** 2 + spreads['period'] ** 2 * 0.5 ** (abs(r['year'] - q['year']) / half_life))
-                if r[s] == q[t]:
-                    total += u * v * (spreads['commander'] ** 2 + (r['year'] == q['year']) * spreads['campaign'] ** 2)
+                one, other = r.get('joint_' + s, [r[s]]), q.get('joint_' + t, [q[t]])
+                shared = len(set(one) & set(other)) / len(one) / len(other)
+                total += u * v * shared * (spreads['commander'] ** 2 + (r['year'] == q['year']) * spreads['campaign'] ** 2)
         return total
 
     return [[between(r, q) for q in rows] for r in rows]
@@ -60,32 +67,41 @@ class SamplerTests(unittest.TestCase):
             self.assertAlmostEqual(variance / expected[1], 1, delta=0.05)
 
     def test_the_density_is_that_of_the_model_described(self):
-        rng, model = random.Random(2), sp.Model(FEW)
-        self.assertEqual({k: model.kinds.count(k) for k in sorted(set(model.kinds))},
-                         {'both': 1, 'campaign': 4, 'commander': 3, 'force': 1, 'nation': 3, 'period': 8})
-        for _ in range(4):
-            spreads, half_life = {p: rng.uniform(0.1, 2) for p in sp.PARTS}, rng.choice(sp.HALF_LIVES)
-            won, weights = [rng.randrange(2) for _ in FEW], [rng.uniform(0.05, 0.3) for _ in FEW]
-            dense = covariance(FEW, spreads, half_life)
-            for i, w in enumerate(weights):
-                dense[i][i] += 1 / w
-            low, seen = cholesky(dense), [(y - 0.5) / w for y, w in zip(won, weights)]
-            expected = -sum(math.log(low[i][i]) for i in range(len(FEW))) - sum(s * v for s, v in zip(seen, chol_solve(low, seen))) / 2
-            expected += sum(s * s * w - math.log(w) for s, w in zip(seen, weights)) / 2
-            self.assertAlmostEqual(model.level(weights, won, spreads, half_life)[0], expected, places=9)
+        rng, kinds = random.Random(2), {
+            10: {'both': 1, 'campaign': 4, 'commander': 3, 'force': 1, 'nation': 3, 'period': 8},
+            14: {'both': 1, 'campaign': 8, 'commander': 6, 'force': 1, 'nation': 3, 'period': 10}}  # counted by hand
+        for rows in (FEW, JOINT):
+            model = sp.Model(rows)
+            self.assertEqual({k: model.kinds.count(k) for k in sorted(set(model.kinds))}, kinds[len(rows)])
+            for _ in range(4):
+                spreads, half_life = {p: rng.uniform(0.1, 2) for p in sp.PARTS}, rng.choice(sp.HALF_LIVES)
+                won, weights = [rng.randrange(2) for _ in rows], [rng.uniform(0.05, 0.3) for _ in rows]
+                dense = covariance(rows, spreads, half_life)
+                for i, w in enumerate(weights):
+                    dense[i][i] += 1 / w
+                low, seen = cholesky(dense), [(y - 0.5) / w for y, w in zip(won, weights)]
+                expected = -sum(math.log(low[i][i]) for i in range(len(rows))) - sum(s * v for s, v in zip(seen, chol_solve(low, seen))) / 2
+                expected += sum(s * s * w - math.log(w) for s, w in zip(seen, weights)) / 2
+                self.assertAlmostEqual(model.level(weights, won, spreads, half_life)[0], expected, places=9)
 
     def test_the_order_of_the_sides_does_not_matter(self):
-        turned = [{'x': -r['x'], 'year': r['year'], 'a': r['b'], 'b': r['a'], 'nation_a': r['nation_b'], 'nation_b': r['nation_a']} for r in FEW]
-        won, weights = [1, 0, 1, 1, None, 0, 1, 0, 0, 1], [0.2] * len(FEW)
-        one, two = (sp.Model(rows).level(weights, w, *sp.START)[0] for rows, w in ((FEW, won), (turned, [w if w is None else 1 - w for w in won])))
+        other = {'a': 'b', 'b': 'a', 'nation_a': 'nation_b', 'nation_b': 'nation_a', 'joint_a': 'joint_b', 'joint_b': 'joint_a'}
+        turned = [{'x': -r['x'], 'year': r['year'], **{other[k]: v for k, v in r.items() if k in other}} for r in JOINT]
+        won, weights = [1, 0, 1, 1, None, 0, 1, 0, 0, 1, 0, 1, 1, 0], [0.2] * len(JOINT)
+        one, two = (sp.Model(rows).level(weights, w, *sp.START)[0] for rows, w in ((JOINT, won), (turned, [w if w is None else 1 - w for w in won])))
         self.assertAlmostEqual(one, two, places=9)
 
-    def test_every_step_is_exact(self):
+    def test_a_joint_command_of_one_man_is_an_ordinary_side(self):
+        alone = [{**r, 'joint_a': [r['a']], 'joint_b': [r['b']]} for r in FEW]
+        self.assertEqual(sp.Model(alone).battles, sp.Model(FEW).battles)
+        self.assertEqual(*(sp.invent(rows, 1.0, sp.START[0], 4, random.Random(8)) for rows in (alone, FEW)))
+
+    def check_steps(self, rows, n):
         """Alternating one sweep with newly invented winners must keep every quantity at its starting distribution."""
-        rng, model, n = random.Random(3), sp.Model(FEW), 16000
+        rng, model = random.Random(3), sp.Model(rows)
         spreads, half_life = {p: rng.uniform(0, sp.WIDEST) for p in sp.PARTS}, rng.choice(sp.HALF_LIVES)
-        state, seen = ([0.0] * len(FEW), spreads, half_life), []
-        won: list[int | None] = [*sp.invent(FEW, rng.gauss(0, 1), spreads, half_life, rng)]
+        state, seen = ([0.0] * len(rows), spreads, half_life), []
+        won: list[int | None] = [*sp.invent(rows, rng.gauss(0, 1), spreads, half_life, rng)]
         with mock.patch.object(v6, 'FORCE_SD', 1.0):
             for _ in range(n):
                 won[4] = None  # one winner is always to be predicted
@@ -99,6 +115,12 @@ class SamplerTests(unittest.TestCase):
             error = math.sqrt(math.fsum((b - got) ** 2 for b in batches) / len(batches) / (len(batches) - 1))
             self.assertLess(abs(got - mean), 4 * error)
             self.assertLess(error, 0.05 * max(1, mean))
+
+    def test_every_step_is_exact(self):
+        self.check_steps(FEW, 16000)
+
+    def test_every_step_is_exact_with_joint_commands(self):
+        self.check_steps(JOINT, 16000)
 
     def test_nearby_spreads_stay_in_bounds(self):
         rng, spreads, half_life = random.Random(4), dict.fromkeys(sp.PARTS, 0.05), 1
@@ -119,11 +141,11 @@ class WorldTests(unittest.TestCase):
         drawn, n = [], 20000
         with mock.patch.object(bc, 'sigmoid', side_effect=lambda z: drawn.append(z) or 0.5):
             for _ in range(n):
-                sp.invent(FEW, 0.0, spreads, 4, rng)
+                sp.invent(JOINT, 0.0, spreads, 4, rng)
         with mock.patch.object(v6, 'FORCE_SD', 0.0):
-            expected = covariance(FEW, spreads, 4)
-        for i, j in ((0, 0), (0, 1), (0, 3), (0, 6), (4, 5), (7, 7), (8, 9)):
-            got = math.fsum(drawn[k + i] * drawn[k + j] for k in range(0, len(drawn), len(FEW))) / n
+            expected = covariance(JOINT, spreads, 4)
+        for i, j in ((0, 0), (0, 1), (0, 3), (0, 6), (4, 5), (7, 7), (8, 9), (3, 10), (10, 10), (11, 11), (11, 12), (12, 13)):
+            got = math.fsum(drawn[k + i] * drawn[k + j] for k in range(0, len(drawn), len(JOINT))) / n
             self.assertAlmostEqual(got, expected[i][j], delta=0.05 * expected[i][i] + 0.05)
 
     def test_each_kind_of_world_has_the_truth_it_is_named_for(self):
