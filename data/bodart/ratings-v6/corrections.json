@@ -1,0 +1,151 @@
+{
+  "kind": "bodart-ratings-v6-corrections",
+  "version": 1,
+  "verified_by": "primary_agent",
+  "verified_at": "2026-12-22",
+  "rule": "Each change rests on a second place in the same book: its index, its lists of greatest victories, or its printed errata.",
+  "years": [
+    {
+      "id": "BL499-015",
+      "place": "Homs (OCR \"Horns\")",
+      "v5_year": 1882,
+      "year": 1832,
+      "citations": [
+        {
+          "source_id": "bodart-1908-layout-xml-v1",
+          "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+          "printed_page": 757,
+          "read_from": "ocr",
+          "quote": "„ Horns (Schlacht). Ibrahim P. siegt über Pascha v. Aleppo."
+        }
+      ],
+      "note": "The line above it in the list reads \"1832 Akka\"; the entries printed before and after it on p. 499 are dated 1832."
+    },
+    {
+      "id": "BL513-001",
+      "place": "Oltenitza",
+      "v5_year": 1858,
+      "year": 1853,
+      "citations": [
+        {
+          "source_id": "bodart-1908-layout-xml-v1",
+          "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+          "printed_page": 735,
+          "read_from": "ocr",
+          "quote": "1853 Oltenitza (Treffen). Omer P. siegt über Dannenberg."
+        }
+      ],
+      "note": "The page heading reads \"Orient-Krieg 1853-1855\" and the next entry is dated 1853."
+    },
+    {
+      "id": "BL532-002",
+      "place": "Gettysburg",
+      "v5_year": 1803,
+      "year": 1863,
+      "citations": [
+        {
+          "source_id": "bodart-1908-alias-p929-image-v1",
+          "source_sha256": "38c22edc34c3985f2e6959af513293776a69b753483e7a2617f562b12a61330a",
+          "printed_page": 929,
+          "read_from": "scan",
+          "quote": "Gettysburg, Schlacht 1863 532"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "BL539-019",
+      "place": "Middletown (Cedar Creek)",
+      "v5_year": 1804,
+      "year": 1864,
+      "citations": [
+        {
+          "source_id": "bodart-1908-louis-xiv-p923-image-v1",
+          "source_sha256": "874283517f2a22713e2720856f3b78c8dc11621a42986ff58d9d65153ad4143c",
+          "printed_page": 923,
+          "read_from": "scan",
+          "quote": "Cedar Creek, Schlacht 1864 539"
+        },
+        {
+          "source_id": "bodart-1908-alias-p939-image-v1",
+          "source_sha256": "90f2bb56bf9a5b04ad522915b11b4b5950bf1e522b70dcf1aff05893b42a5a71",
+          "printed_page": 939,
+          "read_from": "scan",
+          "quote": "Middletown, Schlacht 1864 539"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "BL541-001",
+      "place": "Bentonville",
+      "v5_year": 1866,
+      "year": 1865,
+      "citations": [
+        {
+          "source_id": "bodart-1908-alias-p920-image-v1",
+          "source_sha256": "bdf7f2bb75b26c84b15a7c3eba488dd3a240a775e577439cc1a0e342ff2dde48",
+          "printed_page": 920,
+          "read_from": "scan",
+          "quote": "Bentonville, Schlacht 1865 541"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "dropped": [
+    {
+      "id": "BL520-002",
+      "place": "Melegnano (Marignano) 1859",
+      "reason": "joint_command",
+      "citations": [
+        {
+          "source_id": "bodart-1908-layout-xml-v1",
+          "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+          "printed_page": 916,
+          "read_from": "ocr",
+          "quote": "Mclcgnano lies anstatt FML. Gf. Stadion .die Brigaden Boer und Roden\"."
+        }
+      ],
+      "note": "The printed erratum replaces the single losing commander with two brigades, and rows with a joint command are excluded."
+    }
+  ],
+  "added": [
+    {
+      "id": "BL240-002",
+      "place": "Warburg",
+      "year": 1760,
+      "winner": {
+        "unit": "hz ferdinand v braunschweig",
+        "raw": "FM. Ferdinand v. Braunschweig",
+        "personnel": 19000,
+        "loss": 1300,
+        "loss_type": "tot_u_verw"
+      },
+      "loser": {
+        "unit": "chevalier du muy",
+        "raw": "Gen.-Lt. Chevalier Du Muy",
+        "personnel": 17000,
+        "loss": 3700,
+        "loss_type": "gesamt_verlust"
+      },
+      "citations": [
+        {
+          "source_id": "bodart-1908-syw-p240-image-v1",
+          "source_sha256": "1880630c9a6b9175f0f30d5411535fee41ebbac23d1b2e0183b4a395a15c17eb",
+          "printed_page": 240,
+          "read_from": "scan",
+          "quote": "Sieg der Anglo-Deutschen (23 Btln., 44 Esk. = 13.300 Inft., 5.700 Kav. zus. 19.000 M.) über die Franzosen (28 Btln., 31 Esk. = 13.000 Inft., 4.000 Kav. zus. 17.000 M.) unter Gen.-Lt. Chevalier Du Muy. Anglo-deutscher Verl.: 1.300 M. (54 Offz.) tot u. verw. Franz. Verl.: zus. 3.700 M. (= 22%)."
+        },
+        {
+          "source_id": "bodart-1908-layout-xml-v1",
+          "source_sha256": "16c2f754940bfd1e423904e74a31753241c73576b20553e7c5aeef7e5d991424",
+          "printed_page": 915,
+          "read_from": "ocr",
+          "quote": "Warburg fehlt die Bemerkung Anglo- Deutsche „unter FM. Ferdinand v. Braunschweig"
+        }
+      ],
+      "note": "bodart-syw-v1 left this entry out only because the page names no winning commander; the erratum supplies him."
+    }
+  ]
+}
