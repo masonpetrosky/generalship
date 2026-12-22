@@ -55,19 +55,19 @@ def commander(people, entries, battle, side, name, decision):
     return chosen
 
 
-def rows(root):
-    """The usable battles in the form of v7's list. A shared side names its commanders in `joint_a` or `joint_b`."""
-    root = Path(root)
-    record, people, entries = read_json(root / DECISIONS), read_json(root / v7.IDENTITIES), v7.index_entries(read_json(root / v7.INDEX))
+def build(root, readings, record, origin):
+    """The usable battles in the form of v7's list, with the men and nations the rule or the record gives. A shared side
+    names its commanders in `joint_a` or `joint_b`."""
+    people, entries = read_json(root / v7.IDENTITIES), v7.index_entries(read_json(root / v7.INDEX))
     people = {**people, 'spellings': {**people['spellings'], **record['spellings']}}
     by_hand = {(d['id'], d['side'], d['printed']): d for d in record['by_hand']}
     nations = {(d['id'], d['side']): d for d in record['nations']}
     out = {d['id'] for d in record['left_out']}
     result = []
-    for i, c in sorted(readings(root).items()):
+    for i, c in sorted(readings.items()):
         if i in out:
             continue
-        battle, teams, pair = v7.from_reading(c, 'bodart-joint-commands-v8', None), {}, []
+        battle, teams, pair = v7.from_reading(c, origin, None), {}, []
         for side in RESULTS:
             team = [commander(people, entries, battle, side, name, by_hand.pop((i, side, name), None)) for name in men(c, side)]
             label, printed, fixed = ' & '.join(team), battle[side]['printed'], nations.pop((i, side), None)
@@ -82,3 +82,8 @@ def rows(root):
         result.append(row | {'joint_' + s: teams[row[s]] for s in v7.SIDES if len(teams[row[s]]) > 1})
     require(not by_hand and not nations, 'a decision by hand is not used')
     return result
+
+
+def rows(root):
+    root = Path(root)
+    return build(root, readings(root), read_json(root / DECISIONS), 'bodart-joint-commands-v8')

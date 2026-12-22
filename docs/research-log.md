@@ -12,6 +12,31 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## The last 30 pages, 2026-12-22
+
+The owner approved the download of the last 30 battle pages of Bodart that had no scan here ([sources](source-additions.md)). All 55 land battles on them have been read ([readings](../data/bodart/ratings-v8/page-readings.json), [commanders](../data/bodart/ratings-v8/page-battles.json)). Nothing was fitted to them, no rating was compared with their results, and no reserved entry was opened. One simple count was displayed while the list was checked: the larger side won 25 of the 38 new battles.
+
+| Land battles on the 30 pages | |
+| --- | ---: |
+| New and usable, among them Denain, Maxen, Ticonderoga and Burkersdorf | 36 |
+| New and usable, under joint command: Stuhm and Malplaquet | 2 |
+| New, but a troop number or a commander is not printed | 4 |
+| In `v7` from machine-read text, now checked | 13 |
+
+**The whole book.** With the 31 joint commands below, 69 battles are ready for `v8`, which would have 957 battles and 965 commanders. Of the 1,042 land battles found in the book, 40 are reserved and 45 cannot be used: 22 lack a troop number, 18 a commander, and 5 are printed as undecided. The reserved ones are now the only land battles whose troop numbers have not been checked against the page.
+
+**A wrong number in `v7`.** Twelve of the 13 machine-read battles had the right troop numbers. At Lutternberg (1762) the losers had 13,000 men, not 18,000. Their printed loss of 2,400 is given as 18.5%, which fits only 13,000. `v7` stays as published, and `v8` will use the right number. The 13 battles now have their losses too, as far as Bodart prints them.
+
+**How the readings were checked.** Every number was compared with the machine-read text of the page. Where the two differed and Bodart's own sums did not already settle it, the place was enlarged. The scan bore out the reading each time: the machine takes bold 2s for 8s or 9s, 3s for 8s and 5s for 6s. The code repeats Bodart's sums and percentages. One sum is wrong in print: at Wangen, 300 and 400 are added up to 1,000.
+
+**Misprints.** Kloster Camp is printed under 1759 but belongs to 1760. It stands between October and November 1760, and two lists elsewhere in the book give that year. The errata correct "Montealm" at Ticonderoga to Montcalm. "Marlhorough" at Wanghe is read as Marlborough.
+
+**The names.** `v7`'s rule settled 97 of the 104 names in the usable battles, with two more spellings. Seven were decided by hand, three of them as in `v7`. Only the Duke of Pfalz-Zweibrücken (Strehla, 1760) is new without an index entry.
+
+**A further check for gaps.** Outside 1814–1815, the machine text shows 665 land battles of the printed index legibly. Each is in the list or stands in the book under another heading, such as an assault, with one exception: Malplaquet.
+
+**What they add.** Counting the joint commands, 13 more commanders than in `v7` would reach the three battles needed for a ranking: Marlborough (6 battles), Laudon and Broglie (4 each), Villars, Villeroi, Soubise, Rohan, Kléber, Burgundy, Braunschweig-Bevern, Frederick William of Brandenburg, Max Emanuel of Bavaria and Charles Emmanuel of Sardinia. The largest network grows from 219 to 274 commanders.
+
 ## What one test on all unseen battles could show, 2026-12-22
 
 The model of `bodart-spreads-v1` was chosen on `v7`'s 888 battles. Apart from the reserved entries, two groups of battles have never been in a fit: the 31 with joint commands and about 38 usable ones on the 30 pages without a scan. This calculation asks what a test on all of them could show. Every winner was invented from the models' own draws. No result of a new battle was compared with a prediction, and no reserved entry was opened.

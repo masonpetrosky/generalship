@@ -122,17 +122,21 @@ def check_hand_made(people, entries, battles):
 
 # ---------- the battle list (no fitting) ----------
 
-def source_registry_with_v7(root):
-    registry = pr.source_registry_with_page_readings(root)
-    for source in read_json(root / SOURCES)['sources']:
+def add_sources(registry, root, path):
+    """The registry with the sources of one more list, each checked against its file."""
+    for source in read_json(root / path)['sources']:
         require(source['id'] not in registry, 'duplicate source id: ' + source['id'])
-        path = root / source['path']
-        require(path.is_file() and digest(path) == source['sha256'], 'source hash mismatch: ' + source['id'])
+        file = root / source['path']
+        require(file.is_file() and digest(file) == source['sha256'], 'source hash mismatch: ' + source['id'])
         registry[source['id']] = source
     return registry
 
 
-def check_reading(c, registry):
+def source_registry_with_v7(root):
+    return add_sources(pr.source_registry_with_page_readings(root), root, SOURCES)
+
+
+def check_reading(c, registry, loss_types=frozenset(pr.LOSS_TYPES)):
     """One of v7's own readings against its scan and its own fields."""
     source = registry[c['source_id']]
     require(source['sha256'] == c['source_sha256'] and source['path'].endswith(f'/p{c["page"]:03d}.jpg')
@@ -140,7 +144,7 @@ def check_reading(c, registry):
     require(c['joint_command'] == (c['joint_command_side'] in pr.JOINT_SIDES), 'joint command: ' + c['id'])
     for side in RESULTS:
         loss, troops = c[side + '_loss'], c[side + '_personnel']
-        require(c[side] and c[side + '_loss_type'] in pr.LOSS_TYPES and (loss is None) == (c[side + '_loss_type'] == 'missing')
+        require(c[side] and c[side + '_loss_type'] in loss_types and (loss is None) == (c[side + '_loss_type'] == 'missing')
                 and (loss is None or troops is None or 0 < loss <= troops), 'numbers: ' + c['id'])
 
 

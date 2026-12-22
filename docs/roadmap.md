@@ -30,6 +30,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Fresh test: on battles it had never seen (`205` without Napoleon), v6 predicts better with the real
     names than with 997 of 999 sets of shuffled ones.
   - Served by the interactive explorer (`bodart/explorer.html`).
+- **More battles are ready for `v8`:** 69, of which 31 are under joint command and 38 come from the last 30
+  pages ([log](research-log.md#the-last-30-pages-2026-12-22)). Apart from the 40 reserved ones, every land
+  battle found in the book has now been read. The pages also checked the 13 machine-read battles in `v7`. One
+  troop number is wrong there: at Lutternberg (1762) the losers had 13,000 men, not 18,000.
 - **How much do commanders and nations differ? (`bodart-spreads-v1`):**
   [report](../artifacts/bodart-spreads-v1.md), [design](bodart-spreads-v1.md). `v7` assumes these spreads;
   this study estimates them. Commanders differ in a lasting way, with a spread of `1.18` (0.72 to 1.80) in
@@ -97,28 +101,22 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Read the last 30 pages.** 41 land battles are missing because their pages have no scan here, among them
-   Denain, Domstadtl, Maxen, Ticonderoga, Burkersdorf and Malplaquet, and 13 battles in `v7` still have
-   machine-read numbers. The download (15 to 20 MB) needs the owner's approval. `v8` could then hold every
-   usable land battle found in the book.
-2. **Test the new model once on every battle it has never seen.** These are the 31 battles under joint command,
-   about 38 on the 30 pages, and at most 40 among the 52 reserved entries of 1814–1815. If the model of
-   `bodart-spreads-v1` is right, all of them together would clearly show that commander names carry information in
-   about 52% of cases, and that the whole model is better than troop numbers in nearly all. The reserved battles
-   alone would do so in about 30% and 87%
-   ([how this was worked out](research-log.md#what-one-test-on-all-unseen-battles-could-show-2026-12-22)). The test
-   has to come before these battles are added to the ratings, and the reserved entries can be used only once.
-3. **Build `v8` from all of these battles.** By the rule of `bodart-spreads-v1` it estimates its spreads and gives
-   nations a part for their strength at the time. It can also count joint commands. `v7` leaves out 33 battles
-   because Bodart names two or more commanders for one side, among them Blenheim, Oudenarde, Naseby, Marston Moor,
-   Rossbach, Kunersdorf, Valmy, Alma and Inkerman. 31 of them are ready, and the model can count such a side as the
-   average of its commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Stuhm is
-   on one of the 30 pages, and Mentana lacks a full troop number.
+1. **Test the new model once on every battle it has never seen.** These are the 69 battles above and at most 40
+   among the 52 reserved entries of 1814–1815. If the model of `bodart-spreads-v1` is right, all of them together
+   would clearly show that commander names carry information in about 52% of cases, and the 69 alone in about 38%.
+   They would show that the whole model is better than troop numbers in nearly all cases, with or without the
+   reserved ones ([how this was worked out](research-log.md#what-one-test-on-all-unseen-battles-could-show-2026-12-22)).
+   The test has to come before these battles are added to the ratings, and the reserved entries can be used only
+   once.
+2. **Build `v8` from all of these battles.** Without the reserved ones it would have 957, among them Blenheim,
+   Malplaquet, Denain, Rossbach, Kunersdorf, Valmy and Alma. By the rule of `bodart-spreads-v1` it estimates its
+   spreads and gives nations a part for their strength at the time. A side under joint command counts as the average
+   of its commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Before its design
+   is fixed, a source has to settle whether Leslie and Fairfax each stand for two men in the index.
 
 ## Open owner decisions
 
-- **Downloading the last 30 page scans:** see option 1 above.
-- **When to use the final test set:** see option 2 above.
+- **When to use the final test set:** see option 1 above.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains
@@ -130,7 +128,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | --- | --- |
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
-| 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, `875/888` checked in `v7`; OCR/identity limits stay visible. Original-project reproduction retired |
+| 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, `875/888` checked in `v7` and the other 13 since; OCR/identity limits stay visible. Original-project reproduction retired |
 | 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v7`), plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. Mediator/confounder separation and the locked final-set test remain |
 | 4. Inspectable research interface | Static site, `v7` interactive explorer (with and without nation, checked battles only, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
 

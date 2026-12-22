@@ -5,6 +5,15 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Bodart page scans for ratings v8, 2026-12-22
+
+30 page images of Bodart (1908) in `data/raw/bodart-ratings-v8/`, the last battle pages that had no scan:
+pp. 53, 54, 57, 60, 62, 63, 64, 132, 135, 139, 142, 146, 150, 157, 158, 160, 166, 167, 214, 225, 226, 229,
+235, 236, 237, 239, 241, 242, 247 and 248. They come from the same Internet Archive copy as the earlier
+scans (`bub_gb_A0kNAAAAYAAJ`) and are not an independent witness. Hashes and links are in
+`data/bodart/ratings-v8/sources.json`, not in `data/sources.json`. The owner approved the downloads on
+2026-12-22.
+
 ## Bodart page scans for ratings v7, 2026-12-22
 
 14 page images of Bodart (1908) in `data/raw/bodart-ratings-v7/`: battle pages 123, 125, 131 and 245,

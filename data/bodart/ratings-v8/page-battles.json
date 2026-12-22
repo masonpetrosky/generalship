@@ -1,0 +1,100 @@
+{
+  "kind": "bodart-ratings-v8-page-battles",
+  "version": 1,
+  "verified_by": "primary_agent",
+  "verified_at": "2026-12-22",
+  "rule": "The usable battles of page-readings.json. Commanders and nations are settled as in joint-commands.json: exactly one entry of the printed index lists the page and has a surname that is in the printed name, and a side takes the first nation Bodart names for it. What this rule does not settle is decided by hand below. Stuhm, which joint-commands.json leaves out for want of a scan, is in this list.",
+  "spellings_note": "Printed form first, the index's form second, in addition to v7's list.",
+  "spellings": {
+    "Knyphausen": "Kniphausen",
+    "Dierke": "Diercke"
+  },
+  "by_hand_note": "As in joint-commands.json.",
+  "by_hand": [
+    {
+      "id": "BL053-021",
+      "side": "loser",
+      "printed": "König Christian IV.",
+      "commander": "Christian IV., König v. Dänemark",
+      "why": "page_missing_from_entry",
+      "note": "His entry lists pp. 52 and 71."
+    },
+    {
+      "id": "BL057-022",
+      "side": "winner",
+      "printed": "Rheingraf Otto Ludwig",
+      "commander": "Rheingraf Otto Ludwig",
+      "why": "no_entry",
+      "note": "As in v7."
+    },
+    {
+      "id": "BL063-020",
+      "side": "winner",
+      "printed": "Gen.-Lt. Graf Serbelloni",
+      "commander": "Serbelloni, span. Gen.",
+      "why": "page_missing_from_entry",
+      "note": "As in v7."
+    },
+    {
+      "id": "BL146-001",
+      "side": "loser",
+      "printed": "FML. Gf. Reventlow",
+      "commander": "Reventlow",
+      "why": "no_entry",
+      "note": "As in v7."
+    },
+    {
+      "id": "BL241-002",
+      "side": "winner",
+      "printed": "FM. Hz. v. Pfalz-Zweibrücken",
+      "commander": "Pfalz-Zweibrücken",
+      "why": "no_entry",
+      "note": "The index has him neither under P nor under Z."
+    },
+    {
+      "id": "BL248-001",
+      "side": "loser",
+      "printed": "Gen.-Lt. Erbprinz v. Braunschweig",
+      "commander": "Braunschweig, Hz. Karl Wilhelm, preuß. Gen.",
+      "why": "two_entries_fit",
+      "note": "The index gives p. 248 to both Brunswicks; this is the hereditary prince, as in v7."
+    },
+    {
+      "id": "BL248-012",
+      "side": "loser",
+      "printed": "FM. Hz. Ferdinand v. Braunschweig",
+      "commander": "Braunschweig, Hz. Ferdinand, preuß. Gen.",
+      "why": "two_entries_fit",
+      "note": "The index gives p. 248 to both Brunswicks; the first name is printed."
+    }
+  ],
+  "nations": [],
+  "left_out": [
+    {
+      "id": "BL057-001",
+      "place": "Pfaffenhofen",
+      "year": 1633,
+      "reason": "missing_personnel"
+    },
+    {
+      "id": "BL057-033",
+      "place": "Wangen",
+      "year": 1634,
+      "reason": "missing_commander",
+      "note": "The troop numbers are missing as well."
+    },
+    {
+      "id": "BL060-027",
+      "place": "Raon",
+      "year": 1636,
+      "reason": "missing_personnel",
+      "note": "Only the losers' number is missing."
+    },
+    {
+      "id": "BL064-012",
+      "place": "Chemnitz",
+      "year": 1639,
+      "reason": "missing_personnel"
+    }
+  ]
+}
