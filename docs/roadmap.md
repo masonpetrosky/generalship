@@ -101,13 +101,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Test the new model once on every battle it has never seen.** These are the 69 battles above and at most 40
-   among the 52 reserved entries of 1814–1815. If the model of `bodart-spreads-v1` is right, all of them together
-   would clearly show that commander names carry information in about 52% of cases, and the 69 alone in about 38%.
-   They would show that the whole model is better than troop numbers in nearly all cases, with or without the
-   reserved ones ([how this was worked out](research-log.md#what-one-test-on-all-unseen-battles-could-show-2026-12-22)).
-   The test has to come before these battles are added to the ratings, and the reserved entries can be used only
-   once.
+1. **Test the new model once on every battle it has never seen (`bodart-final-test-v1`).** These are the 69 battles
+   above and at most 40 among the 52 reserved entries of 1814–1815, which can be used only once. The owner agreed
+   on 2026-12-22, and the [design](bodart-final-test-v1.md) is fixed. Next come the list of battles, the
+   predictions and the single comparison with the winners, each pushed before the next.
 2. **Build `v8` from all of these battles.** Without the reserved ones it would have 957, among them Blenheim,
    Malplaquet, Denain, Rossbach, Kunersdorf, Valmy and Alma. By the rule of `bodart-spreads-v1` it estimates its
    spreads and gives nations a part for their strength at the time. A side under joint command counts as the average
@@ -116,7 +113,6 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ## Open owner decisions
 
-- **When to use the final test set:** see option 1 above.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains

@@ -248,17 +248,18 @@ class Model:
             x[i] = (x[i] - sum(link * x[j] for link, j in zip(rest[own], later))) / diagonal[i] + rng.gauss(0, 1) / math.sqrt(diagonal[i])
         return x
 
-    def sweep(self, state, won, rng, estimate=True):
+    def sweep(self, state, won, rng, estimate=True, held=()):
         """One step of the sampler: (log-odds of every battle, spreads, half-life) -> the next such state, and all unknowns.
 
         `won` holds 1 if side a won, 0 if it lost, and None if the winner is to be predicted. Without `estimate`, the
-        spreads stay as they are.
+        spreads stay as they are; otherwise only those of the parts in `held` do.
         """
         odds, spreads, half_life = state
         weights = [0.0 if y is None else polya_gamma(z, rng) for z, y in zip(odds, won)]
         level = self.level(weights, won, spreads, half_life)
         for _ in range(TRIES if estimate else 0):
-            proposed = nearby(spreads, half_life, rng)
+            moved, years = nearby(spreads, half_life, rng)
+            proposed = {**moved, **{p: spreads[p] for p in held}}, years
             other = self.level(weights, won, *proposed)
             if math.log(1 - rng.random()) < other[0] - level[0]:
                 (spreads, half_life), level = proposed, other

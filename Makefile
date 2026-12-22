@@ -36,6 +36,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_ratings_v7
 	$(PYTHON) -m generalship.bodart_nation_drift
 	$(PYTHON) -m generalship.bodart_spreads
+	$(PYTHON) -m generalship.bodart_final_test
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
