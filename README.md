@@ -24,10 +24,12 @@ stay visible, and estimates do not establish causal wins above replacement.
   ([report](artifacts/bodart-spreads-v1.md), [CSV](artifacts/bodart-spreads-v1.csv),
   [design](docs/bodart-spreads-v1.md)): `v7` assumes how far apart commanders and nations are. This study
   estimates it from the same 888 battles. Commanders differ in a lasting way: one who stands one standard
-  deviation above the average is worth as much as **83% more troops** (95% range 51% to 140%).
-  Between two sides drawn at random, this makes up about 23% of the model's differences (10% to 40%),
-  troop numbers 15%, and nations most of the rest. These are shares in a model, not causes. By a rule
-  fixed in advance, the next ratings will use the estimated spreads.
+  deviation above the average is worth as much as **83% more troops** (95% range 51% to 140%). With
+  shuffled commander names the estimate falls to about a fifth
+  ([log](docs/research-log.md#how-much-do-commanders-differ-and-how-much-do-nations-bodart-spreads-v1-2026-12-22)).
+  Between two sides drawn at random, lasting differences between commanders make up about 23% of the
+  model's total (10% to 40%), troop numbers 15%, and nations most of the rest. These are shares in a
+  model, not causes. By a rule fixed in advance, the next ratings will use the estimated spreads.
 - **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
   ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
   Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
