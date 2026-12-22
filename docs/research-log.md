@@ -12,6 +12,54 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart ratings v6 (`bodart-ratings-v6`), 2026-12-22
+
+The current ratings ([design](bodart-ratings-v6.md), [report](../artifacts/bodart-ratings-v6.md), [table](../artifacts/bodart-ratings-v6.csv)). On 2026-12-21 the owner admitted nation and commanders to the model and approved adding the Louis XIV battles and correcting v5's errors. The design, code, tests and battle list were pushed as `5a3f061` before the single fit. No new sources or downloads. After the run only the wording of the report changed, and the list of missing battles below was added.
+
+**Battle list.** 674 battles, 1619–1904, 540 with checked troop numbers. v5's 624, plus 50 from the wars of Louis XIV, whose checked readings also replace 13.
+
+**Errors corrected in v5.** Every change cites a second place in Bodart's own book.
+
+- Five years misread by the machine: Homs, Oltenitza, Gettysburg, Cedar Creek and Bentonville. The Louis XIV work had flagged three doubtful years.
+- 50 commanders were split over 108 spellings, among them Murat, Sherman, Haynau, Souham and Schérer. Ranked commanders rise from 93 to 121.
+- Two labels each joined two men: Charles IV with Charles V of Lorraine, and two Russian generals named Fermor.
+- Bodart's errata (pp. 915–916) make Melegnano 1859 a joint command, so it leaves, and name the winner at Warburg 1760, which enters.
+- Six sides had the wrong nation in the map used for the robustness test.
+- The designs of v5 and of the Thirty Years' War run misstate the troop-number prior (SD 10; the code used 2), and v5's misstates one graded-model penalty (0.01; the code used 0.25). Their published numbers are what the code computed.
+
+**Primary-verified results** (log loss, lower is better; equal odds score `0.6931`):
+
+| Predicting | Model | Per battle | Decades weighted equally |
+| --- | --- | ---: | ---: |
+| Other decades | Troop numbers only | `0.6712` | `0.7008` |
+| Other decades | + nation | `0.5862` | `0.6053` |
+| Other decades | + nation and commander (v6) | `0.5741` | `0.6034` |
+| Other years | Troop numbers only | `0.6688` | `0.6987` |
+| Other years | + nation | `0.5874` | `0.6004` |
+| Other years | + nation and commander (v6) | `0.5694` | `0.5911` |
+
+On the 623 battles both rated, v6 minus v5 across decades is `-0.0477` [`-0.1015`, `-0.0144`] per battle and `-0.1100` [`-0.2065`, `-0.0029`] with decades weighted equally.
+
+**Do the names still matter?** Both commander tests of `bodart-commander-robustness-v1` were repeated on this list without Napoleon (636 battles). Real names beat 966 of 999 shuffles when predicting other years (pass) and 826 of 999 when predicting other decades (below the 95% mark). By the rule fixed in the design, the report and explorer open by saying the ranking is supported for other years but not shown to hold across decades. Most of these battles were in the earlier test, so this is not new evidence.
+
+**Reading it.** These points are arithmetic on the saved run.
+
+- Nation does most of the work. Across decades it takes log loss per battle from `0.6712` to `0.5862`. Commanders then take it to `0.5741`, a change of `-0.0121` [`-0.0196`, `+0.0002`]. With decades weighted equally they add only `-0.0019` [`-0.0081`, `+0.0045`].
+- Across decades that commander gain depends on Napoleon: refitted without his 38 battles it is `-0.0002`.
+- Only Napoleon's interval excludes zero, so nearby ranks mean little. Adding nation lowers some commanders of successful armies (Suchet from 20th to 43rd, Masséna from 37th to 59th) and raises some of weaker ones (Cuesta from 57th to 31st, Archduke Johann from 34th to 21st).
+- One estimate per nation for the whole period has odd effects. Sweden's is the highest (`+1.34`), so Gustavus Adolphus is third in his network, behind Tilly and Wallenstein. Without nation he is first.
+
+**Checks.** The default command refits every model and repeats three shuffles per test. A second implementation, written separately, rebuilt the battle list and matched every fitted value to within `5.2e-7` and every held-out loss to six decimals; it took the 97 nation sides coded from the page text as given, and those were re-read against the text by eye. Fresh shuffles drawn and fitted with that second program gave the same verdicts: 293 of 300 beaten for other years, 79 of 100 for other decades.
+
+**Found after the run: 66 battles missing by mistake.** Asking why Grant is unranked showed that the rule against joint commands in `bodart-ratings-v1` also rejects single commanders, and every later version kept its decisions. The design forbids changes after the run, so v6 stays as fitted and the battles go to the next version. [`left-out.json`](../data/bodart/ratings-v6/left-out.json) lists them, and a test compares it with the ledger that rejected them.
+
+- The rule treats "M." (Marshal) and the "U." in "U. S. Grant" as prose, and a rank after a prefix such as "russ." as a second commander. It also rejects brackets and letter-spaced names. Of the 67 battles excluded by this rule alone, 12 are truly joint commands and 55 have one commander printed on each side: Eylau, Groß-Görschen, Dennewitz, Albuera, Narwa, Shiloh, Wörth and five of Osman Pasha's among them.
+- 4 battles are out because a French and a Boer general are both printed "Joubert" (Salurn, Novi, Ladysmith, Spion Kop), and 7 because the machine text lost the year.
+- 20 of the 55 are checked transcriptions; the other 35 are machine-read. The split into 12 and 55 was made from the table's text; of the missing battles, only Eylau, Groß-Görschen and Novi were confirmed on the page scans.
+- The four compact-war lists are not affected: their field battles were read on the page, and the joint commands they exclude are genuine.
+
+A wider gap remains. For 1716–1748 and 1764–1904 the bulk table lists 268 land battles and v6 has 125; the [roadmap](roadmap.md) gives the options.
+
 ## Bodart commander robustness test (`bodart-commander-robustness-v1`), 2026-12-21
 
 Pre-registered test ([design](bodart-commander-robustness-v1.md), [report](../artifacts/bodart-commander-robustness-v1.md)) of two gains published in `bodart-nation-confounding-v1`: whether commanders other than Napoleon improve held-out predictions, and whether nation does without the Ottoman battles. It uses the same 611 battles, with no new downloads. The design, rules, code, tests and simulation were committed and pushed as `0c5ab11` before any fit. After the run only one sentence was added to the report, about the within-year side check. Part of both answers was already known from the published predictions; the design lists which part.

@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from generalship import bodart_common as bc
+from generalship import bodart_ratings_v3 as v3
 from generalship import bodart_ratings_v6 as v6
 from generalship.sources import read_json
 
@@ -99,6 +100,26 @@ class BattleListTests(unittest.TestCase):
         for bad in ({**good, 'source_sha256': 'bb'}, {**good, 'printed_page': 8}):
             with self.assertRaises(ValueError):
                 v6.check_citations(registry, [bad])
+
+
+class LeftOutTests(unittest.TestCase):
+    def test_the_list_matches_the_ledger_that_rejected_the_battles_and_the_report_counts_it(self):
+        left = read_json(ROOT / v6.LEFT_OUT)
+        groups = {g['reason']: {b['id'] for b in g['battles']} for g in left['groups']}
+        joint = {b['id'] for b in left['joint_commands']['battles']}
+        listed = {r['id'] for r in read_json(ROOT / v6.COHORT)['rows']} | set(read_json(ROOT / v6.v1.RESERVATION)['reserved_final'])
+        why = {e['id']: {r.split(':')[-1] for r in e['reasons']} for e in read_json(ROOT / v3.COHORT)['ledger'] if e['id'] not in listed}
+
+        def only(reason):
+            return {i for i, reasons in why.items() if reasons == {reason}}
+
+        self.assertEqual(groups['label_rule'] | joint, only('joint_or_complex_command_label'))
+        self.assertFalse(groups['label_rule'] & joint)
+        self.assertEqual(groups['two_men_one_label'], only('command_label_span_over_60_years'))
+        self.assertEqual(groups['year_not_read'], only('unknown_year'))
+        report = (ROOT / v6.REPORT).read_text(encoding='utf-8')
+        self.assertIn(f'{sum(map(len, groups.values()))} battles are missing', report)
+        self.assertIn(f"left out {len(groups['label_rule'])} battles", report)
 
 
 class RowTests(unittest.TestCase):

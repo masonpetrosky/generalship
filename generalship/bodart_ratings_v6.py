@@ -27,6 +27,7 @@ from .sources import digest, read_csv, read_json
 IDENTITIES = 'data/bodart/ratings-v6/identities.json'
 CORRECTIONS = 'data/bodart/ratings-v6/corrections.json'
 NATIONS = 'data/bodart/ratings-v6/nations.json'
+LEFT_OUT = 'data/bodart/ratings-v6/left-out.json'  # found after the run
 COHORT = 'data/bodart/ratings-v6/cohort.json'
 DESIGN = 'docs/bodart-ratings-v6.md'
 RUN = 'artifacts/bodart-ratings-v6.json'
@@ -36,6 +37,7 @@ CSV_OUT = 'artifacts/bodart-ratings-v6.csv'
 SIDES = ('a', 'b')
 RESULTS = ('winner', 'loser')
 MIN_BATTLES = 3
+GUSTAVUS = 'gustav ii adolf'
 MODELS = ('force', 'nation', 'tight')  # names in bodart_commander_robustness; 'tight' is the v6 rating model
 RATING = rb.SPECS['tight']
 FORCE_SD = 10.0  # the shared solver's default prior for the troop-number slope
@@ -469,6 +471,26 @@ def rank_agreement(run, sensitivity):
     return n, 1 - 6 * sum((i - place[u]) ** 2 for i, u in enumerate(main)) / (n * (n * n - 1))
 
 
+def interval_note(run):
+    """Which ranked commanders, if any, have an interval that excludes zero."""
+    clear = [e['name'] for n in range(1, run['summary']['networks'] + 1) for e in ranking(run, n)
+             if e['interval_95'][0] > 0 or e['interval_95'][1] < 0]
+    who = f"only {', '.join(clear)} {'has' if len(clear) == 1 else 'have'}" if clear else 'none has'
+    return f"of the {run['summary']['ranked_commanders']} ranked commanders, {who} an interval that excludes zero"
+
+
+def _sweden(run, bare):
+    """The clearest case of a nation taking a commander's credit."""
+    e = next((e for e in run['estimates'] if e['unit'] == GUSTAVUS), None)
+    return '' if e is None else (
+        f" Sweden's rests on {run['summary']['nation_battles']['sweden']} battles from 1626 to 1808. Judged against it, Gustavus "
+        f"Adolphus is number {e['rank']} in his network; without nation he is number {bare[GUSTAVUS]}.")
+
+
+def _nations(e, names):
+    return '; '.join(names[n] for n in e['nations'])
+
+
 def _record(e):
     return f"{e['wins']}–{e['battles'] - e['wins']}"
 
@@ -489,10 +511,13 @@ def _change(part):
 
 def render_report(run):
     s, c, order, nation = run['summary'], run['changes'], ranking(run), run['nation_names']
-    clear = sum(e['interval_95'][0] > 0 or e['interval_95'][1] < 0 for n in range(1, s['networks'] + 1) for e in ranking(run, n))
     bare = {e['unit']: e['rank'] for e in run['sensitivities']['without_nation']['estimates']}
     moved = sorted(order, key=lambda e: (-abs(bare[e['unit']] - e['rank']), e['rank']))[:8]
     vs, grades = run['against_v5'], run['graded']['metrics']['battle_weighted']
+    led = sorted(((e['battles'] / s['nation_battles'][e['nations'][0]], e['name'], e) for e in run['estimates']
+                  if e['rank'] is not None and len(e['nations']) == 1), key=lambda t: (-t[0], t[1]))[:3]
+    shares = [f"{e['name']} ({nation[e['nations'][0]]}, {e['battles']} of {s['nation_battles'][e['nations'][0]]} battles)" for _, _, e in led]
+    gain, bare_gain = run['commander_change'], run['shuffle_tests']
     lines = [
         '# Bodart ratings v6',
         '',
@@ -520,19 +545,21 @@ def render_report(run):
         f"Commanders are ranked only against others linked by a chain of opponents. The largest such network has "
         f"{s['largest_network_commanders']} commanders, {len(order)} of them ranked. The estimate is in log-odds of winning, with "
         f'its 95% interval; zero is an average commander for his nation. **Intervals overlap widely, so nearby ranks mean '
-        f"little:** {clear} of the {s['ranked_commanders']} ranked commanders have an interval that excludes zero.",
+        f'little:** {interval_note(run)}.',
         '',
         '| Rank | Commander | Nation | Won–lost | Estimate (95% interval) | Rank without nation | v5 rank |',
         '|---:|---|---|:---:|---|---:|---:|',
     ]
     for e in order[:25]:
         old = f"{e['v5']['rank']}" if e['v5'] and e['v5']['network'] == 1 else '—'
-        lines.append(f"| {e['rank']} | {e['name']} | {nation[e['nations'][0]]} | {_record(e)} | {_estimate(e)} "
+        lines.append(f"| {e['rank']} | {e['name']} | {_nations(e, nation)} | {_record(e)} | {_estimate(e)} "
                      f"| {bare[e['unit']]} | {old} |")
     lines += [
         '',
-        f'The other {len(order) - 25} are in the [table](../{CSV_OUT}) and the interactive explorer. v5 ranked a smaller '
-        'network, so its ranks are a rough guide only; a dash means v5 had no rank for that commander in its largest network.',
+        f'The other {len(order) - 25} are in the [table](../{CSV_OUT}) and the interactive explorer. v5 ranked fewer '
+        'commanders, so its ranks are a rough guide only; a dash means v5 had no rank for that commander in its largest network. '
+        'Where several nations are shown, the commander led allied armies, which take the nation Bodart names first, or served '
+        'more than one state.',
         '',
         '### Who moves when nation is added',
         '',
@@ -540,7 +567,7 @@ def render_report(run):
         '',
         '| Commander | Nation | Rank without nation | Rank with nation |',
         '|---|---|---:|---:|',
-        *(f"| {e['name']} | {nation[e['nations'][0]]} | {bare[e['unit']]} | {e['rank']} |" for e in moved),
+        *(f"| {e['name']} | {_nations(e, nation)} | {bare[e['unit']]} | {e['rank']} |" for e in moved),
         '',
         '### Smaller networks',
         '',
@@ -581,6 +608,12 @@ def render_report(run):
         f"`{vs['v6']['battle_log_loss']:.4f}`. With decades weighted equally the change is {_change(vs['change']['decade'])}. "
         'Brackets are 95% intervals from resampling whole decades.',
         '',
+        '**What commanders add to troop numbers and nation is small.** Log loss changes by '
+        f"{_change(gain['decade']['battle'])} per battle when predicting other decades, and by {_change(gain['decade']['decade'])} "
+        f"with decades weighted equally. For other years the changes are {_change(gain['year']['battle'])} and "
+        f"{_change(gain['year']['decade'])}. Leaving out Napoleon's {s['battles'] - s['without_napoleon']} battles, the changes per "
+        f"battle are `{bare_gain['decade']['real']:+.4f}` for other decades and `{bare_gain['year']['real']:+.4f}` for other years.",
+        '',
         '## Do commander names still beat shuffled ones?',
         '',
         f"The two commander tests from the [robustness test](bodart-commander-robustness-v1.md), repeated on this list without "
@@ -619,12 +652,18 @@ def render_report(run):
         '',
         '## Limits',
         '',
-        '- **Nation and commander cannot be fully separated.** Where one man led most of a nation\'s battles, as Frederick the Great '
-        'or Gustavus Adolphus did, some of what he did is counted as his nation\'s.',
-        '- A nation has one estimate for the whole period, and an allied army takes the nation Bodart names first.',
+        f'- **66 battles are missing by mistake.** This was found after the run, so they wait for the next version ([list](../{LEFT_OUT})). '
+        'The first version\'s rule against joint commands also rejects a prefix such as "russ." or "M." (Marshal), letter-spaced names, and the '
+        '"U." in "U. S. Grant". It left out 55 battles with one commander on each side, among them Eylau and Groß-Görschen (Lützen 1813) for '
+        'Napoleon, four of Grant\'s and three of Lee\'s. Four more are out because two generals named Joubert share a label, and seven because '
+        'the machine lost the year.',
+        "- **Nation and commander cannot be fully separated.** A commander's results also move his nation's estimate, most of all where "
+        f"he led a large share of its battles: {'; '.join(shares)}. Some of what such men did is counted as their nation's.",
+        '- **A nation has one estimate for the whole period.**' + _sweden(run, bare),
         '- An estimate also reflects the army, subordinates and opponents a commander had. It is not a causal effect.',
         f"- Troop numbers were checked against the page for {s['force_checked']} of {s['battles']} battles; the rest are "
-        f"machine-read. {c['index_pages_read_from_ocr']} index pages used to join commanders were read from the machine text only.",
+        f"machine-read. {c['index_pages_read_from_ocr']} index pages used to join commanders, Bodart's errata and the "
+        f'sources for two of the corrected years were read as machine text only; the [design](../{DESIGN}) marks them.',
         '- The 52 battles of 1814–1815 reserved for a final test are left out, so late Napoleonic careers are incomplete.',
         '- Bodart lists only battles he judged important, and he is the only source.',
         '',

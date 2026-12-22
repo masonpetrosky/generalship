@@ -27,6 +27,8 @@ COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 REPORTS = (('README.md', 'Overview'),
+           ('artifacts/bodart-ratings-v6.md', 'Bodart v6: commander ratings beyond troop numbers and nation (674 battles)'),
+           ('docs/bodart-ratings-v6.md', 'Bodart ratings v6: fixed design and corrections'),
            ('artifacts/bodart-commander-robustness-v1.md', 'Bodart: do commander and nation ratings hold up? (robustness test)'),
            ('docs/bodart-commander-robustness-v1.md', 'Bodart commander robustness: fixed design'),
            ('artifacts/bodart-nation-era-v1.md', 'Bodart: time-varying army quality (nation × era) & era force-slope test'),
@@ -74,6 +76,13 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-ratings-v6.csv': 'downloads/bodart-ratings-v6.csv',
+             'artifacts/bodart-ratings-v6.json': 'downloads/bodart-ratings-v6.json',
+             'data/bodart/ratings-v6/cohort.json': 'downloads/bodart-ratings-v6-cohort.json',
+             'data/bodart/ratings-v6/identities.json': 'downloads/bodart-ratings-v6-identities.json',
+             'data/bodart/ratings-v6/corrections.json': 'downloads/bodart-ratings-v6-corrections.json',
+             'data/bodart/ratings-v6/nations.json': 'downloads/bodart-ratings-v6-nations.json',
+             'data/bodart/ratings-v6/left-out.json': 'downloads/bodart-ratings-v6-left-out.json',
              'artifacts/bodart-commander-robustness-v1.csv': 'downloads/bodart-commander-robustness-v1.csv',
              'artifacts/bodart-commander-robustness-v1.json': 'downloads/bodart-commander-robustness-v1.json',
              'data/bodart/commander-robustness-v1/scenarios.json': 'downloads/bodart-commander-robustness-v1-scenarios.json',

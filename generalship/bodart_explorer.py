@@ -1,8 +1,11 @@
-"""Interactive static explorer for saved Bodart v5 ratings (624 binary + 409 graded); read-only, no fitting."""
+"""Interactive static explorer for the saved Bodart v6 ratings; read-only, no fitting."""
 
-from collections import defaultdict
+import json
+import math
+import re
+from collections import Counter
 
-from . import bodart_ratings_v5 as v5
+from . import bodart_ratings_v6 as v6
 from .sources import read_json
 
 CSS = """
@@ -10,18 +13,18 @@ CSS = """
 .bx-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; color: var(--muted); margin: 0 0 .35rem; }
 .bx-title { margin: 0 0 .6rem; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
 .bx-intro { max-width: 68ch; margin: 0 0 .6rem; }
-.bx-caution { max-width: 72ch; font-size: .92rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: .85rem; margin: 0 0 1.2rem; }
-.bx-stats { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: 6px; margin: 0 0 1.2rem; font-size: .92rem; background: var(--surface, transparent); }
-.bx-controls { border: 1px solid var(--border); border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.2rem; display: grid; gap: .75rem; }
+.bx-caution { max-width: 72ch; font-size: .92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: .85rem; margin: 0 0 1.2rem; }
+.bx-stats { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1.2rem; font-size: .92rem; background: var(--card); }
+.bx-controls { border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.2rem; display: grid; gap: .75rem; }
 .bx-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .65rem; }
 .bx-fields label { display: flex; flex-direction: column; gap: .25rem; font-size: .84rem; color: var(--muted); }
-.bx-fields input, .bx-fields select { font: inherit; font-size: .92rem; padding: .42rem .55rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.bx-fields input, .bx-fields select { font: inherit; font-size: .92rem; padding: .42rem .55rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); }
 .bx-modes { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
-.bx-modes button, .bx-reset { font: inherit; font-size: .85rem; padding: .38rem .7rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.bx-modes button, .bx-reset { font: inherit; font-size: .85rem; padding: .38rem .7rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; }
 .bx-modes button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .bx-bar-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin: 0 0 .6rem; }
-.bx-list { display: grid; gap: .75rem; }
-.bx-card { border: 1px solid var(--border); border-radius: 6px; padding: .85rem 1rem; }
+.bx-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.bx-card { border: 1px solid var(--line); border-radius: 6px; padding: .85rem 1rem; }
 .bx-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .bx-rank { font-size: .82rem; color: var(--muted); margin: 0 0 .2rem; }
 .bx-name { margin: 0; font-size: 1.12rem; }
@@ -30,19 +33,19 @@ CSS = """
 .bx-theta { font-size: 1.25rem; font-weight: 700; display: block; font-variant-numeric: tabular-nums; }
 .bx-ci { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .bx-axis-wrap { margin: .65rem 0 .45rem; }
-.bx-axis { position: relative; height: 18px; background: color-mix(in srgb, var(--border) 35%, transparent); border-radius: 3px; overflow: hidden; }
+.bx-axis { position: relative; height: 18px; background: color-mix(in srgb, var(--line) 35%, transparent); border-radius: 3px; overflow: hidden; }
 .bx-zero { position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; background: var(--muted); opacity: .7; }
-.bx-span { position: absolute; top: 5px; height: 8px; background: color-mix(in srgb, var(--link, #2563eb) 45%, transparent); border-radius: 3px; }
-.bx-dot { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--link, #2563eb); }
+.bx-span { position: absolute; top: 5px; height: 8px; background: color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 3px; }
+.bx-dot { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); }
 .bx-axis-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-top: .15rem; font-variant-numeric: tabular-nums; }
 .bx-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0 .3rem; font-size: .78rem; }
-.bx-tag { padding: .15rem .45rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
-.bx-tag-graded { border-color: var(--link, #2563eb); color: var(--fg); }
-.bx-pyrrhic { display: inline-block; font-size: .72rem; padding: .05rem .35rem; margin-left: .25rem; border: 1px solid #b45309; border-radius: 999px; color: #b45309; }
-.bx-details summary { cursor: pointer; font-size: .86rem; color: var(--link, #2563eb); margin-top: .35rem; }
+.bx-tag { padding: .15rem .45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.bx-tag-graded { border-color: var(--accent); color: var(--fg); }
+.bx-pyrrhic { display: inline-block; font-size: .72rem; padding: .05rem .35rem; margin-left: .25rem; border: 1px solid #b45309; border-radius: 999px; color: var(--fg); }
+.bx-details summary { cursor: pointer; font-size: .86rem; color: var(--accent); margin-top: .35rem; }
 .bx-table-wrap { overflow-x: auto; margin-top: .5rem; }
 .bx-battles { width: 100%; border-collapse: collapse; font-size: .84rem; }
-.bx-battles th, .bx-battles td { text-align: left; padding: .3rem .45rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.bx-battles th, .bx-battles td { text-align: left; padding: .3rem .45rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .bx-battles td.num, .bx-battles th.num { text-align: right; font-variant-numeric: tabular-nums; }
 """
 
@@ -51,289 +54,213 @@ JS = """
   const form = document.getElementById('bx-controls');
   if (!form) return;
   form.hidden = false;
-  const search = document.getElementById('bx-search');
-  const comp = document.getElementById('bx-comp');
-  const era = document.getElementById('bx-era');
-  const minApp = document.getElementById('bx-min');
-  const countEl = document.getElementById('bx-count');
-  const emptyEl = document.getElementById('bx-empty');
-  const list = document.getElementById('bx-list');
-  const modeBtns = Array.from(form.querySelectorAll('button[data-mode]'));
+  const el = id => document.getElementById('bx-' + id);
+  const [search, network, nation, century, least] = ['search', 'network', 'nation', 'century', 'min'].map(el);
+  const list = el('list'), limit = Number(list.dataset.limit);
+  const buttons = Array.from(form.querySelectorAll('button[data-mode]'));
   const cards = Array.from(list.querySelectorAll('.bx-card'));
+  for (const card of cards) card.modes = JSON.parse(card.dataset.modes);
+  const signed = (x, digits) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(digits);
+  const place = x => 50 + 50 * Math.max(-1, Math.min(1, x / limit));
   let mode = 'main';
 
-  const modeAttr = {
-    main: ['data-rank-main', 'data-theta-main', 'data-ci-main', 'data-comp'],
-    sd05: ['data-rank-sd05', 'data-theta-sd05', 'data-ci-main', 'data-comp'],
-    sd2: ['data-rank-sd2', 'data-theta-sd2', 'data-ci-main', 'data-comp'],
-    checked: ['data-rank-chk', 'data-theta-chk', 'data-ci-main', 'data-comp'],
-    gcomp: ['data-rank-gcomp', 'data-theta-gcomp', 'data-ci-gcomp', 'data-comp-gcomp'],
-  };
+  function show(card, m) {
+    const span = card.querySelector('.bx-span');
+    card.querySelector('.bx-network').textContent = m.network;
+    card.querySelector('.bx-rank-num').textContent = '#' + m.rank;
+    card.querySelector('.bx-theta').textContent = signed(m.estimate, 2);
+    card.querySelector('.bx-ci').textContent = m.interval ? `95%: ${signed(m.interval[0], 2)} to ${signed(m.interval[1], 2)}` : 'no interval in this view';
+    card.querySelector('.bx-dot').style.left = place(m.estimate) + '%';
+    span.hidden = !m.interval;
+    if (m.interval) {
+      span.style.left = place(m.interval[0]) + '%';
+      span.style.width = place(m.interval[1]) - place(m.interval[0]) + '%';
+    }
+  }
 
   function render() {
-    const q = search.value.trim().toLowerCase();
-    const cVal = comp.value;
-    const eVal = era.value;
-    const mVal = parseInt(minApp.value, 10) || 3;
-    const [rAttr, tAttr, ciAttr, compAttr] = modeAttr[mode];
-
-    const visible = [];
-    for (const card of cards) {
-      const rank = card.getAttribute(rAttr);
-      const okMode = (mode !== 'checked' && mode !== 'gcomp') || rank !== '';
-      const okQ = !q || card.dataset.search.includes(q);
-      const okC = !cVal || card.dataset.comp === cVal;
-      const okE = !eVal || card.dataset.centuries.split(',').includes(eVal);
-      const okM = parseInt(card.dataset.battles, 10) >= mVal;
-      const show = okMode && okQ && okC && okE && okM;
-      card.hidden = !show;
-      if (show) {
-        const rankSpan = card.querySelector('.bx-rank-num');
-        const thetaSpan = card.querySelector('.bx-theta');
-        const ciSpan = card.querySelector('.bx-ci');
-        if (rankSpan) rankSpan.textContent = rank ? '#' + rank : '—';
-        if (thetaSpan) {
-          const tv = parseFloat(card.getAttribute(tAttr));
-          thetaSpan.textContent = Number.isFinite(tv) ? (tv >= 0 ? '+' : '') + tv.toFixed(3) : '—';
-        }
-        if (ciSpan) {
-          const ci = card.getAttribute(ciAttr);
-          ciSpan.textContent = ci || '—';
-        }
-        visible.push(card);
-      }
-    }
-
-    visible.sort((a, b) => {
-      const ca = parseInt(a.getAttribute(compAttr) || '9999', 10);
-      const cb = parseInt(b.getAttribute(compAttr) || '9999', 10);
-      if (ca !== cb) return ca - cb;
-      const ra = parseInt(a.getAttribute(rAttr) || '9999', 10);
-      const rb = parseInt(b.getAttribute(rAttr) || '9999', 10);
-      if (ra !== rb) return ra - rb;
-      return a.dataset.unit.localeCompare(b.dataset.unit);
+    const words = search.value.trim().toLowerCase();
+    const visible = cards.filter(card => {
+      const d = card.dataset;
+      card.hidden = !(card.modes[mode] && d.search.includes(words) && (!network.value || d.network === network.value)
+        && (!nation.value || d.nations.split(',').includes(nation.value))
+        && (!century.value || d.centuries.split(',').includes(century.value)) && Number(d.battles) >= Number(least.value));
+      return !card.hidden;
     });
-    for (const card of visible) list.appendChild(card);
-
-    countEl.textContent = `${visible.length} of ${cards.length} provisional orders`;
-    emptyEl.hidden = visible.length > 0;
+    visible.sort((a, b) => a.modes[mode].network - b.modes[mode].network || a.modes[mode].rank - b.modes[mode].rank);
+    for (const card of visible) { show(card, card.modes[mode]); list.appendChild(card); }
+    el('count').textContent = `${visible.length} of ${cards.length} ranked commanders`;
+    el('empty').hidden = visible.length > 0;
+    for (const note of form.querySelectorAll('[data-note]')) note.hidden = note.dataset.note !== mode;
   }
 
-  for (const btn of modeBtns) {
-    btn.addEventListener('click', () => {
-      mode = btn.dataset.mode;
-      for (const b of modeBtns) b.setAttribute('aria-pressed', String(b === btn));
-      render();
-    });
+  function choose(next) {
+    mode = next;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    render();
   }
+
+  for (const b of buttons) b.addEventListener('click', () => choose(b.dataset.mode));
   search.addEventListener('input', render);
-  comp.addEventListener('change', render);
-  era.addEventListener('change', render);
-  minApp.addEventListener('change', render);
-  form.addEventListener('reset', () => {
-    mode = 'main';
-    for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === 'main'));
-    setTimeout(render, 0);
-  });
-  render();
+  for (const box of [network, nation, century, least]) box.addEventListener('change', render);
+  form.addEventListener('reset', () => setTimeout(() => choose('main'), 0));
+  choose('main');
 })();
 """
 
+VIEWS = {
+    'main': ('v6 ratings', 'Troop numbers, nation and commander together.'),
+    'commander_sd_1': ('Looser commander prior', "The same model with v5's commander prior (SD 1.0 instead of 0.5)."),
+    'without_nation': ('Without nation', "Troop numbers and commander only, so a strong army's record goes to its commanders."),
+    'checked_only': ('Checked battles only', 'Only battles whose troop numbers were checked against the page. Networks are smaller.'),
+    'graded': ('Graded by losses', 'Each result graded by both sides’ losses as well as the winner, without nation. A different scale: '
+                                   'from −1 for a crushing defeat to +1 for a crushing victory.'),
+}
 
-def _pct(val, lo=-3.5, hi=3.5):
-    clamped = max(lo, min(hi, val))
-    return 100.0 * (clamped - lo) / (hi - lo)
+
+def _signed(x, digits=2):
+    return f"{'−' if x < 0 else '+'}{abs(x):.{digits}f}"
+
+
+def _bold(text, esc):
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(text))
+
+
+def _ranked(run):
+    return [e for n in range(1, run['summary']['networks'] + 1) for e in v6.ranking(run, n)]
 
 
 class BodartExplorer:
     def __init__(self, site):
         self.site = site
-        self.available = (site.root / v5.RUN).is_file() and (site.root / v5.COHORT).is_file()
+        self.available = (site.root / v6.RUN).is_file() and (site.root / v6.COHORT).is_file()
+
+    def views(self, run):
+        """{unit: {view: network, rank, estimate and interval}} for every view that ranks the commander."""
+        out = {}
+        for e in _ranked(run):
+            out[e['unit']] = {'main': {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': e['interval_95']}}
+        for name in ('commander_sd_1', 'without_nation', 'checked_only'):
+            for e in run['sensitivities'][name]['estimates']:
+                if e['rank'] is not None and e['unit'] in out:
+                    out[e['unit']][name] = {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': None}
+        for e in run['graded']['estimates']:
+            if e['component_rank'] is not None and e['unit'] in out:
+                out[e['unit']]['graded'] = {'network': e['component'], 'rank': e['component_rank'], 'estimate': e['theta'],
+                                            'interval': [e['ci95_low'], e['ci95_high']]}
+        return {u: {view: {k: _rounded(x) for k, x in m.items()} for view, m in by_view.items()} for u, by_view in out.items()}
+
+    def battle(self, r, unit, names, nations, esc):
+        own, other = ('a', 'b') if r['a'] == unit else ('b', 'a')
+        won, margin = (r['y'] == 1) == (own == 'a'), r['m_loss']
+        loss = '—'
+        if margin is not None:
+            margin = margin if own == 'a' else -margin
+            costly = ' <span class="bx-pyrrhic">costlier for the winner</span>' if won and margin < 0 else ''
+            loss = f'{_signed(100 * margin, 1)}{costly}'
+        return (
+            f'<tr><td>{r["year"]}</td><td>{esc(r["place"])}</td><td><strong>{"Won" if won else "Lost"}</strong></td>'
+            f'<td>{esc(names[r[other]])} <span class="muted">({esc(nations[r["nation_" + other]])})</span></td>'
+            f'<td class="num">{r["personnel_" + own]:,} v {r["personnel_" + other]:,}</td><td class="num">{loss}</td>'
+            f'<td>{"Checked" if r["personnel_checked"] else "Machine-read"}</td><td><a href="{esc(r["scan_url"])}">scan</a></td></tr>'
+        )
+
+    def card(self, e, modes, rows, names, nations, limit, esc):
+        battles = [rows[i] for i in e['battle_ids']]
+        lo, hi = e['interval_95']
+        left, dot, right = (50 + 50 * max(-1.0, min(1.0, x / limit)) for x in (lo, e['theta'], hi))
+        words = {e['unit'], e['name'], *e['printed_labels'], *(nations[n] for n in e['nations'])}
+        for r in battles:
+            other = r['b'] if r['a'] == e['unit'] else r['a']
+            words |= {r['place'], str(r['year']), other, names[other]}
+        ranks = [('Without nation', 'without_nation'), ('Looser prior', 'commander_sd_1'), ('Checked only', 'checked_only'), ('Graded', 'graded')]
+        tags = [f'{label}: {"#" + str(modes[k]["rank"]) if k in modes else "—"}' for label, k in ranks]
+        tags.append(f'v5: {"#" + str(e["v5"]["rank"]) + (" of network " + str(e["v5"]["network"])) if e["v5"] else "not ranked"}')
+        return (
+            f'<article class="bx-card" id="unit-{esc(e["unit"].replace(" ", "-"))}" data-network="{e["network"]}" '
+            f'data-battles="{e["battles"]}" data-nations="{esc(",".join(e["nations"]))}" '
+            f'data-centuries="{",".join(sorted({str(r["year"] // 100 + 1) for r in battles}))}" '
+            f'data-search="{esc(" ".join(sorted(words)).lower())}" data-modes="{esc(json.dumps(modes, separators=(",", ":")))}">'
+            '<div class="bx-top"><div>'
+            f'<p class="bx-rank">Network <span class="bx-network">{e["network"]}</span> · Rank <strong class="bx-rank-num">#{e["rank"]}</strong></p>'
+            f'<h2 class="bx-name">{esc(e["name"])}</h2>'
+            f'<p class="bx-sub">{esc(", ".join(nations[n] for n in e["nations"]))} · won {e["wins"]}, lost {e["battles"] - e["wins"]} · '
+            f'{e["years"][0]}–{e["years"][1]} · Bodart: {esc("; ".join(e["printed_labels"]))}</p>'
+            f'</div><div class="bx-score"><span class="bx-theta">{_signed(e["theta"])}</span>'
+            f'<span class="bx-ci">95%: {_signed(lo)} to {_signed(hi)}</span></div></div>'
+            '<div class="bx-axis-wrap" aria-hidden="true"><div class="bx-axis"><span class="bx-zero"></span>'
+            f'<span class="bx-span" style="left:{left:.2f}%;width:{right - left:.2f}%"></span>'
+            f'<span class="bx-dot" style="left:{dot:.2f}%"></span></div>'
+            f'<div class="bx-axis-labels"><span>{_signed(-limit, 1)}</span><span>0</span><span>{_signed(limit, 1)}</span></div></div>'
+            f'<div class="bx-tags">{"".join(f"""<span class="bx-tag">{t}</span>""" for t in tags)}</div>'
+            f'<details class="bx-details"><summary>See the {e["battles"]} battles and Bodart’s pages</summary>'
+            '<div class="bx-table-wrap"><table class="bx-battles"><thead><tr><th>Year</th><th>Place</th><th>Result</th><th>Opponent</th>'
+            '<th class="num">Troops</th><th class="num">Loss margin</th><th>Troop numbers</th><th>Page</th></tr></thead>'
+            f'<tbody>{"".join(self.battle(r, e["unit"], names, nations, esc) for r in battles)}</tbody></table></div></details></article>'
+        )
 
     def build(self):
         if not self.available:
             return
         from .site import esc
 
-        cohort = read_json(self.site.root / v5.COHORT)
-        run = read_json(self.site.root / v5.RUN)
-        by_id = {r['id']: r for r in cohort['rows']}
-        ordered = sorted(
-            [e for e in run['estimates'] if e['rank'] is not None],
-            key=lambda e: (e['component'], e['rank'], e['unit']),
-        )
-        s05 = {e['unit']: e for e in run['sensitivities']['prior_sd_0.5']['estimates']}
-        s2 = {e['unit']: e for e in run['sensitivities']['prior_sd_2']['estimates']}
-        schk = {e['unit']: e for e in run['sensitivities']['checked_personnel_only']['estimates']}
-        sgc = {e['unit']: e for e in run['graded']['g_comp']['estimates'] if e['appearances'] >= 3}
-        gm_rows = {r['id']: r for r in cohort['rows'] if r.get('has_paired_losses')}
+        run = read_json(self.site.root / v6.RUN)
+        rows = {r['id']: r for r in read_json(self.site.root / v6.COHORT)['rows']}
+        order, views, nations = _ranked(run), self.views(run), run['nation_names']
+        names = {e['unit']: e['name'] for e in run['estimates']}
+        limit = math.ceil(max(abs(x) for by_view in views.values() for m in by_view.values() for x in (m['estimate'], *(m['interval'] or ()))))
+        cards = ''.join(self.card(e, views[e['unit']], rows, names, nations, limit, esc) for e in order)
+        sizes = Counter(e['network'] for e in order)
+        per_nation = Counter(n for e in order for n in e['nations'])
+        s, scores = run['summary'], run['scores']['decade']
 
-        comp_counts = defaultdict(int)
-        for e in ordered:
-            comp_counts[e['component']] += 1
+        def options(pairs):
+            return ''.join(f'<option value="{esc(str(value))}">{esc(text)}</option>' for value, text in pairs)
 
-        comp_options = ''.join(
-            f'<option value="{c}">Component {c} ({comp_counts[c]} ordered)</option>'
-            for c in sorted(comp_counts)
-        )
-
-        cards = []
-        for e in ordered:
-            u = e['unit']
-            lo, hi = e['interval_95']
-            e05, e2, ec, eg = s05.get(u, {}), s2.get(u, {}), schk.get(u, {}), sgc.get(u, {})
-            r05 = e05.get('rank') or ''
-            r2 = e2.get('rank') or ''
-            rc = ec.get('rank') or ''
-            rg = eg.get('component_rank') or ''
-            cg = eg.get('component') or ''
-            t05 = e05.get('theta')
-            t2 = e2.get('theta')
-            tc = ec.get('theta')
-            tg = eg.get('theta')
-            ci_main = f'95% CI [{lo:+.2f}, {hi:+.2f}]'
-            ci_gcomp = (f'g_comp CI [{eg["ci95_low"]:+.2f}, {eg["ci95_high"]:+.2f}]'
-                        if eg.get('ci95_low') is not None else '')
-
-            centuries = sorted({str(by_id[bid]['year'] // 100 + 1) for bid in e['battle_ids']})
-            battle_rows_html = []
-            search_bits = [u, *e['raw_labels'], str(e['years'][0]), str(e['years'][1])]
-            for bid in sorted(e['battle_ids'], key=lambda i: (by_id[i]['year'], i)):
-                r = by_id[bid]
-                is_a = (r['a'] == u)
-                won = (r['y'] == 1) if is_a else (r['y'] == 0)
-                opp = r['b'] if is_a else r['a']
-                own_p = r['personnel_a'] if is_a else r['personnel_b']
-                opp_p = r['personnel_b'] if is_a else r['personnel_a']
-                search_bits.extend([r['place'], opp, str(r['year'])])
-                status = 'Checked' if r['personnel_checked'] else 'OCR'
-                scan = f'<a href="{esc(r["scan_url"])}">scan</a>' if r.get('scan_url') else '—'
-                gr = gm_rows.get(bid)
-                if gr:
-                    margin = gr['m_loss'] if is_a else -gr['m_loss']
-                    pyrrhic = '<span class="bx-pyrrhic">Pyrrhic</span>' if (won and margin < 0) else ''
-                    loss_cell = f'{margin * 100:+.1f} pp{pyrrhic}'
-                else:
-                    loss_cell = '—'
-                battle_rows_html.append(
-                    f'<tr><td>{r["year"]}</td><td>{esc(r["place"])}</td>'
-                    f'<td><strong>{"W" if won else "L"}</strong></td>'
-                    f'<td><code>{esc(opp)}</code></td>'
-                    f'<td class="num">{own_p:,} vs {opp_p:,}</td>'
-                    f'<td class="num">{loss_cell}</td>'
-                    f'<td>{status}</td><td>{scan}</td></tr>'
-                )
-
-            left_pct = _pct(lo)
-            width_pct = max(0.8, _pct(hi) - left_pct)
-            dot_pct = _pct(e['theta'])
-            data_attrs = (
-                f'data-unit="{esc(u)}" data-comp="{e["component"]}" data-battles="{e["battles"]}" '
-                f'data-centuries="{",".join(centuries)}" data-search="{esc(" ".join(search_bits).lower())}" '
-                f'data-rank-main="{e["rank"]}" data-theta-main="{e["theta"]:.6f}" data-ci-main="{ci_main}" '
-                f'data-rank-sd05="{r05}" data-theta-sd05="{"" if t05 is None else f"{t05:.6f}"}" '
-                f'data-rank-sd2="{r2}" data-theta-sd2="{"" if t2 is None else f"{t2:.6f}"}" '
-                f'data-rank-chk="{rc}" data-theta-chk="{"" if tc is None else f"{tc:.6f}"}" '
-                f'data-rank-gcomp="{rg}" data-comp-gcomp="{cg}" '
-                f'data-theta-gcomp="{"" if tg is None else f"{tg:.6f}"}" data-ci-gcomp="{ci_gcomp}"'
-            )
-            graded_tag = (f'<span class="bx-tag bx-tag-graded">Graded g_comp: #{rg} ({tg:+.3f})</span>'
-                          if rg else '<span class="bx-tag">Graded g_comp: —</span>')
-            cards.append(
-                f'<article class="bx-card" id="unit-{esc(u.replace(" ", "-"))}" {data_attrs}>'
-                '<div class="bx-top"><div>'
-                f'<p class="bx-rank">Component {e["component"]} · Rank <strong class="bx-rank-num">#{e["rank"]}</strong></p>'
-                f'<h2 class="bx-name"><code>{esc(u)}</code></h2>'
-                f'<p class="bx-sub">{e["wins"]}–{e["battles"] - e["wins"]} ({e["battles"]} battles, '
-                f'{e["years"][0]}–{e["years"][1]}) · {e["checked_personnel_battles"]}/{e["battles"]} force-checked</p>'
-                '</div><div class="bx-score">'
-                f'<span class="bx-theta">{e["theta"]:+.3f}</span>'
-                f'<span class="bx-ci">{ci_main}</span>'
-                '</div></div>'
-                '<div class="bx-axis-wrap" aria-hidden="true">'
-                '<div class="bx-axis"><span class="bx-zero"></span>'
-                f'<span class="bx-span" style="left:{left_pct:.2f}%;width:{width_pct:.2f}%"></span>'
-                f'<span class="bx-dot" style="left:{dot_pct:.2f}%"></span></div>'
-                '<div class="bx-axis-labels"><span>-3.5</span><span>0.0</span><span>+3.5</span></div></div>'
-                '<div class="bx-tags">'
-                f'<span class="bx-tag">SD 0.5 rank: {r05 or "—"}</span>'
-                f'<span class="bx-tag">SD 2.0 rank: {r2 or "—"}</span>'
-                f'<span class="bx-tag">Checked-only rank: {rc or "—"}</span>'
-                f'{graded_tag}</div>'
-                f'<details class="bx-details"><summary>Inspect {e["battles"]} engagements &amp; Bodart scans</summary>'
-                '<div class="bx-table-wrap"><table class="bx-battles">'
-                '<thead><tr><th>Year</th><th>Place</th><th>Res</th><th>Opponent</th>'
-                '<th class="num">Forces</th><th class="num">Loss margin</th><th>Status</th><th>Scan</th></tr></thead>'
-                f'<tbody>{"".join(battle_rows_html)}</tbody></table></div></details>'
-                '</article>'
-            )
-
-        m5 = run['metrics']
-        chk_n = run['sensitivities']['checked_personnel_only']['rows']
-        gm_n = len(gm_rows)
-        gm_stat = (
-            f'<span><strong>{run["graded"]["g_comp"]["metrics"]["battle_weighted"]["commander"]["rmse"]:.4f}</strong> '
-            f'graded <code>g_comp</code> RMSE (<a href="../results/artifacts-bodart-ratings-v5.html">{gm_n} rows</a>)</span>'
-        )
-        gm_btn = f'<button type="button" data-mode="gcomp" aria-pressed="false">Graded g_comp ({gm_n} rows)</button>'
+        buttons = ''.join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k == "main").lower()}">{esc(label)}</button>'
+                          for k, (label, _) in VIEWS.items())
+        notes = ''.join(f'<p class="muted" data-note="{k}"{"" if k == "main" else " hidden"}>{esc(note)}</p>' for k, (_, note) in VIEWS.items())
         body = (
-            '<div class="bx-shell">'
-            '<p class="bx-kicker">Bodart v5 interactive explorer · 1619–1904</p>'
-            '<h1 class="bx-title">Provisional commander estimates across three centuries.</h1>'
-            f'<p class="bx-intro">Browse all {len(ordered)} provisional within-component orders (≥ 3 appearances) from '
-            '<a href="../results/artifacts-bodart-ratings-v5.html">Bodart ratings v5</a>: '
-            f'{len(cohort["rows"])} field engagements, {cohort["after_v5"]["labels"]} command labels, '
-            f'and {chk_n}/{len(cohort["rows"])} checked force pairs (integrating verified Thirty Years’ War, '
-            '1701–1714, and Seven Years’ War cohorts).</p>'
-            '<p class="bx-caution">Development diagnostic only—not causal WAR or a ranking of record. '
-            'Disconnected opponent components have no common historical scale, conditional 95% intervals '
-            'overlap widely, OCR uncertainty remains on unchecked rows, and all 52 reserved-final 1814–1815 '
-            'entries remain excluded.</p>'
+            f'<div class="bx-shell"><p class="bx-kicker">Bodart ratings v6 · {s["years"][0]}–{s["years"][1]}</p>'
+            '<h1 class="bx-title">Which commanders did better than their numbers and nation would predict?</h1>'
+            f'<p class="bx-intro">{len(order)} commanders with at least {v6.MIN_BATTLES} battles, from {s["battles"]} battles in Gaston Bodart’s '
+            '1908 lexicon. Read the <a href="../results/artifacts-bodart-ratings-v6.html">report</a> for method and limits.</p>'
+            f'<p class="bx-caution">{_bold(v6.STANDING[run["standing"]], esc)} The estimate is in log-odds of winning; zero is an average '
+            f'commander for his nation. Intervals are wide, so nearby ranks mean little: {esc(v6.interval_note(run))}. Commanders in different networks are '
+            'not linked by any chain of opponents and cannot be compared. This is prediction from one source, not a causal effect or wins above replacement. '
+            'The 52 battles of 1814–1815 reserved for a final test are left out. Another 66 are missing by mistake, among them Eylau, Groß-Görschen '
+            '(Lützen 1813) and four of Grant’s; the next version should add them.</p>'
             '<div class="bx-stats">'
-            f'<span><strong>{m5["battle_weighted"]["commander"]["log_loss"]:.4f}</strong> battle log loss (force-only {m5["battle_weighted"]["force_only"]["log_loss"]:.4f})</span>'
-            f'<span><strong>{m5["decade_weighted"]["commander"]["log_loss"]:.4f}</strong> decade log loss (equal odds 0.6931)</span>'
-            f'{gm_stat}'
-            f'<span><strong>{len(ordered)}</strong> provisional orders</span>'
-            '<span><a href="../downloads/bodart-ratings-v5.csv">Download CSV</a></span>'
-            '</div>'
+            f'<span>Log loss, other decades: <strong>{scores["tight"]["battle_log_loss"]:.4f}</strong> '
+            f'(troop numbers only {scores["force"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'
+            f'<span>Troop numbers checked in {s["force_checked"]} of {s["battles"]} battles</span>'
+            '<span><a href="../downloads/bodart-ratings-v6.csv">Download the table (CSV)</a></span></div>'
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
-            '<div class="bx-modes" role="group" aria-label="Sensitivity mode">'
-            '<span class="muted">Sensitivity:</span>'
-            '<button type="button" data-mode="main" aria-pressed="true">Main (SD 1.0)</button>'
-            '<button type="button" data-mode="sd05" aria-pressed="false">Prior SD 0.5</button>'
-            '<button type="button" data-mode="sd2" aria-pressed="false">Prior SD 2.0</button>'
-            f'<button type="button" data-mode="checked" aria-pressed="false">Checked-only ({chk_n} rows)</button>'
-            f'{gm_btn}'
-            '<button type="reset" class="bx-reset">Clear</button>'
-            '</div>'
-            '<div class="bx-fields">'
-            '<label>Search commander, opponent, or battle<input id="bx-search" type="search" placeholder="Try napoleon, wellington, friedrich, eugen, leuthen…" autocomplete="off"></label>'
-            f'<label>Opponent component<select id="bx-comp"><option value="">All components</option>{comp_options}</select></label>'
-            '<label>Century<select id="bx-era"><option value="">All eras</option>'
-            '<option value="17">17th c. (1619–1699)</option>'
-            '<option value="18">18th c. (1700–1799)</option>'
-            '<option value="19">19th c. (1800–1899)</option>'
-            '<option value="20">20th c. (1900–1904)</option></select></label>'
-            '<label>Minimum battles<select id="bx-min"><option value="3">≥ 3 battles</option>'
-            '<option value="5">≥ 5 battles</option><option value="10">≥ 10 battles</option></select></label>'
-            '</div></form>'
-            '<div class="bx-bar-head"><h2>Provisional orders by opponent component</h2>'
-            f'<p id="bx-count" role="status" aria-live="polite">{len(ordered)} of {len(ordered)} provisional orders</p></div>'
-            f'<noscript><p>JavaScript is off: all {len(ordered)} provisional orders are shown below in main-model order. '
-            'Engagement tables and Bodart scan links work without JavaScript.</p></noscript>'
-            '<div id="bx-empty" class="card" hidden><h3>No matching commanders</h3>'
-            '<p>Try another search term or clear the filters.</p></div>'
-            f'<div id="bx-list" class="bx-list">{"".join(cards)}</div>'
-            '</div>'
+            f'<div class="bx-modes" role="group" aria-label="View"><span class="muted">View:</span>{buttons}'
+            f'<button type="reset" class="bx-reset">Clear</button></div>{notes}<div class="bx-fields">'
+            '<label>Search commander, opponent or battle<input id="bx-search" type="search" placeholder="Try Wellington, Leuthen or 1796" autocomplete="off"></label>'
+            f'<label>Network of opponents in v6<select id="bx-network"><option value="">All networks</option>'
+            f'{options((n, f"Network {n} ({k} ranked)") for n, k in sorted(sizes.items()))}</select></label>'
+            f'<label>Nation<select id="bx-nation"><option value="">All nations</option>'
+            f'{options((n, f"{nations[n]} ({k})") for n, k in sorted(per_nation.items(), key=lambda t: nations[t[0]]))}</select></label>'
+            f'<label>Century<select id="bx-century"><option value="">All</option>'
+            f'{options((c, f"{c}th century") for c in range(17, 21))}</select></label>'
+            f'<label>Minimum battles<select id="bx-min">{options((n, f"{n} or more") for n in (3, 5, 10, 20))}</select></label></div></form>'
+            '<div class="bx-bar-head"><h2>Ranked within each network of opponents</h2>'
+            f'<p id="bx-count" role="status" aria-live="polite">{len(order)} of {len(order)} ranked commanders</p></div>'
+            '<p class="muted">Open a commander to see each battle. Loss margin is the opponent’s losses as a share of their troops minus the '
+            'commander’s own, in percentage points.</p>'
+            f'<noscript><p>JavaScript is off, so all {len(order)} commanders are listed with their v6 rating. The battle tables and links to '
+            'Bodart’s pages still work.</p></noscript>'
+            '<div id="bx-empty" class="card" hidden><h3>No matching commanders</h3><p>Try another search or clear the filters.</p></div>'
+            f'<div id="bx-list" class="bx-list" data-limit="{limit}">{cards}</div></div>'
         )
         (self.site.out / 'bodart').mkdir(parents=True, exist_ok=True)
         (self.site.out / 'bodart/explorer.css').write_text(CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'bodart/explorer.js').write_text(JS.lstrip(), encoding='utf-8')
-        self.site.write(
-            'bodart/explorer.html',
-            'Bodart v5 interactive explorer',
-            body,
-            1,
-            styles=('bodart/explorer.css',),
-            scripts=('bodart/explorer.js',),
-        )
+        self.site.write('bodart/explorer.html', 'Bodart ratings v6: interactive explorer', body, 1,
+                        styles=('bodart/explorer.css',), scripts=('bodart/explorer.js',))
+
+
+def _rounded(x):
+    return [round(v, 4) for v in x] if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x

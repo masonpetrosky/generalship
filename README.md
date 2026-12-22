@@ -9,25 +9,22 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 ## Current headline results
 
-- **[Interactive Bodart Explorer (v5)](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
-  ([report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv)):
-  **624 field engagements (1619–1904)**, **480/624 (`76.9%`)** force pairs checked, **721**
-  command labels, **93 provisional orders** within connected opponent components, and **409**
-  checked graded-outcome (`g_comp`) rows. Across 28 decade folds, `v5` achieves our best
-  command-only equal-decade log loss to date (**0.621892** battle / **0.685216** equal-decade vs
-  `0.664921` / `0.709647` force-only and `0.693147` equal odds).
-- **[Nation / Army Confounding Experiment (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
+- **[Commander ratings v6: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+  ([report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv),
+  [design](docs/bodart-ratings-v6.md)): **121 commanders ranked from 674 battles (1619–1904)** by how
+  they did beyond their troop numbers and their nation's overall record. The ranking is supported for
+  predicting other years but **not shown to hold across decades**, and only Napoleon's 95% interval
+  excludes zero. Predicting other decades, log loss per battle falls from `0.6227` in v5 to
+  `0.5750` on the 623 battles both rated. v6 also corrects v5: five misread years, 50 commanders
+  split over several spellings, and two labels that each covered two men. Checks after the run found
+  66 more battles missing by mistake, among them Eylau, Groß-Görschen (Lützen 1813) and four of
+  Grant's; the next version should add them.
+- **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
   ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
-  Deterministically maps primary belligerents on **611 / 624 (`97.9%`)** `v5` engagements (`13`
-  unmapped OCR rows excluded, 39 belligerents, 28 decade folds). **First feature to decisively
-  beat `v5` with paired decade-cluster bootstrap 95% CIs strictly below zero under both
-  weightings:** `force + nation + command` achieves **0.577792** battle / **0.569362** decade
-  log loss vs `0.620371` / `0.682410` for `force + command` (Δ `-0.04258` [`-0.09294`, `-0.00864`]
-  battle; `-0.11305` [`-0.20667`, `-0.00602`] decade). Commanders still add battle-level accuracy
-  on top of nation (`-0.01935`, 95% CI `[-0.03023, -0.00142]`), though Napoleon's 38 battles supply
-  87.5% of that gain. **86.9%** of RMS commander `theta` survives (`r = 0.9189`; Napoleon
-  `+2.271 → +1.999`, Wellington `+1.558 → +1.337`, while Gustav II Adolf `+0.846 → +0.349` and
-  Friedrich II `+0.913 → +0.627` shrink most beside Sweden `+1.490` and Prussia/Germany `+1.025`).
+  Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
+  `0.577792` when predicting other decades. Commanders still add something on top of nation, but
+  Napoleon's 38 battles supply 87.5% of that gain. **86.9%** of the spread between commanders remains
+  once nation is included; Gustavus Adolphus and Frederick the Great shrink most.
 - **[Do those gains hold up? (`bodart-commander-robustness-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-commander-robustness-v1.html)**
   ([report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv)):
   Both pass a test fixed in advance, which compares real names with shuffled ones. **Nation** still
@@ -40,7 +37,8 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
-| Broad ratings `v5` | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
+| **Ratings `v6`** | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
+| Ratings `v5` (replaced by v6) | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
 | Nation confounding `v1` | 611/624 mapped, 39 nations, 28 decades | Joint `0.577792` / `0.569362` decisively beats `v5` (`0.620371` / `0.682410`) | [Report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv) |
 | Commander & nation robustness | 573 rows without Napoleon, 572 without the Ottomans | Both pass against shuffled names; commanders for other years, not across decades | [Report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv) |
 | Nation × era & era slope | 611 rows, 82 nation-era cells, 28 decades | Simpler static joint wins battle (`0.577792` vs `0.586807`); CIs span zero | [Report](artifacts/bodart-nation-era-v1.md), [CSV](artifacts/bodart-nation-era-v1.csv) |
@@ -95,7 +93,7 @@ python3 -m generalship site            # build the static explorer in _site/
 python3 -m generalship inspect TN003   # inspect one engagement (Shiloh)
 ```
 
-Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v5`,
+Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v6`,
 `make bodart-nation-confounding`, `make bodart-era-slope`, `make bodart-graded-vs-binary`, etc.
 (see [Makefile](Makefile)). Historical fitting jobs are explicit commands; ordinary tests and
 reproduction never rerun them.
