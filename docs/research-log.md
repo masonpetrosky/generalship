@@ -58,7 +58,7 @@ On the 623 battles both rated, v6 minus v5 across decades is `-0.0477` [`-0.1015
 - 20 of the 55 are checked transcriptions; the other 35 are machine-read. The split into 12 and 55 was made from the table's text; of the missing battles, only Eylau, Groß-Görschen and Novi were confirmed on the page scans.
 - The four compact-war lists are not affected: their field battles were read on the page, and the joint commands they exclude are genuine.
 
-A wider gap remains. For 1716–1748 and 1764–1904 the bulk table lists 268 land battles and v6 has 125; the [roadmap](roadmap.md) gives the options.
+A wider gap remains. For 1716–1748, 1764–1791 and 1816–1904 the bulk table lists 268 land battles and v6 has 125; the [roadmap](roadmap.md) gives the options.
 
 ## Bodart commander robustness test (`bodart-commander-robustness-v1`), 2026-12-21
 

@@ -80,7 +80,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
      machine text lost the year.
    - No downloads are needed. Grant, Lee, Osman Pasha and Mukhtar Pasha would then have enough battles
      to be ranked. v7 needs its own design, nation codes and identity checks before one new fit.
-2. **Read Bodart's pages for 1716–1748 and 1764–1904 from the scans.** The
+2. **Read Bodart's pages for 1716–1748, 1764–1791 and 1816–1904 from the scans.** The
    [bulk table](../artifacts/bodart-bulk-v1.md) lists 268 land battles there (`SCHLACHT`, `TREFFEN` or `GEFECHT`) and v6 has
    125. Option 1 recovers 36 of the other 143. Most of the rest, such as Hohenfriedberg, Soor, Antietam,
    Chancellorsville and Königgrätz, lost a troop number or a name in the machine text. The same pages
