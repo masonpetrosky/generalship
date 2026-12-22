@@ -69,9 +69,14 @@ class ModelTests(unittest.TestCase):
 
     def test_shuffled_names_come_from_the_same_nation_and_decade(self):
         used = []
-        with mock.patch.object(sp, 'Model', side_effect=lambda rows: used.append(rows) or (_ for _ in ()).throw(StopIteration)):
+
+        def only_look(rows):  # the names are all this test needs, so the calculation stops here
+            used.append(rows)
+            raise InterruptedError
+
+        with mock.patch.object(sp, 'Model', only_look):
             for i in (None, 0):
-                with self.assertRaises(StopIteration):
+                with self.assertRaises(InterruptedError):
                     ft.shuffled_chances(i, (OLD, NEW, *sp.START))
         (real, shuffled), n = used, len(OLD)
         self.assertEqual([(r['a'], r['b']) for r in real[:n]], [(r['a'], r['b']) for r in OLD])
