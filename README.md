@@ -18,8 +18,17 @@ stay visible, and estimates do not establish causal wins above replacement.
   Wellington, Bianchi, Suvorov, Wittgenstein and Frederick the Great. Among the commanders of 1688–1717,
   Marlborough is ranked for the first time and comes second to Eugene of Savoy. Commander names also help
   to predict decades the model was not told about (log loss `0.5910` instead of `0.6109`), which `v7` left
-  open. If every decade counts the same, that gain is not clear. Only Napoleon's 95% interval excludes
-  zero, so nearby ranks mean little: Bianchi's third place rests on three battles.
+  open. If every decade counts the same, that gain is not clear, and part of it comes from
+  [a hint](artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later. Only Napoleon's 95%
+  interval excludes zero, so nearby ranks mean little: Bianchi's third place rests on three battles.
+- **[How many wins was each commander worth? (`bodart-wins-above-average-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-wins-above-average-v1.html)**
+  ([report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv),
+  [design](docs/bodart-wins-above-average-v1.md)): **Napoleon was worth about 21 wins more than an average commander**
+  in his 66 battles (95% range 12 to 29; 15 or 31 under other assumptions). He won 56, and with
+  an average commander in his place the model expects 34. Next come Frederick the Great (`+3.4`),
+  Wellington (`+3.3`) and Archduke Karl (`+2.8`), while 169 of the 186 are within one win of average. In
+  years hidden from the model, 0.86 wins came for each one promised (95% interval 0.52 to 1.43). That
+  holds for commanders above average, not for those below. This is one model's reckoning, not wins above replacement.
 - **[Does it work on battles it has never seen? (`bodart-final-test-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-final-test-v1.html)**
   ([report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv),
   [design](docs/bodart-final-test-v1.md)): **Yes.** The model that `v8` uses predicted 107 battles that it
@@ -37,18 +46,13 @@ stay visible, and estimates do not establish causal wins above replacement.
   Between two sides drawn at random, lasting differences between commanders make up about 23% of the
   model's total (10% to 40%), troop numbers 15%, and nations most of the rest. These are shares in a
   model, not causes. By a rule fixed in advance, `v8` estimates its spreads.
-- **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
-  ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
-  Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
-  `0.577792` when predicting other decades. Commanders still add something on top of nation, but
-  Napoleon's 38 battles supply 87.5% of that gain. **86.9%** of the spread between commanders remains
-  once nation is included; Gustavus Adolphus and Frederick the Great shrink most.
 
 ## Bodart experiment summary
 
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
 | **Ratings `v8`** | 995 rows (all checked), 44 nations, 29 decades | `0.5910` battle / `0.5937` decade (nations without commanders: `0.6109` / `0.5972`; troop numbers only: `0.6667` / `0.6929`) | [Report](artifacts/bodart-ratings-v8.md), [CSV](artifacts/bodart-ratings-v8.csv) |
+| **Wins above average `v1`** | The 186 ranked commanders of `v8` | For each win above average promised from other years, 0.86 (0.52 to 1.43) came; without Napoleon's battles 0.76 (0.27 to 1.55) | [Report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv) |
 | Ratings `v7` (replaced by v8) | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
 | **One test on unseen battles `v1`** | 107 battles, models fitted to 888 others | New model `0.5086`, `v7`'s `0.5658`, nations without commanders `0.5989`, troop numbers only `0.6481`. All three questions fixed in advance: yes | [Report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv) |
 | Ratings `v6` (replaced by v7) | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
@@ -111,7 +115,7 @@ python3 -m generalship inspect TN003   # inspect one engagement (Shiloh)
 ```
 
 Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v8`,
-`make bodart-nation-confounding`, `make bodart-era-slope`, `make bodart-graded-vs-binary`, etc.
+`make bodart-wins-above-average`, `make bodart-nation-confounding`, `make bodart-graded-vs-binary`, etc.
 (see [Makefile](Makefile)). Historical fitting jobs are explicit commands; ordinary tests and
 reproduction never rerun them.
 

@@ -23,12 +23,31 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   side, or calls the battle undecided (5).
   - Commander names help to predict other decades (`-0.0198` log loss per battle, 95% interval -0.0317 to -0.0047),
     which `v7` had left open, and other years (`-0.0357`, -0.0617 to -0.0152). If every decade counts the same, the
-    gain for other decades is not clear (`-0.0035`, -0.0221 to +0.0153).
+    gain for other decades is not clear (`-0.0035`, -0.0221 to +0.0153). Part of both gains comes from a hint found
+    later (see the next item).
   - Against `v7`'s model on the same list the new one gains `-0.0045` for other decades and `-0.0290` for other
     years. Both intervals include zero. On the 107 unseen battles it was clearly better.
   - Only Napoleon's interval excludes zero. The ranges of the spreads end close to 2, the most the model allows.
     With a limit of 4, tried after the fit, the order stays almost the same.
   - Served by the interactive explorer (`bodart/explorer.html`).
+- **Wins above an average commander (`bodart-wins-above-average-v1`):**
+  [report](../artifacts/bodart-wins-above-average-v1.md), [design](bodart-wins-above-average-v1.md). `v8`'s ratings
+  turned into wins, without a new fit: how many more wins each of the `186` ranked commanders was worth in his battles
+  than an average commander in his place, with the same troops, nations, opponents and fellow commanders.
+  - Napoleon comes first with `+20.8` (+12.3 to +29.0) in 66 battles. He won 56, and with an average commander
+    in his place the model expects 33.7. `v8`'s two other views give `+14.9` and `+30.6`. Next come Frederick the
+    Great `+3.4`, Wellington `+3.3`, Archduke Karl `+2.8`, Wittgenstein `+2.0` and Moreau `+1.8`. `169` commanders are
+    within one win of average.
+  - In years hidden from the model, the ratings promised 63.0 wins above average and 54.5 came: 0.86 (0.52 to 1.43)
+    for each one promised, without Napoleon's battles 0.76 (0.27 to 1.55), and for hidden decades 0.65 (0.27 to
+    1.56). This holds for commanders above average only. Those below did no worse than average, so the list does not
+    show who was worse than average.
+  - Worked out after the run: a commander who loses a battle is often not given another, so one known from later
+    years had probably won. This hint also helps commander names in `v8`'s checks on hidden years and decades. In
+    the battles without it their gain is smaller (`-0.0206` and `-0.0119` log loss per battle), and both intervals
+    include zero. The final test does not rest on it.
+  - It is the model's reckoning, not wins above replacement. Most single numbers are rough: on invented winners the
+    typical error was 0.7 wins, where the true numbers were 1.3 wins from average (both root mean squares).
 - **The new model passed one test on unseen battles (`bodart-final-test-v1`):**
   [report](../artifacts/bodart-final-test-v1.md), [design](bodart-final-test-v1.md). Fitted to `v7`'s 888 battles,
   the model of `bodart-spreads-v1` predicted 107 others, 38 of them from the reserve of 1814–1815. All three
@@ -104,13 +123,18 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Wins above an average commander.** The ratings say how much a commander improves the chances of winning, but
-   not how much that was worth over the battles he fought. Turning them into wins above an average commander would
-   give the WAR-style number this project set out to find. It needs no new data, but a design that fixes how shared
-   commands, uncertainty and commanders with few battles are counted.
-2. **A second source for a fresh test.** Bodart's book has no unseen battle left. Another table of battles with
-   troop numbers and winners could test the ratings on facts that do not come from him. A suitable one has to be
-   found first, and every download needs the owner's yes.
+1. **Predict only forward in time.** The checks on hidden years contain a hint: whoever is known from later years had
+   probably won ([numbers](../artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests)). A model that
+   knows only the battles before the one it predicts has no such hint. This needs new fits but no new data. A design has
+   to come first, with a trial on invented winners that shows how clear the answer can be.
+2. **A second source for a fresh test.** Bodart's book has no unseen battle left. T. B. Harbottle's *Dictionary of
+   Battles* (1904) reportedly gives the commanders and troop numbers of about 1,500 battles of all ages (a review of
+   1904, not checked yet). Its text is in the public domain in the USA
+   ([Project Gutenberg no. 60156](https://www.gutenberg.org/ebooks/60156), one text file of 0.9 MB). It has not been
+   downloaded, and every download needs the owner's yes.
+3. **A fresh test on the project's own Civil War list** needs no download but would be too weak. Only `64` of its
+   battles that are new to `v8` have troop numbers for both sides and a commander whom `v8` knows. If the model is right,
+   commander names would show a clear gain on them in only 19% of cases.
 
 ## Open owner decisions
 
@@ -126,8 +150,8 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
 | 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v8`), plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
-| 4. Inspectable research interface | Static site, `v8` interactive explorer (with and without nations, with `v7`'s assumptions, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
+| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
+| 4. Inspectable research interface | Static site, `v8` interactive explorer (ratings, wins above average, with and without nations, with `v7`'s assumptions, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)
 

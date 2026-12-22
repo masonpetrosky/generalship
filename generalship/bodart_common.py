@@ -348,9 +348,13 @@ def run_experiment_cli(
     run_path,
     report_path,
     csv_path,
+    complete_fn=None,
     argv=None,
 ):
-    """Standard --prepare / --run / --write / verify CLI harness for new experiments."""
+    """Standard --prepare / --run / --write / verify CLI harness for new experiments.
+
+    `complete_fn(root, run)`, if given, returns the run with what the report shows beside it; the saved run stays as it is.
+    """
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--root', default='.', help='Repository root')
     action = parser.add_mutually_exclusive_group()
@@ -359,6 +363,10 @@ def run_experiment_cli(
     action.add_argument('--write', action='store_true', help='Verify saved JSON and rewrite report/CSV')
     args = parser.parse_args(argv)
     root = Path(args.root)
+
+    def write_report(run):
+        (root / report_path).write_text(render_md_fn(complete_fn(root, run) if complete_fn else run), encoding='utf-8')
+        (root / csv_path).write_text(render_csv_fn(run), encoding='utf-8')
 
     if args.prepare:
         cohort = prepare_fn(root)
@@ -369,15 +377,13 @@ def run_experiment_cli(
     if args.run:
         run = run_fn(root)
         write_json(root / run_path, run)
-        (root / report_path).write_text(render_md_fn(run), encoding='utf-8')
-        (root / csv_path).write_text(render_csv_fn(run), encoding='utf-8')
+        write_report(run)
         print(f'Ran {run_path}, wrote {report_path} and {csv_path}.')
         return run
 
     if args.write:
         run = read_json(root / run_path)
-        (root / report_path).write_text(render_md_fn(run), encoding='utf-8')
-        (root / csv_path).write_text(render_csv_fn(run), encoding='utf-8')
+        write_report(run)
         verify_fn(root)
         print(f'Wrote and verified {report_path} and {csv_path}.')
         return run

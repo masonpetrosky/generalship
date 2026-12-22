@@ -444,6 +444,14 @@ SURPRISES = [  # written after the fit; a test compares these facts with the bat
 ]
 
 
+LATER_LOOK = 'Part of this gain comes from a hint found later.'  # in the opening, after the rule on distant years
+LATER_LOOK_AT = 'bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests'
+LATER_LOOK_WHY = (  # both texts were written after the fit; the tests of bodart_wins_above_average compare them with its numbers
+    '**A hint found later.** A commander who loses a battle is often not given another, so one who fought again in a later year had probably won. Models that know the commanders profit from this when they '
+    'predict other years and decades. In the battles without this hint the gain from commander names is smaller, and its interval includes zero. In the final test the gain is as large without it '
+    f'([numbers]({LATER_LOOK_AT})).')
+
+
 def test_line(run):
     """What the opening says about the final test. The sentence after it is about distant years."""
     return (f"That is the result of one test, fixed in advance, on {run['final_test']['scores']['all']['battles']} battles. Commander names had an easier task there, because each battle was "
@@ -565,7 +573,7 @@ def render_report(run):
         '',
         run['final_test']['verdict'],
         '',
-        test_line(run).replace('one test', '[one test](bodart-final-test-v1.md)') + ' ' + far_line(run),
+        test_line(run).replace('one test', '[one test](bodart-final-test-v1.md)') + ' ' + far_line(run) + ' ' + LATER_LOOK.replace('a hint', f'[a hint]({LATER_LOOK_AT})'),
         '',
         f"v8 ranks {s['ranked_commanders']} commanders with at least {MIN_BATTLES} battles, from {s['battles']} battles fought between {s['years'][0]} and {s['years'][1]}. "
         'These are all the land battles we found in Gaston Bodart\'s lexicon (1908) for which he names a winner and gives the troops and commanders of both sides. '
@@ -653,6 +661,8 @@ def render_report(run):
         '',
         'Brackets are 95% intervals from resampling whole decades. In this table every battle counts the same. If every decade counts the same, adding commanders changes the log loss by '
         f"{v6._change(run['changes_in_loss']['commanders']['decade']['decade'])} for other decades and {v6._change(run['changes_in_loss']['commanders']['year']['decade'])} for other years.",
+        '',
+        LATER_LOOK_WHY,
         '',
         '## Does the order depend on our choices?',
         '',

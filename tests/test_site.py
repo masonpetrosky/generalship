@@ -1,6 +1,7 @@
 """The static explorer (generalship/site.py): it builds offline and every internal link and anchor resolves."""
 
 import html
+import json
 import re
 import tempfile
 import unittest
@@ -291,7 +292,7 @@ class SiteTests(unittest.TestCase):
         for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nations', 'Graded by losses', '95% of draws',
                      'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v8.csv'):
             self.assertIn(text, page)
-        for mode in ('main', 'v7_model', 'without_nation', 'graded'):
+        for mode in ('main', 'wins', 'v7_model', 'without_nation', 'graded'):
             self.assertIn(f'data-mode="{mode}"', page)
         card = page[page.index('<h2 class="bx-name">Marlborough</h2>'):]
         card = card[:card.index('</article>')]
@@ -303,6 +304,39 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())
         self.assertTrue((self.out / 'bodart/explorer.js').is_file())
         self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
+
+    def test_bodart_explorer_shows_what_each_commander_was_worth_in_wins(self):
+        page, wins = (self.out / 'bodart/explorer.html').read_text(), read_json(ROOT / 'artifacts/bodart-wins-above-average-v1.json')
+        chances = {(i, u): average for i, u, _, average in wins['chances']}
+        self.assertEqual(page.count('With an average commander in his place, the model expects'), 186)
+        for e in wins['commanders']:
+            card = page[page.index(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>'):]
+            card = card[:card.index('</article>')]
+            sign = '−' if e['above'] < 0 else '+'
+            self.assertIn(f'the model expects {e["average"]:.1f} wins. Wins above average: <strong>{sign}{abs(e["above"]):.1f}</strong>', card)
+            self.assertIn(f'Wins above average: #{e["rank"]}<', card)
+        napoleon = next(e for e in wins['commanders'] if e['name'] == 'Napoleon')
+        card = page[page.index('<h2 class="bx-name">Napoleon</h2>'):]
+        card = card[:card.index('</article>')]
+        own = [average for (_, u), average in chances.items() if u == napoleon['unit']]
+        self.assertEqual(len(own), 66)
+        for average in own:
+            self.assertIn(f'<td class="num">{average:.0%}</td>', card)
+        limits = json.loads(html.unescape(page.split('data-limits="')[1].split('"')[0]))
+        self.assertGreaterEqual(limits['wins'], max(abs(x) for e in wins['commanders'] for x in e['range_95']))
+        self.assertIn('../results/artifacts-bodart-wins-above-average-v1.html', page)
+        self.assertIn('comes from <a href="../results/artifacts-bodart-wins-above-average-v1.html#the-same-hint-in-v8s-tests">a hint</a> found later.', page)
+
+    def test_bodart_wins_above_average_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-wins-above-average-v1.html').read_text()
+        for text in ('Wins above average', 'Average commander', 'Napoleon', 'Do the wins hold up in other years', 'Without nations', 'not wins above replacement'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-wins-above-average-v1.csv', 'bodart-wins-above-average-v1.csv'),
+                             ('artifacts/bodart-wins-above-average-v1.json', 'bodart-wins-above-average-v1.json'),
+                             ('data/bodart/wins-above-average-v1/simulation.json', 'bodart-wins-above-average-v1-simulation.json')):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-wins-above-average-v1.html', (self.out / 'index.html').read_text())
 
     def test_bodart_v8_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v8.html').read_text()

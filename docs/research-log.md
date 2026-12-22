@@ -12,6 +12,43 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Wins above an average commander (`bodart-wins-above-average-v1`), 2026-12-22
+
+The owner agreed to turn the ratings into wins above an average commander ([design](bodart-wins-above-average-v1.md), [report](../artifacts/bodart-wins-above-average-v1.md), [table](../artifacts/bodart-wins-above-average-v1.csv), [explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)). The design, code, tests and a trial on invented winners were pushed first (`43e0b6c`), then the result of the single run (`09414a5`). For each battle of a ranked commander the model gives the chance of winning with him, and with an average commander in his place. The differences, added up over his battles, are his wins above average. It is called that and not WAR, because nobody has defined who the replacement would be.
+
+**Primary-verified results.**
+
+- **The list.** In the largest network Napoleon `+20.8` (+12.3 to +29.0); Frederick the Great `+3.4` (0.0 to +7.1); Wellington `+3.3` (+0.2 to +7.9); Archduke Karl `+2.8` (-1.2 to +7.0); Wittgenstein `+2.0` (0.0 to +4.1); Moreau `+1.8` (-1.8 to +5.0); Suvorov `+1.6` (0.0 to +3.2); Gouvion Saint-Cyr `+1.4` (-0.6 to +3.2). The ranges in brackets hold 95% of the draws.
+- **Napoleon** won 56 of 66 battles. With an average commander in his place the model expects 33.7. Of the other 22.3, it credits him with 20.8 and leaves 1.5 to luck and to what it does not see.
+- **Do the wins hold up in years hidden from the model?**
+
+| Winners hidden | Battles | Promised | Came | Came for each promised (95% interval) |
+| --- | ---: | ---: | ---: | --- |
+| **Other years** | 502 | `63.0` | `54.5` | `0.86` (0.52 to 1.43) |
+| Other years, without Napoleon's battles | 436 | `40.7` | `31.0` | `0.76` (0.27 to 1.55) |
+| Other decades | 341 | `40.7` | `26.4` | `0.65` (0.27 to 1.56) |
+| Other decades, without Napoleon's battles | 275 | `24.5` | `10.8` | `0.44` (-0.37 to 1.71) |
+
+By the rule fixed in the design, the ratings keep their worth in years they were not estimated from. For hidden decades without Napoleon's battles the interval includes zero.
+
+**What the check also showed, worked out after the run.** Commanders whom their other years put below average were promised 6.4 fewer wins than average ones and had 17.4 more. The reason is a hint that the design overlooked: a commander who loses a battle is often not given another. In `430` battles only one side's commander fought again in a later year, and that side had won `337` of them (78%). So whoever is known from later years had probably won the hidden battle.
+
+- **The answer stands without the hint.** Where the model knew at least three of a commander's battles from earlier years, `0.89` wins came for each one promised (0.57 to 1.22). Those above average were promised 39.4 more wins and had 41.1 more. Those below again did no worse than average ones. So the list shows who stood out, not who was worse than average.
+- **`v8` profits from the hint too.** Commander names lower its log loss by `0.0357` per battle for hidden years and by `0.0198` for hidden decades. In the battles without the hint it is `0.0206` (interval -0.0043 to +0.0524) and `0.0119` (-0.0058 to +0.0262), so neither gain is certain there. All earlier checks on hidden years and decades have the same weakness.
+- **The final test does not rest on it.** In its 80 battles without the hint, names gain `0.0940` per battle, as much as in all 107 (`0.0904`). With so few battles that is not certain by itself (-0.0154 to +0.1540).
+
+The reports on wins and on `v8` and the explorer now say so. The run files are unchanged.
+
+**How it was done.** `v8` saved its ratings but not the chances in each battle. So 65 of its chains of random draws were repeated from their seeds and watched. Every repeated chain gave exactly the numbers that `v8` had saved. Nothing was fitted anew, and `v8` did not change.
+
+**Before the design was fixed.** All trials used invented winners. The first draft replaced only a commander's lasting rating, and its 95% ranges held the true number in only 93% of cases. Longer chains did not help. With truths drawn from the model's own assumptions the ranges held 97%, so the code was not to blame. Counting his good and bad years as well was better in every respect that was checked, and the design does so. In the official trial its ranges held 95% in 36 worlds like `v8`'s and 94% in 18 others.
+
+**Checks.** The default action recomputes every summary, repeats the start of several chains and compares the printed files. A recount with separate code found no wrong total, range or place. In all 332 battles with ranked commanders on both sides, the two sides' chances add up to 1. A fit with a different method gave wins above average that correlate `0.9994` with these, and the same first ten in the same order; it put no commander more than 16 places away.
+
+**Mistakes, found and corrected.** The prepared report had no words for the case that commanders below average did better than average, and printed "6.4 fewer were promised, and it was -17.4". It also called a root mean square the "typical" size of a number. The published run (`09414a5`) still has that wording. The report was changed after the run in these points, and the part on the hint, a word on surprising places and the two other results for Napoleon were added.
+
+**What follows.** The best next step is a test without the hint: predict each battle only from earlier ones ([roadmap](roadmap.md#next-queued-options)). It needs new fits but no new data. For battles that no fit has seen, T. B. Harbottle's *Dictionary of Battles* (1904) is a possible source; it has not been downloaded. The project's own Civil War list would be too weak: only `64` of its battles that are new to `v8` have troop numbers for both sides and a commander whom `v8` knows, and `35` more lack a troop number. If the model is right, commander names would show a clear gain on the 64 in only 19% of cases (computed without reading their winners).
+
 ## Bodart ratings v8: every usable battle of the book, 2026-12-22
 
 The owner agreed to build `v8` ([design](bodart-ratings-v8.md), [report](../artifacts/bodart-ratings-v8.md), [table](../artifacts/bodart-ratings-v8.csv), [explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)). The design, battle list, code and tests were pushed first (`3008250`), then the result of the single fit (`f35062b`). `v8` uses the model of `bodart-spreads-v1`, which had passed the test on unseen battles, and all 995 usable land battles of the book: the 888 of `v7` and the 107 of the test. It needed no new source.

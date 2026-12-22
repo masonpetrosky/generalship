@@ -3,7 +3,7 @@
 The design is docs/bodart-wins-above-average-v1.md. Nothing is fitted anew: v8's chains are repeated from their seeds
 and watched. `--prepare` tries the method on invented winners, `--run` repeats the real chains once, `--write` rewrites
 the report and table, and the default action recomputes every summary from the saved numbers and repeats the start of
-several chains.
+several chains. The report also has a closer look that was worked out after the run; the saved run does not contain it.
 """
 
 import csv
@@ -18,6 +18,7 @@ from pathlib import Path
 
 from . import bodart_commander_robustness as rb
 from . import bodart_common as bc
+from . import bodart_final_test as ft
 from . import bodart_nation_drift as nd
 from . import bodart_ratings_v6 as v6
 from . import bodart_ratings_v7 as v7
@@ -329,6 +330,71 @@ def analyse(rows, old, raw):
     }
 
 
+# ---------- a closer look, worked out after the run ----------
+
+def careers(rows):
+    """The years of every commander's battles."""
+    years = defaultdict(list)
+    for r in rows:
+        for u in v8.everyone(r):
+            years[u].append(r['year'])
+    return dict(years)
+
+
+def known_careers(rows, scheme):
+    """For every battle: the careers as far as the model knew them when it predicted this battle."""
+    out = {}
+    for fold in nd.folds_of(rows, scheme):
+        hidden = set(fold)
+        known = careers(r for i, r in enumerate(rows) if i not in hidden)
+        out |= {i: known for i in fold}
+    return [out[i] for i in range(len(rows))]
+
+
+def fought_on(row, side, known):
+    """Whether a commander of this side is known from a later year."""
+    return any(year > row['year'] for u in sp.team(row, side) for year in known.get(u, ()))
+
+
+def by_hint(rows, new, simple, known):
+    """What commander names change in the log loss: in all battles, in those where only one side's commander is known to have fought again, and in the rest."""
+    hint = [fought_on(r, 'a', k) != fought_on(r, 'b', k) for r, k in zip(rows, known)]
+    out = {}
+    for name, use in {'all': range(len(rows)), 'hint': [i for i, x in enumerate(hint) if x], 'no_hint': [i for i, x in enumerate(hint) if not x]}.items():
+        out[name] = {'battles': len(use), **rb.contrast(*([own[i] for i in use] for own in (rows, new, simple)))['battle']}
+    return out
+
+
+def closer_look(rows, old, test, hidden):
+    """The check on hidden years without a hint that the design overlooked, and what this hint is worth in v8's own tests.
+
+    A commander who loses a battle is often not given another. So whoever is known from later years has probably won the hidden battle. `enough_before` keeps
+    the cases in which the model knew enough of a commander's battles from earlier years to rate him. `needs_later` adds up the other cases.
+    """
+    battles, everything, out = {r['id']: (i, r) for i, r in enumerate(rows)}, careers(rows), {'enough_before': {}, 'needs_later': {}, 'names': {}}
+    one = [r for r in rows if fought_on(r, 'a', everything) != fought_on(r, 'b', everything)]
+    out['one_fought_on'] = {'battles': len(one), 'won': sum(fought_on(r, 'a', everything) == (r['y'] == 1) for r in one)}
+    for scheme in v8.SCHEMES:
+        known, early, later = known_careers(rows, scheme), [], []
+        for entry in hidden[scheme]:
+            i, r = battles[entry[0]]
+            (early if sum(year < r['year'] for year in known[i][entry[1]]) >= v8.MIN_BATTLES else later).append(entry)
+        out['enough_before'][scheme] = {'all': held_up(rows, early), 'without_napoleon': held_up(rows, without_napoleon(rows, early))}
+        out['needs_later'][scheme] = {'cases': len(later), 'promised': math.fsum(own - average for *_, own, average in later),
+                                      'came': math.fsum(won(battles[i][1], u) - average for i, u, _, average in later)}
+        out['names'][scheme] = by_hint(rows, *([(a + b) / 2 for a, b in zip(*old['halves'][m][scheme])] for m in ('new', 'nation')), known)
+    unseen = {b['id']: b for b in test['battles']}
+    own, known = [r for r in rows if r['id'] in unseen], careers(r for r in rows if r['id'] not in unseen)
+    out['names']['unseen'] = by_hint(own, *([p if r['y'] else 1 - p for r in own for p in [unseen[r['id']]['chance_of_winner'][m]]] for m in ('new', 'nation')), [known] * len(own))
+    return out
+
+
+def complete(root, run):
+    """The run with what the report shows beside it."""
+    rows, old, test = read_json(root / v8.COHORT)['rows'], read_json(root / v8.RUN), read_json(root / ft.RUN)
+    return run | {'closer_look': closer_look(rows, old, test, run['hidden'])}
+
+
 # ---------- run and check ----------
 
 def _settings():
@@ -400,7 +466,7 @@ def verify(root):
     again = analyse(rows, old, run)
     require(bc.approx_equal(again, {k: run[k] for k in again}, TOLERANCE), 'summaries differ')
     check_starts(rows, old, run, simulation)
-    require((root / REPORT).read_text(encoding='utf-8') == render_report(run), 'report differs')
+    require((root / REPORT).read_text(encoding='utf-8') == render_report(complete(root, run)), 'report differs')
     require((root / CSV_OUT).read_text(encoding='utf-8') == render_csv(run), 'table differs')
 
 
@@ -413,6 +479,10 @@ HOLDS = {  # the second paragraph of the report, by a rule fixed in the design
     'unsure': 'Whether the ratings are worth anything in years they were not estimated from is not certain.',
 }
 SCHEME_NAMES = {'year': 'other years', 'decade': 'other decades'}
+PLACES = (  # written after the run; a test compares these facts with the run and the battle list
+    '**Some places need a word.** Archduke Karl is fourth, although he won only half of his 22 battles. He met Napoleon six times and led Austrian armies, which the model rates below French ones. '
+    'So it expects only 8 wins from an average commander in his place. Masséna is last with 13 of 24 battles won, because the model expects 14 from an average commander of French troops. '
+    'His range includes zero, and without nations he is above average. Bianchi, third by rating, is 20th here, because he has only three battles.')
 FIT_NAMES = {'without_nation': 'Without nations', 'v7_model': "v7's assumptions"}
 
 
@@ -434,17 +504,24 @@ def _range(own):
     return f'{_wins(own[0])} to {_wins(own[1])}'
 
 
+def _listed(names):
+    return ' and '.join(filter(None, (', '.join(names[:-1]), names[-1]))) if names else 'nobody'
+
+
 def leader_line(run):
     """The first sentence of the report."""
     e = ranking(run)[0]
+    low, high = sorted(run['other_fits'][k]['above'][e['unit']] for k in FIT_NAMES)
     return (f"**{e['name']} comes first: he was worth about {e['above']:.0f} wins more than an average commander in his {e['battles']} battles** (95% range {e['range_95'][0]:.0f} to {e['range_95'][1]:.0f}). "
-            f"He won {e['wins']} of them. With an average commander in his place, the model expects {e['average']:.0f}.")
+            f"He won {e['wins']} of them. With an average commander in his place, the model expects {e['average']:.0f}. Under other assumptions he was worth {low:.0f} or {high:.0f} wins more.")
 
 
 def holds_line(run):
     check = run['held_up']['year']['all']
     return (f"**{HOLDS[outcome(check)]}** Rated only by his other years, each commander should win more battles than an average one, or fewer if he is below average. "
-            f"Over {check['battles']} battles these differences should add up to {check['promised']:.0f} wins, and they came to {check['came']:.0f}.")
+            f"Over {check['battles']} battles these differences should add up to {check['promised']:.0f} wins, and they came to {check['came']:.0f}."
+            + (' This holds for commanders above average. Those below did better than promised, so the list shows who stood out, not who was worse than average.'
+               if check['groups']['above']['came'] > 0 > check['groups']['below']['came'] else ''))
 
 
 def ranking_lines(run):
@@ -460,20 +537,55 @@ def network_lines(run):
         for n in range(2, run['networks'] + 1) if (own := ranking(run, n))]
 
 
-def held_up_lines(run):
+def held_up_lines(checks):
     out = ['| Winners hidden | Battles | Commanders | Promised | Came | Came for each promised (95% interval) |', '|---|---:|---:|---:|---:|---|']
     for scheme in ('year', 'decade'):
         for name, label in (('all', ''), ('without_napoleon', ", without Napoleon's battles")):
-            c = run['held_up'][scheme][name]
+            c = checks[scheme][name]
             low, high = c['interval_95']
             out.append(f"| {SCHEME_NAMES[scheme]}{label} | {c['battles']} | {c['commanders']} | {c['promised']:.1f} | {c['came']:.1f} | {c['ratio']:.2f} ({low:.2f} to {high:.2f}) |")
     return out
 
 
-def group_line(run):
-    above, below = (run['held_up']['year']['all']['groups'][k] for k in ('above', 'below'))
-    return (f"In {above['cases']} cases a commander's other years put him above average: such men were promised {above['promised']:.1f} more wins than average ones, and had {above['came']:.1f} more. "
-            f"In {below['cases']} cases they put him below average: {below['promised']:.1f} fewer were promised, and it was {below['came']:.1f}.")
+def group_lines(checks):
+    """The first line of the table once more, split by how the other years rate a commander. Here fewer wins than with an average commander have a minus sign."""
+    groups = checks['year']['all']['groups']
+    return ["The first line, split by how a commander's other years rate him, in wins more or fewer than with average commanders in the same places:", '',
+            '| Rated by his other years | Cases | Promised | Came |', '|---|---:|---:|---:|',
+            *(f"| {k} average | {groups[k]['cases']} | {_wins(way * groups[k]['promised'])} | {_wins(way * groups[k]['came'])} |" for k, way in (('above', 1), ('below', -1)))]
+
+
+def closer_lines(run):
+    """The part of the report that was worked out after the run."""
+    look = run['closer_look']
+    one, later, fair = look['one_fought_on'], look['needs_later']['year'], look['enough_before']
+    out = [
+        '### Why men below average did better than promised',
+        '',
+        f"This part was worked out after the run. A commander who loses a battle is often not given another. In {one['battles']} battles only one side's commander fought again in a later year, and that side had won "
+        f"{one['won']} of them ({one['won'] / one['battles']:.0%}). So a battle known from later years hints that he won the hidden one. In {later['cases']} cases of the first line a commander "
+        f"counts only because of such battles. There {_wins(later['promised'])} wins were promised, and {_wins(later['came'])} came.",
+        '',
+        'The next table keeps only the cases in which the model knew at least three of his battles from earlier years:',
+        '',
+        *held_up_lines(fair),
+        '',
+        *group_lines(fair),
+        '',
+        "The answer stays the same: the ratings are worth something for commanders above average, while those below again did no worse than average ones. For other decades without Napoleon's "
+        'battles, both checks leave open whether the ratings are worth anything.',
+        '',
+        "### The same hint in v8's tests",
+        '',
+        'v8 was tested on hidden years and decades too, and there the hint helps commander names. The table shows by how much names change the log loss per battle. A minus sign is a gain.',
+        '',
+        "| Battles predicted | All | Only one side's commander is known to have fought again | Both or neither: no hint |",
+        '|---|---|---|---|',
+    ]
+    for key, label in {**SCHEME_NAMES, 'unseen': 'the battles never seen before'}.items():
+        out.append(f'| {label} | ' + ' | '.join(f"{v6._change(c)}, {c['battles']} battles" for c in look['names'][key].values()) + ' |')
+    return [*out, '', "Without the hint the gain in other years and decades is smaller, and its interval includes zero. In the one test on battles never seen before the gain is as large without the hint, "
+                      f"but {look['names']['unseen']['no_hint']['battles']} battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness."]
 
 
 def choice_lines(run):
@@ -490,8 +602,8 @@ def precision_line(run):
 
 
 def render_report(run):
-    order, sure = ranking(run), run['reliability']['like_v8']
-    clear = [e['name'] for e in sorted(run['commanders'], key=lambda e: -abs(e['above'])) if e['range_95'][0] > 0 or e['range_95'][1] < 0]
+    order, sure, everyone = ranking(run), run['reliability']['like_v8'], sorted(run['commanders'], key=lambda e: -abs(e['above']))
+    clear, below = [e['name'] for e in everyone if e['range_95'][0] > 0], [e['name'] for e in everyone if e['range_95'][1] < 0]
     lines = [
         '# Wins above an average commander',
         '',
@@ -515,8 +627,12 @@ def render_report(run):
         *ranking_lines(run),
         '',
         f"This is the largest network of commanders linked by battles, with {len(order)} ranked. At its other end stand " + ', '.join(f"{e['name']} ({_wins(e['above'])})" for e in order[:-BOTTOM - 1:-1])
-        + f'. All {len(run["commanders"])} ranked commanders are in the [table](../{CSV_OUT}) and the interactive explorer. '
-        + (f"The 95% range excludes zero for {', '.join(clear)}." if clear else 'No 95% range excludes zero.'),
+        + f'. All {len(everyone)} ranked commanders are in the [table](../{CSV_OUT}) and the interactive explorer.',
+        '',
+        f"**Most numbers are small and uncertain.** {sum(abs(e['above']) < 1 for e in everyone)} of the {len(everyone)} commanders are within one win of average. The 95% range lies wholly above zero for "
+        f"{_listed(clear)}, and wholly below zero for {_listed(below)}.",
+        '',
+        PLACES,
         '',
         '### Smaller networks',
         '',
@@ -530,9 +646,13 @@ def render_report(run):
         'the model then promises a difference: his chance minus that of an average commander in his place. What came is his result, 1 or 0, minus the same chance of an average commander. '
         'If the ratings are worth what they promise, one win comes for each one promised. If they are worth nothing, none does.',
         '',
-        *held_up_lines(run),
+        *held_up_lines(run['held_up']),
         '',
-        group_line(run) + ' Intervals come from resampling whole decades. These battles were known when the model was chosen, so this is no fresh evidence.',
+        *group_lines(run['held_up']),
+        '',
+        'Intervals come from resampling whole decades. These battles were known when the model was chosen, so this is no fresh evidence.',
+        '',
+        *closer_lines(run),
         '',
         '## Does it depend on our choices?',
         '',
@@ -543,7 +663,7 @@ def render_report(run):
         '## Can the numbers be trusted if the model is right?',
         '',
         f"The method was tried on {sure['worlds']} worlds like v8's with invented winners, where the true number is known. The 95% range held it in {sure['inside']:.0%} of {sure['cases']:,} cases. "
-        f"The typical commander was {sure['size']:.1f} wins above or below average, and the typical error {sure['error']:.1f} wins. So most numbers are rough, and so is the order "
+        f"The true numbers were {sure['size']:.1f} wins from average and the estimates {sure['error']:.1f} wins from the truth (both as a root mean square). So most numbers are rough, and so is the order "
         f"(rank correlation with the true one `{sure['order']:.2f}`). The plain difference between a commander's wins and those of an average one would do "
         f"worse: it missed by {sure['plain_error']:.1f}, because it takes luck for merit. "
         + precision_line(run),
@@ -553,6 +673,7 @@ def render_report(run):
         '- **The same troops.** A commander gets no credit for bringing more men to the field, although that was often his work.',
         '- **Every battle counts the same,** whatever its size or consequences. Campaigns and sieges are not counted.',
         "- **Only battles in the list count.** A commander whom Bodart covers thinly has fewer wins to show.",
+        '- **Numbers below average are not confirmed.** In hidden years such men did no worse than average.',
         "- **Part of what he did may be counted as his nation's,** most of all where he led a large share of its battles.",
         f"- **An average commander is not the average opponent.** Those who fought often are mostly above average, so the numbers do not add up to zero: the {len(run['commanders'])} ranked commanders "
         f"together have {_wins(run['together'])}.",
@@ -562,7 +683,7 @@ def render_report(run):
         '## Provenance',
         '',
         f'- Design: [`{DESIGN}`](../{DESIGN})',
-        f'- Battles and ratings: [`{v8.COHORT}`](../{v8.COHORT}) and [`{v8.RUN}`](../{v8.RUN})',
+        f'- Battles and ratings: [`{v8.COHORT}`](../{v8.COHORT}) and [`{v8.RUN}`](../{v8.RUN}); for the part worked out after the run also [`{ft.RUN}`](../{ft.RUN})',
         f'- Invented worlds: [`{SIMULATION}`](../{SIMULATION})',
         f'- All ranked commanders: [`{CSV_OUT}`](../{CSV_OUT}); full run, with both chances for every battle: [`{RUN}`](../{RUN})',
         f"- Base Git commit before the run: `{run['git_rev']}`",
@@ -588,7 +709,7 @@ def render_csv(run):
 def main(argv=None):
     return bc.run_experiment_cli(
         __doc__, prepare_fn=prepare_before_run, run_fn=run_experiment, render_md_fn=render_report, render_csv_fn=render_csv,
-        verify_fn=verify, cohort_path=SIMULATION, run_path=RUN, report_path=REPORT, csv_path=CSV_OUT, argv=argv)
+        verify_fn=verify, complete_fn=complete, cohort_path=SIMULATION, run_path=RUN, report_path=REPORT, csv_path=CSV_OUT, argv=argv)
 
 
 if __name__ == '__main__':

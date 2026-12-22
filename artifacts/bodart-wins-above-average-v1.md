@@ -1,8 +1,8 @@
 # Wins above an average commander
 
-**Napoleon comes first: he was worth about 21 wins more than an average commander in his 66 battles** (95% range 12 to 29). He won 56 of them. With an average commander in his place, the model expects 34.
+**Napoleon comes first: he was worth about 21 wins more than an average commander in his 66 battles** (95% range 12 to 29). He won 56 of them. With an average commander in his place, the model expects 34. Under other assumptions he was worth 15 or 31 wins more.
 
-**The ratings keep their worth in years they were not estimated from.** Rated only by his other years, each commander should win more battles than an average one, or fewer if he is below average. Over 502 battles these differences should add up to 63 wins, and they came to 55.
+**The ratings keep their worth in years they were not estimated from.** Rated only by his other years, each commander should win more battles than an average one, or fewer if he is below average. Over 502 battles these differences should add up to 63 wins, and they came to 55. This holds for commanders above average. Those below did better than promised, so the list shows who stood out, not who was worse than average.
 
 [Bodart ratings v8](bodart-ratings-v8.md) says how much a commander improves his side's chances. This report turns that into wins. For each of his battles the model gives two chances of winning: with him, and with an average commander in his place. Troops, nations, opponent and fellow commanders stay the same. The differences, added up over his battles, are his **wins above average**. Nothing was fitted anew: v8's own chains were repeated, from 995 battles. The [design](../docs/bodart-wins-above-average-v1.md) was fixed before any of these numbers was computed. Primary-verified and exploratory: this is one model's reckoning from one source, not a causal effect and not wins above replacement.
 
@@ -37,7 +37,11 @@ The three add up to the battles he won. The number grows with the number of batt
 | 19 | 11–74 | Hereditary Prince of Orange (1793–1794) | Austria / Empire; Netherlands | 3 | 2 | 0.8 | **+0.5** (-0.4 to +1.5) | +0.7 | 12 |
 | 20 | 12–61 | Bianchi | Austria / Empire | 3 | 3 | 1.4 | **+0.5** (-0.1 to +1.5) | +1.1 | 3 |
 
-This is the largest network of commanders linked by battles, with 90 ranked. At its other end stand Masséna (-1.0), Clerfayt (-0.7), Pichegru (-0.7), Jourdan (-0.6), Hotze (-0.6). All 186 ranked commanders are in the [table](../artifacts/bodart-wins-above-average-v1.csv) and the interactive explorer. The 95% range excludes zero for Napoleon, Wellington, Eugene of Savoy.
+This is the largest network of commanders linked by battles, with 90 ranked. At its other end stand Masséna (-1.0), Clerfayt (-0.7), Pichegru (-0.7), Jourdan (-0.6), Hotze (-0.6). All 186 ranked commanders are in the [table](../artifacts/bodart-wins-above-average-v1.csv) and the interactive explorer.
+
+**Most numbers are small and uncertain.** 169 of the 186 commanders are within one win of average. The 95% range lies wholly above zero for Napoleon, Wellington and Eugene of Savoy, and wholly below zero for nobody.
+
+**Some places need a word.** Archduke Karl is fourth, although he won only half of his 22 battles. He met Napoleon six times and led Austrian armies, which the model rates below French ones. So it expects only 8 wins from an average commander in his place. Masséna is last with 13 of 24 battles won, because the model expects 14 from an average commander of French troops. His range includes zero, and without nations he is above average. Bianchi, third by rating, is 20th here, because he has only three battles.
 
 ### Smaller networks
 
@@ -92,7 +96,48 @@ The winners of some years were hidden from the model, and each commander was rat
 | other decades | 341 | 64 | 40.7 | 26.4 | 0.65 (0.27 to 1.56) |
 | other decades, without Napoleon's battles | 275 | 62 | 24.5 | 10.8 | 0.44 (-0.37 to 1.71) |
 
-In 503 cases a commander's other years put him above average: such men were promised 56.6 more wins than average ones, and had 71.9 more. In 167 cases they put him below average: 6.4 fewer were promised, and it was -17.4. Intervals come from resampling whole decades. These battles were known when the model was chosen, so this is no fresh evidence.
+The first line, split by how a commander's other years rate him, in wins more or fewer than with average commanders in the same places:
+
+| Rated by his other years | Cases | Promised | Came |
+|---|---:|---:|---:|
+| above average | 503 | +56.6 | +71.9 |
+| below average | 167 | -6.4 | +17.4 |
+
+Intervals come from resampling whole decades. These battles were known when the model was chosen, so this is no fresh evidence.
+
+### Why men below average did better than promised
+
+This part was worked out after the run. A commander who loses a battle is often not given another. In 430 battles only one side's commander fought again in a later year, and that side had won 337 of them (78%). So a battle known from later years hints that he won the hidden one. In 281 cases of the first line a commander counts only because of such battles. There +14.1 wins were promised, and +45.0 came.
+
+The next table keeps only the cases in which the model knew at least three of his battles from earlier years:
+
+| Winners hidden | Battles | Commanders | Promised | Came | Came for each promised (95% interval) |
+|---|---:|---:|---:|---:|---|
+| other years | 299 | 88 | 42.7 | 37.9 | 0.89 (0.57 to 1.22) |
+| other years, without Napoleon's battles | 245 | 83 | 24.6 | 17.5 | 0.71 (0.19 to 1.26) |
+| other decades | 174 | 44 | 24.4 | 18.4 | 0.76 (0.28 to 1.68) |
+| other decades, without Napoleon's battles | 129 | 41 | 12.6 | 6.7 | 0.53 (-0.20 to 1.79) |
+
+The first line, split by how a commander's other years rate him, in wins more or fewer than with average commanders in the same places:
+
+| Rated by his other years | Cases | Promised | Came |
+|---|---:|---:|---:|
+| above average | 306 | +39.4 | +41.1 |
+| below average | 83 | -3.4 | +3.2 |
+
+The answer stays the same: the ratings are worth something for commanders above average, while those below again did no worse than average ones. For other decades without Napoleon's battles, both checks leave open whether the ratings are worth anything.
+
+### The same hint in v8's tests
+
+v8 was tested on hidden years and decades too, and there the hint helps commander names. The table shows by how much names change the log loss per battle. A minus sign is a gain.
+
+| Battles predicted | All | Only one side's commander is known to have fought again | Both or neither: no hint |
+|---|---|---|---|
+| other years | `-0.0357` (-0.0617 to -0.0152), 995 battles | `-0.0556` (-0.0767 to -0.0286), 430 battles | `-0.0206` (-0.0524 to +0.0043), 565 battles |
+| other decades | `-0.0198` (-0.0317 to -0.0047), 995 battles | `-0.0407` (-0.0676 to -0.0055), 275 battles | `-0.0119` (-0.0262 to +0.0058), 720 battles |
+| the battles never seen before | `-0.0904` (-0.1410 to -0.0070), 107 battles | `-0.0796` (-0.1354 to -0.0089), 27 battles | `-0.0940` (-0.1540 to +0.0154), 80 battles |
+
+Without the hint the gain in other years and decades is smaller, and its interval includes zero. In the one test on battles never seen before the gain is as large without the hint, but 80 battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness.
 
 ## Does it depend on our choices?
 
@@ -114,13 +159,14 @@ v8's report has two other views. Without nations, a strong army's record goes to
 
 ## Can the numbers be trusted if the model is right?
 
-The method was tried on 36 worlds like v8's with invented winners, where the true number is known. The 95% range held it in 95% of 6,696 cases. The typical commander was 1.3 wins above or below average, and the typical error 0.7 wins. So most numbers are rough, and so is the order (rank correlation with the true one `0.63`). The plain difference between a commander's wins and those of an average one would do worse: it missed by 0.8, because it takes luck for merit. The chains are long enough: a longer run would move no commander's number by much more than 0.07 wins.
+The method was tried on 36 worlds like v8's with invented winners, where the true number is known. The 95% range held it in 95% of 6,696 cases. The true numbers were 1.3 wins from average and the estimates 0.7 wins from the truth (both as a root mean square). So most numbers are rough, and so is the order (rank correlation with the true one `0.63`). The plain difference between a commander's wins and those of an average one would do worse: it missed by 0.8, because it takes luck for merit. The chains are long enough: a longer run would move no commander's number by much more than 0.07 wins.
 
 ## Limits
 
 - **The same troops.** A commander gets no credit for bringing more men to the field, although that was often his work.
 - **Every battle counts the same,** whatever its size or consequences. Campaigns and sieges are not counted.
 - **Only battles in the list count.** A commander whom Bodart covers thinly has fewer wins to show.
+- **Numbers below average are not confirmed.** In hidden years such men did no worse than average.
 - **Part of what he did may be counted as his nation's,** most of all where he led a large share of its battles.
 - **An average commander is not the average opponent.** Those who fought often are mostly above average, so the numbers do not add up to zero: the 186 ranked commanders together have +66.4.
 - Several commanders on one side share its result equally, because Bodart does not say who did what.
@@ -129,7 +175,7 @@ The method was tried on 36 worlds like v8's with invented winners, where the tru
 ## Provenance
 
 - Design: [`docs/bodart-wins-above-average-v1.md`](../docs/bodart-wins-above-average-v1.md)
-- Battles and ratings: [`data/bodart/ratings-v8/cohort.json`](../data/bodart/ratings-v8/cohort.json) and [`artifacts/bodart-ratings-v8.json`](../artifacts/bodart-ratings-v8.json)
+- Battles and ratings: [`data/bodart/ratings-v8/cohort.json`](../data/bodart/ratings-v8/cohort.json) and [`artifacts/bodart-ratings-v8.json`](../artifacts/bodart-ratings-v8.json); for the part worked out after the run also [`artifacts/bodart-final-test-v1.json`](../artifacts/bodart-final-test-v1.json)
 - Invented worlds: [`data/bodart/wins-above-average-v1/simulation.json`](../data/bodart/wins-above-average-v1/simulation.json)
 - All ranked commanders: [`artifacts/bodart-wins-above-average-v1.csv`](../artifacts/bodart-wins-above-average-v1.csv); full run, with both chances for every battle: [`artifacts/bodart-wins-above-average-v1.json`](../artifacts/bodart-wins-above-average-v1.json)
 - Base Git commit before the run: `43e0b6c1c1918e94ae53e09691ad07cd7154703e`

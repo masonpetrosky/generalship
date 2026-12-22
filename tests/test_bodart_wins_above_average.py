@@ -2,6 +2,7 @@
 
 import copy
 import csv
+import math
 import os
 import random
 import unittest
@@ -11,7 +12,9 @@ from unittest import mock
 from test_bodart_ratings_v8 import battle
 
 from generalship import bodart_common as bc
+from generalship import bodart_final_test as ft
 from generalship import bodart_nation_drift as nd
+from generalship import bodart_ratings_v7 as v7
 from generalship import bodart_ratings_v8 as v8
 from generalship import bodart_spreads as sp
 from generalship import bodart_wins_above_average as waa
@@ -114,6 +117,51 @@ class HeldUpTests(unittest.TestCase):
         self.assertEqual(waa.agreement(size, {u: -x for u, x in size.items()}), -1)
 
 
+class CloserLookTests(unittest.TestCase):
+    """The part of the report that was worked out after the run: who is known from later years only?"""
+    # A wins three battles in three decades and then loses to B, who fights on for three more. C and D fight once each.
+    years = [(1700, 'A', 'X', 1), (1710, 'A', 'Y', 1), (1720, 'A', 'Z', 1), (1730, 'A', 'B', 0), (1740, 'B', 'P', 1), (1750, 'B', 'Q', 1), (1760, 'B', 'R', 1), (1770, 'C', 'D', 1)]
+    rows = [{**battle(i, year, a, b, y), 'year_group': i} for i, (year, a, b, y) in enumerate(years)]
+
+    def look(self, hidden):
+        halves = {'new': [0.8] * 8, 'nation': [0.5] * 8}
+        test = {'battles': [{'id': r['id'], 'chance_of_winner': {'new': 0.6, 'nation': 0.5}} for r in (*self.rows[3:5], self.rows[7])]}
+        return waa.closer_look(self.rows, {'halves': {m: {s: [p, p] for s in v8.SCHEMES} for m, p in halves.items()}}, test, dict.fromkeys(v8.SCHEMES, hidden))
+
+    def test_a_battle_of_the_same_year_is_not_a_later_one(self):
+        self.assertFalse(waa.fought_on(self.rows[3], 'a', {'A': [1700, 1730]}))
+        self.assertTrue(waa.fought_on(self.rows[3], 'a', {'A': [1731]}))
+        self.assertFalse(waa.fought_on(self.rows[3], 'b', {'A': [1731]}))
+
+    def test_a_career_is_known_without_the_hidden_battles(self):
+        for scheme in v8.SCHEMES:
+            known = waa.known_careers(self.rows, scheme)
+            self.assertEqual(known[3], {'A': [1700, 1710, 1720], 'B': [1740, 1750, 1760], 'C': [1770], 'D': [1770], **{u: [y] for y, _, u, _ in self.years[:3]}, **{u: [y] for y, _, u, _ in self.years[4:7]}})
+            self.assertEqual(known[0]['A'], [1710, 1720, 1730])
+            self.assertNotIn('C', known[7])
+
+    def test_only_battles_from_earlier_years_make_a_case_fair(self):
+        # In 1730 A was known from three earlier battles, B only from three later ones.
+        look = self.look([[self.rows[3]['id'], 'A', 0.7, 0.4], [self.rows[3]['id'], 'B', 0.3, 0.2]])
+        for scheme in v8.SCHEMES:
+            fair, later = look['enough_before'][scheme]['all'], look['needs_later'][scheme]
+            self.assertEqual((fair['battles'], fair['commanders'], fair['groups']['above']['cases'], later['cases']), (1, 1, 1, 1))
+            self.assertAlmostEqual(fair['promised'], 0.3)
+            self.assertAlmostEqual(fair['came'], -0.4)  # A lost
+            self.assertAlmostEqual(later['promised'], 0.1)
+            self.assertAlmostEqual(later['came'], 0.8)  # B won
+
+    def test_the_hint_is_there_when_only_one_side_fought_again(self):
+        look = self.look([[self.rows[3]['id'], 'A', 0.7, 0.4]])
+        # Only A fights again after his first three battles, only B after that of 1730 and his next two, and nobody after the last two of the list.
+        self.assertEqual(look['one_fought_on'], {'battles': 6, 'won': 6})
+        for scheme in v8.SCHEMES:
+            self.assertEqual({k: c['battles'] for k, c in look['names'][scheme].items()}, {'all': 8, 'hint': 6, 'no_hint': 2})
+        unseen = look['names']['unseen']  # the battles of 1730, 1740 and 1770: B is known from 1750 and 1760
+        self.assertEqual({k: c['battles'] for k, c in unseen.items()}, {'all': 3, 'hint': 2, 'no_hint': 1})
+        self.assertAlmostEqual(unseen['all']['change'], math.log(0.5 / 0.6))
+
+
 SHORT = {'FITS': {k: (2, (v8.EARLY + 12, v8.EARLY + 2), held) for k, (_, _, held) in v8.FITS.items()},
          'HELD_OUT': dict.fromkeys(v8.HELD_OUT, (v8.EARLY + 6, v8.EARLY + 2)), 'THIN': 2}
 
@@ -126,6 +174,7 @@ class PipelineTests(unittest.TestCase):
         rng = random.Random(4)
         cls.rows = [battle(i, 1700 + i % 25, rng.choice('ABC'), rng.choice(['D', 'E', 'F', ['D', 'E']]), rng.randrange(2), rng.uniform(-1, 1)) for i in range(60)]
         cls.rows += [battle(f'X{i}', 1712, 'G', 'H', i % 2) for i in range(3)]  # a second network, seen in one year only
+        cls.rows += [battle('Y', 1703, 'A', 'I', 1)]  # I never fights again
         cls.rows = [{**r, 'year_group': r['year'] % 5} for r in cls.rows]
         with mock.patch.multiple(v8, **SHORT), mock.patch.dict(os.environ, {'GENERALSHIP_WORKERS': '1'}):
             raw = v8.make_chains(cls.rows)
@@ -136,6 +185,8 @@ class PipelineTests(unittest.TestCase):
             cls.worlds = {kind: [waa.world((kind, k), shared, (v8.EARLY + 10, v8.EARLY + 1)) for k in range(2)] for kind in waa.WORLDS}
         with mock.patch.object(waa, '_bindings', return_value={}):
             cls.run_file = waa.assemble(ROOT, 'abc', cls.rows, cls.old, {'reliability': waa.reliability(cls.worlds)}, cls.raw)
+        test = {'battles': [{'id': r['id'], 'chance_of_winner': {'new': 0.6, 'nation': 0.5}} for r in (*cls.rows[::4], cls.rows[-1])]}
+        cls.shown = cls.run_file | {'closer_look': waa.closer_look(cls.rows, cls.old, test, cls.run_file['hidden'])}
 
     def test_watching_changes_nothing(self):
         with mock.patch.multiple(v8, **SHORT):
@@ -177,12 +228,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([e['above'] for e in first], sorted((e['above'] for e in first), reverse=True))
 
     def test_report_and_table_can_be_written(self):
-        report, table = waa.render_report(self.run_file), list(csv.DictReader(waa.render_csv(self.run_file).splitlines()))
+        report, table = waa.render_report(self.shown), list(csv.DictReader(waa.render_csv(self.run_file).splitlines()))
         self.assertIn(waa.HOLDS[waa.outcome(self.run_file['held_up']['year']['all'])], report.split('\n\n')[2])
         self.assertEqual(len(table), 8)
         for row in table:
             self.assertAlmostEqual(sum(float(row[k]) for k in ('wins_average_commander', 'wins_above_average', 'rest')), int(row['wins']), delta=0.002)
-        self.assertNotIn('-0.0', report)
+        self.assertNotIn('-0.0*', report)
+        self.assertNotIn('-0.0 ', report)
+
+    def test_the_closer_look_leaves_no_case_out(self):
+        for scheme, chances in self.run_file['hidden'].items():
+            fair, later = self.shown['closer_look']['enough_before'][scheme]['all'], self.shown['closer_look']['needs_later'][scheme]
+            self.assertEqual(sum(g['cases'] for g in fair['groups'].values()) + later['cases'], len(chances))
+            names = self.shown['closer_look']['names'][scheme]
+            self.assertEqual((names['all']['battles'], names['hint']['battles'] + names['no_hint']['battles']), (len(self.rows), len(self.rows)))
 
     def test_an_invented_world_starts_the_same_way_whatever_its_length(self):
         with mock.patch.multiple(v8, **SHORT):
@@ -217,7 +276,8 @@ class PublishedRunTests(unittest.TestCase):
     def setUpClass(cls):
         cls.run_file, cls.old = read_json(ROOT / waa.RUN), read_json(ROOT / v8.RUN)
         cls.rows = {r['id']: r for r in read_json(ROOT / v8.COHORT)['rows']}
-        cls.report = (ROOT / waa.REPORT).read_text(encoding='utf-8')
+        cls.report, cls.look = (ROOT / waa.REPORT).read_text(encoding='utf-8'), waa.complete(ROOT, cls.run_file)['closer_look']
+        cls.by_name = {e['name']: e for e in cls.run_file['commanders']}
         cls.table = list(csv.DictReader((ROOT / waa.CSV_OUT).read_text(encoding='utf-8').splitlines()))
 
     def test_every_ranked_commander_has_his_record_of_v8_in_three_parts(self):
@@ -263,6 +323,49 @@ class PublishedRunTests(unittest.TestCase):
             own = [row for row in self.table if row['network'] == n]
             self.assertEqual([int(row['rank']) for row in own], list(range(1, len(own) + 1)))
             self.assertEqual(own, sorted(own, key=lambda row: -float(row['wins_above_average'])))
+
+    def test_the_saved_run_does_not_contain_what_was_worked_out_later(self):
+        self.assertNotIn('closer_look', self.run_file)
+        self.assertIn('This part was worked out after the run.', self.report)
+
+    def test_what_the_report_says_about_surprising_places(self):
+        self.assertIn(waa.PLACES, self.report)
+        karl, massena, bianchi = (self.by_name[name] for name in ('Archduke Karl', 'Masséna', 'Bianchi'))
+        self.assertEqual([(e['rank'], e['wins'], e['battles'], round(e['average'])) for e in (karl, massena)], [(4, 11, 22, 8), (90, 13, 24, 14)])
+        self.assertEqual((bianchi['rating_rank'], bianchi['rank'], bianchi['battles']), (3, 20, 3))
+        self.assertEqual(massena['rank'], len(waa.ranking(self.run_file)))
+        self.assertTrue(massena['range_95'][0] < 0 < massena['range_95'][1])
+        self.assertGreater(self.run_file['other_fits']['without_nation']['above'][massena['unit']], 0)
+        his = [(r, s) for i, u, *_ in self.run_file['chances'] if u == karl['unit'] for r in [self.rows[i]] for s in 'ab' if u in sp.team(r, s)]
+        self.assertEqual(sum(v7.NAPOLEON in v8.everyone(r) for r, _ in his), 6)
+        self.assertEqual({(r['nation_' + s], r['nation_' + ('b' if s == 'a' else 'a')]) for r, s in his}, {('austria_imperial', 'france')})
+        rating = {n['nation']: n['theta'] for n in self.old['nations']}
+        self.assertGreater(rating['france'], rating['austria_imperial'])
+
+    def test_what_the_report_says_about_the_closer_look(self):
+        design, fair = self.run_file['held_up'], self.look['enough_before']
+        for checks in (design, fair):
+            groups = checks['year']['all']['groups']
+            self.assertTrue(groups['above']['came'] > 0 > groups['below']['came'])  # those below average won more than average men
+            self.assertLessEqual(checks['decade']['without_napoleon']['interval_95'][0], 0)
+        self.assertEqual(waa.outcome(fair['year']['all']), waa.outcome(design['year']['all']))
+        one = self.look['one_fought_on']
+        self.assertIn(f"that side had won {one['won']} of them ({one['won'] / one['battles']:.0%})", self.report)
+        self.assertGreater(one['won'], 0.7 * one['battles'])
+
+    def test_what_is_said_about_the_hint_in_v8s_tests(self):
+        names, report = self.look['names'], (ROOT / v8.REPORT).read_text(encoding='utf-8')
+        for scheme in v8.SCHEMES:
+            for k in ('change', 'low', 'high'):  # the first column is what v8 itself published
+                self.assertAlmostEqual(names[scheme]['all'][k], self.old['changes_in_loss']['commanders'][scheme]['battle'][k])
+            self.assertLess(names[scheme]['all']['change'], names[scheme]['no_hint']['change'])
+            self.assertTrue(names[scheme]['no_hint']['change'] < 0 < names[scheme]['no_hint']['high'])
+        gain = read_json(ROOT / ft.RUN)['answers']['commanders']['all']
+        self.assertAlmostEqual(-names['unseen']['all']['change'], gain['per_battle'], places=5)
+        self.assertLessEqual(names['unseen']['no_hint']['change'], names['unseen']['all']['change'])
+        self.assertIn(v8.LATER_LOOK.replace('a hint', f'[a hint]({v8.LATER_LOOK_AT})'), report.split('\n\n')[2])
+        self.assertIn(v8.LATER_LOOK_WHY, report)
+        self.assertIn("\n### The same hint in v8's tests\n", self.report)  # where both links of v8's report lead
 
     def test_the_run_is_made_once(self):
         with self.assertRaisesRegex(Exception, 'already exists'):
