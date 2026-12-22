@@ -1,0 +1,3733 @@
+{
+  "kind": "bodart-final-test-run",
+  "version": 1,
+  "status": "primary_verified_exploratory",
+  "git_rev": "06b2dbf542eda5d3e2e3c5adea94f21ef19df772",
+  "predictions_git_rev": "bc723cb34e5f522a41365575d3edd0b310b13aa9",
+  "input_sha256": {
+    "docs/bodart-final-test-v1.md": "a2def9759feb556f6a3a5a4ecef69041f4cb0d6dd6a8db3b20070387f6e7d894",
+    "data/bodart/ratings-v7/cohort.json": "999884fb944b32d87fe448b84a41d5cb603fb9528a75f901eb4ff42a45758855",
+    "data/bodart/ratings-v8/page-readings.json": "0a7b1c7cf93568a6f285ade3f3129f20eed682d581d1c6db676f7ef0ad211852",
+    "data/bodart/final-test-v1/battles.json": "52737e9d42210ce5de1b2423f28efd8db7bdca0b6ba5ffc7b9fedc2ce461a81c",
+    "data/bodart/final-test-v1/predictions.json": "52b3758d924f523e69e12142dd8857a94c34fefe55849d96818ca8ce72d66088"
+  },
+  "nation_names": {
+    "allied_coalition": "Allies (nations not named)",
+    "austria_imperial": "Austria / Empire",
+    "bavaria": "Bavaria",
+    "boer": "Boers",
+    "bohemia_insurgents": "Bohemia",
+    "britain": "Britain",
+    "bulgaria": "Bulgaria",
+    "chile": "Chile",
+    "chile_congress": "Chilean Congress army (1891)",
+    "china": "China",
+    "denmark": "Denmark",
+    "egypt_mamluk": "Egypt",
+    "england_insurgents": "English rebels (1685)",
+    "england_parliament": "English Parliament",
+    "france": "France",
+    "france_fronde": "Fronde",
+    "france_vendee": "Vendée",
+    "greece": "Greece",
+    "hanover": "Hanover",
+    "hesse": "Hesse",
+    "hungary_insurgents": "Hungary",
+    "ireland_insurgents": "Ireland",
+    "italy_garibaldi": "Garibaldi's volunteers",
+    "italy_sardinia": "Sardinia / Italy",
+    "japan": "Japan",
+    "mexico": "Mexico",
+    "naples": "Naples",
+    "netherlands": "Netherlands",
+    "ottoman": "Ottomans",
+    "papal_states": "Papal States",
+    "poland": "Poland",
+    "poland_insurgents": "Polish rebels (1666)",
+    "portugal": "Portugal",
+    "prussia_germany": "Prussia / Germany",
+    "russia": "Russia",
+    "saxony": "Saxony",
+    "scotland": "Scotland",
+    "serbia": "Serbia",
+    "spain": "Spain",
+    "sweden": "Sweden",
+    "tyrol_insurgents": "Tyrol",
+    "usa_confederate": "Confederacy",
+    "usa_union": "United States"
+  },
+  "old_battles": 888,
+  "names": {
+    "Braunschweig, Hz. Karl Wilhelm, preuß. Gen.": "Karl Wilhelm of Brunswick",
+    "Dumouriez, franz. Gen.": "Dumouriez",
+    "Kellermann, franz. Gen.": "Kellermann",
+    "La Rochejacquelin, Vendéerchef": "La Rochejaquelein",
+    "Marceau, franz. Gen.": "Marceau",
+    "Kleber, franz. Gen.": "Kleber",
+    "Hoche, franz. Gen.": "Hoche",
+    "Wurmser, österr. Gen.": "Wurmser",
+    "Favrat": "Favrat",
+    "Denisow": "Denisow",
+    "Kosciuszko, poln. Gen.": "Kościuszko",
+    "Desgranges": "Desgranges",
+    "Siscé, franz. Gen.": "Siscé",
+    "Pfau": "Pfau",
+    "Hervilly, franz. Royalistenführer": "Hervilly",
+    "Puisaye, franz. Royalistenführer": "Puisaye",
+    "Sombreuil, franz. Royalistenführer": "Sombreuil",
+    "Napoleon I., Kaiser d. Franzosen": "Napoleon",
+    "Provera, österr. Gen.": "Provera",
+    "Jellachich, österr. Gen.": "Jellachich (1799–1809)",
+    "Linken, österr. Gen.": "Linken",
+    "Auffenberg, österr. Gen.": "Auffenberg",
+    "Molitor, franz. Gen.": "Molitor",
+    "Bernadotte, franz. Gen.": "Bernadotte",
+    "Soult, franz. Gen.": "Soult",
+    "Blücher, preuß. Gen.": "Blücher",
+    "Bisson, franz. Gen.": "Bisson",
+    "Teimer, österr. Major": "Teimer",
+    "Speckbacher, Tiroler Freiheitskämpfer": "Speckbacher",
+    "Buol, österr. Gen.": "Buol",
+    "Hofer, Tiroler Freiheitskämpfer": "Hofer",
+    "Deroy": "Deroy",
+    "Rouyer": "Rouyer",
+    "Haspinger, Tiroler Freiheitskämpfer": "Haspinger",
+    "Graham, engl. Gen.": "Graham",
+    "La Peña, span. Gen": "La Peña",
+    "Victor, franz. Gen.": "Victor",
+    "Fairfax (Marston Moor)": "Fairfax (Marston Moor)",
+    "Leslie (Marston Moor)": "Leslie (Marston Moor)",
+    "Rupert, Pz. v. d. Pfalz, engl. Adm.": "Rupert",
+    "Cromwell, engl. Gen": "Oliver Cromwell",
+    "Fairfax, engl. Gen.": "Fairfax",
+    "Karl I., König v. England": "Karl I.",
+    "Holzapfel, österr. Gen.": "Holzapfel",
+    "Wrangel, schwed. Adm.": "Wrangel",
+    "Turenne, franz. Gen.": "Turenne",
+    "Johann II., Kasimir, König v. Polen": "Johann II.",
+    "Karl X., Gustav, König v. Schweden": "Karl X.",
+    "Friedrich Wilhelm I., Kurfürst v. Brandenburg": "Friedrich Wilhelm I.",
+    "Juan d'Austria II., span. Gen.": "Juan d'Austria II.",
+    "Condé, franz. Gen.": "Condé",
+    "Berkeley, engl. Adm.": "Berkeley",
+    "Talmash, engl. Gen.": "Talmash",
+    "Vauban, franz. Gen.": "Vauban",
+    "Marlborough, engl. Gen.": "Marlborough",
+    "Eugen, Pz. v. Savoyen, österr. Gen.": "Eugene of Savoy",
+    "Tallard, franz. Gen.": "Tallard",
+    "Max Emmanuel v. Bayern": "Max Emmanuel v. Bayern",
+    "Burgund, Hz. v., franz. Gen.": "Burgund",
+    "Gages, span. Gen.": "Gages",
+    "Maillebois, franz Gen.": "Maillebois",
+    "Karl Emmanuel IV., König von Sardinien": "Karl Emmanuel IV.",
+    "Schulenburg, österr. Gen.": "Schulenburg",
+    "Liechtenstein, österr. Gen.": "Liechtenstein",
+    "Friedrich II., König v. Preußen": "Frederick the Great",
+    "Soubise, franz. Gen.": "Soubise",
+    "Hildburghausen, österr. Gen.": "Hildburghausen",
+    "Soltykow, russ. Gen.": "Soltykow",
+    "Laudon, österr Gen.": "Laudon",
+    "Braunschweig, Hz. Ferdinand, preuß. Gen.": "Ferdinand of Brunswick",
+    "Broglie, franz. Gen. (2)": "Broglie",
+    "Derwisch Mehemed Pascha (1789)": "Derwisch Mehemed Pascha (1789)",
+    "Koburg, Pz. Josias, öst. Gen.": "Coburg",
+    "Suworow, russ. Gen.": "Suvorov",
+    "Hassan Pascha, türk. Gen.": "Hassan Pascha",
+    "Menczikoff, russ. Gen. (2)": "Menczikoff",
+    "Saint-Arnaud, franz. Gen.": "Saint-Arnaud",
+    "Raglan, engl. Gen.": "Raglan",
+    "Canrobert, franz. Gen.": "Canrobert",
+    "Baraguey d'Hilliers, franz. Gen. (2)": "Baraguey d'Hilliers",
+    "Boér": "Boér",
+    "Roden": "Roden",
+    "Christian IV., König v. Dänemark": "Christian IV.",
+    "Wallenstein, österr. Gen.": "Wallenstein",
+    "Arnheim (Arnim), sächs. Gen.": "Arnheim (Arnim)",
+    "Koniecpolski, poln. Gen.": "Koniecpolski",
+    "Gustav II. Adolf, König v. Schweden": "Gustavus Adolphus",
+    "Doria, piemont. Gen.": "Doria",
+    "Montmorency, franz. Gen.": "Montmorency",
+    "Thurn, schwed. Gen.": "Thurn",
+    "Rohan, franz. Gen.": "Rohan",
+    "Serbelloni, span. Gen.": "Serbelloni",
+    "Kniphausen, schwed. Gen.": "Kniphausen",
+    "Vehlen, österr. Gen.": "Vehlen",
+    "Bernhard, Hz. v. Sachsen-Weimar, schwed. Gen.": "Bernard of Saxe-Weimar",
+    "Götz, österr. Gen.": "Götz",
+    "Banér, schwed. Gen.": "Banér",
+    "Hofkirchen, österr. Gen.": "Hofkirchen",
+    "Hessy, franz. Gen.": "Hessy",
+    "Sparr, holl. Gen.": "Sparr",
+    "Latour, österr. Gen.": "Latour",
+    "Légal, franz. Gen.": "Légal",
+    "Solari, österr. Gen.": "Solari",
+    "Vendôme, franz. Gen.": "Vendôme",
+    "Heister, österr. Gen.": "Heister",
+    "Károlyi, ungar. Insurgentenführer": "Károlyi",
+    "Bercsényi, ungar. Insurgentenführer": "Bercsényi",
+    "Ritschan, österr. Gen.": "Ritschan",
+    "Bussy-Rabutin, österr. Gen.": "Bussy-Rabutin",
+    "Cassus, ungar. Insurgentenführer": "Cassus",
+    "Villeroi, franz. Gen.": "Villeroi",
+    "Hessen-Cassel, österr. Gen. (2)": "Hessen-Cassel",
+    "Médavi, franz. Gen.": "Médavi",
+    "Katten, preuß. Oberst": "Katten",
+    "Monroux, franz. Gen.": "Monroux",
+    "Villars, franz. Gen.": "Villars",
+    "Glines, span. Gen": "Glines",
+    "Wetzel, österr. Gen.": "Wetzel",
+    "Beaujeu, franz. Kapitän": "Beaujeu",
+    "Braddock, engl. Gen.": "Braddock",
+    "Ziethen, preuß. Gen.": "Ziethen",
+    "Abercrombie, engl. Gen.": "Abercrombie",
+    "Montcalm, franz. Gen.": "Montcalm",
+    "Ysenburg, hess. Gen.": "Ysenburg",
+    "Chevert, franz. Gen.": "Chevert",
+    "Imhof, hess. Gen.": "Imhof",
+    "Conflans, franz. Gen.": "Conflans",
+    "Forde, engl. Obstlt.": "Forde",
+    "Finck, preuß. Gen.": "Finck",
+    "Haddick, österr Gen.": "Haddick",
+    "Heinrich, Prinz v. Preußen": "Prince Henry of Prussia",
+    "Wehla, österr. Gen.": "Wehla",
+    "Daun (Leopold), österr. Gen.": "Daun",
+    "Beck, österr. Gen.": "Beck",
+    "Diercke, preuß. Gen.": "Diercke",
+    "Hülsen, preuß. Gen.": "Hülsen",
+    "Pfalz-Zweibrücken": "Pfalz-Zweibrücken",
+    "Castries, franz. Gen.": "Castries",
+    "Löwenstein, österr. Gen.": "Löwenstein",
+    "Seydlitz, preuß. Gen.": "Seydlitz",
+    "Braunschweig-Bevern, Hz. v., preuß. Gen.": "Braunschweig-Bevern",
+    "Condé, franz. Gen. (2)": "Condé",
+    "Bülow, preuß. Gen.": "Bülow",
+    "Maison, franz. Gen": "Maison",
+    "Avis": "Avis",
+    "Mortier, franz. Gen.": "Mortier",
+    "Württemberg, Kronpz. v.": "Württemberg",
+    "Giulay, österr. Gen.": "Giulay",
+    "Beauharnais, Pz. Eug. frz. Gen.": "Eugène de Beauharnais",
+    "Bellegarde, österr. Gen.": "Bellegarde",
+    "Olsufjew, russ. Gen.": "Olsufjew",
+    "Sacken, russ. Gen.": "Sacken",
+    "York, preuß. Gen.": "Yorck",
+    "Pahlen, russ. Gen.": "Pahlen",
+    "Liechtenstein, österr. Gen. (4)": "Liechtenstein",
+    "Oudinot, frz. Gen.": "Oudinot",
+    "Schwarzenberg, österr. Gen. (2)": "Schwarzenberg",
+    "Wellington, engl. Gen.": "Wellington",
+    "Klebelsberg, österr. Gen.": "Klebelsberg",
+    "Marchand, franz. Gen.": "Marchand",
+    "Grenier, franz. Gen.": "Grenier",
+    "Starhemberg (1814)": "Starhemberg (1814)",
+    "Macdonald, franz. Gen.": "Macdonald",
+    "Bizanet, franz. Gen.": "Bizanet",
+    "Bianchi, österr. Gen.": "Bianchi",
+    "Musnier, franz. Gen.": "Musnier",
+    "Saint-Priest, russ. Gen.": "Saint-Priest",
+    "Augereau, fz. Gen.": "Augereau",
+    "Hessen-Homburg, österr. Gen.": "Hessen-Homburg",
+    "Marmont, franz. Gen.": "Marmont",
+    "Wintzingerode, russ. Gen.": "Wintzingerode",
+    "Barclay de Tolly, russ. Gen.": "Barclay de Tolly",
+    "Thielmann, preuß. Gen.": "Thielmann",
+    "Murat, franz. Gen.": "Murat",
+    "Ziethen, preuß. Gen. (2)": "Ziethen",
+    "Ney": "Ney",
+    "Grouchy, franz. Gen.": "Grouchy",
+    "Rapp, franz. Gen.": "Rapp"
+  },
+  "outlook": {
+    "questions": {
+      "commanders": {
+        "all": {
+          "battles": 107,
+          "needed": 1.5955204560117924,
+          "expected": {
+            "troops": -3.1900928065952567,
+            "nation": -4.170267436437605,
+            "v7": 1.9081761445527998,
+            "new": 3.9524363483052656
+          },
+          "passes": {
+            "troops": 0.0726,
+            "nation": 0.05,
+            "v7": 0.5435,
+            "new": 0.7346
+          }
+        },
+        "without_napoleon": {
+          "battles": 89,
+          "needed": 1.5732781281487025,
+          "expected": {
+            "troops": -1.4450771489193281,
+            "nation": -1.3357188700539586,
+            "v7": -0.23720456099395232,
+            "new": 1.307130183941273
+          },
+          "passes": {
+            "troops": 0.0596,
+            "nation": 0.05,
+            "v7": 0.1521,
+            "new": 0.4584
+          }
+        }
+      },
+      "whole": {
+        "all": {
+          "battles": 107,
+          "needed": 0.0,
+          "expected": {
+            "troops": -13.928415413802291,
+            "nation": 4.7865220960007315,
+            "v7": 4.918558358586,
+            "new": 10.909796686837364
+          },
+          "passes": {
+            "troops": 0.0061,
+            "nation": 0.8325,
+            "v7": 0.842,
+            "new": 0.9873
+          }
+        },
+        "without_napoleon": {
+          "battles": 89,
+          "needed": 0.0,
+          "expected": {
+            "troops": -11.049769866076488,
+            "nation": 6.6573393932018154,
+            "v7": 3.4389758410587943,
+            "new": 8.839756930686098
+          },
+          "passes": {
+            "troops": 0.0123,
+            "nation": 0.9234,
+            "v7": 0.7846,
+            "new": 0.9787
+          }
+        }
+      },
+      "spreads": {
+        "all": {
+          "battles": 107,
+          "needed": 1.3968190627472694,
+          "expected": {
+            "troops": -4.942399947043584,
+            "nation": 0.4457413145126852,
+            "v7": -2.7411873044807287,
+            "new": 2.457537443256536
+          },
+          "passes": {
+            "troops": 0.0081,
+            "nation": 0.3638,
+            "v7": 0.05,
+            "new": 0.687
+          }
+        },
+        "without_napoleon": {
+          "battles": 89,
+          "needed": 1.3707129623324619,
+          "expected": {
+            "troops": -4.088948807770588,
+            "nation": 0.8978333317858007,
+            "v7": -2.5797640653241904,
+            "new": 2.3282638653621763
+          },
+          "passes": {
+            "troops": 0.0166,
+            "nation": 0.4394,
+            "v7": 0.05,
+            "new": 0.6759
+          }
+        }
+      }
+    },
+    "back_to_v7": {
+      "below": -1.5562222167979396,
+      "happens": {
+        "troops": 0.8917,
+        "nation": 0.212,
+        "v7": 0.6717,
+        "new": 0.05
+      }
+    },
+    "shuffle_check": {
+      "all": {
+        "troops": 0.05,
+        "nation": 0.06,
+        "v7": 0.436,
+        "new": 0.706
+      },
+      "without_napoleon": {
+        "troops": 0.026,
+        "nation": 0.078,
+        "v7": 0.068,
+        "new": 0.384
+      }
+    }
+  },
+  "agreement": {
+    "troops": 1.0052782160482745,
+    "nation": 1.0073772454303795,
+    "v7": 1.0114689469854798,
+    "new": 1.0101084911359772
+  },
+  "answers": {
+    "commanders": {
+      "all": {
+        "battles": 107,
+        "gain": 9.668600145288146,
+        "per_battle": 0.09036074902138454,
+        "larger_than": 1.0,
+        "pass": true
+      },
+      "without_napoleon": {
+        "battles": 89,
+        "gain": 3.8286062193593824,
+        "per_battle": 0.043018047408532385,
+        "larger_than": 0.9988,
+        "pass": true
+      }
+    },
+    "whole": {
+      "all": {
+        "battles": 107,
+        "gain": 14.931695832361921,
+        "per_battle": 0.13954855918095255,
+        "larger_than": 1.0,
+        "pass": true
+      },
+      "without_napoleon": {
+        "battles": 89,
+        "gain": 10.442402603291068,
+        "per_battle": 0.11733036632911313,
+        "larger_than": 1.0,
+        "pass": true
+      }
+    },
+    "spreads": {
+      "all": {
+        "battles": 107,
+        "gain": 6.125697247309727,
+        "per_battle": 0.05724950698420306,
+        "larger_than": 0.9998,
+        "pass": true
+      },
+      "without_napoleon": {
+        "battles": 89,
+        "gain": 5.320954387561056,
+        "per_battle": 0.0597860043546186,
+        "larger_than": 0.9995,
+        "pass": true
+      }
+    }
+  },
+  "v8": "new",
+  "scores": {
+    "all": {
+      "battles": 107,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6481106587572232,
+          "battle_brier": 0.22773115200352897,
+          "decade_log_loss": 0.693927461679894,
+          "decade_brier": 0.24926713762123723,
+          "called_right": 74
+        },
+        "nation": {
+          "battle_log_loss": 0.5989228485976552,
+          "battle_brier": 0.2068129582999882,
+          "decade_log_loss": 0.5393810412216484,
+          "decade_brier": 0.18525083278846383,
+          "called_right": 71
+        },
+        "v7": {
+          "battle_log_loss": 0.5658116065604738,
+          "battle_brier": 0.1927965788360654,
+          "decade_log_loss": 0.6146875048959777,
+          "decade_brier": 0.21371971330537365,
+          "called_right": 76
+        },
+        "new": {
+          "battle_log_loss": 0.5085620995762707,
+          "battle_brier": 0.1700903259655146,
+          "decade_log_loss": 0.5046602965425991,
+          "decade_brier": 0.17104169130978739,
+          "called_right": 78
+        },
+        "prior": {
+          "battle_log_loss": 0.69457849433321,
+          "battle_brier": 0.25071500459561535,
+          "decade_log_loss": 0.6888919752896054,
+          "decade_brier": 0.24787366051726614,
+          "called_right": 53
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "without_napoleon": {
+      "battles": 89,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6563944650142794,
+          "battle_brier": 0.23169409751305023,
+          "decade_log_loss": 0.6953589180630263,
+          "decade_brier": 0.24994895353967603,
+          "called_right": 61
+        },
+        "nation": {
+          "battle_log_loss": 0.5820821460936988,
+          "battle_brier": 0.19940078211551193,
+          "decade_log_loss": 0.540097407648679,
+          "decade_brier": 0.18523257969923027,
+          "called_right": 59
+        },
+        "v7": {
+          "battle_log_loss": 0.5988501030397849,
+          "battle_brier": 0.2069916461056854,
+          "decade_log_loss": 0.622000396231647,
+          "decade_brier": 0.2167829082795274,
+          "called_right": 60
+        },
+        "new": {
+          "battle_log_loss": 0.5390640986851664,
+          "battle_brier": 0.18305169411125613,
+          "decade_log_loss": 0.5133309443598331,
+          "decade_brier": 0.17449638896480935,
+          "called_right": 62
+        },
+        "prior": {
+          "battle_log_loss": 0.6926421939535078,
+          "battle_brier": 0.24974750662795106,
+          "decade_log_loss": 0.6882330138488513,
+          "decade_brier": 0.24754440176104112,
+          "called_right": 46
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    }
+  },
+  "by_group": {
+    "joint": {
+      "battles": 31,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6967078717586328,
+          "battle_brier": 0.250913779031242,
+          "decade_log_loss": 0.7526304851465668,
+          "decade_brier": 0.27767996728159705,
+          "called_right": 19
+        },
+        "nation": {
+          "battle_log_loss": 0.5580270259245619,
+          "battle_brier": 0.19642041936512555,
+          "decade_log_loss": 0.5632243513750285,
+          "decade_brier": 0.19891658152966604,
+          "called_right": 19
+        },
+        "v7": {
+          "battle_log_loss": 0.5720397826607233,
+          "battle_brier": 0.19709816463651614,
+          "decade_log_loss": 0.6295292646673769,
+          "decade_brier": 0.21875164253840276,
+          "called_right": 20
+        },
+        "new": {
+          "battle_log_loss": 0.5144053517078805,
+          "battle_brier": 0.17785508981406808,
+          "decade_log_loss": 0.5326094642199696,
+          "decade_brier": 0.18432219355234206,
+          "called_right": 21
+        },
+        "prior": {
+          "battle_log_loss": 0.6927073974596063,
+          "battle_brier": 0.24978008641789284,
+          "decade_log_loss": 0.6941581754702989,
+          "decade_brier": 0.250504986744098,
+          "called_right": 16
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "pages": {
+      "battles": 38,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6515163007193882,
+          "battle_brier": 0.22965960301012872,
+          "decade_log_loss": 0.6238892408851481,
+          "decade_brier": 0.2160657216401504,
+          "called_right": 25
+        },
+        "nation": {
+          "battle_log_loss": 0.6273661228957575,
+          "battle_brier": 0.2207593973768438,
+          "decade_log_loss": 0.5691777678384813,
+          "decade_brier": 0.1970936558735642,
+          "called_right": 23
+        },
+        "v7": {
+          "battle_log_loss": 0.6723429891858895,
+          "battle_brier": 0.23943678071923682,
+          "decade_log_loss": 0.6458055433462196,
+          "decade_brier": 0.22980585888193059,
+          "called_right": 23
+        },
+        "new": {
+          "battle_log_loss": 0.599382280234058,
+          "battle_brier": 0.20742756936581605,
+          "decade_log_loss": 0.554852926636523,
+          "decade_brier": 0.18949331518973336,
+          "called_right": 25
+        },
+        "prior": {
+          "battle_log_loss": 0.6941581754702989,
+          "battle_brier": 0.250504986744098,
+          "decade_log_loss": 0.6944080316832516,
+          "decade_brier": 0.25062983068916667,
+          "called_right": 19
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "liberation 1814": {
+      "battles": 28,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.5986990853649642,
+          "battle_brier": 0.20408462482139839,
+          "decade_log_loss": 0.5986990853649642,
+          "decade_brier": 0.20408462482139839,
+          "called_right": 22
+        },
+        "nation": {
+          "battle_log_loss": 0.6333034376803087,
+          "battle_brier": 0.21146333275233323,
+          "decade_log_loss": 0.6333034376803087,
+          "decade_brier": 0.21146333275233323,
+          "called_right": 21
+        },
+        "v7": {
+          "battle_log_loss": 0.45398658925058044,
+          "battle_brier": 0.14294038646135715,
+          "decade_log_loss": 0.45398658925058044,
+          "decade_brier": 0.14294038646135715,
+          "called_right": 24
+        },
+        "new": {
+          "battle_log_loss": 0.42649907191035996,
+          "battle_brier": 0.13075924538001718,
+          "decade_log_loss": 0.42649907191035996,
+          "decade_brier": 0.13075924538001718,
+          "called_right": 23
+        },
+        "prior": {
+          "battle_log_loss": 0.7037954865413282,
+          "battle_brier": 0.25532039605388934,
+          "decade_log_loss": 0.7037954865413282,
+          "decade_brier": 0.25532039605388934,
+          "called_right": 11
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "peninsula 1814": {
+      "battles": 2,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.5516339958615036,
+          "battle_brier": 0.18005195563391996,
+          "decade_log_loss": 0.5516339958615036,
+          "decade_brier": 0.18005195563391996,
+          "called_right": 2
+        },
+        "nation": {
+          "battle_log_loss": 0.17660383568556542,
+          "battle_brier": 0.027115504625178106,
+          "decade_log_loss": 0.17660383568556542,
+          "decade_brier": 0.027115504625178106,
+          "called_right": 2
+        },
+        "v7": {
+          "battle_log_loss": 0.1846088795119409,
+          "battle_brier": 0.029089481217999997,
+          "decade_log_loss": 0.1846088795119409,
+          "decade_brier": 0.029089481217999997,
+          "called_right": 2
+        },
+        "new": {
+          "battle_log_loss": 0.06387418794965444,
+          "battle_brier": 0.0041078401527275136,
+          "decade_log_loss": 0.06387418794965444,
+          "decade_brier": 0.0041078401527275136,
+          "called_right": 2
+        },
+        "prior": {
+          "battle_log_loss": 0.6491840571388291,
+          "battle_brier": 0.2280330766317384,
+          "decade_log_loss": 0.6491840571388291,
+          "decade_brier": 0.2280330766317384,
+          "called_right": 2
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "hundred-days-1815 1815": {
+      "battles": 8,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6406793316533147,
+          "battle_brier": 0.22342097421965113,
+          "decade_log_loss": 0.6406793316533147,
+          "decade_brier": 0.22342097421965113,
+          "called_right": 6
+        },
+        "nation": {
+          "battle_log_loss": 0.6075362999786408,
+          "battle_brier": 0.2094865138930115,
+          "decade_log_loss": 0.6075362999786408,
+          "decade_brier": 0.2094865138930115,
+          "called_right": 6
+        },
+        "v7": {
+          "battle_log_loss": 0.5223415990480416,
+          "battle_brier": 0.17001042263024999,
+          "decade_log_loss": 0.5223415990480416,
+          "decade_brier": 0.17001042263024999,
+          "called_right": 7
+        },
+        "new": {
+          "battle_log_loss": 0.4529162141791344,
+          "battle_brier": 0.14180436340337582,
+          "decade_log_loss": 0.4529162141791344,
+          "decade_brier": 0.14180436340337582,
+          "called_right": 7
+        },
+        "prior": {
+          "battle_log_loss": 0.6829146458874314,
+          "battle_brier": 0.24488700921600812,
+          "decade_log_loss": 0.6829146458874314,
+          "decade_brier": 0.24488700921600812,
+          "called_right": 5
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    }
+  },
+  "by_known": {
+    "2": {
+      "battles": 46,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6644364709134634,
+          "battle_brier": 0.2354927132295194,
+          "decade_log_loss": 0.6597354118190978,
+          "decade_brier": 0.23269094624509803,
+          "called_right": 32
+        },
+        "nation": {
+          "battle_log_loss": 0.616747430839798,
+          "battle_brier": 0.21744925969296122,
+          "decade_log_loss": 0.48094245736633257,
+          "decade_brier": 0.1589237700494681,
+          "called_right": 28
+        },
+        "v7": {
+          "battle_log_loss": 0.5050987071549493,
+          "battle_brier": 0.16473367342265216,
+          "decade_log_loss": 0.5034291827565895,
+          "decade_brier": 0.16400538488474603,
+          "called_right": 36
+        },
+        "new": {
+          "battle_log_loss": 0.48426925186135844,
+          "battle_brier": 0.15956523199359393,
+          "decade_log_loss": 0.4357441409204474,
+          "decade_brier": 0.13708704915234077,
+          "called_right": 35
+        },
+        "prior": {
+          "battle_log_loss": 0.6941581754702989,
+          "battle_brier": 0.250504986744098,
+          "decade_log_loss": 0.7029923772854091,
+          "decade_brier": 0.2549191119447401,
+          "called_right": 23
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "1": {
+      "battles": 35,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6075482841755697,
+          "battle_brier": 0.20830420304238131,
+          "decade_log_loss": 0.6418253794609982,
+          "decade_brier": 0.2250274322023787,
+          "called_right": 26
+        },
+        "nation": {
+          "battle_log_loss": 0.5020954734171236,
+          "battle_brier": 0.16539154611570933,
+          "decade_log_loss": 0.5039379688455764,
+          "decade_brier": 0.17073667438816234,
+          "called_right": 27
+        },
+        "v7": {
+          "battle_log_loss": 0.49432664345925914,
+          "battle_brier": 0.16386176525777144,
+          "decade_log_loss": 0.5157711099892327,
+          "decade_brier": 0.1761159419037024,
+          "called_right": 26
+        },
+        "new": {
+          "battle_log_loss": 0.42330162994246007,
+          "battle_brier": 0.13579661998344564,
+          "decade_log_loss": 0.4562282724534746,
+          "decade_brier": 0.15498249696724037,
+          "called_right": 27
+        },
+        "prior": {
+          "battle_log_loss": 0.6980130998987106,
+          "battle_brier": 0.25243115046801456,
+          "decade_log_loss": 0.6892324387006618,
+          "decade_brier": 0.24804377754131574,
+          "called_right": 16
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    },
+    "0": {
+      "battles": 26,
+      "models": {
+        "troops": {
+          "battle_log_loss": 0.6738297261099475,
+          "battle_brier": 0.2401508211283216,
+          "decade_log_loss": 0.6897716981444817,
+          "decade_brier": 0.24776536944361485,
+          "called_right": 16
+        },
+        "nation": {
+          "battle_log_loss": 0.697731592758426,
+          "battle_brier": 0.2437544799297189,
+          "decade_log_loss": 0.7044364341158785,
+          "decade_brier": 0.2530842656191636,
+          "called_right": 16
+        },
+        "v7": {
+          "battle_log_loss": 0.769456494298806,
+          "battle_brier": 0.2813970451536539,
+          "decade_log_loss": 0.8298643899216259,
+          "decade_brier": 0.30814560972845456,
+          "called_right": 14
+        },
+        "new": {
+          "battle_log_loss": 0.6663154623481683,
+          "battle_brier": 0.23487625027631331,
+          "decade_log_loss": 0.6795464476254091,
+          "decade_brier": 0.24412452665838427,
+          "called_right": 16
+        },
+        "prior": {
+          "battle_log_loss": 0.6906986279063396,
+          "battle_brier": 0.2487763782739165,
+          "decade_log_loss": 0.6968838796116,
+          "decade_brier": 0.2518669206903016,
+          "called_right": 14
+        },
+        "equal": {
+          "battle_log_loss": 0.6931471805599453,
+          "battle_brier": 0.25,
+          "decade_log_loss": 0.6931471805599453,
+          "decade_brier": 0.25,
+          "called_right": 0
+        }
+      }
+    }
+  },
+  "shuffle_check": {
+    "all": 1.0,
+    "without_napoleon": 0.9719719719719719
+  },
+  "years_covered": 100,
+  "battles": [
+    {
+      "id": "B269c",
+      "year": 1792,
+      "place": "Valmy",
+      "group": "joint",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 35000,
+      "personnel_b": 52000,
+      "y": 0,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Karl Wilhelm, preuß. Gen."
+        ],
+        [
+          "Dumouriez, franz. Gen.",
+          "Kellermann, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5698202958357415,
+        "nation": 0.3286120835803724,
+        "v7": 0.373572,
+        "new": 0.34240219263231975
+      }
+    },
+    {
+      "id": "B284b",
+      "year": 1793,
+      "place": "Le Mans",
+      "group": "joint",
+      "nation_a": "france_vendee",
+      "nation_b": "france",
+      "personnel_a": 25000,
+      "personnel_b": 25000,
+      "y": 0,
+      "commanders": [
+        [
+          "La Rochejacquelin, Vendéerchef"
+        ],
+        [
+          "Marceau, franz. Gen.",
+          "Kleber, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5010297923568845,
+        "nation": 0.476428243986708,
+        "v7": 0.48963100000000004,
+        "new": 0.5102624359596559
+      }
+    },
+    {
+      "id": "B285d",
+      "year": 1793,
+      "place": "Weissenburg (= Geisberg)",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 35000,
+      "personnel_b": 30000,
+      "y": 1,
+      "commanders": [
+        [
+          "Hoche, franz. Gen."
+        ],
+        [
+          "Wurmser, österr. Gen.",
+          "Braunschweig, Hz. Karl Wilhelm, preuß. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5289170947991393,
+        "nation": 0.3615570429171884,
+        "v7": 0.57886,
+        "new": 0.3745765934144479
+      }
+    },
+    {
+      "id": "B292a",
+      "year": 1794,
+      "place": "Rawka (= Szczekocyny)",
+      "group": "joint",
+      "nation_a": "prussia_germany",
+      "nation_b": "poland",
+      "personnel_a": 26000,
+      "personnel_b": 26000,
+      "y": 1,
+      "commanders": [
+        [
+          "Favrat",
+          "Denisow"
+        ],
+        [
+          "Kosciuszko, poln. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5007873186418869,
+        "nation": 0.8385223489779643,
+        "v7": 0.793247,
+        "new": 0.7048444871332319
+      }
+    },
+    {
+      "id": "B294a",
+      "year": 1794,
+      "place": "Schänzel",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 9000,
+      "personnel_b": 6000,
+      "y": 1,
+      "commanders": [
+        [
+          "Desgranges",
+          "Siscé, franz. Gen."
+        ],
+        [
+          "Pfau"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5720192651515755,
+        "nation": 0.3726662568060985,
+        "v7": 0.401909,
+        "new": 0.42965188198287824
+      }
+    },
+    {
+      "id": "B303c",
+      "year": 1795,
+      "place": "Quibéron (Sainte-Barbe, Penthièvre)",
+      "group": "joint",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 17000,
+      "personnel_b": 13000,
+      "y": 0,
+      "commanders": [
+        [
+          "Hervilly, franz. Royalistenführer",
+          "Puisaye, franz. Royalistenführer",
+          "Sombreuil, franz. Royalistenführer"
+        ],
+        [
+          "Hoche, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.45353036800668867,
+        "nation": 0.26061277435768004,
+        "v7": 0.35785,
+        "new": 0.3162219110208504
+      }
+    },
+    {
+      "id": "B318b",
+      "year": 1797,
+      "place": "Mantua (= La Favorita)",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 28000,
+      "personnel_b": 16000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Wurmser, österr. Gen.",
+          "Provera, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6002496134593217,
+        "nation": 0.8497216401459332,
+        "v7": 0.868771,
+        "new": 0.9604483446659063
+      }
+    },
+    {
+      "id": "B344b",
+      "year": 1799,
+      "place": "Mollis",
+      "group": "joint",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 9000,
+      "personnel_b": 3000,
+      "y": 0,
+      "commanders": [
+        [
+          "Jellachich, österr. Gen.",
+          "Linken, österr. Gen.",
+          "Auffenberg, österr. Gen."
+        ],
+        [
+          "Molitor, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.3164123130220373,
+        "nation": 0.20467912647191278,
+        "v7": 0.32221599999999995,
+        "new": 0.3495023696358641
+      }
+    },
+    {
+      "id": "B376a",
+      "year": 1806,
+      "place": "Lübeck",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 30000,
+      "personnel_b": 15000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bernadotte, franz. Gen.",
+          "Soult, franz. Gen."
+        ],
+        [
+          "Blücher, preuß. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6212837801903042,
+        "nation": 0.8577539876983904,
+        "v7": 0.498254,
+        "new": 0.8076083466496167
+      }
+    },
+    {
+      "id": "B396b",
+      "year": 1809,
+      "place": "Innsbruck (am Berge Isel, Wiltau)",
+      "group": "joint",
+      "nation_a": "bavaria",
+      "nation_b": "austria_imperial",
+      "personnel_a": 4000,
+      "personnel_b": 15000,
+      "y": 0,
+      "commanders": [
+        [
+          "Bisson, franz. Gen."
+        ],
+        [
+          "Teimer, österr. Major",
+          "Speckbacher, Tiroler Freiheitskämpfer"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.7174693745904445,
+        "nation": 0.9235557816084857,
+        "v7": 0.897466,
+        "new": 0.9136479089318967
+      }
+    },
+    {
+      "id": "B406b",
+      "year": 1809,
+      "place": "Innsbruck (am Berge Isel)",
+      "group": "joint",
+      "nation_a": "austria_imperial",
+      "nation_b": "bavaria",
+      "personnel_a": 15000,
+      "personnel_b": 5000,
+      "y": 1,
+      "commanders": [
+        [
+          "Buol, österr. Gen.",
+          "Hofer, Tiroler Freiheitskämpfer"
+        ],
+        [
+          "Deroy"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6850425704906146,
+        "nation": 0.9009040151428881,
+        "v7": 0.877138,
+        "new": 0.9155554017398531
+      }
+    },
+    {
+      "id": "B411a",
+      "year": 1809,
+      "place": "Oberau (Sachsenklemme)",
+      "group": "joint",
+      "nation_a": "rhine_confederation",
+      "nation_b": "tyrol_insurgents",
+      "personnel_a": 2300,
+      "personnel_b": 1500,
+      "y": 0,
+      "commanders": [
+        [
+          "Rouyer"
+        ],
+        [
+          "Speckbacher, Tiroler Freiheitskämpfer",
+          "Haspinger, Tiroler Freiheitskämpfer"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.42453325665428365,
+        "nation": 0.5666995308340149,
+        "v7": 0.469592,
+        "new": 0.5245130370981297
+      }
+    },
+    {
+      "id": "B422b",
+      "year": 1811,
+      "place": "Chiclana (Barrosa)",
+      "group": "joint",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 12000,
+      "personnel_b": 10000,
+      "y": 1,
+      "commanders": [
+        [
+          "Graham, engl. Gen.",
+          "La Peña, span. Gen"
+        ],
+        [
+          "Victor, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5314466221748232,
+        "nation": 0.8671687992246665,
+        "v7": 0.631531,
+        "new": 0.75054122530761
+      }
+    },
+    {
+      "id": "BL071-030",
+      "year": 1644,
+      "place": "Marston-Moor",
+      "group": "joint",
+      "nation_a": "england_parliament",
+      "nation_b": "britain",
+      "personnel_a": 20000,
+      "personnel_b": 18000,
+      "y": 1,
+      "commanders": [
+        [
+          "Fairfax (Marston Moor)",
+          "Leslie (Marston Moor)"
+        ],
+        [
+          "Rupert, Pz. v. d. Pfalz, engl. Adm."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5182407423271451,
+        "nation": 0.7304957628615996,
+        "v7": 0.612815,
+        "new": 0.6637050866961801
+      }
+    },
+    {
+      "id": "BL073-029",
+      "year": 1645,
+      "place": "Naseby",
+      "group": "joint",
+      "nation_a": "england_parliament",
+      "nation_b": "britain",
+      "personnel_a": 20000,
+      "personnel_b": 13000,
+      "y": 1,
+      "commanders": [
+        [
+          "Cromwell, engl. Gen",
+          "Fairfax, engl. Gen."
+        ],
+        [
+          "Karl I., König v. England"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5755960072607886,
+        "nation": 0.7868269025915585,
+        "v7": 0.73129,
+        "new": 0.8168779222595165
+      }
+    },
+    {
+      "id": "BL076-010",
+      "year": 1648,
+      "place": "Zusmarshausen",
+      "group": "joint",
+      "nation_a": "austria_imperial",
+      "nation_b": "sweden",
+      "personnel_a": 10000,
+      "personnel_b": 20000,
+      "y": 0,
+      "commanders": [
+        [
+          "Holzapfel, österr. Gen."
+        ],
+        [
+          "Wrangel, schwed. Adm.",
+          "Turenne, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6214528013956581,
+        "nation": 0.8686890798993646,
+        "v7": 0.872364,
+        "new": 0.892814171924335
+      }
+    },
+    {
+      "id": "BL083-028",
+      "year": 1656,
+      "place": "Warschau",
+      "group": "joint",
+      "nation_a": "poland",
+      "nation_b": "sweden",
+      "personnel_a": 70000,
+      "personnel_b": 19000,
+      "y": 0,
+      "commanders": [
+        [
+          "Johann II., Kasimir, König v. Polen"
+        ],
+        [
+          "Karl X., Gustav, König v. Schweden",
+          "Friedrich Wilhelm I., Kurfürst v. Brandenburg"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.28452427450740314,
+        "nation": 0.5249419551276411,
+        "v7": 0.551937,
+        "new": 0.5567370735954913
+      }
+    },
+    {
+      "id": "BL084-024",
+      "year": 1658,
+      "place": "Dunkerque (= Dünen bei Dünkirchen)",
+      "group": "joint",
+      "nation_a": "spain",
+      "nation_b": "france",
+      "personnel_a": 12000,
+      "personnel_b": 15000,
+      "y": 0,
+      "commanders": [
+        [
+          "Juan d'Austria II., span. Gen.",
+          "Condé, franz. Gen."
+        ],
+        [
+          "Turenne, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5408273025263024,
+        "nation": 0.7751688707256644,
+        "v7": 0.818422,
+        "new": 0.8247070505201857
+      }
+    },
+    {
+      "id": "BL120-001",
+      "year": 1694,
+      "place": "Camaret",
+      "group": "joint",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 30000,
+      "personnel_b": 10000,
+      "y": 0,
+      "commanders": [
+        [
+          "Berkeley, engl. Adm.",
+          "Talmash, engl. Gen."
+        ],
+        [
+          "Vauban, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.3152876146569449,
+        "nation": 0.28545510207967917,
+        "v7": 0.17367999999999995,
+        "new": 0.2968999564590997
+      }
+    },
+    {
+      "id": "BL137-012",
+      "year": 1704,
+      "place": "Höchstädt (= Blindheim)",
+      "group": "joint",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 50000,
+      "personnel_b": 52000,
+      "y": 1,
+      "commanders": [
+        [
+          "Marlborough, engl. Gen.",
+          "Eugen, Pz. v. Savoyen, österr. Gen."
+        ],
+        [
+          "Tallard, franz. Gen.",
+          "Max Emmanuel v. Bayern"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.49255169243706765,
+        "nation": 0.4210716174413208,
+        "v7": 0.583783,
+        "new": 0.43152338443837723
+      }
+    },
+    {
+      "id": "BL154-002",
+      "year": 1708,
+      "place": "Oudenarde",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 80000,
+      "personnel_b": 90000,
+      "y": 0,
+      "commanders": [
+        [
+          "Burgund, Hz. v., franz. Gen."
+        ],
+        [
+          "Marlborough, engl. Gen.",
+          "Eugen, Pz. v. Savoyen, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.520227178810396,
+        "nation": 0.5072108414540941,
+        "v7": 0.6875089999999999,
+        "new": 0.7045367469425263
+      }
+    },
+    {
+      "id": "BL204-022",
+      "year": 1745,
+      "place": "Bassignana",
+      "group": "joint",
+      "nation_a": "spain",
+      "nation_b": "italy_sardinia",
+      "personnel_a": 50000,
+      "personnel_b": 30000,
+      "y": 1,
+      "commanders": [
+        [
+          "Gages, span. Gen.",
+          "Maillebois, franz Gen."
+        ],
+        [
+          "Karl Emmanuel IV., König von Sardinien",
+          "Schulenburg, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5895422300326437,
+        "nation": 0.7416862767520358,
+        "v7": 0.643561,
+        "new": 0.727835263823385
+      }
+    },
+    {
+      "id": "BL208-001",
+      "year": 1746,
+      "place": "Piacenza",
+      "group": "joint",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 40000,
+      "personnel_b": 44000,
+      "y": 1,
+      "commanders": [
+        [
+          "Liechtenstein, österr. Gen."
+        ],
+        [
+          "Maillebois, franz Gen.",
+          "Gages, span. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.4819642121466969,
+        "nation": 0.43433764570139816,
+        "v7": 0.394952,
+        "new": 0.44049753730788627
+      }
+    },
+    {
+      "id": "BL220-016",
+      "year": 1757,
+      "place": "Rossbach",
+      "group": "joint",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 22000,
+      "personnel_b": 41000,
+      "y": 1,
+      "commanders": [
+        [
+          "Friedrich II., König v. Preußen"
+        ],
+        [
+          "Soubise, franz. Gen.",
+          "Hildburghausen, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.3913925612089031,
+        "nation": 0.4583908226456492,
+        "v7": 0.604252,
+        "new": 0.6138864310525377
+      }
+    },
+    {
+      "id": "BL232-001",
+      "year": 1759,
+      "place": "Kunersdorf",
+      "group": "joint",
+      "nation_a": "prussia_germany",
+      "nation_b": "russia",
+      "personnel_a": 48000,
+      "personnel_b": 70000,
+      "y": 0,
+      "commanders": [
+        [
+          "Friedrich II., König v. Preußen"
+        ],
+        [
+          "Soltykow, russ. Gen.",
+          "Laudon, österr Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.565976540997607,
+        "nation": 0.46634398053292836,
+        "v7": 0.286544,
+        "new": 0.34923282403665057
+      }
+    },
+    {
+      "id": "BL244-014",
+      "year": 1761,
+      "place": "Vellinghausen",
+      "group": "joint",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 52000,
+      "personnel_b": 100000,
+      "y": 1,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Ferdinand, preuß. Gen."
+        ],
+        [
+          "Broglie, franz. Gen. (2)",
+          "Soubise, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.3857513773550391,
+        "nation": 0.3539466591295415,
+        "v7": 0.426057,
+        "new": 0.3926100696802544
+      }
+    },
+    {
+      "id": "BL264-023",
+      "year": 1789,
+      "place": "Fokšani",
+      "group": "joint",
+      "nation_a": "ottoman",
+      "nation_b": "austria_imperial",
+      "personnel_a": 30000,
+      "personnel_b": 23000,
+      "y": 0,
+      "commanders": [
+        [
+          "Derwisch Mehemed Pascha (1789)"
+        ],
+        [
+          "Koburg, Pz. Josias, öst. Gen.",
+          "Suworow, russ. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.45308509997888846,
+        "nation": 0.8899843134487795,
+        "v7": 0.818987,
+        "new": 0.9379985282300735
+      }
+    },
+    {
+      "id": "BL265-001",
+      "year": 1789,
+      "place": "Martineštie",
+      "group": "joint",
+      "nation_a": "ottoman",
+      "nation_b": "austria_imperial",
+      "personnel_a": 100000,
+      "personnel_b": 27000,
+      "y": 0,
+      "commanders": [
+        [
+          "Hassan Pascha, türk. Gen."
+        ],
+        [
+          "Koburg, Pz. Josias, öst. Gen.",
+          "Suworow, russ. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.2838953933582742,
+        "nation": 0.7091504830970934,
+        "v7": 0.586622,
+        "new": 0.8001476319523402
+      }
+    },
+    {
+      "id": "BL514-012",
+      "year": 1854,
+      "place": "Alma",
+      "group": "joint",
+      "nation_a": "russia",
+      "nation_b": "britain",
+      "personnel_a": 35000,
+      "personnel_b": 65000,
+      "y": 0,
+      "commanders": [
+        [
+          "Menczikoff, russ. Gen. (2)"
+        ],
+        [
+          "Saint-Arnaud, franz. Gen.",
+          "Raglan, engl. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.6083281722256697,
+        "nation": 0.8313808352798877,
+        "v7": 0.79416,
+        "new": 0.8155336996683334
+      }
+    },
+    {
+      "id": "BL515-009",
+      "year": 1854,
+      "place": "Inkerman",
+      "group": "joint",
+      "nation_a": "russia",
+      "nation_b": "britain",
+      "personnel_a": 56000,
+      "personnel_b": 54000,
+      "y": 0,
+      "commanders": [
+        [
+          "Menczikoff, russ. Gen. (2)"
+        ],
+        [
+          "Raglan, engl. Gen.",
+          "Canrobert, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.493619011462348,
+        "nation": 0.707253980397837,
+        "v7": 0.650678,
+        "new": 0.6737485626480283
+      }
+    },
+    {
+      "id": "BL520-002",
+      "year": 1859,
+      "place": "Melegnano (Marignano)",
+      "group": "joint",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 40500,
+      "personnel_b": 8500,
+      "y": 1,
+      "commanders": [
+        [
+          "Baraguey d'Hilliers, franz. Gen. (2)"
+        ],
+        [
+          "Boér",
+          "Roden"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.751625997846498,
+        "nation": 0.9746207083125342,
+        "v7": 0.882292,
+        "new": 0.9503594619636413
+      }
+    },
+    {
+      "id": "BL053-021",
+      "year": 1628,
+      "place": "Wolgast",
+      "group": "pages",
+      "nation_a": "denmark",
+      "nation_b": "austria_imperial",
+      "personnel_a": 6000,
+      "personnel_b": 7000,
+      "y": 0,
+      "commanders": [
+        [
+          "Christian IV., König v. Dänemark"
+        ],
+        [
+          "Wallenstein, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5270163456967177,
+        "nation": 0.7424537024164233,
+        "v7": 0.557659,
+        "new": 0.8226761305077472
+      }
+    },
+    {
+      "id": "BL053-030",
+      "year": 1629,
+      "place": "Stuhm",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "sweden",
+      "personnel_a": 30000,
+      "personnel_b": 15000,
+      "y": 1,
+      "commanders": [
+        [
+          "Arnheim (Arnim), sächs. Gen.",
+          "Koniecpolski, poln. Gen."
+        ],
+        [
+          "Gustav II. Adolf, König v. Schweden"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6198782649199752,
+        "nation": 0.45176932401957554,
+        "v7": 0.417423,
+        "new": 0.4276338410177465
+      }
+    },
+    {
+      "id": "BL054-002",
+      "year": 1630,
+      "place": "Avigliana (Veillane)",
+      "group": "pages",
+      "nation_a": "italy_sardinia",
+      "nation_b": "france",
+      "personnel_a": 20000,
+      "personnel_b": 10000,
+      "y": 0,
+      "commanders": [
+        [
+          "Doria, piemont. Gen."
+        ],
+        [
+          "Montmorency, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.3801303870649221,
+        "nation": 0.6572152430263019,
+        "v7": 0.61164,
+        "new": 0.6174152613522171
+      }
+    },
+    {
+      "id": "BL057-010",
+      "year": 1633,
+      "place": "Steinau",
+      "group": "pages",
+      "nation_a": "sweden",
+      "nation_b": "austria_imperial",
+      "personnel_a": 6000,
+      "personnel_b": 30000,
+      "y": 0,
+      "commanders": [
+        [
+          "Thurn, schwed. Gen."
+        ],
+        [
+          "Wallenstein, österr. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.7566555491962056,
+        "nation": 0.6730189604921607,
+        "v7": 0.7089110000000001,
+        "new": 0.7476565524154173
+      }
+    },
+    {
+      "id": "BL060-003",
+      "year": 1635,
+      "place": "Morbegno",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "spain",
+      "personnel_a": 3000,
+      "personnel_b": 4000,
+      "y": 1,
+      "commanders": [
+        [
+          "Rohan, franz. Gen."
+        ],
+        [
+          "Serbelloni, span. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.45019064575537376,
+        "nation": 0.8056591117541532,
+        "v7": 0.744485,
+        "new": 0.8460450719428462
+      }
+    },
+    {
+      "id": "BL060-018",
+      "year": 1636,
+      "place": "Haaselünne",
+      "group": "pages",
+      "nation_a": "sweden",
+      "nation_b": "austria_imperial",
+      "personnel_a": 5000,
+      "personnel_b": 3000,
+      "y": 1,
+      "commanders": [
+        [
+          "Kniphausen, schwed. Gen."
+        ],
+        [
+          "Vehlen, österr. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5906999677051061,
+        "nation": 0.9114337328655866,
+        "v7": 0.836941,
+        "new": 0.8840495487618257
+      }
+    },
+    {
+      "id": "BL062-023",
+      "year": 1638,
+      "place": "Wittenweier",
+      "group": "pages",
+      "nation_a": "sweden",
+      "nation_b": "austria_imperial",
+      "personnel_a": 14000,
+      "personnel_b": 17000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bernhard, Hz. v. Sachsen-Weimar, schwed. Gen."
+        ],
+        [
+          "Götz, österr. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.46635457742525427,
+        "nation": 0.7731249030999389,
+        "v7": 0.689669,
+        "new": 0.7353222064634237
+      }
+    },
+    {
+      "id": "BL064-022",
+      "year": 1639,
+      "place": "Brandeis",
+      "group": "pages",
+      "nation_a": "sweden",
+      "nation_b": "austria_imperial",
+      "personnel_a": 18000,
+      "personnel_b": 10000,
+      "y": 1,
+      "commanders": [
+        [
+          "Banér, schwed. Gen."
+        ],
+        [
+          "Hofkirchen, österr. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6037260792471056,
+        "nation": 0.8882179319823313,
+        "v7": 0.865517,
+        "new": 0.9197620274991753
+      }
+    },
+    {
+      "id": "BL132-001",
+      "year": 1703,
+      "place": "Steckene",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "netherlands",
+      "personnel_a": 2500,
+      "personnel_b": 7000,
+      "y": 0,
+      "commanders": [
+        [
+          "Hessy, franz. Gen."
+        ],
+        [
+          "Sparr, holl. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.6739675976141566,
+        "nation": 0.2709455937365337,
+        "v7": 0.40219499999999997,
+        "new": 0.2992877150206591
+      }
+    },
+    {
+      "id": "BL132-008",
+      "year": 1703,
+      "place": "Munderkingen",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 5000,
+      "personnel_b": 4200,
+      "y": 0,
+      "commanders": [
+        [
+          "Latour, österr. Gen."
+        ],
+        [
+          "Légal, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.47020134374287814,
+        "nation": 0.6973215400096218,
+        "v7": 0.521502,
+        "new": 0.7160692720787116
+      }
+    },
+    {
+      "id": "BL135-011",
+      "year": 1704,
+      "place": "Castelnuovo di Bormida",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 4000,
+      "personnel_b": 10000,
+      "y": 0,
+      "commanders": [
+        [
+          "Solari, österr. Gen."
+        ],
+        [
+          "Vendôme, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.657973132920584,
+        "nation": 0.8771247646883141,
+        "v7": 0.837435,
+        "new": 0.9433158599350939
+      }
+    },
+    {
+      "id": "BL135-022",
+      "year": 1704,
+      "place": "Eisenstadt (Kis-Marton)",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "hungary_insurgents",
+      "personnel_a": 4400,
+      "personnel_b": 10000,
+      "y": 1,
+      "commanders": [
+        [
+          "Heister, österr. Gen."
+        ],
+        [
+          "Károlyi, ungar. Insurgentenführer"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.358580037885894,
+        "nation": 0.7174039699561024,
+        "v7": 0.594605,
+        "new": 0.7170840172273829
+      }
+    },
+    {
+      "id": "BL135-029",
+      "year": 1704,
+      "place": "Schmöllnitz (= Szomolyán, Nádás)",
+      "group": "pages",
+      "nation_a": "hungary_insurgents",
+      "nation_b": "austria_imperial",
+      "personnel_a": 10000,
+      "personnel_b": 2400,
+      "y": 1,
+      "commanders": [
+        [
+          "Bercsényi, ungar. Insurgentenführer"
+        ],
+        [
+          "Ritschan, österr. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.7327221715195671,
+        "nation": 0.46138631662464163,
+        "v7": 0.633553,
+        "new": 0.5626921372683839
+      }
+    },
+    {
+      "id": "BL139-026",
+      "year": 1704,
+      "place": "Páta",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "hungary_insurgents",
+      "personnel_a": 3000,
+      "personnel_b": 12000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bussy-Rabutin, österr. Gen."
+        ],
+        [
+          "Cassus, ungar. Insurgentenführer"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.27291556529378813,
+        "nation": 0.5514800143471265,
+        "v7": 0.377039,
+        "new": 0.4482539953600274
+      }
+    },
+    {
+      "id": "BL142-024",
+      "year": 1705,
+      "place": "Wanghe",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 14000,
+      "personnel_b": 15000,
+      "y": 1,
+      "commanders": [
+        [
+          "Marlborough, engl. Gen."
+        ],
+        [
+          "Villeroi, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.4870681564687642,
+        "nation": 0.43043992445487245,
+        "v7": 0.645862,
+        "new": 0.653589343082393
+      }
+    },
+    {
+      "id": "BL150-001",
+      "year": 1706,
+      "place": "Castiglione delle Stiviere",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 10000,
+      "personnel_b": 15000,
+      "y": 0,
+      "commanders": [
+        [
+          "Hessen-Cassel, österr. Gen. (2)"
+        ],
+        [
+          "Médavi, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5724643058364177,
+        "nation": 0.7271923458749354,
+        "v7": 0.674859,
+        "new": 0.7586348656535468
+      }
+    },
+    {
+      "id": "BL157-015",
+      "year": 1708,
+      "place": "Hondschoote",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 1200,
+      "personnel_b": 3000,
+      "y": 0,
+      "commanders": [
+        [
+          "Katten, preuß. Oberst"
+        ],
+        [
+          "Monroux, franz. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.6570099097238511,
+        "nation": 0.6925928710551853,
+        "v7": 0.542402,
+        "new": 0.6943366124706783
+      }
+    },
+    {
+      "id": "BL160-015",
+      "year": 1709,
+      "place": "Malplaquet",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 93000,
+      "personnel_b": 90000,
+      "y": 1,
+      "commanders": [
+        [
+          "Marlborough, engl. Gen.",
+          "Eugen, Pz. v. Savoyen, österr. Gen."
+        ],
+        [
+          "Villars, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5053488607837776,
+        "nation": 0.41069977048967626,
+        "v7": 0.622427,
+        "new": 0.5290710938280786
+      }
+    },
+    {
+      "id": "BL166-022",
+      "year": 1711,
+      "place": "Tortosa",
+      "group": "pages",
+      "nation_a": "spain",
+      "nation_b": "austria_imperial",
+      "personnel_a": 3000,
+      "personnel_b": 2000,
+      "y": 1,
+      "commanders": [
+        [
+          "Glines, span. Gen"
+        ],
+        [
+          "Wetzel, österr. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5713533617464642,
+        "nation": 0.45822130859536364,
+        "v7": 0.372814,
+        "new": 0.4699814789441683
+      }
+    },
+    {
+      "id": "BL167-013",
+      "year": 1712,
+      "place": "Denain",
+      "group": "pages",
+      "nation_a": "netherlands",
+      "nation_b": "france",
+      "personnel_a": 18000,
+      "personnel_b": 30000,
+      "y": 0,
+      "commanders": [
+        [
+          "Eugen, Pz. v. Savoyen, österr. Gen."
+        ],
+        [
+          "Villars, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5906760143617688,
+        "nation": 0.9196281438933276,
+        "v7": 0.865875,
+        "new": 0.8294243424907313
+      }
+    },
+    {
+      "id": "BL214-002",
+      "year": 1755,
+      "place": "Fort Duquesne (= am Monongahela)",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 1000,
+      "personnel_b": 2300,
+      "y": 1,
+      "commanders": [
+        [
+          "Beaujeu, franz. Kapitän"
+        ],
+        [
+          "Braddock, engl. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.3565951374105509,
+        "nation": 0.27526033775514247,
+        "v7": 0.220188,
+        "new": 0.26669555687776125
+      }
+    },
+    {
+      "id": "BL225-003",
+      "year": 1758,
+      "place": "Domstadtl",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "prussia_germany",
+      "personnel_a": 11000,
+      "personnel_b": 7000,
+      "y": 1,
+      "commanders": [
+        [
+          "Laudon, österr Gen."
+        ],
+        [
+          "Ziethen, preuß. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5787661215263521,
+        "nation": 0.49273967706422184,
+        "v7": 0.359441,
+        "new": 0.5449639909922094
+      }
+    },
+    {
+      "id": "BL225-028",
+      "year": 1758,
+      "place": "Ticonderoga (= Carillon)",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 15000,
+      "personnel_b": 3600,
+      "y": 0,
+      "commanders": [
+        [
+          "Abercrombie, engl. Gen."
+        ],
+        [
+          "Montcalm, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.26733712059171266,
+        "nation": 0.12017429330719753,
+        "v7": 0.12057099999999998,
+        "new": 0.10874177096743065
+      }
+    },
+    {
+      "id": "BL226-002",
+      "year": 1758,
+      "place": "Sandershausen",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "hesse",
+      "personnel_a": 7500,
+      "personnel_b": 4500,
+      "y": 1,
+      "commanders": [
+        [
+          "Broglie, franz. Gen. (2)"
+        ],
+        [
+          "Ysenburg, hess. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5899810318146497,
+        "nation": 0.7951596869279539,
+        "v7": 0.797076,
+        "new": 0.8351767063022373
+      }
+    },
+    {
+      "id": "BL226-032",
+      "year": 1758,
+      "place": "Meer",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 6000,
+      "personnel_b": 3000,
+      "y": 0,
+      "commanders": [
+        [
+          "Chevert, franz. Gen."
+        ],
+        [
+          "Imhof, hess. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.37888941573919055,
+        "nation": 0.303837710796368,
+        "v7": 0.38137600000000005,
+        "new": 0.28492394835735246
+      }
+    },
+    {
+      "id": "BL229-011",
+      "year": 1758,
+      "place": "Condore",
+      "group": "pages",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 6500,
+      "personnel_b": 2600,
+      "y": 0,
+      "commanders": [
+        [
+          "Conflans, franz. Gen."
+        ],
+        [
+          "Forde, engl. Obstlt."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.342794704057678,
+        "nation": 0.2450131350698369,
+        "v7": 0.336527,
+        "new": 0.26936204296751876
+      }
+    },
+    {
+      "id": "BL235-011",
+      "year": 1759,
+      "place": "Meissen (= Korbitz)",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "austria_imperial",
+      "personnel_a": 13500,
+      "personnel_b": 26000,
+      "y": 0,
+      "commanders": [
+        [
+          "Finck, preuß. Gen."
+        ],
+        [
+          "Haddick, österr Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6133359081799886,
+        "nation": 0.5075009937774289,
+        "v7": 0.437709,
+        "new": 0.6537817465732798
+      }
+    },
+    {
+      "id": "BL235-022",
+      "year": 1759,
+      "place": "Hoyerswerda",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "austria_imperial",
+      "personnel_a": 30000,
+      "personnel_b": 4000,
+      "y": 1,
+      "commanders": [
+        [
+          "Heinrich, Prinz v. Preußen"
+        ],
+        [
+          "Wehla, österr. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.8056098107043851,
+        "nation": 0.9766335110459449,
+        "v7": 0.965983,
+        "new": 0.9736301976131492
+      }
+    },
+    {
+      "id": "BL237-002",
+      "year": 1759,
+      "place": "Maxen",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "prussia_germany",
+      "personnel_a": 38000,
+      "personnel_b": 13500,
+      "y": 1,
+      "commanders": [
+        [
+          "Daun (Leopold), österr. Gen."
+        ],
+        [
+          "Finck, preuß. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6747956685710791,
+        "nation": 0.6327857335013239,
+        "v7": 0.565224,
+        "new": 0.7986489749390384
+      }
+    },
+    {
+      "id": "BL237-032",
+      "year": 1759,
+      "place": "Cölln",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "prussia_germany",
+      "personnel_a": 12000,
+      "personnel_b": 4000,
+      "y": 1,
+      "commanders": [
+        [
+          "Beck, österr. Gen."
+        ],
+        [
+          "Diercke, preuß. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.684371957750147,
+        "nation": 0.6530712435278723,
+        "v7": 0.523185,
+        "new": 0.6971886374572174
+      }
+    },
+    {
+      "id": "BL239-002",
+      "year": 1760,
+      "place": "Korbach",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 16000,
+      "personnel_b": 30000,
+      "y": 0,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Karl Wilhelm, preuß. Gen."
+        ],
+        [
+          "Broglie, franz. Gen. (2)"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6096640992014212,
+        "nation": 0.544940377751418,
+        "v7": 0.47848999999999997,
+        "new": 0.6195210151070987
+      }
+    },
+    {
+      "id": "BL241-002",
+      "year": 1760,
+      "place": "Strehla",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "austria_imperial",
+      "personnel_a": 12000,
+      "personnel_b": 22000,
+      "y": 0,
+      "commanders": [
+        [
+          "Hülsen, preuß. Gen."
+        ],
+        [
+          "Pfalz-Zweibrücken"
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.6050246561523844,
+        "nation": 0.5168980096437799,
+        "v7": 0.38832999999999995,
+        "new": 0.5726779740657734
+      }
+    },
+    {
+      "id": "BL242-025",
+      "year": 1760,
+      "place": "Kloster Camp",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 16000,
+      "personnel_b": 20000,
+      "y": 0,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Karl Wilhelm, preuß. Gen."
+        ],
+        [
+          "Castries, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5401933466269103,
+        "nation": 0.4880343311213764,
+        "v7": 0.454052,
+        "new": 0.42654002386599144
+      }
+    },
+    {
+      "id": "BL247-001",
+      "year": 1762,
+      "place": "Burkersdorf",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "prussia_germany",
+      "personnel_a": 20000,
+      "personnel_b": 23000,
+      "y": 0,
+      "commanders": [
+        [
+          "Daun (Leopold), österr. Gen."
+        ],
+        [
+          "Friedrich II., König v. Preußen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5262438266324079,
+        "nation": 0.6214825560790552,
+        "v7": 0.78342,
+        "new": 0.6864056767374367
+      }
+    },
+    {
+      "id": "BL247-023",
+      "year": 1762,
+      "place": "Teplitz",
+      "group": "pages",
+      "nation_a": "austria_imperial",
+      "nation_b": "prussia_germany",
+      "personnel_a": 8000,
+      "personnel_b": 10000,
+      "y": 1,
+      "commanders": [
+        [
+          "Löwenstein, österr. Gen."
+        ],
+        [
+          "Seydlitz, preuß. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.45931686969537655,
+        "nation": 0.3525097374825145,
+        "v7": 0.201704,
+        "new": 0.376562803350318
+      }
+    },
+    {
+      "id": "BL247-030",
+      "year": 1762,
+      "place": "Reichenbach",
+      "group": "pages",
+      "nation_a": "prussia_germany",
+      "nation_b": "austria_imperial",
+      "personnel_a": 16000,
+      "personnel_b": 32000,
+      "y": 1,
+      "commanders": [
+        [
+          "Braunschweig-Bevern, Hz. v., preuß. Gen."
+        ],
+        [
+          "Daun (Leopold), österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.3807848390317897,
+        "nation": 0.34858605056116027,
+        "v7": 0.510218,
+        "new": 0.23115237130125058
+      }
+    },
+    {
+      "id": "BL248-001",
+      "year": 1762,
+      "place": "Friedberg (= Johannisberg)",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 16000,
+      "personnel_b": 24000,
+      "y": 0,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Karl Wilhelm, preuß. Gen."
+        ],
+        [
+          "Condé, franz. Gen. (2)"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5714910927779043,
+        "nation": 0.5381324566726184,
+        "v7": 0.504563,
+        "new": 0.48743063430207556
+      }
+    },
+    {
+      "id": "BL248-012",
+      "year": 1762,
+      "place": "Amöneburg (= Brücker Mühle)",
+      "group": "pages",
+      "nation_a": "britain",
+      "nation_b": "france",
+      "personnel_a": 10000,
+      "personnel_b": 12000,
+      "y": 0,
+      "commanders": [
+        [
+          "Braunschweig, Hz. Ferdinand, preuß. Gen."
+        ],
+        [
+          "Castries, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5325615804783652,
+        "nation": 0.4673656251487446,
+        "v7": 0.430345,
+        "new": 0.3802054820841264
+      }
+    },
+    {
+      "id": "B469a",
+      "year": 1814,
+      "place": "Hoogstraeten",
+      "group": "liberation 1814",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 12000,
+      "personnel_b": 10000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bülow, preuß. Gen."
+        ],
+        [
+          "Maison, franz. Gen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5322312728596381,
+        "nation": 0.7576575544535774,
+        "v7": 0.769269,
+        "new": 0.790814208991684
+      }
+    },
+    {
+      "id": "B469c",
+      "year": 1814,
+      "place": "Merxem (Wyneghem)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 4000,
+      "personnel_b": 15000,
+      "y": 0,
+      "commanders": [
+        [
+          "Avis"
+        ],
+        [
+          "Bülow, preuß. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.7181721257855638,
+        "nation": 0.9363288439385417,
+        "v7": 0.920167,
+        "new": 0.9489223742995097
+      }
+    },
+    {
+      "id": "B469d",
+      "year": 1814,
+      "place": "Bar-sur-Aube (Colombey-les-deux-Eglises)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 13000,
+      "personnel_b": 25000,
+      "y": 0,
+      "commanders": [
+        [
+          "Mortier, franz. Gen."
+        ],
+        [
+          "Württemberg, Kronpz. v.",
+          "Giulay, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6124452967481354,
+        "nation": 0.6546312162608898,
+        "v7": 0.602346,
+        "new": 0.6259056992665353
+      }
+    },
+    {
+      "id": "B470a",
+      "year": 1814,
+      "place": "Brienne",
+      "group": "liberation 1814",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 30000,
+      "personnel_b": 36000,
+      "y": 0,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5328928268207667,
+        "nation": 0.34068276672555653,
+        "v7": 0.603246,
+        "new": 0.6563425328986748
+      }
+    },
+    {
+      "id": "B470b",
+      "year": 1814,
+      "place": "La Rothière",
+      "group": "liberation 1814",
+      "nation_a": "allied_coalition",
+      "nation_b": "france",
+      "personnel_a": 123000,
+      "personnel_b": 41000,
+      "y": 1,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6841842342690366,
+        "nation": 0.869301396643706,
+        "v7": 0.641799,
+        "new": 0.6881322717413179
+      }
+    },
+    {
+      "id": "B471a",
+      "year": 1814,
+      "place": "Mincio (Roverbella, Valeggio, Monzambano)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 34000,
+      "personnel_b": 32000,
+      "y": 1,
+      "commanders": [
+        [
+          "Beauharnais, Pz. Eug. frz. Gen."
+        ],
+        [
+          "Bellegarde, österr. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5124249189070482,
+        "nation": 0.5634120339356529,
+        "v7": 0.540502,
+        "new": 0.48127772503490823
+      }
+    },
+    {
+      "id": "B471b",
+      "year": 1814,
+      "place": "Champaubert",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "russia",
+      "personnel_a": 5000,
+      "personnel_b": 4000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Olsufjew, russ. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5409498420353376,
+        "nation": 0.6053856688274248,
+        "v7": 0.8439,
+        "new": 0.8548016190157769
+      }
+    },
+    {
+      "id": "B471c",
+      "year": 1814,
+      "place": "Montmirail",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "russia",
+      "personnel_a": 25000,
+      "personnel_b": 39000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Sacken, russ. Gen.",
+          "York, preuß. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.42280089180062286,
+        "nation": 0.3883608497563668,
+        "v7": 0.727621,
+        "new": 0.7401177480910568
+      }
+    },
+    {
+      "id": "B472a",
+      "year": 1814,
+      "place": "Château-Thierry",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 20000,
+      "personnel_b": 30000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "York, preuß. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.4291173999594778,
+        "nation": 0.19205382701235102,
+        "v7": 0.452055,
+        "new": 0.4870791524111155
+      }
+    },
+    {
+      "id": "B472b",
+      "year": 1814,
+      "place": "Vauchamps (Etoges)",
+      "group": "liberation 1814",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 16000,
+      "personnel_b": 11000,
+      "y": 0,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.43436789613580673,
+        "nation": 0.19850782253182953,
+        "v7": 0.45020499999999997,
+        "new": 0.47414537741294704
+      }
+    },
+    {
+      "id": "B473a",
+      "year": 1814,
+      "place": "Nangis (Mormant, Valjouan)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "russia",
+      "personnel_a": 18000,
+      "personnel_b": 9000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Pahlen, russ. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6217282316893402,
+        "nation": 0.7418901214477354,
+        "v7": 0.901119,
+        "new": 0.9267100537058275
+      }
+    },
+    {
+      "id": "B473b",
+      "year": 1814,
+      "place": "Montereau",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 30000,
+      "personnel_b": 15000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Württemberg, Kronpz. v."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6225100796839957,
+        "nation": 0.7413949380468172,
+        "v7": 0.897179,
+        "new": 0.9366477574465046
+      }
+    },
+    {
+      "id": "B473d",
+      "year": 1814,
+      "place": "Troyes (Fontvannes)",
+      "group": "liberation 1814",
+      "nation_a": "allied_coalition",
+      "nation_b": "france",
+      "personnel_a": 10000,
+      "personnel_b": 15000,
+      "y": 0,
+      "commanders": [
+        [
+          "Liechtenstein, österr. Gen. (4)"
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5729022733881012,
+        "nation": 0.500866806111329,
+        "v7": 0.757648,
+        "new": 0.7842980959061499
+      }
+    },
+    {
+      "id": "B474a",
+      "year": 1814,
+      "place": "Bar-sur-Aube",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 25000,
+      "personnel_b": 90000,
+      "y": 0,
+      "commanders": [
+        [
+          "Oudinot, frz. Gen."
+        ],
+        [
+          "Schwarzenberg, österr. Gen. (2)"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.7110315142651505,
+        "nation": 0.8081387485944181,
+        "v7": 0.825133,
+        "new": 0.9014619966342683
+      }
+    },
+    {
+      "id": "B474b",
+      "year": 1814,
+      "place": "Orthez",
+      "group": "peninsula 1814",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 35000,
+      "personnel_b": 45000,
+      "y": 0,
+      "commanders": [
+        [
+          "Soult, franz. Gen."
+        ],
+        [
+          "Wellington, engl. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5442939146739427,
+        "nation": 0.8052510951327092,
+        "v7": 0.80288,
+        "new": 0.9209976215830435
+      }
+    },
+    {
+      "id": "B475a",
+      "year": 1814,
+      "place": "Saint-Julien (Landecy, Les Lusiettes)",
+      "group": "liberation 1814",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 6000,
+      "personnel_b": 11000,
+      "y": 1,
+      "commanders": [
+        [
+          "Klebelsberg, österr. Gen."
+        ],
+        [
+          "Marchand, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.3925497525836534,
+        "nation": 0.2805491216109766,
+        "v7": 0.308232,
+        "new": 0.38884682271285903
+      }
+    },
+    {
+      "id": "B475b",
+      "year": 1814,
+      "place": "Parma",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 12000,
+      "personnel_b": 4000,
+      "y": 1,
+      "commanders": [
+        [
+          "Grenier, franz. Gen."
+        ],
+        [
+          "Starhemberg (1814)"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6868820191851265,
+        "nation": 0.828581196437024,
+        "v7": 0.809804,
+        "new": 0.8299918649071711
+      }
+    },
+    {
+      "id": "B475d",
+      "year": 1814,
+      "place": "Laubressel (La Guillotière, Troyes)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 20000,
+      "personnel_b": 50000,
+      "y": 0,
+      "commanders": [
+        [
+          "Macdonald, franz. Gen."
+        ],
+        [
+          "Schwarzenberg, österr. Gen. (2)"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6557167994857023,
+        "nation": 0.7253771109241949,
+        "v7": 0.722958,
+        "new": 0.7999005892620019
+      }
+    },
+    {
+      "id": "B476b",
+      "year": 1814,
+      "place": "Craonne",
+      "group": "liberation 1814",
+      "nation_a": "russia",
+      "nation_b": "france",
+      "personnel_a": 100000,
+      "personnel_b": 40000,
+      "y": 0,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.344035274709546,
+        "nation": 0.25366466713777114,
+        "v7": 0.591376,
+        "new": 0.5108086741120894
+      }
+    },
+    {
+      "id": "B477a",
+      "year": 1814,
+      "place": "Bergen-op-Zoom",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 2700,
+      "personnel_b": 9000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bizanet, franz. Gen."
+        ],
+        [
+          "Graham, engl. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.29936159543961277,
+        "nation": 0.06272276905162655,
+        "v7": 0.157516,
+        "new": 0.10592647889448296
+      }
+    },
+    {
+      "id": "B477b",
+      "year": 1814,
+      "place": "Laon",
+      "group": "liberation 1814",
+      "nation_a": "allied_coalition",
+      "nation_b": "france",
+      "personnel_a": 100000,
+      "personnel_b": 50000,
+      "y": 1,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6193293457649514,
+        "nation": 0.7972571985439233,
+        "v7": 0.533127,
+        "new": 0.567307468661027
+      }
+    },
+    {
+      "id": "B477c",
+      "year": 1814,
+      "place": "Mâcon",
+      "group": "liberation 1814",
+      "nation_a": "austria_imperial",
+      "nation_b": "france",
+      "personnel_a": 8000,
+      "personnel_b": 5000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bianchi, österr. Gen."
+        ],
+        [
+          "Musnier, franz. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5812955151008524,
+        "nation": 0.6007816540247338,
+        "v7": 0.612787,
+        "new": 0.7364650138367385
+      }
+    },
+    {
+      "id": "B478b",
+      "year": 1814,
+      "place": "Reims",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "russia",
+      "personnel_a": 30000,
+      "personnel_b": 13000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Saint-Priest, russ. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6453861244476594,
+        "nation": 0.7773310384346398,
+        "v7": 0.91441,
+        "new": 0.9394917424597861
+      }
+    },
+    {
+      "id": "B478c",
+      "year": 1814,
+      "place": "Limonest (Belleville, St. Georges, Lyon)",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 20000,
+      "personnel_b": 30000,
+      "y": 0,
+      "commanders": [
+        [
+          "Augereau, fz. Gen."
+        ],
+        [
+          "Hessen-Homburg, österr. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5702546975186626,
+        "nation": 0.5812110888454025,
+        "v7": 0.516618,
+        "new": 0.5056577755806095
+      }
+    },
+    {
+      "id": "B479a",
+      "year": 1814,
+      "place": "Arcis-sur-Aube",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 30000,
+      "personnel_b": 100000,
+      "y": 0,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Schwarzenberg, österr. Gen. (2)"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6994984799148305,
+        "nation": 0.7921228441015695,
+        "v7": 0.550033,
+        "new": 0.6132512110552502
+      }
+    },
+    {
+      "id": "B479b",
+      "year": 1814,
+      "place": "Fère-Champenoise",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "allied_coalition",
+      "personnel_a": 21000,
+      "personnel_b": 28000,
+      "y": 0,
+      "commanders": [
+        [
+          "Marmont, franz. Gen.",
+          "Mortier, franz. Gen."
+        ],
+        [
+          "Württemberg, Kronpz. v."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.549700786611572,
+        "nation": 0.7020508955609523,
+        "v7": 0.690974,
+        "new": 0.731086127347158
+      }
+    },
+    {
+      "id": "B480a",
+      "year": 1814,
+      "place": "Saint-Dizier",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "russia",
+      "personnel_a": 10000,
+      "personnel_b": 8800,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Wintzingerode, russ. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5239109550413157,
+        "nation": 0.5747969032159365,
+        "v7": 0.821189,
+        "new": 0.8235261289350847
+      }
+    },
+    {
+      "id": "B480b",
+      "year": 1814,
+      "place": "Paris (Montmartre)",
+      "group": "liberation 1814",
+      "nation_a": "allied_coalition",
+      "nation_b": "france",
+      "personnel_a": 100000,
+      "personnel_b": 42000,
+      "y": 1,
+      "commanders": [
+        [
+          "Barclay de Tolly, russ. Gen."
+        ],
+        [
+          "Marmont, franz. Gen.",
+          "Mortier, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6482412694025776,
+        "nation": 0.8312681020593672,
+        "v7": 0.812401,
+        "new": 0.8730175913986375
+      }
+    },
+    {
+      "id": "B480c",
+      "year": 1814,
+      "place": "Courtray",
+      "group": "liberation 1814",
+      "nation_a": "france",
+      "nation_b": "saxony",
+      "personnel_a": 13000,
+      "personnel_b": 9000,
+      "y": 1,
+      "commanders": [
+        [
+          "Maison, franz. Gen"
+        ],
+        [
+          "Thielmann, preuß. Gen."
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.5662170978772182,
+        "nation": 0.8342567284648479,
+        "v7": 0.81359,
+        "new": 0.7958834911475038
+      }
+    },
+    {
+      "id": "B481b",
+      "year": 1814,
+      "place": "Toulouse",
+      "group": "peninsula 1814",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 32000,
+      "personnel_b": 60000,
+      "y": 0,
+      "commanders": [
+        [
+          "Soult, franz. Gen."
+        ],
+        [
+          "Wellington, engl. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.6095696284039367,
+        "nation": 0.8723133785263815,
+        "v7": 0.860994,
+        "new": 0.9555668534771726
+      }
+    },
+    {
+      "id": "B485b",
+      "year": 1815,
+      "place": "Tolentino",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "austria_imperial",
+      "nation_b": "naples",
+      "personnel_a": 11000,
+      "personnel_b": 29000,
+      "y": 1,
+      "commanders": [
+        [
+          "Bianchi, österr. Gen."
+        ],
+        [
+          "Murat, franz. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.33426794383713393,
+        "nation": 0.5526797189076031,
+        "v7": 0.598573,
+        "new": 0.6447764105774033
+      }
+    },
+    {
+      "id": "B485d",
+      "year": 1815,
+      "place": "Gilly (Charleroi)",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 10000,
+      "personnel_b": 5000,
+      "y": 1,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Ziethen, preuß. Gen. (2)"
+        ]
+      ],
+      "known_sides": 1,
+      "chance_of_winner": {
+        "troops": 0.6209616102163833,
+        "nation": 0.5207090183012142,
+        "v7": 0.738561,
+        "new": 0.8155677023499412
+      }
+    },
+    {
+      "id": "B486a",
+      "year": 1815,
+      "place": "Quatre-Bras",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "britain",
+      "personnel_a": 21000,
+      "personnel_b": 32000,
+      "y": 0,
+      "commanders": [
+        [
+          "Ney"
+        ],
+        [
+          "Wellington, engl. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5739597649481332,
+        "nation": 0.7911441314292171,
+        "v7": 0.80657,
+        "new": 0.9093982587907048
+      }
+    },
+    {
+      "id": "B486b",
+      "year": 1815,
+      "place": "Ligny (Fleurus)",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "prussia_germany",
+      "nation_b": "france",
+      "personnel_a": 84000,
+      "personnel_b": 71000,
+      "y": 0,
+      "commanders": [
+        [
+          "Blücher, preuß. Gen."
+        ],
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.4707291604365448,
+        "nation": 0.27090927132105325,
+        "v7": 0.5074110000000001,
+        "new": 0.5617613836577735
+      }
+    },
+    {
+      "id": "B487a",
+      "year": 1815,
+      "place": "Waterloo (Mont St. Jean, Belle-Alliance)",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "allied_coalition",
+      "personnel_a": 72000,
+      "personnel_b": 120000,
+      "y": 0,
+      "commanders": [
+        [
+          "Napoleon I., Kaiser d. Franzosen"
+        ],
+        [
+          "Wellington, engl. Gen.",
+          "Blücher, preuß. Gen."
+        ]
+      ],
+      "known_sides": 2,
+      "chance_of_winner": {
+        "troops": 0.5885563769433675,
+        "nation": 0.7405296493303444,
+        "v7": 0.5685290000000001,
+        "new": 0.5876710949427915
+      }
+    },
+    {
+      "id": "B488a",
+      "year": 1815,
+      "place": "Wavre",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "prussia_germany",
+      "personnel_a": 32000,
+      "personnel_b": 24000,
+      "y": 1,
+      "commanders": [
+        [
+          "Grouchy, franz. Gen."
+        ],
+        [
+          "Thielmann, preuß. Gen."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5514186177887209,
+        "nation": 0.3960873254555934,
+        "v7": 0.370896,
+        "new": 0.41444419696365564
+      }
+    },
+    {
+      "id": "B488c",
+      "year": 1815,
+      "place": "Straßburg (an der Suffel)",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "austria_imperial",
+      "personnel_a": 20000,
+      "personnel_b": 40000,
+      "y": 0,
+      "commanders": [
+        [
+          "Rapp, franz. Gen."
+        ],
+        [
+          "Württemberg, Kronpz. v."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.6189563005799905,
+        "nation": 0.6566652705540565,
+        "v7": 0.6201829999999999,
+        "new": 0.6312704145826674
+      }
+    },
+    {
+      "id": "B489b",
+      "year": 1815,
+      "place": "Hausbergen",
+      "group": "hundred-days-1815 1815",
+      "nation_a": "france",
+      "nation_b": "allied_coalition",
+      "personnel_a": 17000,
+      "personnel_b": 20000,
+      "y": 0,
+      "commanders": [
+        [
+          "Rapp, franz. Gen."
+        ],
+        [
+          "Württemberg, Kronpz. v."
+        ]
+      ],
+      "known_sides": 0,
+      "chance_of_winner": {
+        "troops": 0.5276069365018964,
+        "nation": 0.6521945229701808,
+        "v7": 0.6473949999999999,
+        "new": 0.6462743373922452
+      }
+    }
+  ]
+}
