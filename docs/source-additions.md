@@ -2403,3 +2403,19 @@ earlier registries: 22 unmodified Internet Archive page images covering the newl
 alphabetic-index page images (`p944`, `p946`, `p949`, `p953`), and 5 primary manual index
 selections (`p944.txt`, `p946.txt`, `p949.txt`, `p950.txt` reusing `bodart-1908-syw-p950-image-v1`,
 and `p953.txt`). All snapshots remain one Bodart source family.
+
+## Wars of Louis XIV compact comparison companion sources (`bodart-louis-xiv-v1`), 2026-12-21
+
+Companion registry `data/bodart/louis-xiv-v1/sources.json` adds **41 records** without modifying
+earlier registries. All are unmodified Internet Archive page images (21,903,711 bytes) under
+`data/raw/bodart-louis-xiv-v1/`:
+
+- 32 battle pages: `p078`, `p079`, `p082`–`p084`, `p086`–`p091`, `p096`, `p097`, `p100`–`p108`,
+  `p110`–`p114` and `p117`–`p121`;
+- one errata page, `p914`, which corrects the Swedish total at Fehrbellin 1675;
+- 8 alphabetic-index pages: `p918`, `p923`, `p940`, `p941`, `p943`, `p948`, `p951` and `p955`.
+
+Six battle pages (`p077`, `p085`, `p094`, `p095`, `p115`, `p122`) and 15 index pages are reused from
+earlier registries. IDs are `bodart-1908-louis-xiv-pNNN-image-v1`, and every record binds its exact
+SHA-256. The readings are in `image-checks.json` and the index quotations in `aliases.json`, in the
+same folder. All snapshots remain one Bodart source family.

@@ -39,7 +39,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Era-varying force slope | 624 rows, 4 eras, 28 decades | `0.622718` / `0.676997` (improves 3/4 eras; bootstrap CIs span zero) | [Report](artifacts/bodart-era-slope-v1.md), [CSV](artifacts/bodart-era-slope-v1.csv) |
 | Graded `g_comp` vs binary `1/0` | 409 checked rows, 63 year folds | Binary `0.592355` (`0.7498` AUC) beats nested `g_comp` `0.602918` (`0.7358` AUC) | [Report](artifacts/bodart-graded-vs-binary-v1.md), [CSV](artifacts/bodart-graded-vs-binary-v1.csv) |
 | Multi-era graded `g_comp` | 364 checked rows (1701–1815) | `g_comp` RMSE `0.6905` vs `0.7235` force-only (`m_loss` noisy) | [Report](artifacts/bodart-graded-multi-v1.md), [CSV](artifacts/bodart-graded-multi-v1.csv) |
-| Compact wars (TYW / 1701–14 / SYW) | 54 / 42 / 40 rows (image-checked) | Force + command beats force-only in all three pre-Napoleonic eras | [TYW](artifacts/bodart-tyw-v1.md), [1701–14](artifacts/bodart-1701-1714-v1.md), [SYW](artifacts/bodart-syw-v1.md) |
+| Compact wars (TYW / Louis XIV / 1701–14 / SYW) | 54 / 63 / 42 / 40 rows (49 / 63 / 38 / 32 image-checked) | Force + command beats force-only in all four pre-Napoleonic eras | [TYW](artifacts/bodart-tyw-v1.md), [Louis XIV](artifacts/bodart-louis-xiv-v1.md), [1701–14](artifacts/bodart-1701-1714-v1.md), [SYW](artifacts/bodart-syw-v1.md) |
 | Direct Bodart bulk table | 1,682 entries, pp. 49–600 | 708 checked transcriptions + 974 OCR candidates; no fit | [Report](artifacts/bodart-bulk-v1.md), [CSV](artifacts/bodart-bulk-v1.csv) |
 
 All 52 reserved-final 1814–1815 Napoleonic entries stay excluded across every Bodart run. Earlier

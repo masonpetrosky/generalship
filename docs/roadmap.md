@@ -13,7 +13,7 @@ consequential exceptions. Develop independently from historical sources and our 
 definitions (do not import Arsht's dataset/code or treat his ranking as a target). Full
 seven-dimension dossiers and unrelated interface features are not the default next task.
 
-### Current state (2026-12-06)
+### Current state (2026-12-21)
 
 - **Broad multi-century baseline (`bodart-ratings-v5`):**
   [report](../artifacts/bodart-ratings-v5.md) — **624 binary engagements** (`480/624 = 76.9%`
@@ -45,7 +45,13 @@ seven-dimension dossiers and unrelated interface features are not the default ne
     improves point decade log loss (`0.676997` vs `0.685216`, 3/4 eras) with CIs spanning zero;
     keep pooled `v5` as simpler default.
   - Pre-Napoleonic compact comparisons complete for [Seven Years' War](../artifacts/bodart-syw-v1.md),
-    [1701–1714](../artifacts/bodart-1701-1714-v1.md), and [Thirty Years' War](../artifacts/bodart-tyw-v1.md).
+    [1701–1714](../artifacts/bodart-1701-1714-v1.md), [Thirty Years' War](../artifacts/bodart-tyw-v1.md),
+    and [Wars of Louis XIV](../artifacts/bodart-louis-xiv-v1.md).
+  - The [Wars of Louis XIV comparison](../artifacts/bodart-louis-xiv-v1.md) (2026-12-21; `63` rows, all
+    image-checked; `36` year folds) scores `0.586583` battle / `0.584952` year-weighted log loss against
+    `0.701953` / `0.708399` for force only. Two commanders' rows supply about 70% of the gain. `50` of the
+    rows are new to `v5`; together they would raise the commanders with more than one calendar decade
+    from `63` to `76`.
   - Full Napoleonic first-pass dossier coverage (`325/325` across `16/16` groups), measurement
     and outcome pilots, and Civil War coverage (`384` dossiers, `301` modelled battles) are
     archived in [research-log.md](research-log.md).
@@ -56,9 +62,11 @@ seven-dimension dossiers and unrelated interface features are not the default ne
    `nation` (and optionally `era`-varying force slope or `nation × era` interaction) into a new
    `v6` model and interactive explorer toggle, keeping the `52` reserved-final 1814–1815 entries
    protected.
-2. **Fourth pre-Napoleonic compact comparison — Wars of Louis XIV (1650–1697):** Bodart
-   pp. 78–123 (Turenne, Condé, Luxembourg, Montecuccoli, Sobieski, William of Orange) to bridge
-   `1648` directly to `1701–1714`.
+2. **Merge the Wars of Louis XIV rows into a `v6` cohort:** `50` new rows, which lift `1650–1699` from
+   `12` rows to `62`. The same migration should settle three `v5` rows with doubtful OCR years and two
+   `v5` identity errors in this period (two dukes of Lorraine under one label; William III under two).
+   See the [design](bodart-louis-xiv-v1.md#5-counts-with-v5) and the
+   [report](../artifacts/bodart-louis-xiv-v1.md#combined-with-bodart-ratings-v5).
 
 ## Open owner decisions
 
@@ -77,7 +85,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | --- | --- |
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
-| 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), and three pre-Napoleonic compact wars done (`480/624` checked in `v5`); OCR/identity limits stay visible. Original-project reproduction retired |
+| 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), and four pre-Napoleonic compact wars done (`480/624` checked in `v5`); OCR/identity limits stay visible. Original-project reproduction retired |
 | 3. Enriched prediction and command inference | Exploratory ratings (`v5`) + nation confounding (`v1`), era-slope, and graded-vs-binary diagnostics done. Formal `v6` admission, mediator/confounder separation, and locked final-set test remain |
 | 4. Inspectable research interface | Static site, `v5` interactive explorer (93 orders + 409-row `g_comp` toggle), and Napoleonic pilot views live. Nation-adjusted explorer toggle and wider disputes views remain |
 

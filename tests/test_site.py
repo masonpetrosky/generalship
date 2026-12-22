@@ -226,6 +226,23 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
 
+    def test_louis_xiv_comparison_shows_results_and_retains_checked_sources(self):
+        page = (self.out / 'results/artifacts-bodart-louis-xiv-v1.html').read_text()
+        for text in ('63', '72 of 72 entries', '0.586583', '0.701953', '0.584952', '0.6973', 'Turenne', 'Luxemburg',
+                     'Sobieski', 'Kačanik', 'Commanders in more than one calendar decade'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-louis-xiv-v1.csv', 'bodart-louis-xiv-v1.csv'),
+                             ('data/bodart/louis-xiv-v1/image-checks.json', 'bodart-louis-xiv-v1-image-checks.json'),
+                             ('data/bodart/louis-xiv-v1/aliases.json', 'bodart-louis-xiv-v1-aliases.json'),
+                             ('data/bodart/louis-xiv-v1/cohort.json', 'bodart-louis-xiv-v1-cohort.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        self.assertIn('data/bodart/louis-xiv-v1/sources.json', sources)
+        for source in read_json(ROOT / 'data/bodart/louis-xiv-v1/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-louis-xiv-v1.html', (self.out / 'index.html').read_text())
+
     def test_era_slope_experiment_shows_results_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-era-slope-v1.html').read_text()
         for text in ('624', '0.676997', '0.685216', '0.622718', '0.621892', '17th_c_1619_1699', 'napoleonic_1791_1815'):

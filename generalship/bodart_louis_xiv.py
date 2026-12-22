@@ -478,6 +478,9 @@ def interval(delta):
 def render_report(run):
     s, overlap, union, seen = run['summary'], run['v5_overlap'], run['v5_union'], run['seen_commander_rows']
     reasons = s['excluded_by_reason']
+    battle = run['metrics']['battle_weighted']
+    total_gain = s['admitted_rows'] * (battle['force_only']['log_loss'] - battle['commander']['log_loss'])
+    leaders = sorted(run['estimates'], key=lambda e: (-run['heldout_gain'][e['unit']], e['unit']))[:2]
     score_header = ['| Model | Battle log loss | Battle Brier | Year-weighted log loss | Year-weighted Brier |',
                     '| --- | ---: | ---: | ---: | ---: |']
     lines = [
@@ -499,13 +502,21 @@ def render_report(run):
         f'- Battle log loss: {interval(run["bootstrap"]["battle_log_loss_delta"])}.',
         f'- Year-weighted log loss: {interval(run["bootstrap"]["year_log_loss_delta"])}.',
         '',
+        'The resampling keeps the saved predictions fixed, and the folds share most of their training rows. The real '
+        'uncertainty is therefore wider than these intervals.',
+        '',
+        f'Added over all {s["admitted_rows"]} rows, the log-loss gain is `{total_gain:+.3f}`. The largest sums are in the '
+        'rows of ' + ' and '.join(f'{e["display_label"]} (`{run["heldout_gain"][e["unit"]]:+.3f}`, {e["appearances"]} rows)'
+                                  for e in leaders) + '.',
+        '',
         f'Only **{seen["rows"]}** of the {s["admitted_rows"]} rows have a commander who also appears in another year, '
         'so only those rows can test commander skill:',
         '',
         *score_header,
         *score_lines(seen['metrics']),
         '',
-        f'The full-sample force slope is `{run["model"]["beta"]:+.4f}`.',
+        f'The full-sample force slope, fitted with the commander effects, is `{run["model"]["beta"]:+.4f}`.'
+        + (' It is negative: with commanders accounted for, the larger force did not win more often in these rows.' if run['model']['beta'] < 0 else ''),
         '',
         f'## Graded outcomes ({s["graded_paired_rows"]} rows with losses printed for both sides)',
         '',
@@ -578,8 +589,8 @@ def render_report(run):
         *(f'| Rows in the {d["decade"]}s | {d["v5"]} | {d["union"]} |' for d in union['rows_by_decade']),
         '',
         f'{len(union["gained"])} commanders are added. One v5 label is dropped: `hz karl v lothringen` joins two dukes of '
-        'Lorraine whom Bodart\'s index separates. Wilhelm III. is added because v5 has him under two labels. A span can '
-        'be short: any two battles either side of a decade boundary count.',
+        'Lorraine whom Bodart\'s index separates. Wilhelm v. Oranien, later Wilhelm III. of England, is added because v5 '
+        'uses two labels for that one person. A span can be short: any two battles either side of a decade boundary count.',
         '',
         '| Multi-decade commander in this section | Years | Rows | Decades | Decades with a v5 row |',
         '| --- | :---: | ---: | --- | --- |',

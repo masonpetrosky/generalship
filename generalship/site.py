@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .bodart_explorer import BodartExplorer
-from .bodart_tyw import source_registry_with_tyw
+from .bodart_louis_xiv import source_registry_with_louis_xiv
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 from .napoleonic_site import NapoleonicPages
 from .sources import read_csv, read_json
@@ -41,6 +41,8 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/bodart-ratings-v4.md', 'Bodart ratings v4: fixed design and admission'),
            ('artifacts/bodart-ratings-v3.md', 'Bodart v3: anomalous-force checks & 19 alias groups'),
            ('docs/bodart-ratings-v3.md', 'Bodart ratings v3: fixed design and admission'),
+           ('artifacts/bodart-louis-xiv-v1.md', 'Bodart: Wars of Louis XIV compact comparison (1649–1697)'),
+           ('docs/bodart-louis-xiv-v1.md', 'Bodart Wars of Louis XIV: fixed design and admission'),
            ('artifacts/bodart-tyw-v1.md', "Bodart: Thirty Years' War compact comparison (1619–1648)"),
            ('docs/bodart-tyw-v1.md', "Bodart Thirty Years' War: fixed design and admission"),
            ('artifacts/bodart-graded-multi-v1.md', 'Bodart: multi-era graded-outcome comparison (364 battles)'),
@@ -88,6 +90,11 @@ DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'artifacts/bodart-ratings-v4.csv': 'downloads/bodart-ratings-v4.csv',
              'artifacts/bodart-ratings-v4.json': 'downloads/bodart-ratings-v4.json',
              'data/bodart/ratings-v4/cohort.json': 'downloads/bodart-ratings-v4-cohort.json',
+             'artifacts/bodart-louis-xiv-v1.csv': 'downloads/bodart-louis-xiv-v1.csv',
+             'artifacts/bodart-louis-xiv-v1.json': 'downloads/bodart-louis-xiv-v1.json',
+             'data/bodart/louis-xiv-v1/image-checks.json': 'downloads/bodart-louis-xiv-v1-image-checks.json',
+             'data/bodart/louis-xiv-v1/aliases.json': 'downloads/bodart-louis-xiv-v1-aliases.json',
+             'data/bodart/louis-xiv-v1/cohort.json': 'downloads/bodart-louis-xiv-v1-cohort.json',
              'artifacts/bodart-tyw-v1.csv': 'downloads/bodart-tyw-v1.csv',
              'artifacts/bodart-tyw-v1.json': 'downloads/bodart-tyw-v1.json',
              'data/bodart/tyw-v1/image-checks.json': 'downloads/bodart-tyw-v1-image-checks.json',
@@ -286,7 +293,7 @@ class Site:
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
-        self.sources = source_registry_with_tyw(self.root)
+        self.sources = source_registry_with_louis_xiv(self.root)
         self.strength = {e['battle_id']: e for e in read_json(self.root / STRENGTH)['engagements']}
         command = read_json(self.root / COMMAND)
         self.command = {e['battle_id']: e for e in command['engagements']}
@@ -595,7 +602,8 @@ class Site:
                    'Seven Years’ War checks in <code>data/bodart/syw-v1/sources.json</code>, '
                    'and v3 force/alias checks in <code>data/bodart/ratings-v3/sources.json</code> '
                    'and 1701–1714 checks in <code>data/bodart/1701-1714-v1/sources.json</code> '
-                   'and Thirty Years’ War checks in <code>data/bodart/tyw-v1/sources.json</code>, '
+                   'and Thirty Years’ War checks in <code>data/bodart/tyw-v1/sources.json</code> '
+                   'and Wars of Louis XIV checks in <code>data/bodart/louis-xiv-v1/sources.json</code>, '
                    'with pinned snapshots and full SHA-256. Dossier citation counts include both the Civil War '
                    'and Napoleonic cohorts. Copies and reprints share an '
                    'independence group and are not independent families.</p>'

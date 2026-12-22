@@ -12,6 +12,29 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart Wars of Louis XIV compact comparison (`bodart-louis-xiv-v1`), 2026-12-21
+
+Fourth pre-Napoleonic compact comparison ([design](bodart-louis-xiv-v1.md), [report](../artifacts/bodart-louis-xiv-v1.md)), covering Bodart's section on pp. 77–122, from Charenton 1649 to Zenta 1697. The design, code, tests and cohort were committed as `a94cb97` before the single historical fit. After the fit only the wording of the report changed.
+
+**Coverage.** The section has 139 entries. 72 are land field engagements (46 `SCHLACHT`), and all 72 were read from page scans, 41 of them newly pinned; the OCR table has both force totals for only 31. **63 rows are admitted.** Nine are excluded: 3 with joint commanders, 5 with an unnamed commander and 1 with a missing force. 46 rows have losses printed for both sides.
+
+**Primary-verified results** (leave one year out, 36 folds; battle / year-weighted):
+
+| Model | Log loss | Brier |
+| --- | ---: | ---: |
+| Force + command | `0.586583` / `0.584952` | `0.198591` / `0.198603` |
+| Force only | `0.701953` / `0.708399` | `0.253200` / `0.255891` |
+| Equal odds | `0.693147` / `0.693147` | `0.250000` / `0.250000` |
+
+Resampling whole years, force + command minus force only is `-0.1156` [`-0.1831`, `-0.0466`] by battle and `-0.1228` [`-0.1927`, `-0.0483`] by year (2,000 draws, seed `20261221`). These intervals keep the saved predictions fixed, so they understate the uncertainty. On the 49 rows where a commander also appears in another year, battle log loss is `0.557266` against `0.709638`. In the graded diagnostic, `g_comp` RMSE improves (`0.6973` vs `0.7885` for force only), while `m_loss` improves only slightly (`0.2514` vs `0.2656`, with battle MAE level at `0.1940`).
+
+**Reading it.** Two points limit the result; both are arithmetic on the saved predictions, made after the fit.
+
+- The gain is concentrated. Luxembourg's 6 rows and Karl V. v. Lothringen's 9, which never overlap, supply 5.07 of the total gain of 7.27 (70%). The other 48 rows still favour force + command, by 0.046 per row on average.
+- Force only is a weak opponent here: it scores worse than equal odds. The smaller force won 33 of the 60 rows with unequal forces.
+
+**With v5.** 13 rows are already in v5, all with the same year and forces, and 50 are new. The union would have 674 rows and 76 commanders in more than one calendar decade, up from 63. The work also found one v5 label joining two dukes of Lorraine, one person (William III) under two v5 labels, and three v5 rows with doubtful OCR years. v5, every earlier cohort and run, and the 52 reserved-final entries are unchanged.
+
 ## Bodart time-varying army quality (`nation × era`) & era force-slope test (`bodart-nation-era-v1`), 2026-12-07
 
 Pre-registered Milestone 3 specification test ([design](bodart-nation-era-v1.md), [report](../artifacts/bodart-nation-era-v1.md)) on the exact `611 / 624` mapped `bodart-ratings-v5` engagements (`28` decade folds, `39` nations, `82` nation-era cells, zero new downloads) comparing `static_joint` (`force + nation + command`) against hierarchical `nation + nation×era` (`phi_sd = 0.5, 1.0`), era-varying force slope (`delta_sd = 0.5`), and their combination.
