@@ -739,6 +739,19 @@ class SiteTests(unittest.TestCase):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
 
+    def test_commander_robustness_shows_results_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-commander-robustness-v1.html').read_text()
+        for text in ('Without Napoleon', 'Without the Ottomans', 'Shuffles beaten', '573', '572', 'Gouvion Saint-Cyr'):
+            self.assertIn(text, page)
+        for source, name in [
+            ('artifacts/bodart-commander-robustness-v1.csv', 'bodart-commander-robustness-v1.csv'),
+            ('artifacts/bodart-commander-robustness-v1.json', 'bodart-commander-robustness-v1.json'),
+            ('data/bodart/commander-robustness-v1/scenarios.json', 'bodart-commander-robustness-v1-scenarios.json'),
+            ('data/bodart/commander-robustness-v1/simulation.json', 'bodart-commander-robustness-v1-simulation.json'),
+        ]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+
 
 class MarkdownTests(unittest.TestCase):
     def test_tables_lists_and_links(self):

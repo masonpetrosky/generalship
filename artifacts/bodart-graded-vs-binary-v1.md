@@ -15,6 +15,8 @@ Primary-verified head-to-head experiment across all **409** checked paired-loss 
 
 ### Paired year-cluster bootstrap (2,000 resamples; negative delta favors graded over binary `1/0`)
 
+Each Δ is the average over resamples, so it differs slightly from the gap between the held-out scores above.
+
 | Comparison vs binary `1/0` | Battle log-loss Δ (95% CI) | Year-weighted log-loss Δ (95% CI) | Battle Brier Δ (95% CI) |
 | --- | --- | --- | --- |
 | `g_comp_nested − binary` | `+0.010432` ([`-0.001889`, `+0.024339`]) | `+0.008519` ([`-0.013026`, `+0.033157`]) | `+0.003782` ([`-0.001496`, `+0.009630`]) |

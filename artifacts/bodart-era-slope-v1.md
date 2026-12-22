@@ -24,6 +24,8 @@ Primary-verified pre-registered test of hierarchical era-specific force slopes `
 
 ### Paired decade-cluster bootstrap (2,000 resamples; negative delta favors era-varying over pooled `v5`)
 
+Each Δ is the average over resamples, so it differs slightly from the gap between the held-out scores above.
+
 | Comparison | Battle log-loss Δ (95% CI) | Decade log-loss Δ (95% CI) | Battle Brier Δ (95% CI) |
 | --- | --- | --- | --- |
 | `era_sd_0.5 − pooled_v5` | `+0.001184` ([`-0.008107`, `+0.013798`]) | `-0.008193` ([`-0.025713`, `+0.008714`]) | `-0.000551` ([`-0.004019`, `+0.004279`]) |

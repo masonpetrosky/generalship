@@ -279,6 +279,9 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(len(table), 2 * sum(len(versions[v]) for v in cr.MAIN))
         for row in table:
             self.assertTrue(all(0 < float(row[f'p_{m}']) < 1 for m in cr.MODELS))
+        within_year = cr._find(run['shuffle_results'], ('no_napoleon', 'year', 'year'))
+        for within_year['beaten'] in (0.5, 0.97):
+            self.assertEqual('when a commander served' in cr.render_report(run), within_year['beaten'] < cr.PASS_MARK)
 
 
 class SavedFileTests(unittest.TestCase):

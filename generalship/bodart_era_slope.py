@@ -354,6 +354,8 @@ def report(cohort, run):
         '',
         '### Paired decade-cluster bootstrap (2,000 resamples; negative delta favors era-varying over pooled `v5`)',
         '',
+        'Each Δ is the average over resamples, so it differs slightly from the gap between the held-out scores above.',
+        '',
         '| Comparison | Battle log-loss Δ (95% CI) | Decade log-loss Δ (95% CI) | Battle Brier Δ (95% CI) |',
         '| --- | --- | --- | --- |',
         f'| `era_sd_0.5 − pooled_v5` | `{b05["battle_log_loss_delta"]["mean"]:+.6f}` ([`{b05["battle_log_loss_delta"]["ci95_low"]:+.6f}`, `{b05["battle_log_loss_delta"]["ci95_high"]:+.6f}`]) | `{b05["decade_log_loss_delta"]["mean"]:+.6f}` ([`{b05["decade_log_loss_delta"]["ci95_low"]:+.6f}`, `{b05["decade_log_loss_delta"]["ci95_high"]:+.6f}`]) | `{b05["battle_brier_delta"]["mean"]:+.6f}` ([`{b05["battle_brier_delta"]["ci95_low"]:+.6f}`, `{b05["battle_brier_delta"]["ci95_high"]:+.6f}`]) |',

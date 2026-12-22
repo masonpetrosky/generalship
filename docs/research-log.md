@@ -12,6 +12,36 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart commander robustness test (`bodart-commander-robustness-v1`), 2026-12-21
+
+Pre-registered test ([design](bodart-commander-robustness-v1.md), [report](../artifacts/bodart-commander-robustness-v1.md)) of two gains published in `bodart-nation-confounding-v1`: whether commanders other than Napoleon improve held-out predictions, and whether nation does without the Ottoman battles. It uses the same 611 battles, with no new downloads. The design, rules, code, tests and simulation were committed and pushed as `0c5ab11` before any fit. After the run only one sentence was added to the report, about the within-year side check. Part of both answers was already known from the published predictions; the design lists which part.
+
+**Why the rules compare shuffled names.** The first draft asked for a 95% interval below zero. That is the wrong mark: adding hundreds of names that carry no information raises held-out loss, so a real but moderate effect can still look like no gain. On invented winners with the real schedule, the first draft passed 25 of 60 draws when commanders truly differed by SD 1.0, and 7 of 60 when nations differed as published. The final rules compare real names with shuffled ones and pass 55 and 59 of 60. With no lasting difference to find, they passed 22 of 300 draws, where 15 would be expected. They still miss small effects: with commanders differing by SD 0.5 they passed 15 of 60.
+
+**Primary-verified results** (change in held-out log loss per battle; negative means the names help):
+
+| Test | Battles | Real names | Shuffled, average | Shuffles beaten |
+| --- | ---: | ---: | ---: | ---: |
+| Commanders without Napoleon, predicting other years (deciding) | 573 | `-0.0064` | `+0.0018` | 979 of 999 |
+| Commanders without Napoleon, predicting other decades | 573 | `-0.0017` | `+0.0018` | 885 of 999 |
+| Nation without the Ottomans, predicting other decades (deciding) | 572 | `-0.0264` | `+0.0130` | 999 of 999 |
+
+**Verdict.** Both pass. A pass needs a lower loss and at least 95% of shuffles beaten. Commanders also had to keep at least half of their advantage when any one of the eight other major commanders was removed; they kept 75% (Wellington) to 113% (Suchet). Their result across decades is below the mark, so the recommendation for v6 is force + nation + commander with commander prior SD 0.5, saying that the ratings are supported for other years but not across decades. Admission stays with the owner.
+
+**Reading it.** The breakdowns by winner and by decade are arithmetic on the saved predictions, made after the run.
+
+- The commander gain without Napoleon is small: about 1% of the log loss, or 405 of 573 winners picked instead of 398.
+- Napoleon still dominates the gain on all 611 battles: 87.5% of it when predicting other decades and 59.9% when predicting other years.
+- Battles of the 1800s and 1810s supply 73% of the gain without Napoleon. In the 1790s, the decade with the most battles (156), commander names made predictions slightly worse.
+- Shuffling names only within one year is a side check that decides nothing. There the real names beat 355 of 399 shuffles (88.9%). It can move only 391 of the 500 sides led by commanders seen in more than one year, so it is a weaker test, but it leaves open that part of the gain reflects when a commander served rather than who they were.
+
+**Checks.** A second implementation, with a different solver and its own shuffles, gives the same two deciding changes to seven decimals. In it the real names beat 397 of 400 commander shuffles and 40 of 40 nation swaps. On 16 of the run's own shuffles the two agree to nine decimals.
+
+**Also fixed.**
+
+- The shared Bodart solver reported about 1 in 100 simulated fits as not converged, because rounding hid its last step (`3a03e7b`). Every published run still verifies.
+- The README and roadmap quoted bootstrap averages as if they were the observed differences. They now give the observed ones (for example `-0.01935`, not `-0.01805`); the intervals are unchanged. Four earlier reports now say what their Δ columns show.
+
 ## Bodart Wars of Louis XIV compact comparison (`bodart-louis-xiv-v1`), 2026-12-21
 
 Fourth pre-Napoleonic compact comparison ([design](bodart-louis-xiv-v1.md), [report](../artifacts/bodart-louis-xiv-v1.md)), covering Bodart's section on pp. 77–122, from Charenton 1649 to Zenta 1697. The design, code, tests and cohort were committed as `a94cb97` before the single historical fit. After the fit only the wording of the report changed.

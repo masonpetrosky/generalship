@@ -22,12 +22,19 @@ stay visible, and estimates do not establish causal wins above replacement.
   unmapped OCR rows excluded, 39 belligerents, 28 decade folds). **First feature to decisively
   beat `v5` with paired decade-cluster bootstrap 95% CIs strictly below zero under both
   weightings:** `force + nation + command` achieves **0.577792** battle / **0.569362** decade
-  log loss vs `0.620371` / `0.682410` for `force + command` (Δ `-0.04572` [`-0.09294`, `-0.00864`]
-  battle; `-0.11258` [`-0.20667`, `-0.00602`] decade). Commander skill still adds significant
-  battle-level accuracy after controlling for nation (`-0.01805`, 95% CI `[-0.03023, -0.00142]`),
-  and **86.9%** of RMS commander `theta` survives (`r = 0.9189`; Napoleon `+2.271 → +1.999`,
-  Wellington `+1.558 → +1.337`, while Gustav II Adolf `+0.846 → +0.349` and Friedrich II
-  `+0.913 → +0.627` shrink most beside Sweden `+1.490` and Prussia/Germany `+1.025`).
+  log loss vs `0.620371` / `0.682410` for `force + command` (Δ `-0.04258` [`-0.09294`, `-0.00864`]
+  battle; `-0.11305` [`-0.20667`, `-0.00602`] decade). Commanders still add battle-level accuracy
+  on top of nation (`-0.01935`, 95% CI `[-0.03023, -0.00142]`), though Napoleon's 38 battles supply
+  87.5% of that gain. **86.9%** of RMS commander `theta` survives (`r = 0.9189`; Napoleon
+  `+2.271 → +1.999`, Wellington `+1.558 → +1.337`, while Gustav II Adolf `+0.846 → +0.349` and
+  Friedrich II `+0.913 → +0.627` shrink most beside Sweden `+1.490` and Prussia/Germany `+1.025`).
+- **[Do those gains hold up? (`bodart-commander-robustness-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-commander-robustness-v1.html)**
+  ([report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv)):
+  Both pass a test fixed in advance, which compares real names with shuffled ones. **Nation** still
+  helps without the Ottoman battles (`-0.0264` log loss per battle; better than 999 of 999
+  shuffles). **Commanders** still help a little without Napoleon when predicting other years
+  (`-0.0064`; better than 979 of 999). Predicting other decades, their gain is not shown (885 of
+  999, below the 95% mark).
 
 ## Bodart experiment summary
 
@@ -35,6 +42,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | --- | --- | --- | --- |
 | Broad ratings `v5` | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
 | Nation confounding `v1` | 611/624 mapped, 39 nations, 28 decades | Joint `0.577792` / `0.569362` decisively beats `v5` (`0.620371` / `0.682410`) | [Report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv) |
+| Commander & nation robustness | 573 rows without Napoleon, 572 without the Ottomans | Both pass against shuffled names; commanders for other years, not across decades | [Report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv) |
 | Nation × era & era slope | 611 rows, 82 nation-era cells, 28 decades | Simpler static joint wins battle (`0.577792` vs `0.586807`); CIs span zero | [Report](artifacts/bodart-nation-era-v1.md), [CSV](artifacts/bodart-nation-era-v1.csv) |
 | Era-varying force slope | 624 rows, 4 eras, 28 decades | `0.622718` / `0.676997` (improves 3/4 eras; bootstrap CIs span zero) | [Report](artifacts/bodart-era-slope-v1.md), [CSV](artifacts/bodart-era-slope-v1.csv) |
 | Graded `g_comp` vs binary `1/0` | 409 checked rows, 63 year folds | Binary `0.592355` (`0.7498` AUC) beats nested `g_comp` `0.602918` (`0.7358` AUC) | [Report](artifacts/bodart-graded-vs-binary-v1.md), [CSV](artifacts/bodart-graded-vs-binary-v1.csv) |

@@ -27,6 +27,8 @@ COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 REPORTS = (('README.md', 'Overview'),
+           ('artifacts/bodart-commander-robustness-v1.md', 'Bodart: do commander and nation ratings hold up? (robustness test)'),
+           ('docs/bodart-commander-robustness-v1.md', 'Bodart commander robustness: fixed design'),
            ('artifacts/bodart-nation-era-v1.md', 'Bodart: time-varying army quality (nation × era) & era force-slope test'),
            ('docs/bodart-nation-era-v1.md', 'Bodart nation × era: fixed design'),
            ('artifacts/bodart-nation-confounding-v1.md', 'Bodart: nation / army confounding experiment (611 battles)'),
@@ -72,6 +74,10 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
 DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
+             'artifacts/bodart-commander-robustness-v1.csv': 'downloads/bodart-commander-robustness-v1.csv',
+             'artifacts/bodart-commander-robustness-v1.json': 'downloads/bodart-commander-robustness-v1.json',
+             'data/bodart/commander-robustness-v1/scenarios.json': 'downloads/bodart-commander-robustness-v1-scenarios.json',
+             'data/bodart/commander-robustness-v1/simulation.json': 'downloads/bodart-commander-robustness-v1-simulation.json',
              'artifacts/bodart-nation-era-v1.csv': 'downloads/bodart-nation-era-v1.csv',
              'artifacts/bodart-nation-era-v1.json': 'downloads/bodart-nation-era-v1.json',
              'data/bodart/nation-era-v1/cohort.json': 'downloads/bodart-nation-era-v1-cohort.json',

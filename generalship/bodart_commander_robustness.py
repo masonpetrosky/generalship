@@ -462,6 +462,7 @@ def verdict_lines(run):
 def render_report(run):
     by_id = {s['id']: s for s in run['scenarios']}
     results, change, nation = run['shuffle_results'], run['commander_change'], run['nation_change']
+    within_year = _find(results, ('no_napoleon', 'year', 'year'))
     interval_head = ['| Battles scored | N | Per battle [95% interval] | Decades equal [95% interval] |',
                      '|---|---:|---|---|']
     lines = [
@@ -488,9 +489,12 @@ def render_report(run):
         '|---|---:|---:|---:|---:|---:|',
         _shuffle_row('**Without Napoleon, from other years (deciding)**', _find(results, COMMANDER_TEST)),
         _shuffle_row('Without Napoleon, from other decades', _find(results, COMMANDER_REACH)),
-        _shuffle_row('Without Napoleon, from other years, shuffled only within one year',
-                     _find(results, ('no_napoleon', 'year', 'year'))),
+        _shuffle_row('Without Napoleon, from other years, shuffled only within one year', within_year),
         _shuffle_row('All battles, from other years', _find(results, ('all', 'year', 'decade'))),
+        '',
+        'Shuffling only within one year is a side check that decides nothing. It can move fewer names, so it is a weaker '
+        'test' + ('.' if within_year['beaten'] >= run['pass_mark'] else
+                  ', but its result leaves open that part of the gain reflects when a commander served rather than who they were.'),
         '',
         '## Does one other commander carry it?',
         '',

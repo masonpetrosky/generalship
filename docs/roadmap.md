@@ -26,17 +26,27 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   sides (`13` unmapped OCR rows excluded, `39` belligerents, `28` decade folds). **First feature
   to decisively beat `v5` under both weightings:** `force + nation + command` achieves
   **0.577792** battle / **0.569362** decade log loss vs `0.620371` / `0.682410` for `v5`
-  (paired decade-cluster bootstrap 95% CIs strictly below zero on both). Commander skill still
-  adds significant battle-level accuracy after controlling for nation (`-0.01805`, 95% CI
-  `[-0.03023, -0.00142]`), and **86.9%** of RMS commander `theta` survives (`r = 0.9189`), while
-  sovereign-built armies (Sweden, Prussia) illustrate the mediator caveat.
+  (paired decade-cluster bootstrap 95% CIs strictly below zero on both). Commanders still add
+  battle-level accuracy on top of nation (`-0.01935`, 95% CI `[-0.03023, -0.00142]`), and **86.9%**
+  of RMS commander `theta` survives (`r = 0.9189`), while sovereign-built armies (Sweden, Prussia)
+  illustrate the mediator caveat.
+- **Robustness of both gains (`bodart-commander-robustness-v1`):**
+  [report](../artifacts/bodart-commander-robustness-v1.md) — a test fixed in advance, comparing real
+  names with shuffled ones. Napoleon's 38 battles supply 87.5% of the published commander gain, so
+  commanders were tested without him (`573` battles), and nation without the Ottomans (`572`).
+  - **Nation passes:** `-0.0264` log loss per battle, better than 999 of 999 shuffles.
+  - **Commanders pass for other years** (`-0.0064`, better than 979 of 999), and no second commander
+    carries the result. **Across decades their gain is not shown** (`-0.0017`, 885 of 999, below the
+    95% mark).
+  - **Recommendation for `v6`:** force + nation + commander with commander prior SD 0.5, stating that
+    the ratings are supported for other years but not across decades.
 - **Other completed diagnostics (2026-12-06 / 2026-12-07):**
   - [Time-varying army quality (`nation × era`) & era force slope](../artifacts/bodart-nation-era-v1.md)
     (`611` rows, `82` nation-era cells, `28` decades): neither adding era-varying force slope
     (`0.583290` / `0.569180`) nor hierarchical `nation × era` (`0.586807` / `0.565779` at
     `phi_sd=0.5`) beats simpler `static_joint` (`0.577792` / `0.569362`) significantly (all paired
     bootstrap CIs span zero), while commanders still beat era-specific army quality decisively
-    (`-0.01907`, 95% CI `[-0.03210, -0.00156]`). **Conclusion:** static `force + nation + command`
+    (`-0.02040`, 95% CI `[-0.03210, -0.00156]`). **Conclusion:** static `force + nation + command`
     is the parsimonious candidate for `bodart-ratings-v6`.
   - [Head-to-head graded vs binary](../artifacts/bodart-graded-vs-binary-v1.md) (`409` rows):
     binary `1/0` (`0.592355`, `0.7498` AUC) beats nested-calibrated `g_comp` (`0.602918`, `0.7358`
@@ -58,10 +68,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Feature-admission decision & `bodart-ratings-v6`:** decide whether to formally admit
-   `nation` (and optionally `era`-varying force slope or `nation × era` interaction) into a new
-   `v6` model and interactive explorer toggle, keeping the `52` reserved-final 1814–1815 entries
-   protected.
+1. **Feature-admission decision & `bodart-ratings-v6`:** decide whether to admit `nation`, and
+   commanders at the tighter prior SD 0.5, as the
+   [robustness test](../artifacts/bodart-commander-robustness-v1.md) recommends, with an explorer to
+   match. The `52` reserved-final 1814–1815 entries stay protected.
 2. **Merge the Wars of Louis XIV rows into a `v6` cohort:** `50` new rows, which lift `1650–1699` from
    `12` rows to `62`. The same migration should settle three `v5` rows with doubtful OCR years and two
    `v5` identity errors in this period (two dukes of Lorraine under one label; William III under two).
@@ -70,10 +80,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ## Open owner decisions
 
-- **Admitting nation/army effects into `v6`:** `bodart-nation-confounding-v1` is our first
-  decisive held-out improvement over `v5`, but sovereign-built armies (Sweden, Prussia, Grande
-  Armée) mix confounding with mediation. Needs an explicit admission decision before replacing
-  `v5` as the default model.
+- **Admitting nation and commanders into `v6`:** both passed `bodart-commander-robustness-v1`,
+  commanders for other years only. Sovereign-built armies (Sweden, Prussia, Grande Armée) still mix
+  confounding with mediation. Needs an explicit admission decision before replacing `v5` as the
+  default model.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains
@@ -86,7 +96,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
 | 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), and four pre-Napoleonic compact wars done (`480/624` checked in `v5`); OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings (`v5`) + nation confounding (`v1`), era-slope, and graded-vs-binary diagnostics done. Formal `v6` admission, mediator/confounder separation, and locked final-set test remain |
+| 3. Enriched prediction and command inference | Exploratory ratings (`v5`) + nation confounding (`v1`), its robustness test, era-slope, and graded-vs-binary diagnostics done. Formal `v6` admission, mediator/confounder separation, and locked final-set test remain |
 | 4. Inspectable research interface | Static site, `v5` interactive explorer (93 orders + 409-row `g_comp` toggle), and Napoleonic pilot views live. Nation-adjusted explorer toggle and wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)

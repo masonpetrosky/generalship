@@ -30,6 +30,7 @@ CLI_CHECKS = [
     ('cli:bodart-era-slope', ['generalship.bodart_era_slope']),
     ('cli:bodart-nation-confounding', ['generalship.bodart_nation_confounding']),
     ('cli:bodart-nation-era', ['generalship.bodart_nation_era']),
+    ('cli:bodart-commander-robustness', ['generalship.bodart_commander_robustness']),
     ('cli:napoleonic-boundaries', ['generalship.napoleonic_boundaries']),
     ('cli:napoleonic-authority', ['generalship.napoleonic_authority']),
     ('cli:napoleonic-inventory', ['generalship.napoleonic_inventory']),

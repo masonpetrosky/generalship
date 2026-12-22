@@ -22,6 +22,8 @@ Primary-verified diagnostic experiment testing how much of estimated commander s
 
 ## Paired Decade-Cluster Bootstrap Contrasts (Δ < 0 favors first model)
 
+Each Δ is the average over resamples, so it differs slightly from the gap between the held-out scores above.
+
 | Contrast | Battle Δ log loss [95% CI] | Decade Δ log loss [95% CI] | P(Decade Δ < 0) |
 |---|---|---|---:|
 | Joint (`nat+cmd`) − Command only | `-0.04572` [`-0.09294`, `-0.00864`] | `-0.11258` [`-0.20667`, `-0.00602`] | `98.2%` |
