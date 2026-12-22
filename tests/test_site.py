@@ -325,6 +325,17 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-nation-drift-v1.html', (self.out / 'index.html').read_text())
 
+    def test_bodart_spreads_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-spreads-v1.html').read_text()
+        for text in ('Commanders, lasting', 'One step is worth, in troops', 'Napoleon', 'New rank', '95% range held the truth', 'other decades'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-spreads-v1.csv', 'bodart-spreads-v1.csv'),
+                             ('artifacts/bodart-spreads-v1.json', 'bodart-spreads-v1.json'),
+                             ('data/bodart/spreads-v1/simulation.json', 'bodart-spreads-v1-simulation.json')):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-spreads-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v6_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v6.html').read_text()
         for text in ('Napoleon', 'Rank without nation', 'Shuffles beaten', '674', 'other decades'):

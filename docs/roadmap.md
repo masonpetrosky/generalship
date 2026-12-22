@@ -30,13 +30,21 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Fresh test: on battles it had never seen (`205` without Napoleon), v6 predicts better with the real
     names than with 997 of 999 sets of shuffled ones.
   - Served by the interactive explorer (`bodart/explorer.html`).
+- **How much do commanders and nations differ? (`bodart-spreads-v1`):**
+  [report](../artifacts/bodart-spreads-v1.md), [design](bodart-spreads-v1.md). `v7` assumes these spreads;
+  this study estimates them. Commanders differ in a lasting way, with a spread of `1.18` (0.72 to 1.80) in
+  log-odds where `v7` assumed 0.5. Part of that is a change of scale: counted in troops, one step is worth
+  83% more troops (51% to 140%), and it was worth 57% in `v7`. Nations differ by about as much in a given period as
+  in the long run. The model predicts other decades (`-0.0079` log loss per battle) and other years
+  (`-0.0229`) better than `v7`, but both intervals include zero. By the rule fixed in advance, the next
+  version estimates its spreads.
 - **May a nation's rating change over time? (`bodart-nation-drift-v1`):**
-  [report](../artifacts/bodart-nation-drift-v1.md), [design](bodart-nation-drift-v1.md). Mixed, so one
-  rating per nation stays. A rating that drifts slowly from decade to decade predicts other years better
+  [report](../artifacts/bodart-nation-drift-v1.md), [design](bodart-nation-drift-v1.md). Mixed. A
+  rating that drifts slowly from decade to decade predicts other years better
   than `v7` (`-0.0172` log loss per battle, better than in all 999 invented worlds where nations never
   change), but not other decades (`+0.0007`, better than in 774 of 999). The gain comes from battles whose
   own war is partly known, which points to strength that changes from war to war. With drifting nations,
-  commander names still pass both tests.
+  commander names still pass both tests. `bodart-spreads-v1` followed this up.
 - **Page readings for 1716–1905 (`bodart-page-readings-v1`):**
   [report](../artifacts/bodart-page-readings-v1.md), [method](bodart-page-readings-v1.md). All 293 land
   battles that Bodart prints for 1716–1748, 1764–1791 and 1816–1905, read from the page scans. `v7` uses
@@ -89,30 +97,28 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Estimate the spreads instead of assuming them.** `v7` assumes how much nations and commanders differ, and
-   that an army is equally strong in all its wars. The drift test suggests the last point is wrong. The next
-   study estimates from the results how much nations, single wars and commanders differ. It needs no new
-   source, only a design fixed in advance.
-2. **Read the last 30 pages.** 41 land battles are missing because their pages have no scan here, among them
+1. **Read the last 30 pages.** 41 land battles are missing because their pages have no scan here, among them
    Denain, Domstadtl, Maxen, Ticonderoga, Burkersdorf and Malplaquet, and 13 battles in `v7` still have
-   machine-read numbers. The download (15 to 20 MB) needs the owner's approval. A `v8` could then hold every
+   machine-read numbers. The download (15 to 20 MB) needs the owner's approval. `v8` could then hold every
    usable land battle found in the book.
-3. **Count joint commands in `v8`.** `v7` leaves out 33 battles because Bodart names two or more commanders for
-   one side, among them Blenheim, Oudenarde, Naseby, Marston Moor, Rossbach, Kunersdorf, Valmy, Alma and
-   Inkerman. For 32 of them the names, troop numbers and results are already read from the scans; the last,
-   Stuhm, is on one of the 30 pages. The rule for sharing credit still has to be fixed in a design. The
-   simplest is that such a side counts as the average of its commanders' ratings.
-4. **Final test on the 52 reserved entries of 1814–1815.** It can be done only once, and it can show little: at
-   most 40 of the entries are land battles. If `v7`'s model is right, 40 battles would clearly show that
-   commanders improve on troop numbers and nation in only about 11% of cases, and in about a third if
-   commanders differ twice as much as it assumes
-   ([how this was worked out](research-log.md#preparing-v8-2026-12-22)). It is better kept until the model is
-   settled. Its battles can then be added to the list.
+2. **Build `v8`.** By the rule of `bodart-spreads-v1` it estimates its spreads and gives nations a part for their
+   strength at the time. It can also count joint commands. `v7` leaves out 33 battles because Bodart names two or
+   more commanders for one side, among them Blenheim, Oudenarde, Naseby, Marston Moor, Rossbach, Kunersdorf,
+   Valmy, Alma and Inkerman. For 32 of them the names, troop numbers and results are already read from the
+   scans; the last, Stuhm, is on one of the 30 pages. The design still has to fix how credit is shared. The
+   simplest rule is that such a side counts as the average of its commanders' ratings. `v8` is better built after
+   the pages are read, so that its battle list changes only once.
+3. **Final test on the 52 reserved entries of 1814–1815.** It can be done only once, and it may not settle the
+   question: at most 40 of the entries are land battles. If the model of `bodart-spreads-v1` is right, 40 battles
+   would clearly show that commanders improve the predictions in about 34% of cases, and that the whole model
+   improves on troop numbers in about 59%
+   ([how this was worked out](research-log.md#how-much-do-commanders-differ-and-how-much-do-nations-bodart-spreads-v1-2026-12-22)).
+   It is better kept until the model is settled. Its battles can then be added to the list.
 
 ## Open owner decisions
 
-- **Downloading the last 30 page scans:** see option 2 above.
-- **When to use the final test set:** see option 4 above.
+- **Downloading the last 30 page scans:** see option 1 above.
+- **When to use the final test set:** see option 3 above.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains
@@ -125,7 +131,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
 | 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, `875/888` checked in `v7`; OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v7`), plus the nation, robustness, drift, era-slope and graded-vs-binary diagnostics. Mediator/confounder separation and the locked final-set test remain |
+| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v7`), plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. Mediator/confounder separation and the locked final-set test remain |
 | 4. Inspectable research interface | Static site, `v7` interactive explorer (with and without nation, checked battles only, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)

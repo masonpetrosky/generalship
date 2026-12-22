@@ -269,24 +269,45 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(sp.analyse(self.rows, {**self.published, 'held_out': old}, raw, self.simulation['worlds'])['next_version'], expected)
 
     def test_the_report_can_state_every_outcome(self):
-        def report(shown, commander, decade, year):
+        def report(shown, commander, troops, decade, year):
             data = json.loads(json.dumps(self.run_data))
-            data['lasting']['shown'], data['spreads']['all']['range_95']['commander'] = shown, commander
+            data['lasting']['shown'] = shown
+            data['spreads']['all']['range_95']['commander'], data['spreads']['all']['in_troops']['commander'] = commander, troops
             for scheme, change in (('decade', decade), ('year', year)):
-                data['changes']['against_v7'][scheme]['battle']['change'] = change
-            data['next_version'] = 'estimated' if max(decade, year) < 0 else 'as_v7'
+                data['changes']['against_v7'][scheme]['battle'] = dict(zip(('low', 'change', 'high'), change))
+            data['next_version'] = 'estimated' if max(decade[1], year[1]) < 0 else 'as_v7'
             return sp.render_report(data)
 
-        text = report(True, [0.3, 0.6, 0.9], -0.01, -0.01)
-        for part in ('**Commanders differ in a lasting way.**', 'which lies inside that range', 'better than v7. By the rule', 'estimates its spreads.'):
+        gain, unsure, loss = (-0.03, -0.02, -0.01), (-0.03, -0.01, 0.01), (0.01, 0.02, 0.03)
+        text = report(True, [0.3, 0.6, 0.9], [0.6, 0.8, 1.0], gain, gain)
+        for part in ('**Commanders differ in a lasting way.**', 'which lies inside that range', 'was worth 57%, which is below the new range', 'better than v7. By the rule',
+                     'estimates its spreads.'):
             self.assertIn(part, text)
-        text = report(False, [0.01, 0.2, 0.4], 0.01, -0.01)
-        for part in ('are not shown', 'which is too high', 'battles of other years better than v7, but not battles of other decades.', "keeps v7's assumptions."):
+        text = report(False, [0.01, 0.2, 0.4], [0.1, 0.2, 0.5], loss, unsure)
+        for part in ('are not shown', 'which is too high', 'which is above the new range', 'battles of other years better than v7, but not battles of other decades. '
+                     'This is not certain: the 95% interval for other years includes zero. By the rule', "keeps v7's assumptions."):
             self.assertIn(part, text)
-        self.assertIn('battles of other decades better than v7, but not battles of other years.', report(False, [0.6, 0.8, 1.0], -0.01, 0.01))
-        text = report(True, [0.6, 0.8, 1.0], 0.01, 0.01)
-        for part in ('which is too low', 'neither battles of other decades nor of other years', "keeps v7's assumptions."):
+        self.assertIn('battles of other decades better than v7, but not battles of other years.', report(False, [0.6, 0.8, 1.0], [0.1, 0.2, 0.5], gain, loss))
+        self.assertIn('better than v7. This is not certain: both 95% intervals include zero. By the rule',
+                      report(True, [0.6, 0.8, 1.0], [0.5, 0.8, 1.0], unsure, unsure))
+        text = report(True, [0.6, 0.8, 1.0], [0.5, 0.8, 1.0], loss, loss)
+        for part in ('which is too low', 'which is inside the new range', 'neither battles of other decades nor of other years', "keeps v7's assumptions."):
             self.assertIn(part, text)
+
+    def test_the_change_without_the_group_that_gains_most(self):
+        wars = [{'battles': 3, 'change': -3.0}, {'battles': 2, 'change': -0.5}, {'battles': 2, 'change': 0.1}]
+        self.assertAlmostEqual(sp.without_the_best({'by_war': {'year': wars}}, 'year'), -0.1)
+        with self.assertRaisesRegex(ValueError, 'order of the wars'):
+            sp.without_the_best({'by_war': {'year': wars[::-1]}}, 'year')
+
+
+class RunTests(unittest.TestCase):
+    """What the report says beyond the saved run."""
+
+    def test_the_scale_of_v7(self):
+        slope = read_json(ROOT / v7.RUN)['model']['beta']
+        self.assertEqual(round(slope, 4), sp.V7_SLOPE)
+        self.assertEqual(f"{2.718281828 ** (0.5 / slope) - 1:.0%}", '57%')
 
 
 if __name__ == '__main__':

@@ -12,6 +12,33 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## How much do commanders differ, and how much do nations? (`bodart-spreads-v1`), 2026-12-22
+
+`v7` assumes how far apart nations and commanders are. This study estimates it from the results of the same 888 battles ([design](bodart-spreads-v1.md), [report](../artifacts/bodart-spreads-v1.md), [table](../artifacts/bodart-spreads-v1.csv)). The owner had left the choice of work to the primary overnight. The design, code, tests and 192 invented worlds were pushed as `9074b65` before the single run on the real winners. After the run the wording of the report was improved, and a comparison with `v7` counted in troops was added and marked as worked out after the run.
+
+**Model.** `v7` with estimated spreads and two new parts: a nation's strength at the time, which fades over the years, and a commander's single years. A spread is the standard deviation of a part, called one step below. All spreads are estimated together with the ratings, by random draws from their joint distribution.
+
+**Primary-verified results** (medians with 95% ranges):
+
+| Differences between | Spread, log-odds | One step is worth, in troops | Share of the differences |
+| --- | --- | --- | --- |
+| Troop numbers | | | `15%` (9% to 22%) |
+| Nations, lasting | `1.42` (0.29 to 1.97) | `105%` (16% to 205%) | `32%` (2% to 55%) |
+| Nations, at the time | `1.31` (0.72 to 1.95) | `95%` (46% to 187%) | `27%` (9% to 57%) |
+| Commanders, lasting | `1.18` (0.72 to 1.80) | `83%` (51% to 140%) | `23%` (10% to 40%) |
+| Commanders, in one year | `0.27` (0.01 to 0.90) | `15%` (1% to 53%) | `1%` (0% to 10%) |
+
+Commanders differ in a lasting way. None of the 2,000 saved draws puts their spread below 0.1, while some did in each of the 96 invented worlds without lasting differences. Against `v7`, log loss per battle changes by `-0.0079` [`-0.0281`, `+0.0078`] for other decades (to `0.5927`) and by `-0.0229` [`-0.0666`, `+0.0070`] for other years (to `0.5539`). Both changes are below zero, so by the rule fixed in the design the next version estimates its spreads. Both intervals include zero, so the gain itself is not certain.
+
+**Reading it.** These points were worked out after the run and decide nothing. The last four come from extra runs whose draws are not saved here.
+
+- **Part of the rise from 0.5 to 1.18 is a change of scale.** The slope for troop numbers rises too, from `1.11` to `1.96`. Counted in troops, one step was worth 57% in `v7` and is worth 83% here, and 57% lies inside the new range. Napoleon goes from about 2.7 to about 3.0 times his numbers.
+- **The gain over `v7` is uneven.** The 32 battles between France and Prussia in 1870–71 supply 44% of it for other years, and the 23 between Russia and the Ottomans in 1877–78 supply 52% of it for other decades. Without these wars the changes are `-0.0134` and `-0.0039`.
+- **Commanders help within the new model.** Compared with the same model without its commander parts, they change log loss by `-0.0169` [`-0.0278`, `-0.0037`] per battle for other decades and by `-0.0247` [`-0.0322`, `-0.0163`] for other years. Leaving Napoleon's battles out of the comparison, it is `-0.0092` [`-0.0158`, `-0.0012`] and `-0.0177` [`-0.0283`, `-0.0093`]. With decades weighted equally, the gain stays for other years (`-0.0181` [`-0.0324`, `-0.0030`]) and is gone for other decades (`+0.0002` [`-0.0152`, `+0.0187`]).
+- **The limit of 2 on every spread** does not decide the result for commanders. With a limit of 4 their spread is `1.25` (0.74 to 1.94). The lasting spread between nations becomes `1.59` (0.17 to 3.01), so that range does depend on the limit.
+- **The eras agree.** Fitted separately to the battles before 1792 (270), of 1792–1815 (407) and after 1815 (211), the model puts the lasting spread between commanders at `1.19` (0.19 to 1.95), `0.94` (0.41 to 1.65) and `1.24` (0.16 to 1.95). Each era alone says little.
+- **What the final test could show if this model is right.** The calculation under [Preparing v8](#preparing-v8-2026-12-22) was repeated with it. 40 battles would clearly show that commanders improve the predictions in 34% of cases, against 11% under `v7`'s model. They would clearly show that the whole model improves on troop numbers in 59%, against 28%.
+
 ## May a nation's rating change over time? (`bodart-nation-drift-v1`), 2026-12-22
 
 A test suggested by `v7`'s largest misses ([design](bodart-nation-drift-v1.md), [report](../artifacts/bodart-nation-drift-v1.md), [table](../artifacts/bodart-nation-drift-v1.csv)). The owner had left the choice of work to the primary overnight. The design, code, tests and simulations with invented winners were pushed as `3d07846` before the single run. After the run the wording of the report was improved, and one section on why the two answers differ was added and marked as worked out after the run.

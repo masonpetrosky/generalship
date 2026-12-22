@@ -48,6 +48,7 @@ EARLY = 20  # every chain also saves its values after this many sweeps, so that 
 TRUE_SPREADS = (0, 0.5), (0.5, 1), (1, WIDEST)  # how the random worlds are grouped by the true lasting spread between commanders
 SCEPTIC = 0.5  # for comparison: a starting point that favours small spreads (half-normal with this SD)
 SMALL = 0.1  # the lasting spread between commanders is close to zero below this; the test counts such draws
+V7_SLOPE = 1.1099  # v7's slope for troop numbers, to count its ratings in troops too; `verify` compares it with v7's run
 TOLERANCE = 1e-6
 
 require = partial(bc.require, prefix='Bodart spreads')
@@ -590,6 +591,7 @@ def verify(root):
     run = read_json(root / RUN)
     bc.verify_input_bindings(root, run['input_sha256'], _bindings(root), prefix='Bodart spreads')
     require(run['settings'] == _settings(), 'settings')
+    require(round(published['model']['beta'], 4) == V7_SLOPE, "v7's slope")
     again = analyse(rows, published, run, simulation['worlds'])
     require(bc.approx_equal(again, {k: run[k] for k in again}), 'summaries differ')
     require(run['reliability'] == simulation['reliability'], 'simulated reliability in the run')
@@ -605,7 +607,7 @@ PART_NAMES = {'force': 'Troop numbers', 'nation': 'Nations, lasting', 'period': 
               'campaign': 'Commanders, in one year'}
 MODEL_NAMES = {'force': 'Troop numbers only', 'nation': '+ nation', 'v7': '+ nation and commander (v7)',
                'as_v7': "v7's spreads, averaged over what is uncertain", 'estimated': '**Estimated spreads**'}
-ASSUMED = {'nation': f"`{v6.RATING['nation_sd']:.2f}`", 'commander': f"`{v6.RATING['theta_sd']:.2f}`"}
+ASSUMED = {'nation': v6.RATING['nation_sd'], 'commander': v6.RATING['theta_sd']}  # v7's spreads
 
 
 def _range(numbers, form='.2f'):
@@ -618,15 +620,20 @@ def _troops(numbers):
     return f'`{mid}` ({low} to {high})'
 
 
+def _place(value, numbers):
+    low, _, high = numbers
+    return 'inside' if low <= value <= high else 'below' if value < low else 'above'
+
+
 def verdict_lines(run):
     """What the run says about commanders, and which model the next version uses. Both follow rules fixed in the design."""
-    s, assumed = run['spreads']['all'], v6.RATING['theta_sd']
-    low, mid, high = s['range_95']['commander']
-    where = 'lies inside that range' if low <= assumed <= high else 'is too low' if assumed < low else 'is too high'
+    s, assumed = run['spreads']['all'], ASSUMED['commander']
+    (low, mid, high), step, before = s['range_95']['commander'], s['in_troops']['commander'], math.expm1(assumed / V7_SLOPE)
     head = ('**Commanders differ in a lasting way.**' if run['lasting']['shown'] else
             '**Lasting differences between commanders are not shown: they may be close to zero.**')
-    step, change = s['in_troops']['commander'], run['changes']['against_v7']
-    better = {scheme: change[scheme]['battle']['change'] < 0 for scheme in SCHEMES}
+    where = {'inside': 'lies inside that range', 'below': 'is too low for this model', 'above': 'is too high for this model'}[_place(assumed, (low, mid, high))]
+    change = {scheme: run['changes']['against_v7'][scheme]['battle'] for scheme in SCHEMES}
+    better = {scheme: change[scheme]['change'] < 0 for scheme in SCHEMES}
     if all(better.values()):
         rule = 'With estimated spreads the model predicts battles of other decades and of other years better than v7.'
     elif any(better.values()):
@@ -634,18 +641,24 @@ def verdict_lines(run):
         rule = f'With estimated spreads the model predicts battles of other {good}s better than v7, but not battles of other {bad}s.'
     else:
         rule = 'With estimated spreads the model predicts neither battles of other decades nor of other years better than v7.'
+    unsure = [f'other {scheme}s' for scheme in SCHEMES if change[scheme]['low'] <= 0 <= change[scheme]['high']]
+    if unsure:
+        rule += ' This is not certain: ' + ('both 95% intervals include zero.' if len(unsure) == 2 else f'the 95% interval for {unsure[0]} includes zero.')
     rule += (' By the rule fixed in advance, the next version of the ratings ' +
              ('estimates its spreads.' if run['next_version'] == 'estimated' else "keeps v7's assumptions."))
-    return [f"{head} The best estimate of their spread is `{mid:.2f}` in log-odds, with a 95% range of {low:.2f} to {high:.2f}. v7 assumed {assumed:g}, which "
-            f"{where}. At this spread, a commander one step above the average is worth as much as {step[1]:.0%} more troops (range {step[0]:.0%} to "
-            f"{step[2]:.0%}).", '', rule]
+    return [f'{head} The best estimate of their spread is `{mid:.2f}` in log-odds, with a 95% range of {low:.2f} to {high:.2f}. At this spread, a commander one '
+            f'step above the average is worth as much as {step[1]:.0%} more troops (range {step[0]:.0%} to {step[2]:.0%}).', '',
+            f"v7 assumed a spread of {assumed:g}, which {where}. But the two models do not measure on the same scale. The slope for troop numbers is "
+            f"`{s['range_95']['force'][1]:.2f}` here and `{V7_SLOPE:.2f}` in v7, and all ratings grow or shrink with it. Counted in troops, one step in v7 was worth "
+            f"{before:.0%}, which is {_place(before, step)} the new range. (This comparison was worked out after the run.)", '', rule]
 
 
 def spread_lines(run):
     s = run['spreads']['all']
-    return ['| Differences between | Spread, log-odds (95% range) | v7 assumed | One step is worth, in troops | Share of the differences |', '|---|---|---:|---|---|',
-            f"| {PART_NAMES['force']} | | | | {_troops(s['shares']['force'])} |",
-            *(f"| {PART_NAMES[p]} | {_range(s['range_95'][p])} | {ASSUMED.get(p, 'none')} | {_troops(s['in_troops'][p])} | {_troops(s['shares'][p])} |" for p in PARTS)]
+    old = {p: (f'`{ASSUMED[p]:.2f}`', f'`{math.expm1(ASSUMED[p] / V7_SLOPE):.0%}`') if p in ASSUMED else ('none', 'none') for p in PARTS}
+    return ['| Differences between | Spread, log-odds (95% range) | v7 assumed | One step is worth, in troops | v7, in troops | Share of the differences |', '|---|---|---:|---|---:|---|',
+            f"| {PART_NAMES['force']} | | | | | {_troops(s['shares']['force'])} |",
+            *(f"| {PART_NAMES[p]} | {_range(s['range_95'][p])} | {old[p][0]} | {_troops(s['in_troops'][p])} | {old[p][1]} | {_troops(s['shares'][p])} |" for p in PARTS)]
 
 
 def reliability_lines(run):
@@ -672,10 +685,17 @@ def war_lines(run, count=4):
     return out
 
 
+def without_the_best(run, scheme):
+    """The change per battle if the nations and decade that gain most are left out."""
+    first, *others = run['by_war'][scheme]
+    require(first['change'] <= min(w['change'] for w in others), 'order of the wars')
+    return math.fsum(w['change'] for w in others) / sum(w['battles'] for w in others)
+
+
 def render_report(run):
     s, order, changes = run['spreads'], nd.in_network(run), run['changes']
     every, without = s['all'], s['without_napoleon']
-    n, rho = nd.agreement(run)
+    (n, rho), first = nd.agreement(run), order[0]
     clear = [e['name'] for e in run['commanders'] if e['interval_95'][0] > 0 or e['interval_95'][1] < 0]
     likely = [f"{h} year{'s' if h != '1' else ''} ({p:.0%})" for h, p in sorted(every['half_life'].items(), key=lambda t: (-t[1], int(t[0])))[:3]]
     lines = [
@@ -738,11 +758,17 @@ def render_report(run):
         '',
         *war_lines(run),
         '',
+        'Without the nations and decade that gain most, the change per battle would be '
+        + ' and '.join(f'`{without_the_best(run, scheme):+.4f}` for other {scheme}s' for scheme in SCHEMES) + '.',
+        '',
         '## What it would do to the commanders',
         '',
         f'A preview, not a new ranking. The estimates are the lasting part only: what a commander shows year after year. In the largest network ({n} ranked '
         f'commanders) the rank correlation with v7 is `{rho:.2f}`. '
         + (f"Only {' and '.join(clear)} {'has' if len(clear) == 1 else 'have'} an interval that excludes zero." if clear else 'No interval excludes zero.'),
+        '',
+        f"The new estimates are on the scale of this model and cannot be compared with v7's directly. Counted in troops, {first['name']} is worth about "
+        f"{math.exp(first['theta'] / every['range_95']['force'][1]):.1f} times his numbers here and {math.exp(first['v7']['theta'] / V7_SLOPE):.1f} times in v7.",
         '',
         '| New rank | Commander | Nation | Won–lost | New estimate (95% interval) | Estimate in v7 | v7 rank |',
         '|---:|---|---|:---:|---|---:|---:|',
@@ -757,7 +783,8 @@ def render_report(run):
         'everything else that stayed with him, such as a good staff, a well-trained army or easy opponents. It is not a measure of skill.',
         '- These are the battles v7 was fitted to, so the predictions test the model on known data, not on new battles.',
         '- All commanders share one spread, whatever their nation or century, and so do all nations.',
-        f'- Every spread from 0 to {WIDEST:g} was taken to be equally likely beforehand. With so few battles per commander, this choice still matters a little.',
+        f'- Every spread from 0 to {WIDEST:g} was taken to be equally likely beforehand. With so few battles per commander, this choice still matters a little. '
+        'Where a range ends close to this limit, the true value could be higher.',
         '- Bodart (1908) is the only source, and he lists only battles he judged important.',
         '',
         '## Provenance',

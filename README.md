@@ -20,19 +20,20 @@ stay visible, and estimates do not establish causal wins above replacement.
   predict battles it had never seen (997 of 999). Across decades the evidence stays unsettled, because
   most of the battles are the same. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
   little.
+- **[How much do commanders differ? (`bodart-spreads-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-spreads-v1.html)**
+  ([report](artifacts/bodart-spreads-v1.md), [CSV](artifacts/bodart-spreads-v1.csv),
+  [design](docs/bodart-spreads-v1.md)): `v7` assumes how far apart commanders and nations are. This study
+  estimates it from the same 888 battles. Commanders differ in a lasting way: one who stands one standard
+  deviation above the average is worth as much as **83% more troops** (95% range 51% to 140%).
+  Between two sides drawn at random, this makes up about 23% of the model's differences (10% to 40%),
+  troop numbers 15%, and nations most of the rest. These are shares in a model, not causes. By a rule
+  fixed in advance, the next ratings will use the estimated spreads.
 - **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
   ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
   Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
   `0.577792` when predicting other decades. Commanders still add something on top of nation, but
   Napoleon's 38 battles supply 87.5% of that gain. **86.9%** of the spread between commanders remains
   once nation is included; Gustavus Adolphus and Frederick the Great shrink most.
-- **[Do those gains hold up? (`bodart-commander-robustness-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-commander-robustness-v1.html)**
-  ([report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv)):
-  Both pass a test fixed in advance, which compares real names with shuffled ones. **Nation** still
-  helps without the Ottoman battles (`-0.0264` log loss per battle; better than 999 of 999
-  shuffles). **Commanders** still help a little without Napoleon when predicting other years
-  (`-0.0064`; better than 979 of 999). Predicting other decades, their gain is not shown (885 of
-  999, below the 95% mark).
 
 ## Bodart experiment summary
 
@@ -44,7 +45,8 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Nation confounding `v1` | 611/624 mapped, 39 nations, 28 decades | Joint `0.577792` / `0.569362` decisively beats `v5` (`0.620371` / `0.682410`) | [Report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv) |
 | Commander & nation robustness | 573 rows without Napoleon, 572 without the Ottomans | Both pass against shuffled names; commanders for other years, not across decades | [Report](artifacts/bodart-commander-robustness-v1.md), [CSV](artifacts/bodart-commander-robustness-v1.csv) |
 | Nation × era & era slope | 611 rows, 82 nation-era cells, 28 decades | Simpler static joint wins battle (`0.577792` vs `0.586807`); CIs span zero | [Report](artifacts/bodart-nation-era-v1.md), [CSV](artifacts/bodart-nation-era-v1.csv) |
-| May a nation's rating drift? `v1` | 888 rows, 43 nations, 29 decades | Mixed: change in log loss `-0.0172` for other years (pass), `+0.0007` for other decades (not shown); one rating per nation stays | [Report](artifacts/bodart-nation-drift-v1.md), [CSV](artifacts/bodart-nation-drift-v1.csv) |
+| How far apart are commanders and nations? `v1` | 888 rows, 192 invented worlds | Commanders' spread `1.18` (0.72 to 1.80) in log-odds, where `v7` assumed 0.5. Change in log loss against `v7`: `-0.0079` for other decades, `-0.0229` for other years; both intervals include zero | [Report](artifacts/bodart-spreads-v1.md), [CSV](artifacts/bodart-spreads-v1.csv) |
+| May a nation's rating drift? `v1` | 888 rows, 43 nations, 29 decades | Mixed: change in log loss `-0.0172` for other years (pass), `+0.0007` for other decades (not shown) | [Report](artifacts/bodart-nation-drift-v1.md), [CSV](artifacts/bodart-nation-drift-v1.csv) |
 | Era-varying force slope | 624 rows, 4 eras, 28 decades | `0.622718` / `0.676997` (improves 3/4 eras; bootstrap CIs span zero) | [Report](artifacts/bodart-era-slope-v1.md), [CSV](artifacts/bodart-era-slope-v1.csv) |
 | Graded `g_comp` vs binary `1/0` | 409 checked rows, 63 year folds | Binary `0.592355` (`0.7498` AUC) beats nested `g_comp` `0.602918` (`0.7358` AUC) | [Report](artifacts/bodart-graded-vs-binary-v1.md), [CSV](artifacts/bodart-graded-vs-binary-v1.csv) |
 | Multi-era graded `g_comp` | 364 checked rows (1701–1815) | `g_comp` RMSE `0.6905` vs `0.7235` force-only (`m_loss` noisy) | [Report](artifacts/bodart-graded-multi-v1.md), [CSV](artifacts/bodart-graded-multi-v1.csv) |

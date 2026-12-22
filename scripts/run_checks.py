@@ -35,6 +35,7 @@ CLI_CHECKS = [
     ('cli:bodart-page-readings', ['generalship.bodart_page_readings']),
     ('cli:bodart-ratings-v7', ['generalship.bodart_ratings_v7']),
     ('cli:bodart-nation-drift', ['generalship.bodart_nation_drift']),
+    ('cli:bodart-spreads', ['generalship.bodart_spreads']),
     ('cli:napoleonic-boundaries', ['generalship.napoleonic_boundaries']),
     ('cli:napoleonic-authority', ['generalship.napoleonic_authority']),
     ('cli:napoleonic-inventory', ['generalship.napoleonic_inventory']),
