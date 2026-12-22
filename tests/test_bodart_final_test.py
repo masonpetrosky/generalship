@@ -4,8 +4,10 @@ import csv
 import io
 import math
 import random
+import re
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest import mock
 
@@ -217,6 +219,60 @@ class OrderTests(unittest.TestCase):
                 target.write_text('{}')
                 with self.assertRaisesRegex(ValueError, 'preserve'):
                     step(folder)
+
+
+class ListTests(unittest.TestCase):
+    """The reserved battles as read from their pages, and the list they go into."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = {r['id']: r for r in read_json(ROOT / ft.BATTLES)['rows']}
+        cls.readings = {e['id']: e for e in read_json(ROOT / ft.READINGS)['entries']}
+
+    def test_every_group_has_its_battles_and_two_reserved_ones_print_no_troops(self):
+        self.assertEqual(Counter(r['group'] for r in self.rows.values()),
+                         {'joint': 31, 'pages': 38, 'liberation 1814': 28, 'peninsula 1814': 2, 'hundred-days-1815 1815': 8})
+        missing = set(self.readings) - set(self.rows)
+        self.assertEqual({self.readings[i]['place'] for i in missing}, {'Namur', 'Belfort'})
+        self.assertTrue(all(self.readings[i][s + '_personnel'] is None for i in missing for s in v7.RESULTS))
+
+    def test_the_readings_agree_with_the_older_transcription(self):
+        frame = {e['id']: e for e in read_json(ROOT / 'data/napoleonic/frame-v1.json')['entries']}
+
+        def letters(text):
+            return re.sub(r'[^a-zäöüßéèâç]', '', (text or '').lower())
+
+        def numbers(text):
+            return [int(re.sub(r'\D', '', n)) for n in re.findall(r'\d{1,3}(?:[. ]\d{3})+|\d+', text or '')]
+
+        for i, e in self.readings.items():
+            older = frame[i]
+            self.assertFalse(older['indecisive_printed'] or older['no_combat_printed'], i)
+            self.assertEqual((letters(e['type']), letters(e['place'].split(' (')[0]), numbers(e['date'])),
+                             (letters(older['type_printed']), letters(older['place']), numbers(older['date_printed'])), i)
+            for side in v7.RESULTS:
+                self.assertEqual(letters(e[side])[:5], letters(older[side + '_text'])[:5], i)
+                printed, troops = numbers(older[side + '_strength_printed']), e[side + '_personnel']
+                if i == 'B485d':  # Gilly: only the numbers that fought are printed, which the transcription leaves out
+                    self.assertEqual((printed, troops), ([], e[side + '_engaged']))
+                else:
+                    self.assertTrue(troops in printed or troops is None and not printed or troops == sum(e[side + '_personnel_parts'] or ()), i)
+                if (i, side) in (('B469d', 'winner'), ('B487a', 'winner')):  # the transcription misses one or both of two commanders
+                    self.assertEqual(e['joint_command_side'], side)
+                else:
+                    self.assertEqual(letters(e[side + '_commander']), letters(older[side + '_commander_text']), i)
+
+    def test_the_winner_of_every_reserved_battle_is_the_one_read(self):
+        for i, r in self.rows.items():
+            if i in self.readings:
+                side = 'a' if r['y'] else 'b'
+                self.assertEqual((r[f'{side}_raw'], r[f'personnel_{side}']), tuple(self.readings[i]['winner' + k] for k in ('_commander', '_personnel')))
+
+    def test_the_two_men_kept_apart_have_one_battle_each(self):
+        everyone = Counter(u for r in (*ft.old_battles(ROOT), *self.rows.values()) for s in v7.SIDES for u in sp.team(r, s))
+        self.assertEqual([everyone[u] for u in ('Leslie (Marston Moor)', 'Fairfax (Marston Moor)', 'Leslie, schott. Gen.', 'Fairfax, engl. Gen.')], [1, 1, 1, 1])
+        with self.assertRaisesRegex(ValueError, 'no longer matches'), mock.patch.object(ft, 'keep_apart', lambda row, apart: apart.clear() or row):
+            ft._listed(ROOT)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,113 @@
+{
+  "kind": "bodart-final-test-decisions",
+  "version": 1,
+  "verified_by": "primary_agent",
+  "verified_at": "2026-12-22",
+  "rule": "The usable battles of readings.json. Commanders and nations are settled as in bodart-ratings-v7: exactly one entry of the printed index lists the page and has a surname that is in the printed name, and a side takes the first nation Bodart names for it, by the same tested map. What these rules do not settle is decided by hand below, before any prediction was made.",
+  "spellings_note": "Printed form first, the index's form second, in addition to v7's list.",
+  "spellings": {
+    "Winzingerode": "Wintzingerode",
+    "Zieten": "Ziethen"
+  },
+  "by_hand_note": "no_entry: the index has no entry for him. Names without an entry follow v7.",
+  "by_hand": [
+    {
+      "id": "B469c",
+      "side": "loser",
+      "printed": "Brig.-Gen. Avis",
+      "commander": "Avis",
+      "why": "no_entry",
+      "note": ""
+    },
+    {
+      "id": "B475b",
+      "side": "loser",
+      "printed": "GM. Gf. Starhemberg",
+      "commander": "Starhemberg (1814)",
+      "why": "no_entry",
+      "note": "The two Starhembergs of the index fought in 1683 and in 1704-1710."
+    },
+    {
+      "id": "B486a",
+      "side": "loser",
+      "printed": "Marschall Ney",
+      "commander": "Ney",
+      "why": "no_entry",
+      "note": "As in v7."
+    }
+  ],
+  "nations_note": "The entry calls the side only \"Verbündete\" (allies). As in v7 at Leipzig, nations in a footnote or in the table of losses do not count.",
+  "nations": [
+    {
+      "id": "B470b",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B473d",
+      "side": "loser",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B477b",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B479b",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B480b",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B487a",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    },
+    {
+      "id": "B489b",
+      "side": "winner",
+      "printed": "Verbündete",
+      "nation": "allied_coalition"
+    }
+  ],
+  "left_out": [
+    {
+      "id": "B488b",
+      "place": "Namur",
+      "year": 1815,
+      "reason": "missing_personnel",
+      "note": "No troop number is printed for either side."
+    },
+    {
+      "id": "B489a",
+      "place": "Belfort",
+      "year": 1815,
+      "reason": "missing_personnel",
+      "note": "No troop number is printed for either side."
+    }
+  ],
+  "kept_apart_note": "In the new battles these men are not the ones their index entry also stands for. The index has one entry for Leslie at Marston Moor (1644) and Dunbar (1650), and one for Fairfax at Marston Moor and Naseby (1645). Each may stand for two men, and no source here settles it. v7 did the same with Königsegg.",
+  "kept_apart": [
+    {
+      "id": "BL071-030",
+      "commander": "Leslie, schott. Gen.",
+      "as": "Leslie (Marston Moor)"
+    },
+    {
+      "id": "BL071-030",
+      "commander": "Fairfax, engl. Gen.",
+      "as": "Fairfax (Marston Moor)"
+    }
+  ]
+}
