@@ -12,6 +12,32 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart page readings for 1716–1905 (`bodart-page-readings-v1`), 2026-12-22
+
+All 293 land battles that Bodart prints for 1716–1748, 1764–1791 and 1816–1905, read from the page scans ([report](../artifacts/bodart-page-readings-v1.md), [method](bodart-page-readings-v1.md), [table](../artifacts/bodart-page-readings-v1.csv)). These are the years where the machine-read table is weakest: it lists 268 land battles for the three periods, and v6 has 125 of them. This was a reading job. No model was fitted, and `bodart-ratings-v6` is unchanged. The owner approved the 137 page downloads on 2026-12-22.
+
+| Period | Read | In v6 | New and ready | New, mixed kind | New, not usable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1716–1748 | 45 | 11 | 25 | 4 | 5 |
+| 1764–1791 | 25 | 8 | 9 | 3 | 5 |
+| 1816–1904 | 221 | 108 | 93 | 9 | 11 |
+| 1905 | 2 | 0 | 2 | 0 | 0 |
+| Total | 293 | 127 | 129 | 16 | 21 |
+
+**For the next ratings version.**
+
+- 129 battles are ready under the first list's entry rule. 41 of them are on v6's list of 66 battles missed by mistake, and the pages confirm all 41. With the 25 other battles on that list, and without Mentana, v7 could have 827 battles.
+- 16 more are mixed kinds, such as `ÜBERFALL und TREFFEN` (surprise attack and battle). Whether to let them in is a design choice; v6 has three.
+- 21 of the new battles cannot be used: one undecided, seven with two commanders on one side, eight with no commander named, four with no troop number and the `KÄMPFE` (fights) at Dijon.
+
+**Errors in v6.** 115 of its battles here had unchecked troop numbers, and 21 of those are wrong. In 12 of the 23 wrong numbers a 3 was read as an 8, as at Spicheren (85,000 for 35,000) and Saint-Quentin (83,000 for 33,000). Mentana 1867 should leave, because Bodart names two commanders for the winners. 61 of its 254 commander names here have letters that the machine misread. All 12 battles checked earlier agree with this reading.
+
+**Errors in the machine table.** The pages change 500 of its values. The ones that matter most are 182 troop numbers (49 misread, 133 blank) and 16 years (6 misread, 10 blank); the rest are mainly small slips in names, places and dates. It misses one battle entirely, Francavilla 1719. It never swapped winner and loser.
+
+**Checks.** Each number was compared with the machine text and with Bodart's own sums and percentages; numbers that none of these confirmed, and all 49 corrected troop numbers, were read a second time on enlarged crops. Each number's side was confirmed separately, and names, places and dates were read again for 72 battles. Nothing changed. 24 lines of Bodart's errata apply; two matter for ratings: Melegnano 1859 loses its single commander, and the Japanese loss at Liao-jang 1904 rises from 17,500 to 24,000.
+
+**Reserved battles.** The search for missed battles displayed the machine text of the headings and first lines of two reserved 1815 entries on p. 489 (Belfort and Hausbergen). Nothing was recorded from them and nothing was fitted.
+
 ## Bodart ratings v6 (`bodart-ratings-v6`), 2026-12-22
 
 The current ratings ([design](bodart-ratings-v6.md), [report](../artifacts/bodart-ratings-v6.md), [table](../artifacts/bodart-ratings-v6.csv)). On 2026-12-21 the owner admitted nation and commanders to the model and approved adding the Louis XIV battles and correcting v5's errors. The design, code, tests and battle list were pushed as `5a3f061` before the single fit. No new sources or downloads. After the run only the wording of the report changed, and the list of missing battles below was added.

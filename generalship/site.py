@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .bodart_explorer import BodartExplorer
-from .bodart_louis_xiv import source_registry_with_louis_xiv
+from .bodart_page_readings import source_registry_with_page_readings
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 from .napoleonic_site import NapoleonicPages
 from .sources import read_csv, read_json
@@ -29,6 +29,8 @@ RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # t
 REPORTS = (('README.md', 'Overview'),
            ('artifacts/bodart-ratings-v6.md', 'Bodart v6: commander ratings beyond troop numbers and nation (674 battles)'),
            ('docs/bodart-ratings-v6.md', 'Bodart ratings v6: fixed design and corrections'),
+           ('artifacts/bodart-page-readings-v1.md', 'Bodart: 293 battles of 1716–1905 read from the pages'),
+           ('docs/bodart-page-readings-v1.md', 'Bodart page readings: how the pages were read'),
            ('artifacts/bodart-commander-robustness-v1.md', 'Bodart: do commander and nation ratings hold up? (robustness test)'),
            ('docs/bodart-commander-robustness-v1.md', 'Bodart commander robustness: fixed design'),
            ('artifacts/bodart-nation-era-v1.md', 'Bodart: time-varying army quality (nation × era) & era force-slope test'),
@@ -83,6 +85,9 @@ DOWNLOADS = {'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'data/bodart/ratings-v6/corrections.json': 'downloads/bodart-ratings-v6-corrections.json',
              'data/bodart/ratings-v6/nations.json': 'downloads/bodart-ratings-v6-nations.json',
              'data/bodart/ratings-v6/left-out.json': 'downloads/bodart-ratings-v6-left-out.json',
+             'artifacts/bodart-page-readings-v1.csv': 'downloads/bodart-page-readings-v1.csv',
+             'artifacts/bodart-page-readings-v1-corrections.csv': 'downloads/bodart-page-readings-v1-corrections.csv',
+             'data/bodart/page-readings-v1/image-checks.json': 'downloads/bodart-page-readings-v1-image-checks.json',
              'artifacts/bodart-commander-robustness-v1.csv': 'downloads/bodart-commander-robustness-v1.csv',
              'artifacts/bodart-commander-robustness-v1.json': 'downloads/bodart-commander-robustness-v1.json',
              'data/bodart/commander-robustness-v1/scenarios.json': 'downloads/bodart-commander-robustness-v1-scenarios.json',
@@ -308,7 +313,7 @@ class Site:
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
-        self.sources = source_registry_with_louis_xiv(self.root)
+        self.sources = source_registry_with_page_readings(self.root)
         self.strength = {e['battle_id']: e for e in read_json(self.root / STRENGTH)['engagements']}
         command = read_json(self.root / COMMAND)
         self.command = {e['battle_id']: e for e in command['engagements']}
@@ -618,7 +623,8 @@ class Site:
                    'and v3 force/alias checks in <code>data/bodart/ratings-v3/sources.json</code> '
                    'and 1701–1714 checks in <code>data/bodart/1701-1714-v1/sources.json</code> '
                    'and Thirty Years’ War checks in <code>data/bodart/tyw-v1/sources.json</code> '
-                   'and Wars of Louis XIV checks in <code>data/bodart/louis-xiv-v1/sources.json</code>, '
+                   'and Wars of Louis XIV checks in <code>data/bodart/louis-xiv-v1/sources.json</code> '
+                   'and page readings for 1716–1905 in <code>data/bodart/page-readings-v1/sources.json</code>, '
                    'with pinned snapshots and full SHA-256. Dossier citation counts include both the Civil War '
                    'and Napoleonic cohorts. Copies and reprints share an '
                    'independence group and are not independent families.</p>'

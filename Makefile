@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-serial lint typecheck reproduce bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check check-serial lint typecheck reproduce bodart-page-readings bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) scripts/run_checks.py
 
@@ -32,6 +32,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_nation_era
 	$(PYTHON) -m generalship.bodart_commander_robustness
 	$(PYTHON) -m generalship.bodart_ratings_v6
+	$(PYTHON) -m generalship.bodart_page_readings
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -66,6 +67,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_nation_era --write
 	$(PYTHON) -m generalship.bodart_commander_robustness --write
 	$(PYTHON) -m generalship.bodart_ratings_v6 --write
+	$(PYTHON) -m generalship.bodart_page_readings --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -140,6 +142,9 @@ bodart-commander-robustness:
 
 bodart-ratings-v6:
 	$(PYTHON) -m generalship.bodart_ratings_v6 --write
+
+bodart-page-readings:
+	$(PYTHON) -m generalship.bodart_page_readings --write
 
 napoleonic-methods:
 	$(PYTHON) -m generalship napoleonic-methods

@@ -243,6 +243,22 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-louis-xiv-v1.html', (self.out / 'index.html').read_text())
 
+    def test_page_readings_show_counts_and_retain_their_scans(self):
+        page = (self.out / 'results/artifacts-bodart-page-readings-v1.html').read_text()
+        for text in ('All 293 land battles', '129 battles', '21 battles already in v6', 'Francavilla', 'Komorn', 'Melegnano',
+                     'Two commanders on one side'):
+            self.assertIn(text, page)
+        for source, name in [('artifacts/bodart-page-readings-v1.csv', 'bodart-page-readings-v1.csv'),
+                             ('artifacts/bodart-page-readings-v1-corrections.csv', 'bodart-page-readings-v1-corrections.csv'),
+                             ('data/bodart/page-readings-v1/image-checks.json', 'bodart-page-readings-v1-image-checks.json')]:
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        self.assertIn('data/bodart/page-readings-v1/sources.json', sources)
+        for source in read_json(ROOT / 'data/bodart/page-readings-v1/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-page-readings-v1.html', (self.out / 'index.html').read_text())
+
     def test_era_slope_experiment_shows_results_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-era-slope-v1.html').read_text()
         for text in ('624', '0.676997', '0.685216', '0.622718', '0.621892', '17th_c_1619_1699', 'napoleonic_1791_1815'):

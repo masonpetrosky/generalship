@@ -2419,3 +2419,19 @@ Six battle pages (`p077`, `p085`, `p094`, `p095`, `p115`, `p122`) and 15 index p
 earlier registries. IDs are `bodart-1908-louis-xiv-pNNN-image-v1`, and every record binds its exact
 SHA-256. The readings are in `image-checks.json` and the index quotations in `aliases.json`, in the
 same folder. All snapshots remain one Bodart source family.
+
+## Page readings for 1716–1905 companion sources (`bodart-page-readings-v1`), 2026-12-22
+
+Companion registry `data/bodart/page-readings-v1/sources.json` adds **137 records** without modifying
+earlier registries. All are unmodified Internet Archive page images (70,105,348 bytes) under
+`data/raw/bodart-page-readings-v1/`:
+
+- 32 battle pages for 1716–1748, between p. 172 and p. 212;
+- 11 battle pages for 1764–1791, between p. 250 and p. 266;
+- 92 battle pages for 1816–1905, between p. 491 and p. 599;
+- two errata pages, `p915` and `p916`.
+
+Fifteen battle pages (`p175`, `p187`, `p251`, `p262`, `p268`, `p493`, `p516`, `p521`, `p535`, `p552`,
+`p570`, `p576`, `p585`, `p595`, `p597`) are reused from earlier registries. IDs are
+`bodart-1908-readings-pNNN-image-v1`, and every record binds its exact SHA-256. The readings are in
+`image-checks.json` in the same folder. All snapshots remain one Bodart source family.
