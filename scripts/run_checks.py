@@ -39,6 +39,7 @@ CLI_CHECKS = [
     ('cli:bodart-final-test', ['generalship.bodart_final_test']),
     ('cli:bodart-ratings-v8', ['generalship.bodart_ratings_v8']),
     ('cli:bodart-wins-above-average', ['generalship.bodart_wins_above_average']),
+    ('cli:bodart-forward-test', ['generalship.bodart_forward_test']),
     ('cli:napoleonic-boundaries', ['generalship.napoleonic_boundaries']),
     ('cli:napoleonic-authority', ['generalship.napoleonic_authority']),
     ('cli:napoleonic-inventory', ['generalship.napoleonic_inventory']),

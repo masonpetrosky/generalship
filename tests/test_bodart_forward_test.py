@@ -454,5 +454,56 @@ class WholeFlowTests(unittest.TestCase):
             fw.run_experiment(self.root)
 
 
+class PublishedRunTests(unittest.TestCase):
+    """The single run on the real winners, recomputed here without the module's own evaluation."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.run_file, cls.simulation = read_json(ROOT / fw.RUN), read_json(ROOT / fw.SIMULATION)
+        cls.rows, cls.report = fw.in_time(read_json(ROOT / v8.COHORT)['rows']), (ROOT / fw.REPORT).read_text(encoding='utf-8')
+        cls.use = fw.uses(cls.rows)
+        cls.passes = {kind: [[float(x) for x in line.split()] for line in own] for kind, own in cls.run_file['passes'].items()}
+
+    def scores(self, kind, use):
+        """The log score of every pass of this kind."""
+        return [math.fsum(math.log(p[i] if self.rows[i]['y'] else 1 - p[i]) for i in use) for p in self.passes[kind]]
+
+    def test_every_pass_of_the_design_gave_every_battle_a_chance(self):
+        self.assertEqual({kind: len(own) for kind, own in self.passes.items()}, {'new': 10, 'nation': 10, 'troops': 2, 'shuffled': 19})
+        for own in self.passes.values():
+            for chances in own:
+                self.assertEqual(len(chances), 995)
+                self.assertTrue(all(0 < p < 1 for p in chances))
+                self.assertEqual(chances[0], 0.5)  # nothing was known before the first battle
+
+    def test_the_answer_follows_from_the_saved_chances_by_the_rule_of_the_design(self):
+        passed = {}
+        for name in fw.USES:
+            new, simple, shuffled = (self.scores(kind, self.use[name]) for kind in ('new', 'nation', 'shuffled'))
+            without = sum(simple) / 10
+            gain, own = sum(new) / 10 - without, self.run_file['answers'][name]
+            mark = max(0.0, *(w[name]['gain'] for w in self.simulation['worlds']['no_names']))
+            passed[name] = gain > mark and all(gain > x - without for x in shuffled)
+            self.assertAlmostEqual(own['gain'], gain)
+            self.assertEqual((own['mark'], own['pass']), (mark, passed[name]))
+        first = 'rated' if passed['rated'] and passed['rated_without_napoleon'] else 'napoleon' if passed['rated'] else 'indirect' if passed['all'] else 'none'
+        more = sum(w['rated']['gain'] > self.run_file['answers']['rated']['gain'] for w in self.simulation['worlds']['like_v8'])
+        size = 'smallest' if more == 20 else 'small' if more >= 18 else 'large' if more <= 2 else 'expected'
+        self.assertEqual(self.report.split('\n\n')[1], f'{fw.VERDICTS[first]} {fw.SIZE[size].format(more=more, lists=20)}')
+
+    def test_what_the_ratings_promised_and_what_came(self):
+        rows, promised, came = {r['id']: r for r in self.rows}, 0.0, 0.0
+        for i, u, own, average in self.run_file['compared']:
+            result = (rows[i]['y'] == 1) == (u in sp.team(rows[i], 'a'))
+            way = 1 if own > average else -1
+            promised += way * (own - average)
+            came += way * (result - average)
+        check = self.run_file['held_up']['all']
+        self.assertAlmostEqual(check['promised'], promised)
+        self.assertAlmostEqual(check['came'], came)
+        self.assertEqual({i for i, *_ in self.run_file['compared']}, {self.rows[i]['id'] for i in self.use['rated']})
+        self.assertIn(f'add up to {promised:.0f} wins, and they came to {came:.0f}.', self.report.split('\n\n')[3])
+
+
 if __name__ == '__main__':
     unittest.main()
