@@ -12,6 +12,24 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## What one test on all unseen battles could show, 2026-12-22
+
+The model of `bodart-spreads-v1` was chosen on `v7`'s 888 battles. Apart from the reserved entries, two groups of battles have never been in a fit: the 31 with joint commands and about 38 usable ones on the 30 pages without a scan. This calculation asks what a test on all of them could show. Every winner was invented from the models' own draws. No result of a new battle was compared with a prediction, and no reserved entry was opened.
+
+**The criterion matters.** The earlier figures for the final test (34% and 59%) asked for a clearly better average log loss. `v7`'s shuffled-name tests ask something else: is the gain larger than in 95% of worlds in which the names carry no information? The table uses this second criterion, with invented winners instead of shuffled names.
+
+| If the new model is right, how often is it clear that | 40 reserved battles | the 69 others | all 109 |
+| --- | ---: | ---: | ---: |
+| commander names carry information | 30% | 38% | 52% |
+| the whole model is better than troop numbers | 87% | 98% | 100% |
+| the new model is better than `v7`'s | 49% | 61% | 79% |
+
+If `v7`'s model is right instead, the first two rows are 8%, 21% and 21%, and 70%, 86% and 97%. The third is then 5% by construction. By the older criterion all 109 battles would give 32%, 79% and 42%.
+
+**Stand-ins.** The battles of 1812–1813 stand in for the reserved ones, as before. For the unread pages the machine-read text supplies years, nations, troop numbers and commanders as far as it is legible, and missing troop numbers were drawn from `v7`'s list. Using only half of the draws moves a figure by at most 3 points. This was a planning calculation, and its code is not kept in the repository. With 90 usable battles instead of 109 the last column becomes 46%, 99% and 72%.
+
+**What follows.** One test on all unseen battles tells more than the reserved ones alone, but only if it is made before these battles are added to the ratings. The suggested order is therefore: read the 30 pages, fix one test for all unseen battles, run it once, and then build `v8` from everything. Using the reserved entries remains the owner's decision.
+
 ## Joint commands ready for v8, 2026-12-22
 
 `v7` left out 33 battles because Bodart names two or more commanders for one side. 31 of them can now join the list. Nothing was fitted to them.

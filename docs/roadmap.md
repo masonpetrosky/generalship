@@ -101,24 +101,24 @@ seven-dimension dossiers and unrelated interface features are not the default ne
    Denain, Domstadtl, Maxen, Ticonderoga, Burkersdorf and Malplaquet, and 13 battles in `v7` still have
    machine-read numbers. The download (15 to 20 MB) needs the owner's approval. `v8` could then hold every
    usable land battle found in the book.
-2. **Build `v8`.** By the rule of `bodart-spreads-v1` it estimates its spreads and gives nations a part for their
-   strength at the time. It can also count joint commands. `v7` leaves out 33 battles because Bodart names two or
-   more commanders for one side, among them Blenheim, Oudenarde, Naseby, Marston Moor, Rossbach, Kunersdorf,
-   Valmy, Alma and Inkerman. 31 of them are ready, and the model can count such a side as the average of its
-   commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Stuhm is on one of
-   the 30 pages, and Mentana lacks a full troop number. `v8` is better built after the pages are read, so that
-   its battle list changes only once.
-3. **Final test on the 52 reserved entries of 1814–1815.** It can be done only once, and it may not settle the
-   question: at most 40 of the entries are land battles. If the model of `bodart-spreads-v1` is right, 40 battles
-   would clearly show that commanders improve the predictions in about 34% of cases, and that the whole model
-   improves on troop numbers in about 59%
-   ([how this was worked out](research-log.md#how-much-do-commanders-differ-and-how-much-do-nations-bodart-spreads-v1-2026-12-22)).
-   It is better kept until the model is settled. Its battles can then be added to the list.
+2. **Test the new model once on every battle it has never seen.** These are the 31 battles under joint command,
+   about 38 on the 30 pages, and at most 40 among the 52 reserved entries of 1814–1815. If the model of
+   `bodart-spreads-v1` is right, all of them together would clearly show that commander names carry information in
+   about 52% of cases, and that the whole model is better than troop numbers in nearly all. The reserved battles
+   alone would do so in about 30% and 87%
+   ([how this was worked out](research-log.md#what-one-test-on-all-unseen-battles-could-show-2026-12-22)). The test
+   has to come before these battles are added to the ratings, and the reserved entries can be used only once.
+3. **Build `v8` from all of these battles.** By the rule of `bodart-spreads-v1` it estimates its spreads and gives
+   nations a part for their strength at the time. It can also count joint commands. `v7` leaves out 33 battles
+   because Bodart names two or more commanders for one side, among them Blenheim, Oudenarde, Naseby, Marston Moor,
+   Rossbach, Kunersdorf, Valmy, Alma and Inkerman. 31 of them are ready, and the model can count such a side as the
+   average of its commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Stuhm is
+   on one of the 30 pages, and Mentana lacks a full troop number.
 
 ## Open owner decisions
 
 - **Downloading the last 30 page scans:** see option 1 above.
-- **When to use the final test set:** see option 3 above.
+- **When to use the final test set:** see option 2 above.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains
