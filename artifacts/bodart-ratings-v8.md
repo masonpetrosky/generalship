@@ -2,7 +2,7 @@
 
 **Commander names help to predict battles the model had never seen, and not only because of Napoleon.** The whole model is clearly better here than troop numbers alone. The new model is clearly better than v7's.
 
-That is the result of [one test](bodart-final-test-v1.md), fixed in advance, on 107 battles. They also help to predict decades the model was not told about.
+That is the result of [one test](bodart-final-test-v1.md), fixed in advance, on 107 battles. Commander names had an easier task there, because each battle was fought within two years of one the model knew. They also help to predict decades the model was not told about. If every decade counts the same, this gain is not clear.
 
 v8 ranks 186 commanders with at least 3 battles, from 995 battles fought between 1619 and 1905. These are all the land battles we found in Gaston Bodart's lexicon (1908) for which he names a winner and gives the troops and commanders of both sides. v8 replaces [v7](bodart-ratings-v7.md) as the current ratings. The [design](../docs/bodart-ratings-v8.md) and battle list were fixed before the single fit. Primary-verified and exploratory: this is prediction from one source, not a causal effect or wins above replacement.
 
@@ -46,6 +46,8 @@ Commanders are ranked only against others they are linked to through battles. Th
 | 30 | 5–81 | Archduke Johann | Austria / Empire | 3–3 | `+0.65` (-1.21 to +2.50) | 43 | 29 |
 
 The other 60 are in the [table](../artifacts/bodart-ratings-v8.csv) and the interactive explorer. A dash means that v7 did not rank the commander in its largest network. Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.
+
+**Some places need a word.** Bianchi is third after three victories, two of them over armies more than twice the size of his. With so few battles he could stand almost anywhere. Alvinczy won only two of his four battles, but all four were against Napoleon. Wellington won all of his 18 battles, and without nations he comes before Napoleon.
 
 ### Smaller networks
 
@@ -220,7 +222,7 @@ The lasting part of each nation with at least 10 battles, over the whole period.
 | The new model instead of v7's | `-0.0045` (-0.0239 to +0.0101) | `-0.0290` (-0.0787 to +0.0068) |
 | The whole model instead of troop numbers alone | `-0.0757` (-0.1119 to -0.0418) | `-0.1260` (-0.1904 to -0.0676) |
 
-Brackets are 95% intervals from resampling whole decades.
+Brackets are 95% intervals from resampling whole decades. In this table every battle counts the same. If every decade counts the same, adding commanders changes the log loss by `-0.0035` (-0.0221 to +0.0153) for other decades and `-0.0176` (-0.0365 to +0.0035) for other years.
 
 ## Does the order depend on our choices?
 
@@ -241,6 +243,7 @@ In 900 battles each side had one commander and Bodart gives both sides' losses. 
 
 - **Nation and commander cannot be fully separated.** A commander's results also move his nation's estimate, most of all where he led a large share of its battles: Ibrahim Pasha of Egypt (Egypt, 4 of 6 battles); Oliver Cromwell (English Parliament, 4 of 6 battles); La Rochejaquelein (Vendée, 6 of 15 battles). Some of what such men did is counted as their nation's.
 - An estimate also holds the army, subordinates and opponents that stayed with a commander. It is not a measure of skill or a causal effect.
+- Beforehand, every spread from 0 to 2 was taken to be equally likely. The ranges for nations and for commanders end close to this limit, so the true spreads could be larger. A check after the fit with a limit of 4 stretched the estimates by about 10% and left the order almost unchanged ([log](../docs/research-log.md#bodart-ratings-v8-every-usable-battle-of-the-book-2026-12-22)).
 - Several commanders on one side get equal shares of the result, because Bodart does not say who did what.
 - **Bodart's totals are used, not the troops that fought.** Where he prints both, the larger side can change.
 - Bodart lists only battles he judged important, and he is the only source.

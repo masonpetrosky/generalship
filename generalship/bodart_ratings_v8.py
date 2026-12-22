@@ -433,12 +433,25 @@ ORIGINS = {
     'bodart-joint-commands-v8': 'in which several commanders shared a side',
 }
 
+SURPRISES = [  # written after the fit; a test compares these facts with the battle list
+    '**Some places need a word.** Bianchi is third after three victories, two of them over armies more than twice the size of his. With so few battles he could stand almost anywhere. '
+    'Alvinczy won only two of his four battles, but all four were against Napoleon. Wellington won all of his 18 battles, and without nations he comes before Napoleon.',
+]
+
+
+def test_line(run):
+    """What the opening says about the final test. The sentence after it is about distant years."""
+    return (f"That is the result of one test, fixed in advance, on {run['final_test']['scores']['all']['battles']} battles. Commander names had an easier task there, because each battle was "
+            'fought within two years of one the model knew.')
+
 
 def far_line(run):
     """What the opening says about distant years, and whether the new model does worse than v7's on this list."""
     change = run['changes_in_loss']['commanders']['decade']['battle']
     worse = [f'other {s}s' for s in SCHEMES if run['changes_in_loss']['against_v7'][s]['battle']['change'] >= 0]
+    equal = run['changes_in_loss']['commanders']['decade']['decade']
     return (FAR['no' if change['change'] >= 0 else 'clear' if change['high'] < 0 else 'unsure']
+            + (' If every decade counts the same, this gain is not clear.' if change['high'] < 0 <= equal['high'] else '')
             + (f" On this list the new model predicts {' and '.join(worse)} less well than v7's." if worse else ''))
 
 
@@ -547,7 +560,7 @@ def render_report(run):
         '',
         run['final_test']['verdict'],
         '',
-        f"That is the result of [one test](bodart-final-test-v1.md), fixed in advance, on {run['final_test']['scores']['all']['battles']} battles. {far_line(run)}",
+        test_line(run).replace('one test', '[one test](bodart-final-test-v1.md)') + ' ' + far_line(run),
         '',
         f"v8 ranks {s['ranked_commanders']} commanders with at least {MIN_BATTLES} battles, from {s['battles']} battles fought between {s['years'][0]} and {s['years'][1]}. "
         'These are all the land battles we found in Gaston Bodart\'s lexicon (1908) for which he names a winner and gives the troops and commanders of both sides. '
@@ -566,6 +579,8 @@ def render_report(run):
         '',
         f'The other {len(order) - TOP} are in the [table](../{CSV_OUT}) and the interactive explorer. A dash means that v7 did not rank the commander in its largest network. '
         'Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.',
+        '',
+        *SURPRISES,
         '',
         '### Smaller networks',
         '',
@@ -631,7 +646,8 @@ def render_report(run):
         '',
         *change_lines(run),
         '',
-        'Brackets are 95% intervals from resampling whole decades.',
+        'Brackets are 95% intervals from resampling whole decades. In this table every battle counts the same. If every decade counts the same, adding commanders changes the log loss by '
+        f"{v6._change(run['changes_in_loss']['commanders']['decade']['decade'])} for other decades and {v6._change(run['changes_in_loss']['commanders']['year']['decade'])} for other years.",
         '',
         '## Does the order depend on our choices?',
         '',
@@ -650,6 +666,8 @@ def render_report(run):
         "- **Nation and commander cannot be fully separated.** A commander's results also move his nation's estimate, most of all where he led a large share of its battles: "
         f"{v6.leaders(run)}. Some of what such men did is counted as their nation's.",
         '- An estimate also holds the army, subordinates and opponents that stayed with a commander. It is not a measure of skill or a causal effect.',
+        f'- Beforehand, every spread from 0 to {sp.WIDEST:g} was taken to be equally likely. The ranges for nations and for commanders end close to this limit, so the true spreads could be larger. A check after the fit '
+        'with a limit of 4 stretched the estimates by about 10% and left the order almost unchanged ([log](../docs/research-log.md#bodart-ratings-v8-every-usable-battle-of-the-book-2026-12-22)).',
         '- Several commanders on one side get equal shares of the result, because Bodart does not say who did what.',
         "- **Bodart's totals are used, not the troops that fought.** Where he prints both, the larger side can change.",
         '- Bodart lists only battles he judged important, and he is the only source.',

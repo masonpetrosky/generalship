@@ -12,6 +12,40 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Bodart ratings v8: every usable battle of the book, 2026-12-22
+
+The owner agreed to build `v8` ([design](bodart-ratings-v8.md), [report](../artifacts/bodart-ratings-v8.md), [table](../artifacts/bodart-ratings-v8.csv), [explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)). The design, battle list, code and tests were pushed first (`3008250`), then the result of the single fit (`f35062b`). `v8` uses the model of `bodart-spreads-v1`, which had passed the test on unseen battles, and all 995 usable land battles of the book: the 888 of `v7` and the 107 of the test. It needed no new source.
+
+**Primary-verified results.**
+
+| Log loss per battle on the 995 battles | Other decades | Other years |
+| --- | ---: | ---: |
+| Troop numbers only | `0.6667` | `0.6653` |
+| + nations | `0.6109` | `0.5750` |
+| `v7`'s model | `0.5955` | `0.5682` |
+| **+ commanders: `v8`** | `0.5910` | `0.5393` |
+
+- **Commander names help to predict other decades:** `-0.0198` per battle (95% interval -0.0317 to -0.0047), and other years `-0.0357` (-0.0617 to -0.0152). `v7` had left the first question open. If every decade counts the same, the changes are `-0.0035` (-0.0221 to +0.0153) and `-0.0176` (-0.0365 to +0.0035).
+- **Against `v7`'s model** the change is `-0.0045` (-0.0239 to +0.0101) for other decades and `-0.0290` (-0.0787 to +0.0068) for other years. Both intervals include zero.
+- **The order.** 186 commanders are ranked (`v7`: 167). The largest network now has 293 commanders, 90 of them ranked (`v7`: 219 and 71), and reaches back to Frederick the Great. It is led by Napoleon `+2.64`, Wellington `+2.10`, Bianchi `+1.97`, Suvorov `+1.81`, Wittgenstein `+1.61` and Frederick `+1.49`. Eugene of Savoy `+1.93` comes before Marlborough `+1.29` in the network of 1688–1717. Only Napoleon's interval excludes zero (1.34 to 3.94).
+- **The spread between commanders** is `1.35` (0.86 to 1.89), where `v7` assumed 0.5 and the spreads study found `1.18`. Counted in troops, one step is worth 99% more (63% to 152%).
+
+**Reading it.** These points were worked out after the fit and decide nothing. The extra fits are not saved here.
+
+- **The gain is not only Napoleon's.** Over the 929 battles without him, commander names save `0.0121` per battle for other decades (0.0011 to 0.0246) and `0.0247` for other years (0.0094 to 0.0467). His 66 battles supply 43% of the whole gain for other decades and a little over a third for other years. The models had still learned from his other battles.
+- **It comes from some decades more than others.** Without Napoleon, names help to predict 16 of the 29 decades. The 1870s gain most, the 1760s lose most.
+- **The order moved little.** For the 71 commanders whom `v7` and `v8` both rank in the largest network, the rank correlation is 0.89. The new battles alone leave it at 0.95 or 0.96, the new model alone at 0.93 or 0.94, depending on which is changed first.
+- **The limit on the spreads matters little.** Beforehand every spread from 0 to 2 is taken to be equally likely, and the ranges of nations and commanders end close to 2. With a limit of 4, commanders have a spread of `1.47` (0.95 to 2.17). The estimates grow by about 10%, the rank correlation is 0.999, and nobody moves by more than 4 places, but Bianchi and Wellington swap.
+- **Two places need a word.** Bianchi is third after three victories, two of them over armies more than twice the size of his: Davout's at Pressburg (1809) and Murat's at Tolentino (1815). Alvinczy is seventh with two wins and two losses, all against Napoleon.
+
+**Checks.** A recount of the records, networks, ranks, ranges and scores from the battle list and the saved draws found no difference. A second fit with separate code and another method, the most likely ratings at the median spreads, gives nearly the same order in the largest network (rank correlation 0.998, at most 6 places apart). The same method predicts other decades with a log loss of `0.5885`, where the run has `0.5910`, and `0.6108` without commanders, where it has `0.6109`.
+
+**A mistake in a check.** After the fit, the routine that repeats the first steps of 13 chains failed for 5 of them. The mistake was in the routine: it kept the first steps, while the fit throws them away, and keeping one takes extra random numbers for the 31 ranked commanders whose battles all fall in one year. The test had no such commander. The routine now does what the fit did and reproduces all 13 starts exactly. No number of the run changed.
+
+**Added to the report after the fit:** two sentences in the opening, on the easier task of the final test and on decades that count the same; the paragraph on surprising places; the sentence with the changes when every decade counts the same; and the limit on the spreads.
+
+**What follows.** The ratings can now be turned into wins above an average commander, the WAR-style number of the first direction. A fresh test needs another source, because Bodart's book has no unseen battle left. Both are in the [roadmap](roadmap.md#next-queued-options).
+
 ## One test on every battle the model had never seen (`bodart-final-test-v1`), 2026-12-22
 
 The owner agreed to use the reserved entries of 1814–1815 for one test, together with the 69 battles made ready for `v8` ([design](bodart-final-test-v1.md), [report](../artifacts/bodart-final-test-v1.md), [table](../artifacts/bodart-final-test-v1.csv)). Each step was pushed before the next began: the design, code and tests (`2e359e4`), the list of battles (`bc723cb`), every prediction (`06b2dbf`) and the single comparison with the winners (`69e24de`). After the run, one sentence and one link were added to the report.

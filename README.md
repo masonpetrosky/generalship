@@ -9,34 +9,34 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 ## Current headline results
 
-- **[Commander ratings v7: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
-  ([report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv),
-  [design](docs/bodart-ratings-v7.md)): **167 commanders ranked from 888 battles (1619–1905)** by how
-  they did beyond their troop numbers and their nation's overall record. v7 keeps v6's model and
-  completes its battle list from scans of Bodart's pages: 215 more battles, among them Leipzig,
-  Antietam and Königgrätz, with troop numbers checked in 875 of 888. Three tests fixed in advance
-  all pass. Without Napoleon, real commander names beat shuffled ones when predicting other years
-  (998 of 999) and other decades (965 of 999, where v6 fell short), and v6's ratings helped to
-  predict battles it had never seen (997 of 999). Across decades the evidence stays unsettled, because
-  most of the battles are the same. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
-  little.
+- **[Commander ratings v8: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**
+  ([report](artifacts/bodart-ratings-v8.md), [CSV](artifacts/bodart-ratings-v8.csv),
+  [design](docs/bodart-ratings-v8.md)): **186 commanders ranked from 995 battles (1619–1905)** by how
+  they did beyond their troop numbers, their nation and its strength at the time. These are all the usable
+  land battles we found in Bodart's lexicon, and every troop number was checked against the page. Commanders can be
+  compared only if battles link them. In the largest such network (1741–1828) Napoleon comes first, before
+  Wellington, Bianchi, Suvorov, Wittgenstein and Frederick the Great. Among the commanders of 1688–1717,
+  Marlborough is ranked for the first time and comes second to Eugene of Savoy. Commander names also help
+  to predict decades the model was not told about (log loss `0.5910` instead of `0.6109`), which `v7` left
+  open. If every decade counts the same, that gain is not clear. Only Napoleon's 95% interval excludes
+  zero, so nearby ranks mean little: Bianchi's third place rests on three battles.
 - **[Does it work on battles it has never seen? (`bodart-final-test-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-final-test-v1.html)**
   ([report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv),
-  [design](docs/bodart-final-test-v1.md)): **Yes.** The model for the next ratings predicted 107 battles that it
+  [design](docs/bodart-final-test-v1.md)): **Yes.** The model that `v8` uses predicted 107 battles that it
   had not learned from, among them Blenheim, Kunersdorf and Waterloo. Every prediction was published before it was
   compared with a result, and the comparison was made once. Commander names improve the predictions (log loss
   `0.5086` instead of `0.5989`), also without Napoleon's battles (`0.5391` instead of `0.5821`), and the model beats
   `v7`'s (`0.5658`). The gains are larger than the model itself expected, so part of them is probably luck.
 - **[How much do commanders differ? (`bodart-spreads-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-spreads-v1.html)**
   ([report](artifacts/bodart-spreads-v1.md), [CSV](artifacts/bodart-spreads-v1.csv),
-  [design](docs/bodart-spreads-v1.md)): `v7` assumes how far apart commanders and nations are. This study
-  estimates it from the same 888 battles. Commanders differ in a lasting way: one who stands one standard
+  [design](docs/bodart-spreads-v1.md)): `v7` assumed how far apart commanders and nations are. This study
+  estimated it from the same 888 battles. Commanders differ in a lasting way: one who stands one standard
   deviation above the average is worth as much as **83% more troops** (95% range 51% to 140%). With
   shuffled commander names the estimate falls to about a fifth
   ([log](docs/research-log.md#how-much-do-commanders-differ-and-how-much-do-nations-bodart-spreads-v1-2026-12-22)).
   Between two sides drawn at random, lasting differences between commanders make up about 23% of the
   model's total (10% to 40%), troop numbers 15%, and nations most of the rest. These are shares in a
-  model, not causes. By a rule fixed in advance, the next ratings will use the estimated spreads.
+  model, not causes. By a rule fixed in advance, `v8` estimates its spreads.
 - **[Does nation matter? (`bodart-nation-confounding-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-nation-confounding-v1.html)**
   ([report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv)):
   Yes. On 611 battles, adding nation to troop numbers and commanders cuts log loss from `0.620371` to
@@ -48,7 +48,8 @@ stay visible, and estimates do not establish causal wins above replacement.
 
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
-| **Ratings `v7`** | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
+| **Ratings `v8`** | 995 rows (all checked), 44 nations, 29 decades | `0.5910` battle / `0.5937` decade (nations without commanders: `0.6109` / `0.5972`; troop numbers only: `0.6667` / `0.6929`) | [Report](artifacts/bodart-ratings-v8.md), [CSV](artifacts/bodart-ratings-v8.csv) |
+| Ratings `v7` (replaced by v8) | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
 | **One test on unseen battles `v1`** | 107 battles, models fitted to 888 others | New model `0.5086`, `v7`'s `0.5658`, nations without commanders `0.5989`, troop numbers only `0.6481`. All three questions fixed in advance: yes | [Report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv) |
 | Ratings `v6` (replaced by v7) | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
 | Ratings `v5` (replaced by v6) | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
@@ -109,7 +110,7 @@ python3 -m generalship site            # build the static explorer in _site/
 python3 -m generalship inspect TN003   # inspect one engagement (Shiloh)
 ```
 
-Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v7`,
+Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v8`,
 `make bodart-nation-confounding`, `make bodart-era-slope`, `make bodart-graded-vs-binary`, etc.
 (see [Makefile](Makefile)). Historical fitting jobs are explicit commands; ordinary tests and
 reproduction never rerun them.

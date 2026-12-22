@@ -1,6 +1,7 @@
 """Bodart ratings v8: the full battle list, shared commands, the chains and what follows from them."""
 
 import copy
+import csv
 import math
 import random
 import unittest
@@ -8,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from unittest import mock
 
+from generalship import bodart_final_test as ft
 from generalship import bodart_nation_drift as nd
 from generalship import bodart_ratings_v7 as v7
 from generalship import bodart_ratings_v8 as v8
@@ -175,8 +177,8 @@ class ChainTests(unittest.TestCase):
 class OpeningTests(unittest.TestCase):
     """The rules of the design for the opening of the report."""
 
-    def say(self, change, high, decade=-0.1, year=-0.1):
-        part = {'battle': {'change': change, 'high': high}}
+    def say(self, change, high, decade=-0.1, year=-0.1, equal=-0.001):
+        part = {'battle': {'change': change, 'high': high}, 'decade': {'high': equal}}
         return v8.far_line({'changes_in_loss': {'commanders': {'decade': part}, 'against_v7': {'decade': {'battle': {'change': decade}}, 'year': {'battle': {'change': year}}}}})
 
     def test_distant_years(self):
@@ -184,10 +186,84 @@ class OpeningTests(unittest.TestCase):
         self.assertTrue(self.say(-0.02, 0.0).endswith('is not certain.'))
         self.assertTrue(self.say(0.0, 0.1).startswith('They do not help'))
 
+    def test_a_gain_that_needs_the_large_decades_is_qualified(self):
+        self.assertEqual(self.say(-0.02, -0.001), v8.FAR['clear'])
+        self.assertTrue(self.say(-0.02, -0.001, equal=0.01).endswith('If every decade counts the same, this gain is not clear.'))
+        self.assertNotIn('counts the same', self.say(-0.02, 0.001, equal=0.01))
+
     def test_a_model_worse_than_v7s_is_named(self):
         self.assertNotIn("v7's", self.say(-0.02, -0.001))
         self.assertIn('predicts other decades less well', self.say(-0.02, -0.001, decade=0.01))
         self.assertIn('predicts other decades and other years less well', self.say(-0.02, -0.001, 0.0, 0.0))
+
+
+class PublishedRunTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.run_file, cls.rows = read_json(ROOT / v8.RUN), {r['id']: r for r in read_json(ROOT / v8.COHORT)['rows']}
+        cls.report = (ROOT / v8.REPORT).read_text(encoding='utf-8')
+        cls.table = list(csv.DictReader((ROOT / v8.CSV_OUT).read_text(encoding='utf-8').splitlines()))
+        cls.by_name = {e['name']: e for e in cls.run_file['estimates'] if e['rank'] is not None}
+
+    def test_the_opening_gives_the_verdict_of_the_test_and_then_the_rule_on_distant_years(self):
+        _, verdict, second = self.report.split('\n\n')[:3]
+        self.assertEqual(verdict, ft.verdict(read_json(ROOT / ft.RUN)))
+        adding = self.run_file['changes_in_loss']['commanders']['decade']['battle']
+        expected = 'They do not help' if adding['change'] >= 0 else 'They also help' if adding['high'] < 0 else 'Whether they help'
+        self.assertEqual([text for text in ('They do not help', 'They also help', 'Whether they help') if text in second], [expected])
+        self.assertIn('The chains agree' if max(self.run_file['agreement'].values()) <= 1.05 else 'The chains do not agree well enough', self.report)
+
+    def test_every_battle_of_the_test_lay_within_two_years_of_a_known_one(self):
+        known = {r['year'] for r in read_json(ROOT / v7.COHORT)['rows']}
+        self.assertEqual(max(min(abs(r['year'] - y) for y in known) for r in read_json(ROOT / ft.BATTLES)['rows']), 2)
+
+    def test_the_table_ranks_every_commander_with_three_battles_by_his_estimate(self):
+        self.assertEqual(len(self.table), 186)
+        for n in {row['network'] for row in self.table}:
+            own = [row for row in self.table if row['network'] == n]
+            self.assertEqual([int(row['rank']) for row in own], list(range(1, len(own) + 1)))
+            self.assertEqual(own, sorted(own, key=lambda row: -float(row['estimate'])))
+        for row in self.table:
+            self.assertGreaterEqual(int(row['battles']), 3)
+            self.assertLessEqual(int(row['rank_low_95']), int(row['rank_high_95']))
+
+    def test_the_saved_draws_have_the_published_means(self):
+        lines = [[float(x) for x in line.split()] for line in self.run_file['rating_draws']]
+        people = [e for e in sorted(self.by_name.values(), key=lambda e: e['unit'])]
+        self.assertEqual({len(line) for line in lines}, {186})
+        for e, column in zip(people, zip(*lines)):
+            self.assertAlmostEqual(sum(column) / len(column), e['theta'], delta=0.2)
+
+    def test_shared_battles_named_in_the_report_belong_to_the_men_it_names(self):
+        def fought(name, place, year):
+            return [i for i in self.by_name[name]['battle_ids'] if self.rows[i]['place'].startswith(place) and self.rows[i]['year'] == year]
+
+        self.assertEqual(len(fought('Marlborough', 'Höchstädt', 1704)), 1)
+        self.assertEqual(fought('Marlborough', 'Höchstädt', 1704), fought('Eugene of Savoy', 'Höchstädt', 1704))
+        self.assertEqual(len(fought('Soubise', 'Rossbach', 1757)), 1)
+        self.assertIn('Marlborough and Eugene now have Höchstädt (Blenheim), and Soubise has Rossbach', self.report)
+
+    def test_what_the_report_says_about_surprising_places(self):
+        self.assertIn(v8.SURPRISES[0], self.report)
+        men = [self.by_name[name] for name in ('Bianchi', 'Alvinczy', 'Wellington', 'Napoleon')]
+        bianchi, alvinczy, wellington, napoleon = men
+        self.assertEqual([(e['rank'], e['wins'], e['battles']) for e in men[:3]], [(3, 3, 3), (7, 2, 4), (2, 18, 18)])
+        self.assertGreater(bianchi['ranks_95'][1] - bianchi['ranks_95'][0], 60)
+        sides = [(r, 'a' if bianchi['unit'] in sp.team(r, 'a') else 'b') for r in map(self.rows.get, bianchi['battle_ids'])]
+        self.assertEqual(sum(r['personnel_' + {'a': 'b', 'b': 'a'}[s]] > 2 * r['personnel_' + s] for r, s in sides), 2)
+        for i in alvinczy['battle_ids']:
+            self.assertIn(i, napoleon['battle_ids'])
+            self.assertEqual({self.rows[i]['a'], self.rows[i]['b']}, {alvinczy['unit'], napoleon['unit']})
+        bare = {e['unit']: e['rank'] for e in self.run_file['sensitivities']['without_nation']['estimates']}
+        self.assertLess(bare[wellington['unit']], bare[napoleon['unit']])
+
+    def test_the_ranges_of_the_spreads_end_close_to_the_limit(self):
+        ranges = self.run_file['spreads']['main']['range_95']
+        self.assertTrue(all(sp.WIDEST - 0.15 < ranges[part][2] < sp.WIDEST for part in ('nation', 'period', 'commander')), ranges)
+
+    def test_the_fit_is_made_once(self):
+        with self.assertRaisesRegex(Exception, 'already exists'):
+            v8.run_experiment(ROOT)
 
 
 if __name__ == '__main__':

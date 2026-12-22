@@ -1,12 +1,14 @@
-"""Interactive static explorer for the saved Bodart v7 ratings; read-only, no fitting."""
+"""Interactive static explorer for the saved Bodart v8 ratings; read-only, no fitting."""
 
 import json
 import math
 import re
 from collections import Counter
 
+from . import bodart_common as bc
 from . import bodart_ratings_v6 as v6
-from . import bodart_ratings_v7 as v7
+from . import bodart_ratings_v8 as v8
+from . import bodart_spreads as sp
 from .sources import read_json
 
 CSS = """
@@ -49,6 +51,8 @@ CSS = """
 .bx-table-wrap { overflow-x: auto; margin-top: .5rem; }
 .bx-battles { width: 100%; border-collapse: collapse; font-size: .84rem; }
 .bx-battles th, .bx-battles td { text-align: left; padding: .3rem .45rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.bx-battles td.wrap { white-space: normal; min-width: 8rem; }
+.bx-battles td.opponent { min-width: 17rem; }
 .bx-battles td.num, .bx-battles th.num { text-align: right; font-variant-numeric: tabular-nums; }
 """
 
@@ -71,6 +75,7 @@ JS = """
     const span = card.querySelector('.bx-span');
     card.querySelector('.bx-network').textContent = m.network;
     card.querySelector('.bx-rank-num').textContent = '#' + m.rank;
+    card.querySelector('.bx-range').textContent = m.ranks ? ` · 95% of draws: #${m.ranks[0]} to #${m.ranks[1]}` : '';
     card.querySelector('.bx-theta').textContent = signed(m.estimate, 2);
     card.querySelector('.bx-ci').textContent = m.interval ? `95%: ${signed(m.interval[0], 2)} to ${signed(m.interval[1], 2)}` : 'no interval in this view';
     card.querySelector('.bx-dot').style.left = place(m.estimate) + '%';
@@ -112,11 +117,11 @@ JS = """
 """
 
 VIEWS = {
-    'main': ('v7 ratings', 'Troop numbers, nation and commander together.'),
-    'commander_sd_1': ('Looser commander prior', "The same model with v5's commander prior (SD 1.0 instead of 0.5)."),
-    'without_nation': ('Without nation', "Troop numbers and commander only, so a strong army's record goes to its commanders."),
-    'checked_only': ('Checked battles only', 'Only battles whose troop numbers were checked against the page. Networks are smaller.'),
-    'graded': ('Graded by losses', 'Each result graded by both sides’ losses as well as the winner, without nation. A different scale: '
+    'main': ('v8 ratings', 'Troop numbers, nation and commander together. The battles decide how much each counts.'),
+    'v7_model': ("v7's assumptions", "The same battles, but with v7's assumptions about how much commanders and nations differ. They pull every commander harder toward zero."),
+    'without_nation': ('Without nations', "Troop numbers and commander only, so a strong army's record goes to its commanders."),
+    'graded': ('Graded by losses', 'Each result graded by both sides’ losses as well as the winner, without nations, where each side had one commander. With fewer battles, the networks differ. '
+                                   'A different scale: '
                                    'from −1 for a crushing defeat to +1 for a crushing victory.'),
 }
 
@@ -133,63 +138,67 @@ def _ranked(run):
     return [e for n in range(1, run['summary']['networks'] + 1) for e in v6.ranking(run, n)]
 
 
+def _place(m, others):
+    """A place among the ranked commanders of his network there. The graded view and v7 use fewer battles, so their networks are not those of v8."""
+    return f'#{m["rank"]} of {sum(o["network"] == m["network"] for o in others)}' if m else 'not ranked'
+
+
+def _in_v7(e):
+    return e['v7'] if e['v7'] and e['v7']['rank'] is not None else None
+
+
 class BodartExplorer:
     def __init__(self, site):
         self.site = site
-        self.available = (site.root / v7.RUN).is_file() and (site.root / v7.COHORT).is_file()
+        self.available = (site.root / v8.RUN).is_file() and (site.root / v8.COHORT).is_file()
 
     def views(self, run):
-        """{unit: {view: network, rank, estimate and interval}} for every view that ranks the commander."""
-        out = {}
-        for e in _ranked(run):
-            out[e['unit']] = {'main': {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': e['interval_95']}}
-        for name in ('commander_sd_1', 'without_nation', 'checked_only'):
-            for e in run['sensitivities'][name]['estimates']:
-                if e['rank'] is not None and e['unit'] in out:
-                    out[e['unit']][name] = {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': None}
-        for e in run['graded']['estimates']:
-            if e['component_rank'] is not None and e['unit'] in out:
-                out[e['unit']]['graded'] = {'network': e['component'], 'rank': e['component_rank'], 'estimate': e['theta'],
-                                            'interval': [e['ci95_low'], e['ci95_high']]}
+        """{unit: {view: network, rank, estimate, interval and range of ranks}} for every view that ranks the commander."""
+        out = {e['unit']: {'main': {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': e['interval_95'], 'ranks': e['ranks_95']}}
+               for e in _ranked(run)}
+        for name, others in (('v7_model', run['sensitivities']['v7_model']), ('without_nation', run['sensitivities']['without_nation']), ('graded', run['graded'])):
+            for e in others['estimates']:
+                out[e['unit']][name] = {'network': e['network'], 'rank': e['rank'], 'estimate': e['theta'], 'interval': e.get('interval_95'), 'ranks': None}
         return {u: {view: {k: _rounded(x) for k, x in m.items()} for view, m in by_view.items()} for u, by_view in out.items()}
 
     def battle(self, r, unit, names, nations, esc):
-        own, other = ('a', 'b') if r['a'] == unit else ('b', 'a')
+        own, other = ('a', 'b') if unit in sp.team(r, 'a') else ('b', 'a')
         won, margin = (r['y'] == 1) == (own == 'a'), r['m_loss']
+        friends = [names[u] for u in sp.team(r, own) if u != unit]
+        shared = f' <span class="muted">with {esc(" and ".join(friends))}</span>' if friends else ''
         loss = '—'
         if margin is not None:
             margin = margin if own == 'a' else -margin
             costly = ' <span class="bx-pyrrhic">costlier for the winner</span>' if won and margin < 0 else ''
             loss = f'{_signed(100 * margin, 1)}{costly}'
         return (
-            f'<tr><td>{r["year"]}</td><td>{esc(r["place"])}</td><td><strong>{"Won" if won else "Lost"}</strong></td>'
-            f'<td>{esc(names[r[other]])} <span class="muted">({esc(nations[r["nation_" + other]])})</span></td>'
+            f'<tr><td>{r["year"]}</td><td class="wrap">{esc(r["place"])}</td><td class="wrap"><strong>{"Won" if won else "Lost"}</strong>{shared}</td>'
+            f'<td class="wrap opponent">{esc(" and ".join(names[u] for u in sp.team(r, other)))} <span class="muted">({esc(nations[r["nation_" + other]])})</span></td>'
             f'<td class="num">{r["personnel_" + own]:,} v {r["personnel_" + other]:,}</td><td class="num">{loss}</td>'
-            f'<td>{"Checked" if r["personnel_checked"] else "Machine-read"}</td><td><a href="{esc(r["scan_url"])}">scan</a></td></tr>'
+            f'<td><a href="{esc(r["scan_url"])}">scan</a></td></tr>'
         )
 
-    def card(self, e, modes, rows, names, nations, limit, esc):
+    def card(self, run, e, modes, rows, names, nations, limit, esc):
         battles = [rows[i] for i in e['battle_ids']]
         lo, hi = e['interval_95']
         left, dot, right = (50 + 50 * max(-1.0, min(1.0, x / limit)) for x in (lo, e['theta'], hi))
+        labels = {r[s + '_raw'] for r in battles for s in v8.SIDES if sp.team(r, s) == [e['unit']]} or e['printed_labels']  # his own name where he led alone
         words = {e['unit'], e['name'], *e['printed_labels'], *(nations[n] for n in e['nations'])}
         for r in battles:
-            other = r['b'] if r['a'] == e['unit'] else r['a']
-            words |= {r['place'], str(r['year']), other, names[other]}
-        ranks = [('Without nation', 'without_nation'), ('Looser prior', 'commander_sd_1'), ('Checked only', 'checked_only'), ('Graded', 'graded')]
-        tags = [f'{label}: {"#" + str(modes[k]["rank"]) if k in modes else "—"}' for label, k in ranks]
-        old = e['v6'] if e['v6'] and e['v6']['rank'] is not None else None
-        tags.append(f'v6: {"#" + str(old["rank"]) + " of network " + str(old["network"]) if old else "not ranked"}')
+            words |= {r['place'], str(r['year']), *v8.everyone(r), *(names[u] for u in v8.everyone(r))}
+        tags = [f'{label}: #{modes[k]["rank"]}' for label, k in (("v7's assumptions", 'v7_model'), ('Without nations', 'without_nation'))]
+        tags += [f'Graded: {_place(modes.get("graded"), run["graded"]["estimates"])}', f'v7: {_place(_in_v7(e), filter(None, map(_in_v7, run["estimates"])))}']
         return (
             f'<article class="bx-card" id="unit-{esc(e["unit"].replace(" ", "-"))}" data-network="{e["network"]}" '
             f'data-battles="{e["battles"]}" data-nations="{esc(",".join(e["nations"]))}" '
             f'data-centuries="{",".join(sorted({str(r["year"] // 100 + 1) for r in battles}))}" '
             f'data-search="{esc(" ".join(sorted(words)).lower())}" data-modes="{esc(json.dumps(modes, separators=(",", ":")))}">'
             '<div class="bx-top"><div>'
-            f'<p class="bx-rank">Network <span class="bx-network">{e["network"]}</span> · Rank <strong class="bx-rank-num">#{e["rank"]}</strong></p>'
+            f'<p class="bx-rank">Network <span class="bx-network">{e["network"]}</span> · Rank <strong class="bx-rank-num">#{e["rank"]}</strong>'
+            f'<span class="bx-range"> · 95% of draws: #{e["ranks_95"][0]} to #{e["ranks_95"][1]}</span></p>'
             f'<h2 class="bx-name">{esc(e["name"])}</h2>'
             f'<p class="bx-sub">{esc(", ".join(nations[n] for n in e["nations"]))} · won {e["wins"]}, lost {e["battles"] - e["wins"]} · '
-            f'{e["years"][0]}–{e["years"][1]} · Bodart: {esc("; ".join(e["printed_labels"]))}</p>'
+            f'{e["years"][0]}–{e["years"][1]} · Bodart: {esc("; ".join(sorted(labels)))}</p>'
             f'</div><div class="bx-score"><span class="bx-theta">{_signed(e["theta"])}</span>'
             f'<span class="bx-ci">95%: {_signed(lo)} to {_signed(hi)}</span></div></div>'
             '<div class="bx-axis-wrap" aria-hidden="true"><div class="bx-axis"><span class="bx-zero"></span>'
@@ -199,7 +208,7 @@ class BodartExplorer:
             f'<div class="bx-tags">{"".join(f"""<span class="bx-tag">{t}</span>""" for t in tags)}</div>'
             f'<details class="bx-details"><summary>See the {e["battles"]} battles and Bodart’s pages</summary>'
             '<div class="bx-table-wrap"><table class="bx-battles"><thead><tr><th>Year</th><th>Place</th><th>Result</th><th>Opponent</th>'
-            '<th class="num">Troops</th><th class="num">Loss margin</th><th>Troop numbers</th><th>Page</th></tr></thead>'
+            '<th class="num">Troops</th><th class="num">Loss margin</th><th>Page</th></tr></thead>'
             f'<tbody>{"".join(self.battle(r, e["unit"], names, nations, esc) for r in battles)}</tbody></table></div></details></article>'
         )
 
@@ -208,15 +217,15 @@ class BodartExplorer:
             return
         from .site import esc
 
-        run = read_json(self.site.root / v7.RUN)
-        rows = {r['id']: r for r in read_json(self.site.root / v7.COHORT)['rows']}
+        run = read_json(self.site.root / v8.RUN)
+        rows = {r['id']: r for r in read_json(self.site.root / v8.COHORT)['rows']}
         order, views, nations = _ranked(run), self.views(run), run['nation_names']
         names = {e['unit']: e['name'] for e in run['estimates']}
         limit = math.ceil(max(abs(x) for by_view in views.values() for m in by_view.values() for x in (m['estimate'], *(m['interval'] or ()))))
-        cards = ''.join(self.card(e, views[e['unit']], rows, names, nations, limit, esc) for e in order)
+        cards = ''.join(self.card(run, e, views[e['unit']], rows, names, nations, limit, esc) for e in order)
         sizes = Counter(e['network'] for e in order)
         per_nation = Counter(n for e in order for n in e['nations'])
-        s, ledger, scores = run['summary'], run['ledger'], run['scores']['decade']
+        s, test = run['summary'], run['final_test']['scores']['all']
 
         def options(pairs):
             return ''.join(f'<option value="{esc(str(value))}">{esc(text)}</option>' for value, text in pairs)
@@ -225,36 +234,36 @@ class BodartExplorer:
                           for k, (label, _) in VIEWS.items())
         notes = ''.join(f'<p class="muted" data-note="{k}"{"" if k == "main" else " hidden"}>{esc(note)}</p>' for k, (_, note) in VIEWS.items())
         body = (
-            f'<div class="bx-shell"><p class="bx-kicker">Bodart ratings v7 · {s["years"][0]}–{s["years"][1]}</p>'
+            f'<div class="bx-shell"><p class="bx-kicker">Bodart ratings v8 · {s["years"][0]}–{s["years"][1]}</p>'
             '<h1 class="bx-title">Which commanders did better than their numbers and nation would predict?</h1>'
-            f'<p class="bx-intro">{len(order)} commanders with at least {v6.MIN_BATTLES} battles, from {s["battles"]} battles in Gaston Bodart’s '
-            '1908 lexicon. Read the <a href="../results/artifacts-bodart-ratings-v7.html">report</a> for method and limits.</p>'
-            f'<p class="bx-caution">{_bold(v7.STANDING[run["standing"]], esc)} The estimate is in log-odds of winning; zero is an average '
-            f'commander for his nation. Intervals are wide, so nearby ranks mean little: {esc(v6.interval_note(run))}. Commanders in different networks are '
-            'not linked by any chain of opponents and cannot be compared. This is prediction from one source, not a causal effect or wins above replacement. '
-            f'{ledger["reserved_for_final_test"]} land battles of 1814–1815 are kept back for a final test, and {ledger["page_not_scanned"]} others are '
-            'missing because we have no scans of their pages yet.</p>'
+            f'<p class="bx-intro">{len(order)} commanders with at least {v6.MIN_BATTLES} battles, from {s["battles"]} battles: all in Gaston Bodart’s 1908 lexicon '
+            'that name the winner, the commanders and the troops of both sides. Read the <a href="../results/artifacts-bodart-ratings-v8.html">report</a> for method and limits.</p>'
+            f'<p class="bx-caution">{_bold(run["final_test"]["verdict"], esc)} {esc(v8.test_line(run))} {esc(v8.far_line(run))}</p>'
+            '<p class="bx-caution">The estimate is in log-odds of winning. Zero is an average commander, '
+            f'given his nation and time; +1 turns an even battle into a {bc.sigmoid(1):.0%} chance of winning, +2 into {bc.sigmoid(2):.0%}. <strong>Nearby ranks mean little:</strong> '
+            f'{esc(v6.interval_note(run))}. Commanders in different networks are not linked by any battle and cannot be compared. This is prediction from one source, not a causal '
+            'effect or wins above replacement.</p>'
             '<div class="bx-stats">'
-            f'<span>Log loss, other decades: <strong>{scores["tight"]["battle_log_loss"]:.4f}</strong> '
-            f'(troop numbers only {scores["force"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'
-            f'<span>Troop numbers checked in {s["force_checked"]} of {s["battles"]} battles</span>'
-            '<span><a href="../downloads/bodart-ratings-v7.csv">Download the table (CSV)</a></span></div>'
+            f'<span>Log loss on {test["battles"]} battles the model had never seen: <strong>{test["models"]["new"]["battle_log_loss"]:.4f}</strong> '
+            f'(troop numbers only {test["models"]["troops"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'
+            '<span>All troop numbers checked against the page</span>'
+            '<span><a href="../downloads/bodart-ratings-v8.csv">Download the table (CSV)</a></span></div>'
             '<form id="bx-controls" class="bx-controls" hidden role="search" aria-label="Filter commanders">'
             f'<div class="bx-modes" role="group" aria-label="View"><span class="muted">View:</span>{buttons}'
             f'<button type="reset" class="bx-reset">Clear</button></div>{notes}<div class="bx-fields">'
-            '<label>Search name, battle or year<input id="bx-search" type="search" placeholder="Leuthen, 1796 …" autocomplete="off"></label>'
-            f'<label>Network of opponents in v7<select id="bx-network"><option value="">All networks</option>'
+            '<label>Search name, battle or year<input id="bx-search" type="search" placeholder="Blenheim, 1796 …" autocomplete="off"></label>'
+            f'<label>Network<select id="bx-network"><option value="">All networks</option>'
             f'{options((n, f"Network {n} ({k} ranked)") for n, k in sorted(sizes.items()))}</select></label>'
             f'<label>Nation<select id="bx-nation"><option value="">All nations</option>'
             f'{options((n, f"{nations[n]} ({k})") for n, k in sorted(per_nation.items(), key=lambda t: nations[t[0]]))}</select></label>'
             f'<label>Century<select id="bx-century"><option value="">All</option>'
             f'{options((c, f"{c}th century") for c in range(17, 21))}</select></label>'
             f'<label>Minimum battles<select id="bx-min">{options((n, f"{n} or more") for n in (3, 5, 10, 20))}</select></label></div></form>'
-            '<div class="bx-bar-head"><h2>Ranked within each network of opponents</h2>'
+            '<div class="bx-bar-head"><h2>Ranked within each network</h2>'
             f'<p id="bx-count" role="status" aria-live="polite">{len(order)} of {len(order)} ranked commanders</p></div>'
             '<p class="muted">Open a commander to see each battle. Loss margin is the opponent’s losses as a share of their troops minus the '
             'commander’s own, in percentage points.</p>'
-            f'<noscript><p>JavaScript is off, so all {len(order)} commanders are listed with their v7 rating. The battle tables and links to '
+            f'<noscript><p>JavaScript is off, so all {len(order)} commanders are listed with their v8 rating. The battle tables and links to '
             'Bodart’s pages still work.</p></noscript>'
             '<div id="bx-empty" class="card" hidden><h3>No matching commanders</h3><p>Try another search or clear the filters.</p></div>'
             f'<div id="bx-list" class="bx-list" data-limit="{limit}">{cards}</div></div>'
@@ -262,7 +271,7 @@ class BodartExplorer:
         (self.site.out / 'bodart').mkdir(parents=True, exist_ok=True)
         (self.site.out / 'bodart/explorer.css').write_text(CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'bodart/explorer.js').write_text(JS.lstrip(), encoding='utf-8')
-        self.site.write('bodart/explorer.html', 'Bodart ratings v7: interactive explorer', body, 1,
+        self.site.write('bodart/explorer.html', 'Bodart ratings v8: interactive explorer', body, 1,
                         styles=('bodart/explorer.css',), scripts=('bodart/explorer.js',))
 
 

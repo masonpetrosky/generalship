@@ -282,20 +282,42 @@ class SiteTests(unittest.TestCase):
 
     def test_bodart_explorer_shows_every_ranked_commander_with_the_limits_first(self):
         page = (self.out / 'bodart/explorer.html').read_text()
-        run = read_json(ROOT / 'artifacts/bodart-ratings-v7.json')
+        run = read_json(ROOT / 'artifacts/bodart-ratings-v8.json')
         ranked = [e for e in run['estimates'] if e['rank'] is not None]
-        self.assertEqual(page.count('class="bx-card"'), len(ranked))
+        self.assertEqual((page.count('class="bx-card"'), len(ranked)), (186, 186))
         for e in ranked:
             self.assertIn(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>', page)
         self.assertLess(page.index('class="bx-caution"'), page.index('class="bx-list"'))
-        for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nation', 'Graded by losses',
-                     'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v7.csv'):
+        for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nations', 'Graded by losses', '95% of draws',
+                     'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v8.csv'):
             self.assertIn(text, page)
-        for mode in ('main', 'commander_sd_1', 'without_nation', 'checked_only', 'graded'):
+        for mode in ('main', 'v7_model', 'without_nation', 'graded'):
             self.assertIn(f'data-mode="{mode}"', page)
+        card = page[page.index('<h2 class="bx-name">Marlborough</h2>'):]
+        card = card[:card.index('</article>')]
+        self.assertEqual((card.count('with Eugene of Savoy'), card.count('<tr><td>')), (3, 6))  # Blenheim, Oudenarde and Malplaquet were shared
+        self.assertNotIn('Eugen', card[:card.index('</p>')])  # and his printed names are his own
+        frederick = page[page.index('<h2 class="bx-name">Frederick the Great</h2>'):]
+        old = [e['v7'] for e in run['estimates'] if e['v7'] and e['v7']['rank'] is not None and e['v7']['network'] == 7]
+        self.assertIn(f'v7: #2 of {len(old)}<', frederick[:frederick.index('</article>')])  # his network in v7 was a small one
         self.assertTrue((self.out / 'bodart/explorer.css').is_file())
         self.assertTrue((self.out / 'bodart/explorer.js').is_file())
         self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
+
+    def test_bodart_v8_report_downloads_and_scans(self):
+        page = (self.out / 'results/artifacts-bodart-ratings-v8.html').read_text()
+        for text in ('Commander names help to predict battles the model had never seen', '95% range of ranks', 'Napoleon', 'Marlborough', '995', '1,042', 'other decades', 'Commanders v7 did not rank'):
+            self.assertIn(text, page)
+        for source in ('artifacts/bodart-ratings-v8.csv', 'artifacts/bodart-ratings-v8.json'):
+            name = Path(source).name
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        for name in ('cohort', 'names', 'page-readings', 'page-battles', 'joint-readings', 'joint-commands'):
+            self.assertEqual((self.out / f'downloads/bodart-ratings-v8-{name}.json').read_bytes(), (ROOT / f'data/bodart/ratings-v8/{name}.json').read_bytes())
+        sources = (self.out / 'sources.html').read_text()
+        for source in read_json(ROOT / 'data/bodart/ratings-v8/sources.json')['sources']:
+            self.assertIn('id="' + source['id'] + '"', sources)
+        self.assertIn('artifacts-bodart-ratings-v8.html', (self.out / 'index.html').read_text())
 
     def test_bodart_v7_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v7.html').read_text()
