@@ -248,12 +248,8 @@ class Model:
             x[i] = (x[i] - sum(link * x[j] for link, j in zip(rest[own], later))) / diagonal[i] + rng.gauss(0, 1) / math.sqrt(diagonal[i])
         return x
 
-    def sweep(self, state, won, rng, estimate=True, held=()):
-        """One step of the sampler: (log-odds of every battle, spreads, half-life) -> the next such state, and all unknowns.
-
-        `won` holds 1 if side a won, 0 if it lost, and None if the winner is to be predicted. Without `estimate`, the
-        spreads stay as they are; otherwise only those of the parts in `held` do.
-        """
+    def settle(self, state, won, rng, estimate=True, held=()):
+        """The first half of a step: new weights, then spreads that suit them, with all ratings integrated out: (weights, level, spreads, half-life)."""
         odds, spreads, half_life = state
         weights = [0.0 if y is None else polya_gamma(z, rng) for z, y in zip(odds, won)]
         level = self.level(weights, won, spreads, half_life)
@@ -263,6 +259,10 @@ class Model:
             other = self.level(weights, won, *proposed)
             if math.log(1 - rng.random()) < other[0] - level[0]:
                 (spreads, half_life), level = proposed, other
+        return weights, level, spreads, half_life
+
+    def draw(self, weights, level, won, rng):
+        """The second half of a step: all unknowns, and the log-odds of every battle."""
         ratings, odds = self.ratings(level, rng), []
         for w, y, (own, _, _), extra in zip(weights, won, self.battles, level[4]):
             z = sum(size * ratings[i] for i, size in own)
@@ -270,6 +270,16 @@ class Model:
                 shrink = 1 + w * extra
                 z += extra * (0.0 if y is None else y - 0.5 - w * z) / shrink + math.sqrt(extra / shrink) * rng.gauss(0, 1)
             odds.append(z)
+        return ratings, odds
+
+    def sweep(self, state, won, rng, estimate=True, held=()):
+        """One step of the sampler: (log-odds of every battle, spreads, half-life) -> the next such state, and all unknowns.
+
+        `won` holds 1 if side a won, 0 if it lost, and None if the winner is to be predicted. Without `estimate`, the
+        spreads stay as they are; otherwise only those of the parts in `held` do.
+        """
+        weights, level, spreads, half_life = self.settle(state, won, rng, estimate, held)
+        ratings, odds = self.draw(weights, level, won, rng)
         return (odds, spreads, half_life), ratings
 
 
