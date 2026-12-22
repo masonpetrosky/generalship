@@ -41,6 +41,7 @@ CLI_CHECKS = [
     ('cli:bodart-wins-above-average', ['generalship.bodart_wins_above_average']),
     ('cli:bodart-forward-test', ['generalship.bodart_forward_test']),
     ('cli:harbottle-check', ['generalship.harbottle_check']),
+    ('cli:bodart-army-sizes', ['generalship.bodart_army_sizes']),
     ('cli:napoleonic-boundaries', ['generalship.napoleonic_boundaries']),
     ('cli:napoleonic-authority', ['generalship.napoleonic_authority']),
     ('cli:napoleonic-inventory', ['generalship.napoleonic_inventory']),

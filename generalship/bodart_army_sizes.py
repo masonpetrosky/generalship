@@ -627,7 +627,9 @@ def level_lines(run):
 def top_lines(run, count=15):
     """The first commanders of v8 and where they stand in the lists with other sizes."""
     whole, lists = run['commanders']['whole'], run['levels']['whole']['lists']
-    out = ['| Rank in v8 | Commander | v8 | Rating in nine of ten lists | Rank in nine of ten lists | Among the first ten | With the sizes of other books |', '|---:|---|---:|---|:---:|---:|---|']
+    low, _, high = sp.middle(range(lists), 0.9)  # the ranges leave out what lies outside these places: the lowest and the highest of 40
+    most = f'{high - low + 1} of {lists} lists'
+    out = [f'| Rank in v8 | Commander | v8 | Rating in {most} | Rank in {most} | Among the first ten | With the sizes of other books |', '|---:|---|---:|---|:---:|---:|---|']
     for e in ranking(run)[:count]:
         own, books = whole[e['unit']], run['other_books'][e['unit']]
         out.append(f"| {e['rank']} | {e['name']} | `{e['theta']:+.2f}` | {own['range_90'][0]:+.2f} to {own['range_90'][1]:+.2f} | {own['places_90'][0]}–{own['places_90'][1]} | {own['first_ten']} of {lists} | "
@@ -681,15 +683,20 @@ def trial_lines(ahead):
 def books_line(run):
     """What the real sizes of other books change, against invented errors in the same battles."""
     books, invented_ones = run['levels']['other_books'], run['levels']['same_battles']
-    low, middle, high = invented_ones['moves']
-    return (f"A typical rating moves by {books['moved']:.2f} of its own uncertainty, and the order agrees with v8's to `{books['agreement'][1]:.3f}`. With invented errors in the same {len(run['other_sizes'])} battles it moves by "
-            f"{middle:.2f} ({low:.2f} to {high:.2f} in {invented_ones['lists']} lists).")
+    (low, middle, high), moved = invented_ones['moves'], books['moved']
+    return (f"With these sizes instead of Bodart's, a typical rating moves by {moved:.2f} of its own uncertainty, and the order agrees with v8's to `{books['agreement'][1]:.3f}`. Invented errors in the same "
+            f"{len(run['other_sizes'])} battles move it by {middle:.2f} ({low:.2f} to {high:.2f} in {invented_ones['lists']} lists). So the real differences change the ratings "
+            f"{'more than' if moved > high else 'less than' if moved < low else 'about as much as'} invented ones.")
 
 
-def farthest(run, count=5):
+def farthest_lines(run, count=5):
     """The commanders whose ratings move most with the real sizes of other books."""
     own = run['other_books']
-    return sorted(run['ratings'], key=lambda e: -abs(own[e['unit']]['theta'] - e['theta']))[:count]
+    out = ['| Commander | Network | Battles | of them with other sizes | v8 | With the other sizes |', '|---|---:|---:|---:|---|---|']
+    for e in sorted(run['ratings'], key=lambda e: -abs(own[e['unit']]['theta'] - e['theta']))[:count]:
+        new = own[e['unit']]
+        out.append(f"| {e['name']} | {e['network']} | {e['battles']} | {e['other_sizes']} | `{e['theta']:+.2f}`, rank {e['rank']} | `{new['theta']:+.2f}`, rank {new['place']} |")
+    return out
 
 
 def napoleon_lines(run):
@@ -710,6 +717,9 @@ def opening(run):
         f"{worth(whole['slope'][1] / run['v8']['slope'][1])} By v8, an army twice as large as the other wins {100 * twice(run['v8']['slope'][1]):.0f}% of battles that are otherwise even. With such differences "
         f"it would be {100 * twice(whole['slope'][1]):.0f}%.",
     ]
+
+
+NOT_INDEPENDENT = "In 6 of the 34 Civil War battles our estimate also uses Bodart's own number, so there it differs a little less than another book would."  # a test counts them
 
 
 def render_report(run):
@@ -747,7 +757,11 @@ def render_report(run):
         '',
         '## The real sizes of other books',
         '',
-        f"In {len(run['other_sizes'])} battles Harbottle or our own [estimates for the Civil War](../docs/strength-estimates.md) give both armies. With these sizes instead of Bodart's: {books_line(run)}",
+        f"In {len(run['other_sizes'])} battles Harbottle or our own [estimates for the Civil War](../docs/strength-estimates.md) give both armies. {books_line(run)}",
+        '',
+        'These ratings change most:',
+        '',
+        *farthest_lines(run),
         '',
         "## How wrong would the sizes of Napoleon's armies have to be?",
         '',
@@ -762,6 +776,8 @@ def render_report(run):
         '## How far other sources differ from Bodart',
         '',
         *compared_lines(run),
+        '',
+        NOT_INDEPENDENT + ' Errors that two sources took from the same older book do not show at all.',
         '',
         '## What the test could show',
         '',

@@ -335,6 +335,16 @@ class DesignTests(unittest.TestCase):
         self.assertIn(f"by {ahead['on_commanders']['moved'][1]:.2f} of its uncertainty instead of {ahead['whole']['moved'][1]:.2f}", self.flat)
         self.assertIn(f"typically varies by {math.sqrt(self.simulation['noise']):.2f} of its uncertainty", self.flat)
 
+    def test_in_how_many_civil_war_battles_our_estimate_also_uses_bodart(self):
+        rows, used = {r['id']: r for r in self.rows}, az.civil_war_sizes(ROOT, self.rows)
+        sides, printed = {e['battle_id']: e['sides'] for e in read_json(ROOT / az.STRENGTHS)['engagements']}, {int(b['battle_id']): b for b in read_csv(ROOT / az.NUMBERED)}
+        shared = set()
+        for link in read_json(ROOT / az.LINKS):
+            if any('bodart' in (i['source_id'] or '') for to in link['battles_to'] if to in sides for side in sides[to].values() for i in side.get('inputs', [])):
+                b = printed[link['battles_from'][0]]
+                shared |= {i for i in used if rows[i]['year'] == int(b['start_date'][:4]) and rows[i]['place'].split()[0].split('-')[0] == b['battle_name'].split()[0].split('-')[0]}
+        self.assertIn(f'In {len(shared)} of the {len(used)} Civil War battles', az.NOT_INDEPENDENT)
+
     def test_how_many_battles_commanders_and_sources(self):
         strengths = read_json(ROOT / az.STRENGTHS)['engagements']
         sources = {i['source_id'] for e in strengths for side in e['sides'].values() for i in side.get('inputs', []) if i['source_id'] and 'bodart' not in i['source_id']}
@@ -448,6 +458,50 @@ class WholeFlowTests(unittest.TestCase):
         self.addCleanup((self.root / 'kept.json').rename, self.root / az.RUN)
         with mock.patch('subprocess.check_output', lambda *_, **__: ' M file'), self.assertRaisesRegex(ValueError, 'commit the design'):
             az.run_experiment(self.root)
+
+
+class PublishedRunTests(unittest.TestCase):
+    """The single run on the real winners, recomputed here without the module's own evaluation."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.run_file, cls.old = read_json(ROOT / az.RUN), read_json(ROOT / v8.RUN)
+        cls.report = (ROOT / az.REPORT).read_text(encoding='utf-8')
+        cls.people = [e for e in cls.old['estimates'] if e['rank'] is not None]
+        cls.sd = [(e['interval_95'][1] - e['theta']) / 1.959964 for e in cls.people]
+        cls.noise = statistics.fmean(statistics.variance([own[n][0] for own in cls.run_file['moments']['same']]) / statistics.fmean(own[n][1] - own[n][0] ** 2 for own in cls.run_file['moments']['same'])
+                                     for n in range(len(cls.people)))
+
+    def ranks(self, values):
+        return [sum(x > v for x in values) for v in values]
+
+    def test_every_chain_of_the_design(self):
+        self.assertEqual({kind: len(own) for kind, own in self.run_file['moments'].items()}, az.FITS)
+        for kind, chains in self.run_file['moments'].items():
+            self.assertTrue(all(len(own) == 186 for own in chains), kind)
+            self.assertTrue(all(len(own) == 30 for own in self.run_file['draws'][kind]), kind)
+
+    def test_the_opening_follows_from_the_saved_chains_by_the_rules_of_the_design(self):
+        chains, big = self.run_file['moments']['whole'], [n for n, e in enumerate(self.people) if e['network'] == 1]
+        moved = math.sqrt(statistics.fmean((own[n][0] - e['theta']) ** 2 / sd ** 2 for own in chains for n, (e, sd) in enumerate(zip(self.people, self.sd))) - self.noise)
+        agreement = statistics.median(statistics.correlation(self.ranks([self.people[n]['theta'] for n in big]), self.ranks([own[n][0] for n in big])) for own in chains)
+        slope = statistics.median(d[0] for own in self.run_file['draws']['whole'] for d in own) / self.old['spreads']['main']['range_95']['force'][1]
+        said = [az.MOVES['hardly' if moved <= 1 / 3 else 'somewhat' if moved <= 2 / 3 else 'strongly'], az.ORDER['less' if agreement >= 0.940 else 'alike' if agreement >= 0.903 else 'more'],
+                az.WORTH['hardly' if slope >= 0.9 else 'somewhat' if slope >= 2 / 3 else 'strongly']]
+        opening = self.report.split('\n\n')
+        self.assertTrue(opening[1].startswith(said[0]))
+        self.assertIn(said[1], opening[1])
+        self.assertTrue(opening[2].startswith(said[2]))
+        self.assertAlmostEqual(self.run_file['levels']['whole']['moved'], moved, places=5)
+        self.assertAlmostEqual(self.run_file['levels']['whole']['agreement'][1], agreement, places=6)
+        napoleon = next(n for n, e in enumerate(self.people) if e['unit'] == v7.NAPOLEON)
+        self.assertIn(f'Napoleon stays first in {sum(own[napoleon][0] == max(own[n][0] for n in big) for own in chains)} of 40 lists.', opening[1])
+
+    def test_short_chains_repeat_v8_on_the_unchanged_list(self):
+        chains, big = self.run_file['moments']['same'], [n for n, e in enumerate(self.people) if e['network'] == 1]
+        mean = [statistics.fmean(own[n][0] for own in chains) for n in range(len(self.people))]
+        self.assertLess(math.sqrt(statistics.fmean(((m - e['theta']) / sd) ** 2 for m, e, sd in zip(mean, self.people, self.sd))), 0.04)
+        self.assertGreater(statistics.correlation(self.ranks([mean[n] for n in big]), self.ranks([self.people[n]['theta'] for n in big])), 0.998)
 
 
 if __name__ == '__main__':
