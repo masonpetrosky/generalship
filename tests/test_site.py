@@ -336,6 +336,17 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-spreads-v1.html', (self.out / 'index.html').read_text())
 
+    def test_bodart_final_test_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-final-test-v1.html').read_text()
+        for text in ('Commander names help to predict battles the model had never seen', 'Is the new model better than v7', 'Waterloo', 'probably luck', 'shuffled names'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-final-test-v1.csv', 'bodart-final-test-v1.csv'),
+                             ('artifacts/bodart-final-test-v1.json', 'bodart-final-test-v1.json'),
+                             *((f'data/bodart/final-test-v1/{part}.json', f'bodart-final-test-v1-{part}.json') for part in ('battles', 'predictions', 'readings', 'decisions'))):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-final-test-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v6_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v6.html').read_text()
         for text in ('Napoleon', 'Rank without nation', 'Shuffles beaten', '674', 'other decades'):

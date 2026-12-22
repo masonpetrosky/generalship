@@ -20,6 +20,13 @@ stay visible, and estimates do not establish causal wins above replacement.
   predict battles it had never seen (997 of 999). Across decades the evidence stays unsettled, because
   most of the battles are the same. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
   little.
+- **[Does it work on battles it has never seen? (`bodart-final-test-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-final-test-v1.html)**
+  ([report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv),
+  [design](docs/bodart-final-test-v1.md)): **Yes.** The model for the next ratings predicted 107 battles that it
+  had not learned from, among them Blenheim, Kunersdorf and Waterloo. Every prediction was published before it was
+  compared with a result, and the comparison was made once. Commander names improve the predictions (log loss
+  `0.5086` instead of `0.5989`), also without Napoleon's battles (`0.5391` instead of `0.5821`), and the model beats
+  `v7`'s (`0.5658`). The gains are larger than the model itself expected, so part of them is probably luck.
 - **[How much do commanders differ? (`bodart-spreads-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-spreads-v1.html)**
   ([report](artifacts/bodart-spreads-v1.md), [CSV](artifacts/bodart-spreads-v1.csv),
   [design](docs/bodart-spreads-v1.md)): `v7` assumes how far apart commanders and nations are. This study
@@ -42,6 +49,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
 | **Ratings `v7`** | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
+| **One test on unseen battles `v1`** | 107 battles, models fitted to 888 others | New model `0.5086`, `v7`'s `0.5658`, nations without commanders `0.5989`, troop numbers only `0.6481`. All three questions fixed in advance: yes | [Report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv) |
 | Ratings `v6` (replaced by v7) | 674 rows (540 checked), 41 nations, 29 decades | `0.5741` battle / `0.6034` decade (troop numbers only: `0.6712` / `0.7008`) | [Report](artifacts/bodart-ratings-v6.md), [CSV](artifacts/bodart-ratings-v6.csv) |
 | Ratings `v5` (replaced by v6) | 624 rows (480 checked), 28 decades | `0.621892` battle / `0.685216` decade (beats equal odds `0.693147`) | [Report](artifacts/bodart-ratings-v5.md), [CSV](artifacts/bodart-ratings-v5.csv) |
 | Nation confounding `v1` | 611/624 mapped, 39 nations, 28 decades | Joint `0.577792` / `0.569362` decisively beats `v5` (`0.620371` / `0.682410`) | [Report](artifacts/bodart-nation-confounding-v1.md), [CSV](artifacts/bodart-nation-confounding-v1.csv) |
@@ -56,8 +64,8 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Page readings, 1716–1905 | 293 battles on 150 pages, all read from the scans | No fit: 145 battles new to the ratings, 21 wrong troop numbers found in `v6`; all in `v7` | [Report](artifacts/bodart-page-readings-v1.md), [CSV](artifacts/bodart-page-readings-v1.csv) |
 | Direct Bodart bulk table | 1,682 entries, pp. 49–600 | 708 checked transcriptions + 974 OCR candidates; no fit | [Report](artifacts/bodart-bulk-v1.md), [CSV](artifacts/bodart-bulk-v1.csv) |
 
-All 52 reserved-final 1814–1815 Napoleonic entries stay excluded across every Bodart run. Earlier
-runs ([v1](artifacts/bodart-ratings-v1.md), [v2](artifacts/bodart-ratings-v2.md),
+The 52 entries of 1814–1815 that were reserved for one final test stayed out of every other run. The test used
+38 of them, and the rest have no troop numbers or are not land battles. Earlier runs ([v1](artifacts/bodart-ratings-v1.md), [v2](artifacts/bodart-ratings-v2.md),
 [v3](artifacts/bodart-ratings-v3.md), [v4](artifacts/bodart-ratings-v4.md),
 [graded-v1](artifacts/bodart-graded-v1.md), [graded-1701-v1](artifacts/bodart-graded-1701-v1.md))
 remain preserved in [artifacts/](artifacts/) and [docs/research-log.md](docs/research-log.md).
@@ -82,8 +90,8 @@ Confederate). **A better ranking is not demonstrated:**
 - **American Civil War:** 384 engagements in 119 source campaign groups with first-pass dossiers
   (`305` in-scope ledger rows, `301` modelled).
 - **Napoleonic Wars:** 325 land engagements (1805–1815, 16 groups) with first-pass dossiers;
-  `194/273` development entries scored in the frozen compiler-strength benchmark, `52` final
-  entries reserved.
+  `194/273` development entries scored in the frozen compiler-strength benchmark. The `52` entries
+  reserved for one final test have served in it (`bodart-final-test-v1`).
 - **Sources:** pinned snapshots, exact passages, locators, and SHA-256 hashes. AI verification
   checks extraction; it does not establish historical truth.
 

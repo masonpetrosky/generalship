@@ -30,10 +30,16 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Fresh test: on battles it had never seen (`205` without Napoleon), v6 predicts better with the real
     names than with 997 of 999 sets of shuffled ones.
   - Served by the interactive explorer (`bodart/explorer.html`).
-- **More battles are ready for `v8`:** 69, of which 31 are under joint command and 38 come from the last 30
-  pages ([log](research-log.md#the-last-30-pages-2026-12-22)). Apart from the 40 reserved ones, every land
-  battle found in the book has now been read. The pages also checked the 13 machine-read battles in `v7`. One
-  troop number is wrong there: at Lutternberg (1762) the losers had 13,000 men, not 18,000.
+- **The new model passed one test on unseen battles (`bodart-final-test-v1`):**
+  [report](../artifacts/bodart-final-test-v1.md), [design](bodart-final-test-v1.md). Fitted to `v7`'s 888 battles,
+  the model of `bodart-spreads-v1` predicted 107 others, 38 of them from the reserve of 1814–1815. All three
+  questions fixed in advance are answered with yes, with and without Napoleon's battles: commander names help
+  (`0.0904` less log loss per battle), the whole model beats troop numbers alone (`0.1395`), and it beats `v7`'s
+  model (`0.0572`). The gains are larger than the model itself expected, so part of them is probably luck. The
+  reserve is used up, and Bodart's book has no unseen battle left.
+- **995 battles are ready for `v8`:** the 888 of `v7` and these 107. Of the 1,042 land battles found in the book,
+  all have been read and 47 cannot be used. One troop number in `v7` is wrong: at Lutternberg (1762) the losers had
+  13,000 men, not 18,000.
 - **How much do commanders and nations differ? (`bodart-spreads-v1`):**
   [report](../artifacts/bodart-spreads-v1.md), [design](bodart-spreads-v1.md). `v7` assumes these spreads;
   this study estimates them. Commanders differ in a lasting way, with a spread of `1.18` (0.72 to 1.80) in
@@ -101,15 +107,13 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Test the new model once on every battle it has never seen (`bodart-final-test-v1`).** These are the 69 battles
-   above and at most 40 among the 52 reserved entries of 1814–1815, which can be used only once. The owner agreed
-   on 2026-12-22, and the [design](bodart-final-test-v1.md) is fixed. Next come the list of battles, the
-   predictions and the single comparison with the winners, each pushed before the next.
-2. **Build `v8` from all of these battles.** Without the reserved ones it would have 957, among them Blenheim,
-   Malplaquet, Denain, Rossbach, Kunersdorf, Valmy and Alma. By the rule of `bodart-spreads-v1` it estimates its
-   spreads and gives nations a part for their strength at the time. A side under joint command counts as the average
-   of its commanders' ratings ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). Before its design
-   is fixed, a source has to settle whether Leslie and Fairfax each stand for two men in the index.
+1. **Build `v8` from all 995 battles.** New among them are Blenheim, Malplaquet, Denain, Rossbach, Kunersdorf,
+   Valmy, Alma, Laon and Waterloo. It would rank 186 commanders instead of 167. By the rules of `bodart-spreads-v1`
+   and of the test, it estimates its spreads and gives nations a part for their strength at the time. A side under
+   joint command counts as the average of its commanders' ratings
+   ([details](research-log.md#joint-commands-ready-for-v8-2026-12-22)). The index has one entry each for Leslie and
+   Fairfax that may stand for two men. Unless a source settles it, `v8` keeps them apart, as the test did. Its
+   report states the result of the test in its opening.
 
 ## Open owner decisions
 
@@ -125,7 +129,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
 | 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, `875/888` checked in `v7` and the other 13 since; OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v7`), plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. Mediator/confounder separation and the locked final-set test remain |
+| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v7`), plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
 | 4. Inspectable research interface | Static site, `v7` interactive explorer (with and without nation, checked battles only, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)

@@ -36,6 +36,7 @@ DESIGN = 'docs/bodart-final-test-v1.md'
 RUN = 'artifacts/bodart-final-test-v1.json'
 REPORT = 'artifacts/bodart-final-test-v1.md'
 CSV_OUT = 'artifacts/bodart-final-test-v1.csv'
+LOG = 'docs/research-log.md#one-test-on-every-battle-the-model-had-never-seen-bodart-final-test-v1-2026-12-22'
 
 NONE = 0.01  # the spread of a part that a model goes without: one step turns even odds into 50.25%
 MODELS = {  # the spreads each model holds fixed; it estimates the others
@@ -434,6 +435,14 @@ def answer_lines(run):
     return out
 
 
+def expected_gains(run):
+    """What the new model itself led to expect, beside what happened. Worked out from the saved run."""
+    pairs = [(run['outlook']['questions'][q]['all']['expected']['new'], run['answers'][q]['all']) for q in QUESTIONS]
+    first, second, third = (f"`{e / x['battles']:+.4f}`" for e, x in pairs)
+    luck = ' The actual gains are all larger, so part of each is probably luck.' if all(x['gain'] > e for e, x in pairs) else ''
+    return f'If the new model is right, the gains to expect over all battles were {first}, {second} and {third} per battle.{luck}'
+
+
 def score_lines(run, name):
     s = run['scores'][name]
     return ['| Model | Called right | Log loss | Brier | Log loss, decades equal | Brier, decades equal |', '|---|---:|---:|---:|---:|---:|',
@@ -494,7 +503,7 @@ def render_report(run):
         "for the second, and v7's for the third.",
         '',
         f"The last column was worked out before the winners were read. If commander names meant nothing, the first question would be answered with yes in "
-        f"{_share(ahead['questions']['commanders']['all']['passes']['nation'])} of cases.",
+        f"{_share(ahead['questions']['commanders']['all']['passes']['nation'])} of cases. {expected_gains(run)}",
         '',
         '## How well each model predicted',
         '',
@@ -519,7 +528,7 @@ def render_report(run):
         '',
         *battle_lines(run),
         '',
-        f'All battles are in the [table](../{CSV_OUT}).',
+        f'All battles are in the [table](../{CSV_OUT}). Checks made after the result are in the [research log](../{LOG}).',
         '',
         '## A check with shuffled names',
         '',

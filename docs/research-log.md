@@ -12,6 +12,35 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## One test on every battle the model had never seen (`bodart-final-test-v1`), 2026-12-22
+
+The owner agreed to use the reserved entries of 1814–1815 for one test, together with the 69 battles made ready for `v8` ([design](bodart-final-test-v1.md), [report](../artifacts/bodart-final-test-v1.md), [table](../artifacts/bodart-final-test-v1.csv)). Each step was pushed before the next began: the design, code and tests (`2e359e4`), the list of battles (`bc723cb`), every prediction (`06b2dbf`) and the single comparison with the winners (`69e24de`). After the run, one sentence and one link were added to the report.
+
+**Primary-verified results.** The gain is the log loss per battle that the model of `bodart-spreads-v1` saves against a simpler one.
+
+| Question | All 107 battles | The 89 without Napoleon |
+| --- | --- | --- |
+| Do commander names help to predict who won? | `+0.0904`, **yes** | `+0.0430`, **yes** |
+| Is the whole model better than troop numbers alone? | `+0.1395`, **yes** | `+0.1173`, **yes** |
+| Is it better than `v7`'s model? | `+0.0572`, **yes** | `+0.0598`, **yes** |
+
+A yes needed a larger gain than in 95% of 10,000 invented worlds in which the simpler model is right. Each of the six was larger than in at least 99.8%. Log loss is `0.5086` for the new model, `0.5658` for `v7`'s, `0.5989` with nations but no commanders and `0.6481` with troop numbers only. The four called 78, 76, 71 and 74 of the 107 battles right, so names improve the chances more than the number of right calls. By the rule fixed in advance, `v8` uses the new model. A separate recount from the page readings and the saved draws gave the same totals.
+
+**Reading it.** These points were worked out after the run and decide nothing. The extra fits are not saved here.
+
+- **Part of the gain is probably luck.** Even if the new model is right, names were expected to save only 4.0 in total, and they saved 9.7. As much as that comes up in 6% of the worlds the model describes.
+- **Both parts of the list agree.** Against the model without commanders, the gain in the 69 battles from other years is larger than in 99.1% of its worlds, and in the 38 of 1814–1815 larger than in 99.9%. Without Napoleon it is 98.9% and 99.0%.
+- **Napoleon's old battles matter too.** The second column leaves out his new battles, but the models had learned from his 48 old ones. Fitted without those as well, names save `+0.0312` per battle instead of `+0.0430`, still more than in 99.4% of the worlds. About a quarter of the gain in other men's battles therefore comes from what his old ones teach the model, probably about France.
+- **The names carry over to other years.** 61 of the new battles have a commander whom the old list knows, but only from other years. They supply 8.5 of the 9.7. The 20 with a commander known from the same year supply 0.3.
+- **Not all of it comes from the names themselves.** The 26 battles without a known commander supply 0.8. A model with commanders also judges nations and troop numbers differently.
+- **No single battle decides it.** Without Napoleon's battles and the three where names helped most, the gain is still larger than in 98.5% of the worlds.
+
+**The reserved battles.** The reserve had 52 entries, 40 of them land battles. All 40 were read from the scans of pp. 469–489 ([readings](../data/bodart/final-test-v1/readings.json), [names and nations](../data/bodart/final-test-v1/decisions.json)). They agree with the transcription of October wherever it gives a value, except for one size class that Bodart's errata correct. 38 can be used. Namur and Belfort print no troop numbers. At Gilly only the numbers that fought are printed. They stand for the totals, as at Sandepu (1905) in `v7`, and without Gilly no answer changes. With two more spellings, the index rule settled 78 of the 81 names in the usable battles. Avis, Ney and the Starhemberg of 1814 have no entry. Seven sides are called only "Verbündete" (allies) and have `v7`'s code for that.
+
+**Correction.** The entry [on what such a test could show](#what-one-test-on-all-unseen-battles-could-show-2026-12-22) says that the 31 and the 38 battles had never been in a fit. Melegnano (1859) was in `v1` to `v5` and three studies of that time, with another losing commander. Four battles of 1806–1811 were in two early studies of troop numbers alone. None was in `v6`, `v7` or the studies that led to the new model. The design also describes [two slips](bodart-final-test-v1.md#10-what-was-already-seen) before the test, in which a little more was displayed than intended.
+
+**What follows.** The reserve is used up, and Bodart's book has no unseen battle left. Later models can be compared by leaving out years or decades, but a fresh test needs another source. `v8` can now be built from 995 battles: the 888 of `v7` and these 107. It would have 982 commanders, 186 of them with the three battles needed for a ranking (`v7`: 167). The test treated Leslie and Fairfax at Marston Moor as different men from their namesakes. `v8` can do the same unless a source settles it.
+
 ## The last 30 pages, 2026-12-22
 
 The owner approved the download of the last 30 battle pages of Bodart that had no scan here ([sources](source-additions.md)). All 55 land battles on them have been read ([readings](../data/bodart/ratings-v8/page-readings.json), [commanders](../data/bodart/ratings-v8/page-battles.json)). Nothing was fitted to them, no rating was compared with their results, and no reserved entry was opened. One simple count was displayed while the list was checked: the larger side won 25 of the 38 new battles.

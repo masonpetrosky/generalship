@@ -19,7 +19,7 @@ The model for the next ratings was chosen on v7's 888 battles. None of the battl
 
 The gain is how much the new model lowers log loss, a measure of how far the chances were from what happened. It counts only if it is above zero and beats the gains in 95% of 10,000 invented worlds in which the rival model is right: the one without commanders for the first question, the one with troop numbers alone for the second, and v7's for the third.
 
-The last column was worked out before the winners were read. If commander names meant nothing, the first question would be answered with yes in 5% of cases.
+The last column was worked out before the winners were read. If commander names meant nothing, the first question would be answered with yes in 5% of cases. If the new model is right, the gains to expect over all battles were `+0.0369`, `+0.1020` and `+0.0230` per battle. The actual gains are all larger, so part of each is probably luck.
 
 ## How well each model predicted
 
@@ -75,7 +75,7 @@ The chance each model gave to the side that won.
 | Laon (1814) | Blücher | Napoleon | 100,000 : 50,000 | 62% | 80% | 57% |
 | Reichenbach (1762) | Braunschweig-Bevern | Daun | 16,000 : 32,000 | 38% | 35% | 23% |
 
-All battles are in the [table](../artifacts/bodart-final-test-v1.csv).
+All battles are in the [table](../artifacts/bodart-final-test-v1.csv). Checks made after the result are in the [research log](../docs/research-log.md#one-test-on-every-battle-the-model-had-never-seen-bodart-final-test-v1-2026-12-22).
 
 ## A check with shuffled names
 

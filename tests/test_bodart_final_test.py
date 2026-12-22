@@ -190,6 +190,14 @@ class PretendRunTests(unittest.TestCase):
         self.assertEqual(said(False, True, False, False, 'v7'), ' '.join((ft.VERDICTS['commanders'][False, True], ft.VERDICTS['whole'][False], ft.VERDICTS['spreads']['worse'])))
         self.assertIn(ft.VERDICTS['spreads']['open'], said(True, False, True, False, 'new'))
 
+    def test_the_report_calls_a_gain_lucky_only_if_all_three_are_above_what_was_expected(self):
+        def said(*gains):
+            return ft.expected_gains({'answers': {q: {'all': {'gain': g, 'battles': 100}} for q, g in zip(ft.QUESTIONS, gains)},
+                                      'outlook': {'questions': {q: {'all': {'expected': {'new': 2.0}}} for q in ft.QUESTIONS}}})
+
+        self.assertIn('`+0.0200`, `+0.0200` and `+0.0200` per battle.', said(1, 1, 1))
+        self.assertEqual(['luck' in said(*gains) for gains in ((3, 3, 3), (3, 1, 3))], [True, False])
+
 
 class OrderTests(unittest.TestCase):
     def test_the_design_states_the_settings(self):
@@ -273,6 +281,39 @@ class ListTests(unittest.TestCase):
         self.assertEqual([everyone[u] for u in ('Leslie (Marston Moor)', 'Fairfax (Marston Moor)', 'Leslie, schott. Gen.', 'Fairfax, engl. Gen.')], [1, 1, 1, 1])
         with self.assertRaisesRegex(ValueError, 'no longer matches'), mock.patch.object(ft, 'keep_apart', lambda row, apart: apart.clear() or row):
             ft._listed(ROOT)
+
+
+class PublishedRunTests(unittest.TestCase):
+    """The published result, recounted without the code that produced it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.run_ = read_json(ROOT / ft.RUN)
+        cls.table = list(csv.DictReader(io.StringIO((ROOT / ft.CSV_OUT).read_text(encoding='utf-8'))))
+
+    def test_the_log_loss_follows_from_the_table(self):
+        self.assertEqual(len(self.table), 107)
+        for name, rows in (('all', self.table), ('without_napoleon', [r for r in self.table if 'Napoleon' not in (r['winner'], r['loser'])])):
+            saved = self.run_['scores'][name]
+            self.assertEqual(len(rows), saved['battles'])
+            for m in ft.MODELS:
+                chances = [float(r[f'chance_of_winner_{m}']) for r in rows]
+                self.assertAlmostEqual(-sum(map(math.log, chances)) / len(rows), saved['models'][m]['battle_log_loss'], places=3)
+                self.assertEqual(sum(p > 0.5 for p in chances), saved['models'][m]['called_right'])
+
+    def test_the_winners_in_the_table_are_those_of_the_page_readings(self):
+        read = {}
+        for path, key in ((ft.READINGS, 'entries'), (lp.READINGS, 'entries')):
+            read.update({e['id']: e for e in read_json(ROOT / path)[key]})
+        checked = [r for r in self.table if r['id'] in read]
+        self.assertEqual(len(checked), 76)
+        for r in checked:
+            self.assertEqual([r['winner_troops'], r['loser_troops']], [str(read[r['id']][s + '_personnel']) for s in v7.RESULTS], r['id'])
+
+    def test_every_question_was_answered_with_yes_and_v8_uses_the_new_model(self):
+        self.assertTrue(all(x['pass'] and x['larger_than'] > 0.998 for own in self.run_['answers'].values() for x in own.values()))
+        self.assertEqual(self.run_['v8'], 'new')
+        self.assertIn('part of each is probably luck', (ROOT / ft.REPORT).read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':
