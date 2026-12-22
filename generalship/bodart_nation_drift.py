@@ -516,11 +516,21 @@ VERDICT = {
     'supported': "**Supported: a nation's rating should be allowed to change over time.** A model that lets it drift predicts other decades and "
                  'other years better than v7, by more than chance would explain, and still does without the war that prompted this test. '
                  'The next version of the ratings should use it.',
-    'mixed': "**Mixed: no clear case for letting a nation's rating change over time.** Drift passes only part of the test fixed in advance, so "
-             'one rating per nation stays.',
+    'mixed': "**Mixed: no clear case for letting a nation's rating drift over time.**",
     'not_supported': "**Not supported: letting a nation's rating change over time does not predict better.** Drift fails the test fixed in "
                      'advance, both for other decades and for other years, so one rating per nation stays.',
 }
+# Worked out from the saved run and simulation after the fit. A test repeats every number.
+WHY_THEY_DIFFER = (
+    'Drift gains where the model can still see the rest of the war. In 703 battles the same two nations also met in other years of that decade. '
+    'Predicting these from other years, drift lowers log loss by `0.0273` per battle. In the other 185 battles it raises it by `0.0211`. Two wars '
+    'supply 70% of the total gain for other years: France against Prussia in 1870–71 (`-6.37` over 32 battles) and Russia against the Ottomans in 1877–78 '
+    '(`-4.39` over 23).',
+    '',
+    'The invented worlds almost never look like this. A gain at least this large for other years, with none for other decades, came up in 1 of 1,494 '
+    'draws. So one rating per nation does not describe these results well, and neither does a slow drift. It is more likely that the strength of '
+    "a nation's army changes from war to war. That needs a test of its own. (This section was worked out after the run.)",
+)
 NAMES_STANDING = {
     'other_years_only': 'With drifting nations, the names help when predicting other years but are not shown to help across decades.',
     'unsettled_across_decades': 'With drifting nations, the names still pass both tests, as in v7.',
@@ -581,6 +591,17 @@ def _worlds(run):
             f"commanders also differed {BOLD:g} times as much as v7 assumes.")
 
 
+def verdict_line(run):
+    """The verdict, and for a mixed one what passed and what did not."""
+    if run['verdict'] != 'mixed':
+        return VERDICT[run['verdict']]
+    passed = [scheme for scheme in SCHEMES if run['tests'][scheme]['pass']]
+    other = [scheme for scheme in SCHEMES if scheme not in passed]
+    why = (f'Drift helps to predict other {passed[0]}s, by more than chance would explain, but not other {other[0]}s.' if other else
+           'Drift helps to predict other decades and other years, but not without the war that prompted this test.')
+    return f"{VERDICT['mixed']} {why} By the rule fixed in advance, one rating per nation stays."
+
+
 def render_report(run):
     s, order, war = run['scores'], in_network(run), run['without_war']
     n, rho = agreement(run)
@@ -588,7 +609,7 @@ def render_report(run):
     lines = [
         "# May a nation's rating change over time?",
         '',
-        VERDICT[run['verdict']],
+        verdict_line(run),
         '',
         f"v7 gives each nation one rating for three centuries. Here the rating may drift from decade to decade, and nothing else changes: the same "
         f"{run['battles']} battles, the same model, the same priors. Two ratings of one nation are linked, and the link halves with every "
@@ -632,6 +653,10 @@ def render_report(run):
         '',
         *war_lines(run),
         '',
+        '### Why the two answers differ',
+        '',
+        *WHY_THEY_DIFFER,
+        '',
         '### Faster drift',
         '',
         'These were computed for comparison and decide nothing.',
@@ -651,7 +676,7 @@ def render_report(run):
         '',
         f'A preview, not a new ranking. With drift, a commander is judged against his nation in his own time. In the largest network ({n} ranked '
         f"commanders) the rank correlation with v7 is `{rho:.2f}`. "
-        + (f"{', '.join(clear)} {'has' if len(clear) == 1 else 'have'} an interval that excludes zero." if clear else 'No interval excludes zero.'),
+        + (f"Only {' and '.join(clear)} {'has' if len(clear) == 1 else 'have'} an interval that excludes zero." if clear else 'No interval excludes zero.'),
         '',
         '| Rank with drift | Commander | Nation | Won–lost | Estimate with drift (95% interval) | Estimate in v7 | v7 rank |',
         '|---:|---|---|:---:|---|---:|---:|',

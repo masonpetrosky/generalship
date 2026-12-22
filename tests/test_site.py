@@ -314,6 +314,17 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="' + source['id'] + '"', sources)
         self.assertIn('artifacts-bodart-ratings-v7.html', (self.out / 'index.html').read_text())
 
+    def test_bodart_nation_drift_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-nation-drift-v1.html').read_text()
+        for text in ('Worlds beaten', 'Highest with drift', 'Rank with drift', 'Shuffles beaten', 'Without the war', 'Ottomans', 'Napoleon'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-nation-drift-v1.csv', 'bodart-nation-drift-v1.csv'),
+                             ('artifacts/bodart-nation-drift-v1.json', 'bodart-nation-drift-v1.json'),
+                             ('data/bodart/nation-drift-v1/simulation.json', 'bodart-nation-drift-v1-simulation.json')):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-nation-drift-v1.html', (self.out / 'index.html').read_text())
+
     def test_bodart_v6_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v6.html').read_text()
         for text in ('Napoleon', 'Rank without nation', 'Shuffles beaten', '674', 'other decades'):

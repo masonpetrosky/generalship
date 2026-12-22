@@ -12,6 +12,53 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## May a nation's rating change over time? (`bodart-nation-drift-v1`), 2026-12-22
+
+A test suggested by `v7`'s largest misses ([design](bodart-nation-drift-v1.md), [report](../artifacts/bodart-nation-drift-v1.md), [table](../artifacts/bodart-nation-drift-v1.csv)). The owner had left the choice of work to the primary overnight. The design, code, tests and simulations with invented winners were pushed as `3d07846` before the single run. After the run the wording of the report was improved, and one section on why the two answers differ was added and marked as worked out after the run.
+
+**Model.** `v7` with one change: a nation has a rating for every decade in which it fought, and the link between two of them halves every 200 years.
+
+**Primary-verified results** (log loss, lower is better):
+
+| Predicting | Model | Per battle | Decades weighted equally |
+| --- | --- | ---: | ---: |
+| Other decades | + one rating per nation | `0.6132` | `0.6266` |
+| Other decades | + one rating per nation, and commander (`v7`) | `0.6006` | `0.6230` |
+| Other decades | + drifting nation ratings | `0.6142` | `0.6113` |
+| Other decades | + drifting nation ratings, and commander | `0.6013` | `0.6091` |
+| Other years | + one rating per nation | `0.5972` | `0.6058` |
+| Other years | + one rating per nation, and commander (`v7`) | `0.5768` | `0.5900` |
+| Other years | + drifting nation ratings | `0.5761` | `0.5817` |
+| Other years | + drifting nation ratings, and commander | `0.5596` | `0.5719` |
+
+Drift minus `v7` is `-0.0172` [`-0.0525`, `+0.0049`] per battle for other years and `+0.0007` [`-0.0208`, `+0.0143`] for other decades. With decades weighted equally it is `-0.0181` [`-0.0388`, `-0.0009`] and `-0.0138` [`-0.0295`, `+0.0005`]. It beats 999 of 999 invented worlds in which nations never change for other years (pass) and 774 for other decades (not shown). Without the 23 battles of 1877–78 between Russia and the Ottomans, the changes are `-0.0100` and `+0.0101`. By the rule fixed in the design the result is **mixed**, and one rating per nation stays.
+
+**Reading it.** These points were worked out after the run and decide nothing.
+
+- Drift gains where the model can still see the rest of the war: `-0.0273` per battle in the 703 battles whose two nations also met in other years of that decade, `+0.0211` in the other 185.
+- A gain this large for other years, with none for other decades, came up in 1 of 1,494 invented worlds. Neither one rating per nation nor a slow drift describes the results well. An army's strength seems to change from war to war.
+- With drifting nations, commander names still pass both shuffled-name tests (999 and 960 of 999). The ranking hardly moves: the rank correlation with `v7` in the largest network is `0.99`. Seven of the ten commanders whose estimates move most fought in 1870–71 or 1877–78, such as Osman Pasha (`+0.49` to `+0.30`) and Friedrich Karl of Prussia (`+0.49` to `+0.31`).
+
+## Preparing v8, 2026-12-22
+
+Groundwork for the next version of the ratings. It uses only sources already in the repository. Nothing was fitted to new battles, and none of the 52 entries reserved for the final test was opened.
+
+**One battle is missing from the machine-read table.** Malplaquet (1709) is on p. 160, where the layout file has broken coordinates and the heading was lost. No other gap was found. The number of battle headings in the book's plain text matches the table on every page except this one and three where the difference is explained. Outside the pages with entries of 1814–1815, each of 1,377 place descriptions was also matched to a row, 44 of them by hand. The book therefore has at least 1,042 land battles, not 1,041. Bodart names both Marlborough and Eugene for Malplaquet, so `v7` would have left it out as a joint command. There is no scan of p. 160 here.
+
+**Joint commands.** 25 of the 33 battles left out for this reason already had full page readings. Seven more were known only from the Napoleonic transcription: Weissenburg (p. 285), Rawka (p. 292), Schänzel (p. 294), Quibéron (p. 303), Lübeck (p. 376), Innsbruck (p. 406) and Chiclana (p. 422). They were compared with their scans, and the names, troop numbers and losses all agree. Only Stuhm (p. 53) has no scan. In the 32 battles 59 men share a command; 31 of them also have battles of their own in `v7`.
+
+**How to share the credit.** Three ways were compared on invented results: leave these battles out, credit only the first man named, or credit the average of the commanders' ratings. The invented truth was in turn the average, the better man, the first named and the worse man, with 60 draws each. For the 59 men, crediting the average came closer to their true ratings than leaving the battles out in all four cases, and closer than crediting the first named in three. The differences are small (`0.0015` to `0.0029`, against a typical error of `0.49`), because 32 battles say little about 59 men. This is a suggestion for the design of `v8`.
+
+**What the final test could show.** At most 40 of the 52 reserved entries are land battles. To see what 40 battles can show, the 68 battles of 1812–1813 stood in for them. They were predicted by `v7`'s model fitted without those two years, and winners were invented from the ratings and their uncertainty. In each draw, 40 of the battles were compared with a one-sided 95% test.
+
+| If this is true | Commanders clearly improve on troop numbers and nation | The whole model clearly improves on troop numbers |
+| --- | ---: | ---: |
+| `v7`'s estimates are right, within their uncertainty | 11% | 28% |
+| Commanders differ twice as much as `v7` assumes | 33% | 27% |
+| Commanders differ three times as much | 49% | 31% |
+
+Whatever the truth, one look at 40 battles will probably not settle the question.
+
 ## Bodart ratings v7 (`bodart-ratings-v7`), 2026-12-22
 
 The current ratings ([design](bodart-ratings-v7.md), [report](../artifacts/bodart-ratings-v7.md), [table](../artifacts/bodart-ratings-v7.csv)). The owner chose to build v7 once the page readings were finished. The design, code, tests and battle list were pushed as `8e1bc50` before the single fit. It uses [14 new page scans](source-additions.md), downloaded with the owner's approval. After the run only the wording of the report changed, and one paragraph on the new battles was added and marked as worked out after the fit.

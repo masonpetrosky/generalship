@@ -148,6 +148,15 @@ class RuleTests(unittest.TestCase):
         self.assertEqual((verdict(True, False), verdict(False, True)), ('mixed', 'mixed'))
         self.assertEqual(verdict(False, False), 'not_supported')
 
+    def test_a_mixed_verdict_says_what_passed(self):
+        def line(verdict, decade, year):
+            return nd.verdict_line({'verdict': verdict, 'tests': {'decade': {'pass': decade}, 'year': {'pass': year}}})
+
+        self.assertIn('helps to predict other years, by more than chance would explain, but not other decades.', line('mixed', False, True))
+        self.assertIn('helps to predict other decades, by more than chance would explain, but not other years.', line('mixed', True, False))
+        self.assertIn('but not without the war', line('mixed', True, True))
+        self.assertEqual((line('supported', True, True), line('not_supported', False, False)), (nd.VERDICT['supported'], nd.VERDICT['not_supported']))
+
     def test_the_war_is_the_one_named(self):
         war = [r for r in read_json(ROOT / v7.COHORT)['rows'] if nd.in_the_war(r)]
         self.assertEqual(len(war), 23)
@@ -179,6 +188,32 @@ class DesignTests(unittest.TestCase):
             self.assertIn(f'below `{line:+.4f}` {period}', self.design)
 
 
+class RunTests(unittest.TestCase):
+    """What the report says about the saved run beyond its tables."""
+
+    def test_why_the_two_answers_differ(self):
+        text, run, rows = ' '.join(nd.WHY_THEY_DIFFER), read_json(ROOT / nd.RUN), read_json(ROOT / v7.COHORT)['rows']
+        war, met = [(r['decade'], *sorted((r['nation_a'], r['nation_b']))) for r in rows], {}
+        for w, r in zip(war, rows):
+            met.setdefault(w, set()).add(r['year_group'])
+        old, new = read_json(ROOT / v7.RUN)['held_out']['year']['tight'], run['held_out']['year']['drift']
+        change = [math.log(o / n if r['y'] else (1 - o) / (1 - n)) for r, o, n in zip(rows, old, new)]
+        seen, alone = ([c for w, c in zip(war, change) if (len(met[w]) > 1) == more] for more in (True, False))
+        self.assertIn(f'In {len(seen)} battles', text)
+        self.assertIn(f'lowers log loss by `{-sum(seen) / len(seen):.4f}`', text)
+        self.assertIn(f'In the other {len(alone)} battles it raises it by `{sum(alone) / len(alone):.4f}`', text)
+        prussia, russia = (next(w for w in run['by_war']['year'] if (w['decade'], w['nations']) == (1870, nations))
+                           for nations in (['france', 'prussia_germany'], ['ottoman', 'russia']))
+        self.assertIn(f"1870–71 (`{prussia['change']:.2f}` over {prussia['battles']} battles)", text)
+        self.assertIn(f"1877–78 (`{russia['change']:.2f}` over {russia['battles']})", text)
+        self.assertIn(f"supply {(prussia['change'] + russia['change']) / sum(change):.0%} of the total gain for other years", text)
+        real = {s: run['tests'][s]['change'] for s in nd.SCHEMES}
+        draws = [pair for own in read_json(ROOT / nd.SIMULATION)['changes'].values() for pair in zip(own['year'], own['decade'])]
+        self.assertGreater(real['decade'], 0)
+        alike = sum(year <= real['year'] and decade >= 0 for year, decade in draws)
+        self.assertIn(f'in {alike} of {len(draws):,} draws', text)
+
+
 class PipelineTests(unittest.TestCase):
     """The whole run on part of the battle list, with invented winners."""
 
@@ -199,9 +234,10 @@ class PipelineTests(unittest.TestCase):
         cls.rows, cls.published = rows, published
 
     def test_the_report_can_state_every_outcome(self):
-        for verdict, text in nd.VERDICT.items():
+        for verdict, passed in {'supported': (True, True), 'mixed': (False, True), 'not_supported': (False, False)}.items():
+            text, tests = nd.VERDICT[verdict], {s: {**self.run_data['tests'][s], 'pass': p} for s, p in zip(nd.SCHEMES, passed)}
             for standing in nd.NAMES_STANDING:
-                report = nd.render_report({**self.run_data, 'verdict': verdict, 'standing': standing})
+                report = nd.render_report({**self.run_data, 'verdict': verdict, 'tests': tests, 'standing': standing})
                 self.assertIn(text, report)
                 self.assertIn(nd.NAMES_STANDING[standing], report)
         self.assertEqual(set(nd.NAMES_STANDING), set(v6.STANDING))
