@@ -1,0 +1,978 @@
+{
+ "kind": "bodart-ratings-v7-identities",
+ "version": 1,
+ "verified_by": "primary_agent",
+ "verified_at": "2026-12-22",
+ "rule": "One commander is one entry of the printed index (index.json). A side belongs to the entry that lists its page and whose surname is in the printed name, after the spellings below. Exactly one entry must fit; every other side is settled here by hand.",
+ "spellings_note": "Printed on the battle page: how the index spells or names the same person.",
+ "spellings": {
+  "Wellesley": "Wellington",
+  "Bonaparte": "Napoleon I",
+  "Wilhelm v. Oranien": "Wilhelm III",
+  "Kurfürst Friedrich Wilhelm": "Friedrich Wilhelm I",
+  "Hz. Karl v. Lothringen": "Karl IV",
+  "Johann Casimir": "Johann II Kasimir",
+  "Achmet": "Achmed",
+  "Bärnklau": "Bärnclau",
+  "Baraguay": "Baraguey",
+  "Carol v. Rumänien": "Carol I",
+  "Chappuis": "Chapuis",
+  "Coburg": "Koburg",
+  "Créqui": "Créquy",
+  "Dombrowsky": "Dombrowski",
+  "Fernamond": "Fernemont",
+  "Franz Joseph I": "Franz Josef I",
+  "Friedr. Karl": "Friedrich Karl",
+  "Krprz. Friedr. Wilh": "Friedrich Wilhelm",
+  "Gallitzin": "Galitzin",
+  "Galytzyn": "Galitzin",
+  "Golyzin": "Galitzin",
+  "Gortschakoff": "Gortschaschoff",
+  "Gouvion Saint-Cyr": "Gouvion St.-Cyr",
+  "Hadschi Mohammed": "Hadji Mohammed",
+  "Halwin": "Halluin",
+  "Harispe": "Haripse",
+  "Hessen-Kassel": "Hessen-Cassel",
+  "Jellačić": "Jellachich",
+  "Karl Emmanuel": "Karl Emmanuel IV",
+  "Karl Emmanuel III": "Karl Emmanuel IV",
+  "Korsakow": "Korsakoff",
+  "Lubomirski": "Lubomirsky",
+  "Lucas Meyer": "Meyer L",
+  "Luxemburg": "Luxembourg",
+  "Marsin": "Marcin",
+  "Mc Clellan": "Mac Clellan",
+  "Mc Dowell": "Mac Dowell",
+  "Mehemet": "Mehemed",
+  "Mehmet": "Mehemed",
+  "Mirski": "Mirsky",
+  "Mokronowsky": "Mokronowski",
+  "Mustafa": "Mustapha",
+  "Newjerowsky": "Newjerowski",
+  "O'Donnell": "O'Donell",
+  "Poniatowski": "Poniatowsky",
+  "Prondczynsky": "Prondczynski",
+  "Raschid": "Reschid",
+  "Rumjänzow": "Rumjäntzow",
+  "Skrzynecky": "Skrzynecki",
+  "St. Ignon": "Saint-Ignon",
+  "Towstone": "Townstone",
+  "Victor Amadeus": "Viktor Amadeus II",
+  "Viktor Emanuel": "Viktor Emmanuel",
+  "Viktor Emmanuel": "Viktor Emmanuel II",
+  "Viscomti": "Visconti",
+  "Yorck": "York",
+  "Zayonczek": "Zayonschek"
+ },
+ "one_person_two_entries": [
+  [
+   "La Union, span. Gen.",
+   "Union, La, span. Gen."
+  ],
+  [
+   "Omer Vrione, türk. Gen.",
+   "Vrione, O., türk. Gen."
+  ],
+  [
+   "De Wet, Burengeneral",
+   "Wet, De, Burengeneral"
+  ]
+ ],
+ "two_entries_fit": [
+  {
+   "commander": "Braunschweig, Hz. Karl Wilhelm, preuß. Gen.",
+   "sides": [
+    "BL244-001 loser"
+   ],
+   "note": "Printed \"Erbpz. v. Braunschweig\", the hereditary prince; the index gives p. 244 to both Brunswicks."
+  },
+  {
+   "commander": "Karl Eduard, engl. Kronprätendent",
+   "sides": [
+    "BL205-042 winner"
+   ],
+   "note": "The index gives p. 205 to Prince Karl of Lorraine as well."
+  }
+ ],
+ "page_missing_from_entry_note": "The index has an entry with this name, side and time but leaves out or misprints the page.",
+ "page_missing_from_entry": [
+  {
+   "commander": "Canclaux, franz. Gen.",
+   "sides": [
+    "B275b winner"
+   ],
+   "note": "The index prints 375 for 275."
+  },
+  {
+   "commander": "York, engl. Gen.",
+   "sides": [
+    "B288c winner"
+   ]
+  },
+  {
+   "commander": "Schérer, franz. Gen.",
+   "sides": [
+    "B297b winner"
+   ]
+  },
+  {
+   "commander": "Schaal, franz. Gen.",
+   "sides": [
+    "B305c loser"
+   ]
+  },
+  {
+   "commander": "Moreau, V., frz. Gen.",
+   "sides": [
+    "B308c winner"
+   ]
+  },
+  {
+   "commander": "Karl, Erzhzg. v. Österreich",
+   "sides": [
+    "B312c winner",
+    "B312d winner"
+   ]
+  },
+  {
+   "commander": "Mack, österr. Gen.",
+   "sides": [
+    "B326a loser"
+   ]
+  },
+  {
+   "commander": "Laudon, österr Gen. (2)",
+   "sides": [
+    "B329a loser"
+   ],
+   "note": "Its only page, 321, names no Laudon; the first Laudon ends in 1789 (p. 265)."
+  },
+  {
+   "commander": "Loison, franz. Gen.",
+   "sides": [
+    "B335d loser"
+   ],
+   "note": "The index prints 435 for 335; p. 435 names no Loison."
+  },
+  {
+   "commander": "Verdier, franz. Gen.",
+   "sides": [
+    "B346d winner"
+   ],
+   "note": "The index prints 446 for 346, ahead of 389."
+  },
+  {
+   "commander": "Suchet, franz. Gen.",
+   "sides": [
+    "B350d winner"
+   ]
+  },
+  {
+   "commander": "Saint-Julien, österr. Gen.",
+   "sides": [
+    "B351a loser"
+   ]
+  },
+  {
+   "commander": "Napoleon I., Kaiser d. Franzosen",
+   "sides": [
+    "B355c winner"
+   ]
+  },
+  {
+   "commander": "Melas, österr. Gen.",
+   "sides": [
+    "B355c loser"
+   ]
+  },
+  {
+   "commander": "Riesch, österr. Gen.",
+   "sides": [
+    "B358c loser"
+   ]
+  },
+  {
+   "commander": "Abercrombie, engl. Gen. (2)",
+   "sides": [
+    "B360a winner"
+   ]
+  },
+  {
+   "commander": "Lannes, franz. Gen.",
+   "sides": [
+    "B371b winner"
+   ]
+  },
+  {
+   "commander": "Blake (Joachim), span. Gen.",
+   "sides": [
+    "B408b loser"
+   ]
+  },
+  {
+   "commander": "Giulay, österr. Gen.",
+   "sides": [
+    "B409a loser"
+   ]
+  },
+  {
+   "commander": "Marmont, franz. Gen.",
+   "sides": [
+    "B432b loser"
+   ],
+   "note": "The index prints 433 for 432."
+  },
+  {
+   "commander": "Oudinot, frz. Gen.",
+   "sides": [
+    "B445a winner"
+   ]
+  },
+  {
+   "commander": "Barclay de Tolly, russ. Gen.",
+   "sides": [
+    "B456b winner"
+   ]
+  },
+  {
+   "commander": "Serbelloni, span. Gen.",
+   "sides": [
+    "BL061-031 loser",
+    "BL063-020 winner"
+   ]
+  },
+  {
+   "commander": "Hatzfeld, österr. Gen.",
+   "sides": [
+    "BL073-002 loser"
+   ]
+  },
+  {
+   "commander": "Turenne, franz. Gen.",
+   "sides": [
+    "BL079-002 winner"
+   ]
+  },
+  {
+   "commander": "Sidi-Achmed P., türk. Gen.",
+   "sides": [
+    "BL085-019 winner"
+   ]
+  },
+  {
+   "commander": "Köprili, Achmed, türk. Gen.",
+   "sides": [
+    "BL088-002 loser"
+   ]
+  },
+  {
+   "commander": "Johann III. (Sobieski), Kg. v. Polen",
+   "sides": [
+    "BL094-022 winner"
+   ]
+  },
+  {
+   "commander": "Eugen, Pz. v. Savoyen, österr. Gen.",
+   "sides": [
+    "BL122-017 winner"
+   ]
+  },
+  {
+   "commander": "Burgund, Hz. v., franz. Gen.",
+   "sides": [
+    "BL149-003 loser"
+   ]
+  },
+  {
+   "commander": "Karl, Prinz v. Lothringen, öst. Gen.",
+   "sides": [
+    "BL194-032 winner"
+   ]
+  },
+  {
+   "commander": "Haddick, österr Gen.",
+   "sides": [
+    "BL249-001 winner"
+   ]
+  },
+  {
+   "commander": "Radetzky, österr. Gen.",
+   "sides": [
+    "BL506-002 winner",
+    "BL507-014 winner"
+   ]
+  },
+  {
+   "commander": "Kurd P., türk. Gen.",
+   "sides": [
+    "BL172-029 winner"
+   ]
+  },
+  {
+   "commander": "Reschid P., türk. Gen.",
+   "sides": [
+    "BL495-025 loser"
+   ]
+  },
+  {
+   "commander": "Lüders, russ. Gen.",
+   "sides": [
+    "BL510-002 winner"
+   ]
+  },
+  {
+   "commander": "Pope, amer. Gen. (Un.)",
+   "sides": [
+    "BL526-001 loser"
+   ]
+  },
+  {
+   "commander": "Pemberton, amer. Gen. (Konf.)",
+   "sides": [
+    "BL530-001 winner"
+   ]
+  },
+  {
+   "commander": "Mukhtar P., türk. Gen.",
+   "sides": [
+    "BL576-001 winner",
+    "BL576-009 loser"
+   ]
+  },
+  {
+   "commander": "Elbée, Anführer d Vendéer",
+   "sides": [
+    "B282b loser"
+   ]
+  }
+ ],
+ "no_entry_note": "The index has no entry for this person; the name here is the printed one.",
+ "no_entry": [
+  {
+   "commander": "Jussuf Pascha (1791)",
+   "sides": [
+    "B268c loser"
+   ]
+  },
+  {
+   "commander": "Delaage",
+   "sides": [
+    "B274c winner"
+   ]
+  },
+  {
+   "commander": "Delatre",
+   "sides": [
+    "B285a loser"
+   ]
+  },
+  {
+   "commander": "Denisow",
+   "sides": [
+    "B286a loser"
+   ]
+  },
+  {
+   "commander": "Desjardins",
+   "sides": [
+    "B289a winner",
+    "B291c loser"
+   ]
+  },
+  {
+   "commander": "Delmas",
+   "sides": [
+    "B301c winner"
+   ]
+  },
+  {
+   "commander": "Desaix",
+   "sides": [
+    "B309c winner",
+    "B317b loser",
+    "B325c winner"
+   ]
+  },
+  {
+   "commander": "Metsch",
+   "sides": [
+    "B326b loser"
+   ]
+  },
+  {
+   "commander": "Dessolles",
+   "sides": [
+    "B329a winner"
+   ]
+  },
+  {
+   "commander": "Ney",
+   "sides": [
+    "B335c loser",
+    "B363b winner",
+    "B364b winner",
+    "B368a winner",
+    "B379b winner",
+    "B382c loser",
+    "B435b winner",
+    "B436b winner",
+    "B457b loser"
+   ]
+  },
+  {
+   "commander": "Gazan",
+   "sides": [
+    "B350b loser"
+   ]
+  },
+  {
+   "commander": "Pz. v. Lothringen (1800)",
+   "sides": [
+    "B352b loser"
+   ]
+  },
+  {
+   "commander": "Meerveldt",
+   "sides": [
+    "B368b loser"
+   ]
+  },
+  {
+   "commander": "Damas",
+   "sides": [
+    "B370c loser"
+   ]
+  },
+  {
+   "commander": "Markow",
+   "sides": [
+    "B379a loser"
+   ]
+  },
+  {
+   "commander": "Klüchzner",
+   "sides": [
+    "B379b loser"
+   ]
+  },
+  {
+   "commander": "Junot",
+   "sides": [
+    "B389c loser"
+   ]
+  },
+  {
+   "commander": "Pechliwan Khan",
+   "sides": [
+    "B413c winner"
+   ]
+  },
+  {
+   "commander": "Horn (1812)",
+   "sides": [
+    "B437a loser"
+   ]
+  },
+  {
+   "commander": "Miloradowitsch",
+   "sides": [
+    "B442a winner"
+   ]
+  },
+  {
+   "commander": "Hirschfeld",
+   "sides": [
+    "B455b winner"
+   ]
+  },
+  {
+   "commander": "Girard",
+   "sides": [
+    "B428a loser",
+    "B455b loser"
+   ]
+  },
+  {
+   "commander": "Rheingraf Otto Ludwig",
+   "sides": [
+    "BL057-022 winner"
+   ]
+  },
+  {
+   "commander": "Kutschuk Mohammed",
+   "sides": [
+    "BL087-022 loser"
+   ]
+  },
+  {
+   "commander": "Christian V. v. Dänemark",
+   "sides": [
+    "BL100-024 loser",
+    "BL102-032 loser"
+   ]
+  },
+  {
+   "commander": "Jakob II. v. England",
+   "sides": [
+    "BL113-002 loser"
+   ]
+  },
+  {
+   "commander": "Max Emmanuel v. Bayern",
+   "sides": [
+    "BL133-001 winner",
+    "BL130-012 winner"
+   ]
+  },
+  {
+   "commander": "Reventlow",
+   "sides": [
+    "BL146-001 loser"
+   ]
+  },
+  {
+   "commander": "Pflueg",
+   "sides": [
+    "BL155-022 loser"
+   ]
+  },
+  {
+   "commander": "Armfeldt",
+   "sides": [
+    "BL172-002 loser"
+   ]
+  },
+  {
+   "commander": "Chalil Pascha (1717)",
+   "sides": [
+    "BL175-002 loser"
+   ]
+  },
+  {
+   "commander": "Philippi",
+   "sides": [
+    "BL187-018 winner"
+   ]
+  },
+  {
+   "commander": "Givry",
+   "sides": [
+    "BL198-010 winner"
+   ]
+  },
+  {
+   "commander": "Du Muy",
+   "sides": [
+    "BL240-002 loser"
+   ]
+  },
+  {
+   "commander": "Taylor",
+   "sides": [
+    "BL501-029 winner"
+   ]
+  },
+  {
+   "commander": "Zobel",
+   "sides": [
+    "BL519-001 loser"
+   ]
+  },
+  {
+   "commander": "Hindman",
+   "sides": [
+    "BL528-030 loser"
+   ]
+  },
+  {
+   "commander": "Oshima",
+   "sides": [
+    "BL580-035 winner"
+   ]
+  },
+  {
+   "commander": "Roberts",
+   "sides": [
+    "BL589-020 winner"
+   ]
+  },
+  {
+   "commander": "Raunach",
+   "sides": [
+    "BL185-014 loser"
+   ]
+  },
+  {
+   "commander": "Elmas Mohammed (1739)",
+   "sides": [
+    "BL188-002 winner"
+   ]
+  },
+  {
+   "commander": "Wrangel (1848)",
+   "sides": [
+    "BL502-013 winner"
+   ]
+  },
+  {
+   "commander": "Longstreet",
+   "sides": [
+    "BL527-002 loser"
+   ]
+  },
+  {
+   "commander": "Mc Clernand",
+   "sides": [
+    "BL530-010 winner"
+   ]
+  },
+  {
+   "commander": "Karl v. Bayern",
+   "sides": [
+    "BL551-011 loser"
+   ]
+  },
+  {
+   "commander": "Yule",
+   "sides": [
+    "BL585-027 loser"
+   ]
+  },
+  {
+   "commander": "Friedrich Wilhelm II. v. Preußen",
+   "sides": [
+    "B271b winner"
+   ]
+  },
+  {
+   "commander": "Hill",
+   "sides": [
+    "B428a winner"
+   ]
+  }
+ ],
+ "entries_split": [
+  {
+   "index_entry": "Kamenskoi, russ. Gen. (2)",
+   "commanders": {
+    "Kamenskoi, Sergius": [
+     "B418c winner"
+    ],
+    "Kamenskoi, Nikolaus": [
+     "B418a loser",
+     "B419b winner"
+    ]
+   },
+   "reason": "One entry for two men: p. 417 names both Gen.-Lt. Gf. Sergius Kamenskoi (Bazardžik) and Gen.-Lt. Gf. Nikolaus Kamenskoi (Silistria). At Schumla in June 1810 only \"Gen. d. Inft. Gf. Kamenskoi\" is printed; that is Nikolaus's rank at Batin in September, while Sergius is still Gen.-Lt. in August.",
+   "citations": [
+    {
+     "printed_page": 417,
+     "source_id": "bodart-1908-p417-image-v1",
+     "source_sha256": "e4ca57ca83aeec039ab1b64e15bc877ab2009618350926c928557a921c9fbf72",
+     "read_from": "scan",
+     "quote": "Gen.-Lt. Gf. Sergius Kamenskoi / Gen.-Lt. Gf. Nikolaus Kamenskoi"
+    },
+    {
+     "printed_page": 418,
+     "source_id": "bodart-1908-p418-image-v1",
+     "source_sha256": "6731f6c4427c20a14b47dfb3d7aa260a93d6e6f9a66064f10fe526c3aa0b5c50",
+     "read_from": "scan",
+     "quote": "Gen. d. Inft. Gf. Kamenskoi / Gen.-Lt. Gf. Sergius Kamenskoi"
+    }
+   ]
+  },
+  {
+   "index_entry": "O'Donell, span. Gen.",
+   "commanders": {
+    "O'Donnell, Enrique": [
+     "B416a loser",
+     "B416c loser",
+     "B420a winner"
+    ],
+    "O'Donnell, José": [
+     "B432a loser"
+    ]
+   },
+   "reason": "One entry for two men: p. 432 prints \"J. O'Donnell\" at Castalla in 1812, and two memoirs already registered here call him Joseph and José. In 1810 Toreno calls the commander in Catalonia Enrique.",
+   "citations": [
+    {
+     "printed_page": 432,
+     "source_id": "bodart-1908-p432-image-v1",
+     "source_sha256": "acf57c07f1b31fa698189c1988b618403aa34ba6d5d82a94ca9c484fd2e694f1",
+     "read_from": "scan",
+     "quote": "Gen.-Lt. J. O'Donnell"
+    },
+    {
+     "source_id": "suchet-1834-t2-1812-p254-figures-v1",
+     "source_sha256": "b87308bd712a87c109c77d7c353d3c5934075c6ba2b93805d38ace9b304ccb16",
+     "read_from": "text",
+     "locator": "suchet2, printed p. 254, Internet Archive leaf 269; retained page image inspected",
+     "quote": "Le 21 au matin, Joseph O-Donell, à la tête de dix mille hommes, en quatre colonnes, se porta sur Castalla."
+    },
+    {
+     "source_id": "toreno-1837-t5-1812-p123-selections-v1",
+     "source_sha256": "3c9d07cb0057b4e7fbf2198b6b2caa3c16141ebd31b9a2c0fd322d19f66ba6ad",
+     "read_from": "text",
+     "locator": "toreno5, printed p. 123, Internet Archive leaf 128; retained page image inspected; exact page-bounded OCR selection, spelling retained; exact page-bounded OCR selection, spelling retained",
+     "quote": "Habíale concebido Don José Odonell, general como antes del segundo y ter- cero ejército"
+    },
+    {
+     "source_id": "toreno-1835-t3-p247-selections-v1",
+     "source_sha256": "c84d3d7827a55f56e1d319d33d9c7c292376720dbbd823d9c91978f416ad4c52",
+     "read_from": "text",
+     "locator": "toreno3, printed p. 247, Internet Archive leaf 252; inspected page-image excerpt; exact OCR range, page image checked; OCR spelling retained",
+     "quote": "Todavía los franceses no habían empezado los trabajos del sitio, y ya Don Enrique Odonnell pensó en hacer levantarle ó por lo menos en so- correr la plaza"
+    }
+   ]
+  },
+  {
+   "index_entry": "Königsegg, österr. Gen. (2)",
+   "commanders": {
+    "Königsegg (1757)": [
+     "BL215-031 loser"
+    ]
+   },
+   "reason": "Unresolved, as in v6. The entry puts Reichenberg 1757 with three battles of 1734 and 1738; the printed names and ranks are the same, but it lies 19 years later and the index merges other namesakes. Kept apart.",
+   "citations": []
+  }
+ ],
+ "garbled_text_note": "Plain misreadings by the machine on pages without a scan, repaired by letter. Nothing else on these pages was changed.",
+ "garbled_text": [
+  {
+   "id": "BL057-022",
+   "field": "loser",
+   "machine": "Marquis de Bassompierrc",
+   "repaired": "Marquis de Bassompierre"
+  },
+  {
+   "id": "BL062-001",
+   "field": "winner",
+   "machine": "Hz. Bernhard v. Sachsen- Weimar",
+   "repaired": "Hz. Bernhard v. Sachsen-Weimar"
+  },
+  {
+   "id": "BL063-020",
+   "field": "place",
+   "machine": "■ Fuenterrabia",
+   "repaired": "Fuenterrabia"
+  },
+  {
+   "id": "BL063-020",
+   "field": "winner",
+   "machine": "Gen. -Lt. Graf Serbelloni",
+   "repaired": "Gen.-Lt. Graf Serbelloni"
+  },
+  {
+   "id": "BL063-020",
+   "field": "loser",
+   "machine": "Armee-Kommandunt Marquis de La Valette",
+   "repaired": "Armee-Kommandant Marquis de La Valette"
+  },
+  {
+   "id": "BL063-029",
+   "field": "winner",
+   "machine": "Hz. Bernhard v. Sachsen- Weimar",
+   "repaired": "Hz. Bernhard v. Sachsen-Weimar"
+  },
+  {
+   "id": "BL146-001",
+   "field": "winner",
+   "machine": "A.-K. Hz. v. Ven dorne",
+   "repaired": "A.-K. Hz. v. Vendôme"
+  },
+  {
+   "id": "BL146-001",
+   "field": "loser",
+   "machine": "FML. Gf. Rcventlow",
+   "repaired": "FML. Gf. Reventlow"
+  },
+  {
+   "id": "BL158-016",
+   "field": "winner",
+   "machine": "Gen. -Lt. Marqs. de Bay",
+   "repaired": "Gen.-Lt. Marqs. de Bay"
+  },
+  {
+   "id": "BL158-016",
+   "field": "loser",
+   "machine": "Gcn.-Lt. Lord Galway",
+   "repaired": "Gen.-Lt. Lord Galway"
+  },
+  {
+   "id": "BL247-011",
+   "field": "winner",
+   "machine": "hessischen Gcn.-Lt. v. Gilsa",
+   "repaired": "hessischen Gen.-Lt. v. Gilsa"
+  }
+ ],
+ "names_note": "Reading names for ranked commanders, for display only.",
+ "names": {
+  "Abercrombie, engl. Gen. (2)": "Abercromby",
+  "Alvinczy, österr. Gen.": "Alvinczy",
+  "Auffenberg, österr. Gen.": "Auffenberg",
+  "Aurelle de Paladines, franz. Gen.": "Aurelle de Paladines",
+  "Baden, Ludw., Mkgf., ksl. Gen.": "Louis William of Baden",
+  "Bagration, russ. Gen.": "Bagration",
+  "Banér, schwed. Gen.": "Banér",
+  "Barclay de Tolly, russ. Gen.": "Barclay de Tolly",
+  "Bazaine, fz. Gen.": "Bazaine",
+  "Beauharnais, Pz. Eug. frz. Gen.": "Eugène de Beauharnais",
+  "Beaulieu, österr. Gen.": "Beaulieu",
+  "Bellegarde, österr. Gen.": "Bellegarde",
+  "Bem, ungar. Gen.": "Bem",
+  "Bennigsen, russ. Gen.": "Bennigsen",
+  "Bernadotte, franz. Gen.": "Bernadotte",
+  "Bernhard, Hz. v. Sachsen-Weimar, schwed. Gen.": "Bernard of Saxe-Weimar",
+  "Blake (Joachim), span. Gen.": "Joaquín Blake",
+  "Blücher, preuß. Gen.": "Blücher",
+  "Bragg, amer. Gen., (Konf.)": "Braxton Bragg",
+  "Braunschweig, Hz. Christian v.": "Christian of Brunswick",
+  "Braunschweig, Hz. Ferdinand, preuß. Gen.": "Ferdinand of Brunswick",
+  "Braunschweig, Hz. Karl Wilhelm, preuß. Gen.": "Karl Wilhelm of Brunswick",
+  "Brune, franz. Gen.": "Brune",
+  "Buquoy, österr. Gen.": "Bucquoy",
+  "Bülow, preuß. Gen.": "Bülow",
+  "Carlo Alb., König v. Sardinien": "Charles Albert of Sardinia",
+  "Championnet, franz. Gen.": "Championnet",
+  "Clerfayt, österr. Gen.": "Clerfayt",
+  "Colli, sard. Gen.": "Colli",
+  "Condé, franz. Gen.": "Condé",
+  "Cromwell, engl. Gen": "Oliver Cromwell",
+  "Cronje, Burengeneral": "Cronje",
+  "Cuesta, La, span. Gen.": "Cuesta",
+  "Cumberland, Hz. v., engl. Gen.": "Duke of Cumberland",
+  "D'Aoust, franz. Gen.": "Daoust",
+  "Daun (Leopold), österr. Gen.": "Daun",
+  "Davidovich, österr. Gen.": "Davidovich",
+  "Davoust, fz. Gen.": "Davout",
+  "Delarey, Burengeneral": "De la Rey",
+  "Desaix": "Desaix",
+  "Diebitsch, russ. Gen.": "Diebitsch",
+  "Ducrot, franz. Gen.": "Ducrot",
+  "Dumouriez, franz. Gen.": "Dumouriez",
+  "Elbée, Anführer d Vendéer": "d'Elbée",
+  "Elsnitz, österr. Gen.": "Elsnitz",
+  "Eugen, Pz. v. Savoyen, österr. Gen.": "Eugene of Savoy",
+  "Faidherbe, franz. Gen.": "Faidherbe",
+  "Ferdinand, Erzhz. v. Österreich (2)": "Archduke Ferdinand (1805–1809)",
+  "Friedrich II., König v. Preußen": "Frederick the Great",
+  "Friedrich Karl, Prinz von Preußen": "Friedrich Karl of Prussia",
+  "Friedrich Wilhelm, Kronprinz v. Preuß.": "Crown Prince Friedrich Wilhelm of Prussia",
+  "Gablenz, österr. Gen.": "Gablenz",
+  "Gages, span. Gen.": "Gages",
+  "Garibaldi, ital. Freiheitskämpf.": "Garibaldi",
+  "Goeben, preuß. Gen.": "Goeben",
+  "Gouvion St.-Cyr, fz. Gen.": "Gouvion Saint-Cyr",
+  "Grant, amer. Gen. (Un.)": "Ulysses S. Grant",
+  "Grenier, franz. Gen.": "Grenier",
+  "Gustav II. Adolf, König v. Schweden": "Gustavus Adolphus",
+  "Görgey, ungar. Gen.": "Görgey",
+  "Harcourt, franz. Gen.": "Harcourt",
+  "Haynau, österr. Gen.": "Haynau",
+  "Heinrich, Prinz v. Preußen": "Prince Henry of Prussia",
+  "Heister, österr. Gen.": "Heister",
+  "Hiller, österr. Gen.": "Hiller",
+  "Hoche, franz. Gen.": "Hoche",
+  "Hohenlohe, preuß. Gen.": "Hohenlohe (Prussian)",
+  "Hohenzollern, öst. Gen.": "Hohenzollern",
+  "Hood, amer. Gen., (Konf.)": "John Bell Hood",
+  "Hotze, österr. Gen.": "Hotze",
+  "Howe, engl. Gen.": "William Howe",
+  "Ibrahim Pascha, egypt. Gen.": "Ibrahim Pasha of Egypt",
+  "Jellachich, österr. Gen.": "Jellachich (1799–1809)",
+  "Johann III. (Sobieski), Kg. v. Polen": "John III Sobieski",
+  "Johann, österr. Erzhzg.": "Archduke Johann",
+  "Johnston (J.), amer. Gen. (Konf.)": "Joseph E. Johnston",
+  "Jourdan, franz. Gen.": "Jourdan",
+  "Karl V., Hz. v. Lothringen, öst. Gen.": "Charles V of Lorraine",
+  "Karl XII., König v. Schweden": "Charles XII of Sweden",
+  "Karl, Erzhzg. v. Österreich": "Archduke Karl",
+  "Karl, Prinz v. Lothringen, öst. Gen.": "Prince Karl of Lorraine (1742–1757)",
+  "Kaunitz, österr. Gen. (2)": "Kaunitz (1794)",
+  "Koburg, Pz. Josias, öst. Gen.": "Coburg",
+  "Kosciuszko, poln. Gen.": "Kościuszko",
+  "Kray, österr. Gen.": "Kray",
+  "Kuroki, japan. Gen.": "Kuroki",
+  "Kuropatkin, russ. Gen.": "Kuropatkin",
+  "Kuschanz Ali, türk. Gen.": "Kuschanz Ali",
+  "Kutusow, russ. Gen.": "Kutuzov",
+  "Königsegg, österr. Gen. (2)": "Königsegg (1734–1738)",
+  "La Rochejacquelin, Vendéerchef": "La Rochejaquelein",
+  "La Union, span. Gen.": "La Unión",
+  "Lambert, russ. Gen.": "Lambert",
+  "Lannes, franz. Gen.": "Lannes",
+  "Latour, österr. Gen. (2)": "Latour",
+  "Lecourbe, franz. Gen.": "Lecourbe",
+  "Lee, amer. Gen. (Konf.)": "Robert E. Lee",
+  "Lefebvre, franz. Gen.": "Lefebvre",
+  "Lewenhaupt, schwed. Gen.": "Lewenhaupt",
+  "Lleganez, span. Gen.": "Leganés",
+  "Luxembourg, franz. Gen.": "Luxembourg",
+  "Mac Clellan, amer. Gen. (Un.)": "George B. McClellan",
+  "Macdonald, franz. Gen.": "Macdonald",
+  "Mannsfeld, deutsch. Parteigänger": "Mansfeld",
+  "Manteuffel, preuß Gen.": "Manteuffel",
+  "Masséna, franz. Gen.": "Masséna",
+  "Melas, österr. Gen.": "Melas",
+  "Mercy, österr. Gen.": "Mercy (1643–1645)",
+  "Mercy, österr. Gen. (3)": "Mercy (1709–1734)",
+  "Methuen, engl. Gen.": "Methuen",
+  "Moreau, V., frz. Gen.": "Moreau",
+  "Mukhtar P., türk. Gen.": "Mukhtar Pasha",
+  "Murat, franz. Gen.": "Murat",
+  "Napoleon I., Kaiser d. Franzosen": "Napoleon",
+  "Ney": "Ney",
+  "O'Donnell, Enrique": "Enrique O'Donnell",
+  "Oranien, Erbprinz v., holl. Gen.": "Hereditary Prince of Orange (1793–1794)",
+  "Osman P., türk. Gen. (3)": "Osman Pasha (1877)",
+  "Ott, österr. Gen.": "Ott",
+  "Oudinot, frz. Gen.": "Oudinot",
+  "Oyama, japan. Gen.": "Oyama",
+  "Paskiewitsch, russ. Gen.": "Paskevich",
+  "Pichegru, franz. Gen.": "Pichegru",
+  "Radetzki, russ. Gen.": "Radetzki (Russian)",
+  "Radetzky, österr. Gen.": "Radetzky",
+  "Reschid P., türk. Gen.": "Reschid Pasha (1829–1832)",
+  "Reynier, franz. Gen.": "Reynier",
+  "Ricardos, span. Gen.": "Ricardos",
+  "Richepanse, franz. Gen.": "Richepanse",
+  "Rosecrans, amer. Gen. (Un.)": "Rosecrans",
+  "Rumjäntzow, russ. Gen.": "Rumyantsev",
+  "Rákóczi, ungar. Insurgentenführer": "Rákóczi (1704–1708)",
+  "Sachsen, Moritz v., franz. Gen.": "Maurice de Saxe",
+  "Saint-Julien, österr. Gen.": "Saint-Julien",
+  "Scheremetjew russ. Gen. (2)": "Sheremetev",
+  "Schlippenbach, schwed. Gen.": "Schlippenbach",
+  "Schomberg, portug., franz., engl. Gen.": "Schomberg",
+  "Schwarzenberg, österr. Gen. (2)": "Schwarzenberg",
+  "Schérer, franz. Gen.": "Schérer",
+  "Serbelloni, span. Gen.": "Serbelloni",
+  "Sherman, amer. Gen. (Un.)": "William T. Sherman",
+  "Skrzynecki, poln. Gen.": "Skrzynecki",
+  "Souham, franz. Gen.": "Souham",
+  "Soult, franz. Gen.": "Soult",
+  "Starhemberg, G., österr. Gen.": "Guido Starhemberg",
+  "Steinau, sächs. Gen.": "Steinau",
+  "Steinman, dän Gen.": "Steinmann",
+  "Steinmetz, preuß. Gen.": "Steinmetz",
+  "Suchet, franz. Gen.": "Suchet",
+  "Suleiman P., türk. Gen. (2)": "Suleiman Pasha (1877)",
+  "Suworow, russ. Gen.": "Suvorov",
+  "Sztárray, österr. Gen.": "Sztáray",
+  "Tilly, kaiserl. Gen.": "Tilly",
+  "Torstenson, schwed. Gen.": "Torstensson",
+  "Turenne, franz. Gen.": "Turenne",
+  "Vendôme, franz. Gen.": "Vendôme",
+  "Victor, franz. Gen.": "Victor",
+  "Wallenstein, österr. Gen.": "Wallenstein",
+  "Washington, amer. Gen.": "George Washington",
+  "Wellington, engl. Gen.": "Wellington",
+  "Wilhelm I., König v. Preußen": "William I of Prussia",
+  "Wilhelm III., König v. England": "William III",
+  "Willisen, deutscher Gen.": "Willisen",
+  "Wittgenstein, russ. Gen.": "Wittgenstein",
+  "Wurmser, österr. Gen.": "Wurmser",
+  "York, engl. Gen.": "Duke of York",
+  "York, preuß. Gen.": "Yorck"
+ }
+}

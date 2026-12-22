@@ -5,6 +5,15 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Bodart page scans for ratings v7, 2026-12-22
+
+14 page images of Bodart (1908) in `data/raw/bodart-ratings-v7/`: battle pages 123, 125, 131 and 245,
+index pages 917, 925, 926, 931, 938, 942, 952 and 956, and two lists of victories, pp. 735 and 757.
+They come from the same Internet Archive copy as the earlier scans (`bub_gb_A0kNAAAAYAAJ`) and are not
+an independent witness. Hashes and links are in `data/bodart/ratings-v7/sources.json`, not in
+`data/sources.json`. The owner approved the downloads on 2026-12-22. The scans for the other Bodart
+lists are described in those lists' own documents.
+
 ## Hundred Days 1815 first pass, 2026-10-19
 
 The [campaign record](research/hundred-days-1815-first-pass-v1.md) appends **226 records**, reaching **5,667**: five complete OCR parents, six metadata snapshots, five scan maps, **86 historical and 13 bibliographic images**,67 exact-range narrative files (126 sections) and 44 manual-transcription files. Colletta’s existing full OCR is reused unchanged. All old 5,441 registry records and pinned bytes remain unchanged.

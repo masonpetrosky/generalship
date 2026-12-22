@@ -47,6 +47,7 @@ SENSITIVITIES = {
     'without_nation': {'include_command': True, 'theta_sd': RATING['theta_sd']},
     'checked_only': RATING,
 }
+SUBSETS = {'checked_only': lambda r: r['personnel_checked']}  # sensitivities fitted to only some of the battles
 SHUFFLE_TESTS = {'year': rb.COMMANDER_TEST, 'decade': rb.COMMANDER_REACH}
 SHUFFLES = 999
 RECHECKED_SHUFFLES = 3
@@ -161,7 +162,7 @@ def corrected_rows(root, people, fixes, codes):
     return sorted(rows, key=lambda r: r['id']), len(old), len(set(old) & set(new)), len(set(new) - set(old))
 
 
-def summary_of(rows):
+def summary_of(rows, napoleon=rb.NAPOLEON):
     counts = Counter(r[s] for r in rows for s in SIDES)
     parts = Counter(v1.components(rows).values())
     return {
@@ -176,7 +177,7 @@ def summary_of(rows):
         'years': [min(r['year'] for r in rows), max(r['year'] for r in rows)],
         'decades': len({r['decade'] for r in rows}),
         'battles_with_both_losses': sum(r['m_loss'] is not None for r in rows),
-        'without_napoleon': sum(rb.NAPOLEON not in (r['a'], r['b']) for r in rows),
+        'without_napoleon': len(without_napoleon(rows, napoleon)),
     }
 
 
@@ -297,12 +298,19 @@ def score(rows, probs):
     return {k: s[k] for k in ('battle_log_loss', 'battle_brier', 'decade_log_loss', 'decade_brier')}
 
 
-def against_v5(rows, probs, old_predictions):
-    """v6 and the published v5 on the battles both rated, each battle predicted from other decades."""
-    old = {p['id']: p['commander'] if p['y'] else 1 - p['commander'] for p in old_predictions}  # chance given to the winner
-    shared = [(r, p, old[r['id']] if r['y'] else 1 - old[r['id']]) for r, p in zip(rows, probs) if r['id'] in old]
+def against(rows, probs, old_chance):
+    """(new scores, old scores, their difference) on the battles both rated, each predicted from other decades.
+
+    `old_chance` is the chance an earlier published run gave each battle's winner.
+    """
+    shared = [(r, p, old_chance[r['id']] if r['y'] else 1 - old_chance[r['id']]) for r, p in zip(rows, probs) if r['id'] in old_chance]
     common, new, before = map(list, zip(*shared))
-    return {'v6': score(common, new), 'v5': score(common, before), 'change': rb.contrast(common, new, before)}
+    return score(common, new), score(common, before), rb.contrast(common, new, before)
+
+
+def against_v5(rows, probs, old_predictions):
+    new, before, change = against(rows, probs, {p['id']: p['commander'] if p['y'] else 1 - p['commander'] for p in old_predictions})
+    return {'v6': new, 'v5': before, 'change': change}
 
 
 def published_order(people, old_estimates):
@@ -313,34 +321,39 @@ def published_order(people, old_estimates):
             for n, u, e in sorted(ranked, key=lambda t: t[0]) if u}
 
 
-def analyse(rows, people, old):
-    """Every fit and score except the shuffled-name tests. `old` is the published v5 run."""
+def fits(rows, names, settings=SENSITIVITIES, subsets=SUBSETS):
+    """Every fit and score that needs only the battle list and reading names, except the shuffled-name tests."""
     held_out = {scheme: {m: rb.held_out(rows, scheme, m, FIT_TOLERANCE) for m in MODELS} for scheme in rb.FOLD_KEY}
     fit = bc.fit_regularized_logistic(rows, **RATING)
     sensitivities = {}
-    for name, spec in SENSITIVITIES.items():
-        own = [r for r in rows if r['personnel_checked']] if name == 'checked_only' else rows
+    for name, spec in settings.items():
+        own = [r for r in rows if name not in subsets or subsets[name](r)]
         other = bc.fit_regularized_logistic(own, **spec)
         sensitivities[name] = {'battles': len(own), 'beta': other['beta'], 'estimates': estimates(own, other)}
     with_losses = [r for r in rows if r['g_comp'] is not None]
     grades = graded.run_target(with_losses, 'g_comp')
-    before = published_order(people, old['estimates'])
     return {
         'model': {k: fit[k] for k in ('beta', 'gamma', 'theta')},
-        'estimates': [{**e, 'v5': before.get(e['unit'])} for e in estimates(rows, fit, people['names'])],
+        'estimates': estimates(rows, fit, names),
         'held_out': held_out,
         'scores': {scheme: {m: score(rows, p) for m, p in by_model.items()} for scheme, by_model in held_out.items()},
         'commander_change': {scheme: rb.contrast(rows, p['tight'], p['nation']) for scheme, p in held_out.items()},
-        'against_v5': against_v5(rows, held_out['decade']['tight'], old['predictions']),
         'sensitivities': sensitivities,
         'graded': {'battles': len(with_losses), 'estimates': grades['estimates'], 'metrics': grades['metrics']},
     }
 
 
+def analyse(rows, people, old):
+    """Every fit and score except the shuffled-name tests. `old` is the published v5 run."""
+    out, before = fits(rows, people['names']), published_order(people, old['estimates'])
+    return {**out, 'estimates': [{**e, 'v5': before.get(e['unit'])} for e in out['estimates']],
+            'against_v5': against_v5(rows, out['held_out']['decade']['tight'], old['predictions'])}
+
+
 # ---------- shuffled commander names, without Napoleon ----------
 
-def without_napoleon(rows):
-    return [r for r in rows if rb.NAPOLEON not in (r['a'], r['b'])]
+def without_napoleon(rows, napoleon=rb.NAPOLEON):
+    return [r for r in rows if napoleon not in (r['a'], r['b'])]
 
 
 def _shuffled(task, rows):
@@ -354,9 +367,9 @@ def commander_gain(rows, scheme):
     return nation, rating - nation
 
 
-def shuffle_tests(rows, shuffles=SHUFFLES):
+def shuffle_tests(rows, shuffles=SHUFFLES, napoleon=rb.NAPOLEON):
     """The robustness test's two commander tests, repeated on this battle list."""
-    rows, out = without_napoleon(rows), {}
+    rows, out = without_napoleon(rows, napoleon), {}
     losses = pmap(_shuffled, [(t, i) for t in SHUFFLE_TESTS.values() for i in range(shuffles)], rows)
     for n, (scheme, test) in enumerate(SHUFFLE_TESTS.items()):
         nation, real = commander_gain(rows, scheme)
@@ -416,6 +429,19 @@ def run_experiment(root):
     }
 
 
+def check_shuffle_tests(rows, run):
+    """Repeat the first few shuffles of each test and recompute what the saved losses say."""
+    for scheme, test in SHUFFLE_TESTS.items():
+        saved, (nation, real) = run['shuffle_tests'][scheme], commander_gain(rows, scheme)
+        again = [rb.shuffled_loss(rows, test, i) - nation for i in range(RECHECKED_SHUFFLES)]
+        require(len(saved['shuffled']) == SHUFFLES
+                and bc.approx_equal([real, *again], [saved['real'], *saved['shuffled'][:RECHECKED_SHUFFLES]], TOLERANCE),
+                'shuffled-name test: ' + scheme)
+        require(bc.approx_equal(shuffle_result(test, rows, saved['real'], saved['shuffled']), saved['result']),
+                'shuffled-name summary: ' + scheme)
+    require(run['standing'] == standing(run['shuffle_tests']), 'standing')
+
+
 def verify(root):
     """Fit everything again, repeat a few shuffles, and compare with the saved run and its printed files."""
     root = Path(root)
@@ -425,16 +451,7 @@ def verify(root):
     require((run['changes'], run['summary']) == (cohort['changes'], cohort['summary']), 'battle list summary')
     analysis = analyse(rows, people, old)
     require(bc.approx_equal(analysis, {k: run[k] for k in analysis}, TOLERANCE), 'fits, estimates or scores differ')
-    others = without_napoleon(rows)
-    for scheme, test in SHUFFLE_TESTS.items():
-        saved, (nation, real) = run['shuffle_tests'][scheme], commander_gain(others, scheme)
-        again = [rb.shuffled_loss(others, test, i) - nation for i in range(RECHECKED_SHUFFLES)]
-        require(len(saved['shuffled']) == SHUFFLES
-                and bc.approx_equal([real, *again], [saved['real'], *saved['shuffled'][:RECHECKED_SHUFFLES]], TOLERANCE),
-                'shuffled-name test: ' + scheme)
-        require(bc.approx_equal(shuffle_result(test, others, saved['real'], saved['shuffled']), saved['result']),
-                'shuffled-name summary: ' + scheme)
-    require(run['standing'] == standing(run['shuffle_tests']), 'standing')
+    check_shuffle_tests(without_napoleon(rows), run)
     require((root / REPORT).read_text(encoding='utf-8') == render_report(run), 'report differs')
     require((root / CSV_OUT).read_text(encoding='utf-8') == render_csv(run), 'table differs')
 
@@ -448,7 +465,7 @@ STANDING = {
     'unsupported': '**The ranking is not supported.** On this list the real commander names do not clearly beat shuffled ones.',
 }
 WORSE_THAN_V5 = ' **It predicts other decades less well than v5 did, on the battles both rated.**'
-MODEL_NAMES = {'force': 'Troop numbers only', 'nation': '+ nation', 'tight': '**+ nation and commander (v6)**'}
+MODEL_NAMES = {'force': 'Troop numbers only', 'nation': '+ nation', 'tight': '**+ nation and commander ({})**'}
 SENSITIVITY_NAMES = {
     'commander_sd_1': "Commander prior SD 1.0 (v5's) instead of 0.5",
     'force_sd_2': 'Troop-number prior SD 2 (what v5 really used) instead of 10',
@@ -509,15 +526,79 @@ def _change(part):
     return f"`{part['change']:+.4f}` ({part['low']:+.4f} to {part['high']:+.4f})"
 
 
+def leaders(run, count=3):
+    """The ranked commanders who fought the largest shares of their one nation's battles."""
+    s, nation = run['summary'], run['nation_names']
+    led = sorted(((e['battles'] / s['nation_battles'][e['nations'][0]], e['name'], e) for e in run['estimates']
+                  if e['rank'] is not None and len(e['nations']) == 1), key=lambda t: (-t[0], t[1]))[:count]
+    return '; '.join(f"{e['name']} ({nation[e['nations'][0]]}, {e['battles']} of {s['nation_battles'][e['nations'][0]]} battles)" for _, _, e in led)
+
+
+def network_lines(run):
+    """One table row for each smaller network with ranked commanders."""
+    return ['| Network | Ranked commanders, best first |', '|---:|---|'] + [
+        f'| {n} | ' + '; '.join(f"{e['name']} `{e['theta']:+.2f}`" for e in own) + ' |'
+        for n in range(2, run['summary']['networks'] + 1) if (own := ranking(run, n))]
+
+
+def nation_lines(run):
+    s = run['summary']
+    return [
+        f"Estimates for nations with at least 10 battles, over the whole period. Troop numbers have slope "
+        f"`{run['model']['beta']:.3f}` per unit of log ratio.",
+        '',
+        '| Nation | Battles | Estimate |',
+        '|---|---:|---:|',
+        *(f"| {run['nation_names'][n]} | {k} | `{run['model']['gamma'][n]:+.2f}` |"
+          for n, k in sorted(s['nation_battles'].items(), key=lambda t: (-run['model']['gamma'][t[0]], t[0])) if k >= 10)]
+
+
+def prediction_lines(run, version):
+    return ['| Predicted from | Model | Log loss | Brier | Log loss, decades equal | Brier, decades equal |', '|---|---|---:|---:|---:|---:|'] + [
+        _score_row(f'other {scheme}s | {MODEL_NAMES[m].format(version)}', run['scores'][scheme][m]) for scheme in rb.FOLD_KEY for m in MODELS]
+
+
+def commander_gain_line(run):
+    s, gain, bare_gain = run['summary'], run['commander_change'], run['shuffle_tests']
+    return ('**What commanders add to troop numbers and nation is small.** Log loss changes by '
+            f"{_change(gain['decade']['battle'])} per battle when predicting other decades, and by {_change(gain['decade']['decade'])} "
+            f"with decades weighted equally. For other years the changes are {_change(gain['year']['battle'])} and "
+            f"{_change(gain['year']['decade'])}. Leaving out Napoleon's {s['battles'] - s['without_napoleon']} battles, the changes per "
+            f"battle are `{bare_gain['decade']['real']:+.4f}` for other decades and `{bare_gain['year']['real']:+.4f}` for other years.")
+
+
+def shuffle_line(name, r):
+    return (f"| {name} | `{r['change']:+.4f}` | `{r['shuffled_mean']:+.4f}` | {round(r['beaten'] * r['shuffles'])} of {r['shuffles']} "
+            f"| {'pass' if r['pass'] else 'not shown'} |")
+
+
+def shuffle_lines(run):
+    return ['| Predicted from | Change, real names | Average change, shuffled | Shuffles beaten | Result |', '|---|---:|---:|---:|---|'] + [
+        shuffle_line(f'other {scheme}s', test['result']) for scheme, test in run['shuffle_tests'].items()]
+
+
+def sensitivity_lines(run, labels=SENSITIVITY_NAMES):
+    out = ['Agreement is the rank correlation with the main order in the largest network; 1 means the same order.', '',
+           '| Changed setting | Battles | Commanders compared | Agreement |', '|---|---:|---:|---:|']
+    for name, label in labels.items():
+        n, rho = rank_agreement(run, name)
+        out.append(f"| {label} | {run['sensitivities'][name]['battles']} | {n} | `{rho:.3f}` |")
+    return out
+
+
+def graded_line(run):
+    grades = run['graded']['metrics']['battle_weighted']
+    return (f"For the {run['graded']['battles']} battles where Bodart gives both sides' losses, a second model grades each result by the "
+            "losses as well as the winner, from -1 for a crushing defeat to +1 for a crushing victory. It keeps v5's method: troop "
+            "numbers and commander, without nation. Predicting other years, its typical error (RMSE) is "
+            f"`{grades['commander']['rmse']:.4f}`, against `{grades['force_only']['rmse']:.4f}` from troop numbers alone and "
+            f"`{grades['zero']['rmse']:.4f}` from always predicting an even result. The table and explorer show its ranks beside the main ones.")
+
+
 def render_report(run):
-    s, c, order, nation = run['summary'], run['changes'], ranking(run), run['nation_names']
+    s, c, order, nation, vs = run['summary'], run['changes'], ranking(run), run['nation_names'], run['against_v5']
     bare = {e['unit']: e['rank'] for e in run['sensitivities']['without_nation']['estimates']}
     moved = sorted(order, key=lambda e: (-abs(bare[e['unit']] - e['rank']), e['rank']))[:8]
-    vs, grades = run['against_v5'], run['graded']['metrics']['battle_weighted']
-    led = sorted(((e['battles'] / s['nation_battles'][e['nations'][0]], e['name'], e) for e in run['estimates']
-                  if e['rank'] is not None and len(e['nations']) == 1), key=lambda t: (-t[0], t[1]))[:3]
-    shares = [f"{e['name']} ({nation[e['nations'][0]]}, {e['battles']} of {s['nation_battles'][e['nations'][0]]} battles)" for _, _, e in led]
-    gain, bare_gain = run['commander_change'], run['shuffle_tests']
     lines = [
         '# Bodart ratings v6',
         '',
@@ -573,46 +654,25 @@ def render_report(run):
         '',
         'These cannot be compared with the list above or with one another.',
         '',
-        '| Network | Ranked commanders, best first |',
-        '|---:|---|',
-    ]
-    for n in range(2, s['networks'] + 1):
-        if own := ranking(run, n):
-            lines.append(f'| {n} | ' + '; '.join(f"{e['name']} `{e['theta']:+.2f}`" for e in own) + ' |')
-    lines += [
+        *network_lines(run),
         '',
         '### Nations',
         '',
-        f"Estimates for nations with at least 10 battles, over the whole period. Troop numbers have slope "
-        f"`{run['model']['beta']:.3f}` per unit of log ratio.",
-        '',
-        '| Nation | Battles | Estimate |',
-        '|---|---:|---:|',
-        *(f"| {nation[n]} | {k} | `{run['model']['gamma'][n]:+.2f}` |"
-          for n, k in sorted(s['nation_battles'].items(), key=lambda t: (-run['model']['gamma'][t[0]], t[0])) if k >= 10),
+        *nation_lines(run),
         '',
         '## How well it predicts',
         '',
         'Each battle is predicted by a model that never saw its decade, or its year. Lower is better; equal odds score `0.6931`. '
         'These numbers describe v6. They did not decide what goes into it, because most of the battles were used in earlier tests.',
         '',
-        '| Predicted from | Model | Log loss | Brier | Log loss, decades equal | Brier, decades equal |',
-        '|---|---|---:|---:|---:|---:|',
-    ]
-    for scheme in rb.FOLD_KEY:
-        lines += [_score_row(f'other {scheme}s | {MODEL_NAMES[m]}', run['scores'][scheme][m]) for m in MODELS]
-    lines += [
+        *prediction_lines(run, 'v6'),
         '',
         f"Against v5, on the {vs['change']['battles']} battles both rated and predicting from other decades, v6 changes log loss by "
         f"{_change(vs['change']['battle'])} per battle, from `{vs['v5']['battle_log_loss']:.4f}` to "
         f"`{vs['v6']['battle_log_loss']:.4f}`. With decades weighted equally the change is {_change(vs['change']['decade'])}. "
         'Brackets are 95% intervals from resampling whole decades.',
         '',
-        '**What commanders add to troop numbers and nation is small.** Log loss changes by '
-        f"{_change(gain['decade']['battle'])} per battle when predicting other decades, and by {_change(gain['decade']['decade'])} "
-        f"with decades weighted equally. For other years the changes are {_change(gain['year']['battle'])} and "
-        f"{_change(gain['year']['decade'])}. Leaving out Napoleon's {s['battles'] - s['without_napoleon']} battles, the changes per "
-        f"battle are `{bare_gain['decade']['real']:+.4f}` for other decades and `{bare_gain['year']['real']:+.4f}` for other years.",
+        commander_gain_line(run),
         '',
         '## Do commander names still beat shuffled ones?',
         '',
@@ -621,34 +681,15 @@ def render_report(run):
         f"names must beat {rb.PASS_MARK * 100:g}% of shuffles. Most battles are the same as before, so this checks that the result "
         'survives the corrections. It is not new evidence.',
         '',
-        '| Predicted from | Change, real names | Average change, shuffled | Shuffles beaten | Result |',
-        '|---|---:|---:|---:|---|',
-    ]
-    for scheme, test in run['shuffle_tests'].items():
-        r = test['result']
-        lines.append(f"| other {scheme}s | `{r['change']:+.4f}` | `{r['shuffled_mean']:+.4f}` "
-                     f"| {round(r['beaten'] * r['shuffles'])} of {r['shuffles']} | {'pass' if r['pass'] else 'not shown'} |")
-    lines += [
+        *shuffle_lines(run),
         '',
         '## Does the order depend on our choices?',
         '',
-        'Agreement is the rank correlation with the main order in the largest network; 1 means the same order.',
-        '',
-        '| Changed setting | Battles | Commanders compared | Agreement |',
-        '|---|---:|---:|---:|',
-    ]
-    for name, label in SENSITIVITY_NAMES.items():
-        n, rho = rank_agreement(run, name)
-        lines.append(f"| {label} | {run['sensitivities'][name]['battles']} | {n} | `{rho:.3f}` |")
-    lines += [
+        *sensitivity_lines(run),
         '',
         '## How decisive the victories were',
         '',
-        f"For the {run['graded']['battles']} battles where Bodart gives both sides' losses, a second model grades each result by the "
-        "losses as well as the winner, from -1 for a crushing defeat to +1 for a crushing victory. It keeps v5's method: troop "
-        "numbers and commander, without nation. Predicting other years, its typical error (RMSE) is "
-        f"`{grades['commander']['rmse']:.4f}`, against `{grades['force_only']['rmse']:.4f}` from troop numbers alone and "
-        f"`{grades['zero']['rmse']:.4f}` from always predicting an even result. The table and explorer show its ranks beside the main ones.",
+        graded_line(run),
         '',
         '## Limits',
         '',
@@ -658,7 +699,7 @@ def render_report(run):
         'Napoleon, four of Grant\'s and three of Lee\'s. Four more are out because two generals named Joubert share a label, and seven because '
         'the machine lost the year.',
         "- **Nation and commander cannot be fully separated.** A commander's results also move his nation's estimate, most of all where "
-        f"he led a large share of its battles: {'; '.join(shares)}. Some of what such men did is counted as their nation's.",
+        f"he led a large share of its battles: {leaders(run)}. Some of what such men did is counted as their nation's.",
         '- **A nation has one estimate for the whole period.**' + _sweden(run, bare),
         '- An estimate also reflects the army, subordinates and opponents a commander had. It is not a causal effect.',
         f"- Troop numbers were checked against the page for {s['force_checked']} of {s['battles']} battles; the rest are "
@@ -679,22 +720,22 @@ def render_report(run):
     return '\n'.join(lines)
 
 
-def render_csv(run):
-    """One line per ranked commander."""
-    others = {name: {e['unit']: e for e in run['sensitivities'][name]['estimates']} for name in SENSITIVITIES}
+def render_csv(run, previous='v5'):
+    """One line per ranked commander, with the rank he had in the previous version."""
+    others = {name: {e['unit']: e for e in s['estimates']} for name, s in run['sensitivities'].items()}
     grades = {e['unit']: e for e in run['graded']['estimates'] if e['appearances'] >= MIN_BATTLES}
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator='\n')
     writer.writerow(['network', 'rank', 'commander', 'bodart_label', 'nations', 'first_year', 'last_year', 'battles', 'wins',
-                     'force_checked_battles', 'estimate', 'ci95_low', 'ci95_high', *(f'rank_{name}' for name in SENSITIVITIES),
-                     'grade_network', 'grade_rank', 'grade_estimate', 'v5_network', 'v5_rank'])
+                     'force_checked_battles', 'estimate', 'ci95_low', 'ci95_high', *(f'rank_{name}' for name in others),
+                     'grade_network', 'grade_rank', 'grade_estimate', f'{previous}_network', f'{previous}_rank'])
     for n in range(1, run['summary']['networks'] + 1):
         for e in ranking(run, n):
-            grade, old = grades.get(e['unit']), e['v5'] or {}
+            grade, old = grades.get(e['unit']), e[previous] or {}
             writer.writerow([
                 n, e['rank'], e['name'], e['unit'], '; '.join(run['nation_names'][x] for x in e['nations']), *e['years'],
                 e['battles'], e['wins'], e['force_checked'], *(f'{x:.4f}' for x in (e['theta'], *e['interval_95'])),
-                *(others[name].get(e['unit'], {}).get('rank') for name in SENSITIVITIES),
+                *(own.get(e['unit'], {}).get('rank') for own in others.values()),
                 *((grade['component'], grade['component_rank'], f"{grade['theta']:.4f}") if grade else ('', '', '')),
                 old.get('network'), old.get('rank')])
     return buf.getvalue()
