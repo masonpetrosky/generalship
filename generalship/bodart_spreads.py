@@ -320,6 +320,11 @@ def blind(rows):
 
 def invent(rows, force, spreads, half_life, rng):
     """Winners drawn in a world with these spreads."""
+    return imagine(rows, force, spreads, half_life, rng)[0]
+
+
+def imagine(rows, force, spreads, half_life, rng):
+    """A world with these spreads: (winners, log-odds of every battle, {part: its value} for commanders and lasting nations)."""
     active, period, others = defaultdict(set), {}, {}
     for r in rows:
         for s in SIDES:
@@ -336,7 +341,7 @@ def invent(rows, force, spreads, half_life, rng):
             others[kind, *who] = rng.gauss(0, spreads[kind])
         return others[kind, *who]
 
-    won = []
+    won, odds = [], []
     for r in rows:
         z = force * r['x']
         for s, sign in zip(SIDES, (1, -1)):
@@ -346,8 +351,9 @@ def invent(rows, force, spreads, half_life, rng):
                 side += part('commander', u) / len(people)
                 side += part('campaign', u, r['year']) / len(people)
             z += sign * side
+        odds.append(z)
         won.append(int(rng.random() < bc.sigmoid(z)))
-    return won
+    return won, odds, others
 
 
 def world_truth(kind, rng):

@@ -180,8 +180,11 @@ def lasting(model, places, unknowns, spreads, rng):
     return [unknowns[i] if model.kinds[i] == 'commander' else share * unknowns[i] + loose * rng.gauss(0, 1) for i in places]
 
 
-def chain(task, rows, length=None):
-    """One chain: its saved draws, the mean and mean square of every rating, and the chances of the battles whose winners it was not told."""
+def chain(task, rows, length=None, watch=None):
+    """One chain: its saved draws, the mean and mean square of every rating, and the chances of the battles whose winners it was not told.
+
+    `watch(n, model, state, unknowns)` sees step number EARLY and every step that is kept. It cannot change the chain.
+    """
     (kind, which), hidden = task, []
     (sweeps, dropped), held = FITS[kind][1:] if kind in FITS else (HELD_OUT[kind], ft.MODELS[kind])
     sweeps, dropped = length or (sweeps, dropped)
@@ -204,6 +207,8 @@ def chain(task, rows, length=None):
         numbers = [unknowns[0], *(spreads[p] for p in sp.PARTS), half_life]
         if n == EARLY:
             early = numbers
+        if watch and (n == EARLY or n > dropped):
+            watch(n, model, state, unknowns)
         if n <= dropped:
             continue
         for own, i in zip(chances, hidden):
