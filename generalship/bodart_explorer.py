@@ -123,6 +123,7 @@ JS = """
 """
 
 LATER_LOOK_LINK = f'<a href="../results/artifacts-{v8.LATER_LOOK_AT.replace(".md", ".html")}">a hint</a>'
+LATER_TEST_LINK = f'<a href="../results/artifacts-{v8.LATER_TEST_AT.replace(".md", ".html")}">A test without this hint</a>'
 
 VIEWS = {
     'main': ('v8 ratings', 'Troop numbers, nation and commander together. The battles decide how much each counts.'),
@@ -256,7 +257,7 @@ class BodartExplorer:
             'that name the winner, the commanders and the troops of both sides. Read the <a href="../results/artifacts-bodart-ratings-v8.html">report on the ratings</a> '
             'and the <a href="../results/artifacts-bodart-wins-above-average-v1.html">report on wins above average</a> for method and limits.</p>'
             f'<p class="bx-caution">{_bold(run["final_test"]["verdict"], esc)} {esc(v8.test_line(run))} {esc(v8.far_line(run))} '
-            f'{esc(v8.LATER_LOOK).replace("a hint", LATER_LOOK_LINK)}</p>'
+            f'{esc(v8.LATER_LOOK).replace("a hint", LATER_LOOK_LINK)} {esc(v8.LATER_TEST).replace("A test without this hint", LATER_TEST_LINK)}</p>'
             '<p class="bx-caution">The v8 rating is in log-odds of winning. Zero is an average commander, '
             f'given his nation and time; +1 turns an even battle into a {bc.sigmoid(1):.0%} chance of winning, +2 into {bc.sigmoid(2):.0%}. <strong>Nearby ranks mean little:</strong> '
             f'{esc(v6.interval_note(run))}. Commanders in different networks are not linked by any battle and cannot be compared. This is prediction from one source, not a causal '

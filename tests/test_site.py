@@ -338,6 +338,18 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
         self.assertIn('artifacts-bodart-wins-above-average-v1.html', (self.out / 'index.html').read_text())
 
+    def test_bodart_forward_test_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-forward-test-v1.html').read_text()
+        for text in ('Do commander names help when only earlier years are known?', 'Gain from names', 'shuffled lists', 'Do ratings from earlier years hold?', 'Napoleon', 'What the test could show'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-forward-test-v1.csv', 'bodart-forward-test-v1.csv'), ('artifacts/bodart-forward-test-v1.json', 'bodart-forward-test-v1.json'),
+                             ('data/bodart/forward-test-v1/simulation.json', 'bodart-forward-test-v1-simulation.json')):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-forward-test-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('<a href="../results/artifacts-bodart-forward-test-v1.html">A test without this hint</a>, which predicts every battle from earlier years only,', (self.out / 'bodart/explorer.html').read_text())
+        self.assertIn('id="a-closer-look"', page)
+
     def test_bodart_v8_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v8.html').read_text()
         for text in ('Commander names help to predict battles the model had never seen', '95% range of ranks', 'Napoleon', 'Marlborough', '995', '1,042', 'other decades', 'Commanders v7 did not rank'):

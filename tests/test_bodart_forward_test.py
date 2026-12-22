@@ -20,6 +20,7 @@ from generalship import bodart_forward_test as fw
 from generalship import bodart_ratings_v7 as v7
 from generalship import bodart_ratings_v8 as v8
 from generalship import bodart_spreads as sp
+from generalship import bodart_wins_above_average as waa
 from generalship.sources import digest, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -259,7 +260,7 @@ class ReportTests(unittest.TestCase):
         with mock.patch.object(fw, '_bindings', lambda root: {}):
             cls.run_ = fw.assemble(ROOT, 'abc', cls.rows, cls.old, {'worlds': worlds, 'outlook': fw.outlook(worlds)}, raw)
         cls.worlds = worlds
-        cls.use, cls.report, cls.table = use, fw.render_report(cls.run_), list(csv.DictReader(fw.render_csv(cls.run_).splitlines()))
+        cls.use, cls.report, cls.table = use, fw.render_report(cls.run_ | {'closer_look': fw.closer_look(cls.rows, cls.run_)}), list(csv.DictReader(fw.render_csv(cls.run_).splitlines()))
 
     def test_every_battle_is_in_the_table_with_the_chance_of_its_winner(self):
         self.assertEqual([b['id'] for b in self.table], [r['id'] for r in self.rows])
@@ -302,7 +303,22 @@ class ReportTests(unittest.TestCase):
 
     def test_the_run_holds_no_number_that_json_cannot_keep(self):
         again = json.loads(json.dumps(self.run_))
-        self.assertEqual(fw.render_report(again), self.report)
+        self.assertEqual(fw.render_report(again | {'closer_look': fw.closer_look(self.rows, again)}), self.report)
+
+    def test_the_closer_look_adds_up(self):
+        look, answers = fw.closer_look(self.rows, self.run_), self.run_['answers']
+        self.assertEqual(sum(p['battles'] for p in look['periods'].values()), 299)
+        self.assertAlmostEqual(sum(p['gain'] for p in look['periods'].values()), answers['rated']['gain'])
+        self.assertAlmostEqual(look['with_napoleon']['gain'] + answers['rated_without_napoleon']['gain'], answers['rated']['gain'])
+        self.assertEqual(look['with_napoleon']['battles'], 299 - 245)
+        self.assertEqual(look['before_1789']['battles'], sum(look['periods'][name]['battles'] for name in ('1619–1700', '1701–1788')))
+        wellington = next(u for u, name in self.run_['names'].items() if name == 'Wellington')
+        chosen = [i for i in self.use['rated_without_napoleon'] if wellington not in v8.everyone(self.rows[i])]
+        own = fw.answer(self.rows, {k: [fw._numbers(x) for x in p] for k, p in self.run_['passes'].items()}, {k: fw._numbers(self.run_['passes'][k][0]) for k in ('new', 'nation')}, chosen, 0.0)
+        self.assertAlmostEqual(look['one_more_left_out'][wellington]['gain'], own['gain'])
+        self.assertEqual(look['one_more_left_out'][wellington]['beaten'], sum(x < own['gain'] for x in own['shuffled']))
+        below = [entry for entry in self.run_['compared'] if entry[2] <= entry[3]]
+        self.assertEqual((look['below']['cases'], look['below']['of']), (len(below), 389))
 
 
 class DesignTests(unittest.TestCase):
@@ -503,6 +519,45 @@ class PublishedRunTests(unittest.TestCase):
         self.assertAlmostEqual(check['came'], came)
         self.assertEqual({i for i, *_ in self.run_file['compared']}, {self.rows[i]['id'] for i in self.use['rated']})
         self.assertIn(f'add up to {promised:.0f} wins, and they came to {came:.0f}.', self.report.split('\n\n')[3])
+
+    def test_what_other_reports_say_about_this_test(self):
+        self.assertTrue(all(own['pass'] and own['change']['high'] < 0 for own in self.run_file['answers'].values()))  # 'names help clearly'
+        ratings, wins = ((ROOT / path).read_text(encoding='utf-8') for path in (v8.REPORT, waa.REPORT))
+        self.assertIn(v8.LATER_TEST.replace('A test without this hint', f'[A test without this hint]({v8.LATER_TEST_AT})'), ratings.split('\n\n')[2])
+        for report in (ratings, wins):
+            self.assertIn(f'A [later test]({v8.LATER_TEST_AT}) predicts every battle from earlier years only, so it has no such hint', report)
+        self.assertEqual(v8.LATER_TEST_AT, Path(fw.REPORT).name)
+
+    def test_the_numbers_in_the_readme(self):
+        readme, scores, check = (ROOT / 'README.md').read_text(encoding='utf-8'), self.run_file['scores'], self.run_file['held_up']['all']
+        own = readme[readme.index('(`bodart-forward-test-v1`)'):readme.index('(`bodart-wins-above-average-v1`)')]
+        for name in ('rated', 'rated_without_napoleon'):
+            with_names, without = (scores[name]['models'][m]['battle_log_loss'] for m in ('new', 'nation'))
+            self.assertIn(f'`{with_names:.4f}` instead of `{without:.4f}`', ' '.join(own.split()))
+        self.assertIn(f"promised {check['promised']:.1f} wins above average, and {check['came']:.1f} came", ' '.join(own.split()))
+        row = next(line for line in readme.splitlines() if line.startswith('| **Forward in time `v1`**'))
+        for name in ('rated', 'all'):
+            for m in ('new', 'nation', 'troops'):
+                self.assertIn(f"`{scores[name]['models'][m]['battle_log_loss']:.4f}`", row)
+
+    def test_what_the_closer_look_says(self):
+        look, names = fw.complete(ROOT, self.run_file)['closer_look'], self.run_file['names']
+        early, late, below = look['before_1789'], look['periods']['1789–1815'], look['below']
+        self.assertLess(early['gain'], 0.1 * self.run_file['answers']['rated']['gain'])  # nearly the whole gain comes later
+        self.assertLess(early['beaten'], 19)
+        self.assertEqual(late['beaten'], 19)
+        for name in ('Turenne', 'Eugene of Savoy', 'Frederick the Great'):  # named as commanders for whom the question stays open
+            unit = next(u for u, own in names.items() if own == name)
+            own = [r['year'] for r in self.rows for i, u, *_ in self.run_file['compared'] if i == r['id'] and u == unit]
+            self.assertTrue(len(own) >= 8 and max(own) < 1789, name)
+        self.assertTrue(all(p['beaten'] == 19 for p in look['one_more_left_out'].values()))
+        self.assertEqual(len(look['one_more_left_out']), 87)
+        self.assertGreater(look['with_napoleon']['gain'], 0.5 * self.run_file['answers']['rated']['gain'])
+        self.assertLess(below['cases'], 0.2 * below['of'])
+        self.assertLess((below['average'] - below['expected']) / below['cases'], 0.05)  # mostly by little
+        self.assertGreater(below['won'], below['average'])
+        self.assertLess(below['won'] - below['expected'], 2 * below['luck'])
+        self.assertIn("\n### Why men below average did better than promised\n", (ROOT / waa.REPORT).read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

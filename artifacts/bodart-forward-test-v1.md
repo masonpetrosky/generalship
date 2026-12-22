@@ -2,7 +2,7 @@
 
 **A commander's earlier battles help to predict his next ones, and not only in Napoleon's case.** The gain is about as large as expected if v8 is right: 5 of 20 lists with winners invented by v8's rules gained more.
 
-The model went through 169 years in order of time and predicted every battle from the winners of earlier years alone. In 299 of 995 battles at least one commander was rated: he had 3 or more battles in earlier years. There the model named 224 winners with commander names, 214 with nations and troop numbers only, and 196 with troop numbers alone. Names change the log loss, a measure of how far the chances were from what happened, by `-0.0482` (-0.0790 to -0.0118) per battle. A minus sign is a gain.
+The model went through 169 years in order of time and predicted every battle from the winners of earlier years alone. In 299 of 995 battles at least one commander was rated: he had 3 or more battles in earlier years. There the model named 224 winners with commander names, 214 with nations and troop numbers only, and 196 with troop numbers alone. Names change the log loss, a measure of how far the chances were from what happened, by `-0.0482` (-0.0790 to -0.0118) per battle. A minus sign is a gain. Nearly the whole gain comes from battles since 1789, and the 78 earlier ones are too few to tell ([closer look](#a-closer-look), worked out after the run).
 
 **Ratings from earlier years alone keep their promise in later battles.** A rating promises how many more wins a commander brings than an average one in his place, or how many fewer. In the same battles these differences should add up to 36 wins, and they came to 36.
 
@@ -88,6 +88,25 @@ The commanders with at least 10 such battles:
 | Frederick the Great | 11 | 8 | 7.3 | 5.6 |
 | Eugene of Savoy | 10 | 7 | 5.5 | 4.3 |
 | Moreau | 10 | 7 | 6.6 | 5.8 |
+
+## A closer look
+
+This part was worked out after the run.
+
+**Mostly since 1789.** The battles with a rated commander by period:
+
+| Period | Number | Gain from names | Shuffled lists that did worse |
+|---|---:|---:|---:|
+| 1619–1700 | 33 | +0.4 | 13 of 19 |
+| 1701–1788 | 45 | +0.4 | 16 of 19 |
+| 1789–1815 | 202 | +11.4 | 19 of 19 |
+| 1816–1905 | 19 | +2.1 | 19 of 19 |
+
+In the 78 battles before 1789 the gain is only +0.8, and 2 of 19 shuffled lists gained more. That is no evidence against names, because so few battles could not show much. But for commanders such as Turenne, Eugene of Savoy or Frederick the Great the test leaves the question open.
+
+**Not one man's work, but Napoleon counts most.** He commanded in 54 of the 299 battles, and they bring +8.3 of the +14.3. If one more commander is left out with him, whoever he is, the names still gain more than all 19 shuffled lists. The gain is then smallest without Wellington (+4.2).
+
+**Ratings below average show nothing.** Earlier years put a commander below average in only 72 of 389 cases, and mostly by little. If results had no influence on who fights again, it would be about half, as in the invented worlds. So men with a poor record rarely got another battle, as the [check on hidden years](bodart-wins-above-average-v1.md#why-men-below-average-did-better-than-promised) had shown before. Those 72 cases should have brought 36.6 wins with these commanders and 39.1 with average ones. They won 43. Luck alone moves such a number by about 4, so this may be chance. It is no evidence that a rating below average means anything.
 
 ## Are the chances right?
 

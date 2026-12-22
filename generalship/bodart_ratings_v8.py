@@ -446,10 +446,13 @@ SURPRISES = [  # written after the fit; a test compares these facts with the bat
 
 LATER_LOOK = 'Part of this gain comes from a hint found later.'  # in the opening, after the rule on distant years
 LATER_LOOK_AT = 'bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests'
+LATER_TEST = 'A test without this hint, which predicts every battle from earlier years only, confirms that commander names help.'  # after LATER_LOOK; the tests of bodart_forward_test compare it with the result
+LATER_TEST_AT = 'bodart-forward-test-v1.md'
 LATER_LOOK_WHY = (  # both texts were written after the fit; the tests of bodart_wins_above_average compare them with its numbers
     '**A hint found later.** A commander who loses a battle is often not given another, so one who fought again in a later year had probably won. Models that know the commanders profit from this when they '
     'predict other years and decades. In the battles without this hint the gain from commander names is smaller, and its interval includes zero. In the final test the gain is as large without it '
-    f'([numbers]({LATER_LOOK_AT})).')
+    f'([numbers]({LATER_LOOK_AT})). A [later test]({LATER_TEST_AT}) predicts every battle from earlier years only, so it has no such hint. There commander names help clearly, but nearly the whole gain comes '
+    'from battles since 1789.')
 
 
 def test_line(run):
@@ -573,7 +576,8 @@ def render_report(run):
         '',
         run['final_test']['verdict'],
         '',
-        test_line(run).replace('one test', '[one test](bodart-final-test-v1.md)') + ' ' + far_line(run) + ' ' + LATER_LOOK.replace('a hint', f'[a hint]({LATER_LOOK_AT})'),
+        test_line(run).replace('one test', '[one test](bodart-final-test-v1.md)') + ' ' + far_line(run) + ' ' + LATER_LOOK.replace('a hint', f'[a hint]({LATER_LOOK_AT})') + ' '
+        + LATER_TEST.replace('A test without this hint', f'[A test without this hint]({LATER_TEST_AT})'),
         '',
         f"v8 ranks {s['ranked_commanders']} commanders with at least {MIN_BATTLES} battles, from {s['battles']} battles fought between {s['years'][0]} and {s['years'][1]}. "
         'These are all the land battles we found in Gaston Bodart\'s lexicon (1908) for which he names a winner and gives the troops and commanders of both sides. '

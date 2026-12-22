@@ -2,7 +2,7 @@
 
 **Commander names help to predict battles the model had never seen, and not only because of Napoleon.** The whole model is clearly better here than troop numbers alone. The new model is clearly better than v7's.
 
-That is the result of [one test](bodart-final-test-v1.md), fixed in advance, on 107 battles. Commander names had an easier task there, because each battle was fought within two years of one the model knew. They also help to predict decades the model was not told about. If every decade counts the same, this gain is not clear. Part of this gain comes from [a hint](bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later.
+That is the result of [one test](bodart-final-test-v1.md), fixed in advance, on 107 battles. Commander names had an easier task there, because each battle was fought within two years of one the model knew. They also help to predict decades the model was not told about. If every decade counts the same, this gain is not clear. Part of this gain comes from [a hint](bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later. [A test without this hint](bodart-forward-test-v1.md), which predicts every battle from earlier years only, confirms that commander names help.
 
 v8 ranks 186 commanders with at least 3 battles, from 995 battles fought between 1619 and 1905. These are all the land battles we found in Gaston Bodart's lexicon (1908) for which he names a winner and gives the troops and commanders of both sides. v8 replaces [v7](bodart-ratings-v7.md) as the current ratings. The [design](../docs/bodart-ratings-v8.md) and battle list were fixed before the single fit. Primary-verified and exploratory: this is prediction from one source, not a causal effect or wins above replacement.
 
@@ -224,7 +224,7 @@ The lasting part of each nation with at least 10 battles, over the whole period.
 
 Brackets are 95% intervals from resampling whole decades. In this table every battle counts the same. If every decade counts the same, adding commanders changes the log loss by `-0.0035` (-0.0221 to +0.0153) for other decades and `-0.0176` (-0.0365 to +0.0035) for other years.
 
-**A hint found later.** A commander who loses a battle is often not given another, so one who fought again in a later year had probably won. Models that know the commanders profit from this when they predict other years and decades. In the battles without this hint the gain from commander names is smaller, and its interval includes zero. In the final test the gain is as large without it ([numbers](bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests)).
+**A hint found later.** A commander who loses a battle is often not given another, so one who fought again in a later year had probably won. Models that know the commanders profit from this when they predict other years and decades. In the battles without this hint the gain from commander names is smaller, and its interval includes zero. In the final test the gain is as large without it ([numbers](bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests)). A [later test](bodart-forward-test-v1.md) predicts every battle from earlier years only, so it has no such hint. There commander names help clearly, but nearly the whole gain comes from battles since 1789.
 
 ## Does the order depend on our choices?
 

@@ -24,12 +24,25 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Commander names help to predict other decades (`-0.0198` log loss per battle, 95% interval -0.0317 to -0.0047),
     which `v7` had left open, and other years (`-0.0357`, -0.0617 to -0.0152). If every decade counts the same, the
     gain for other decades is not clear (`-0.0035`, -0.0221 to +0.0153). Part of both gains comes from a hint found
-    later (see the next item).
+    later (see the item on wins). The forward test in the next item has no such hint and confirms that names help.
   - Against `v7`'s model on the same list the new one gains `-0.0045` for other decades and `-0.0290` for other
     years. Both intervals include zero. On the 107 unseen battles it was clearly better.
   - Only Napoleon's interval excludes zero. The ranges of the spreads end close to 2, the most the model allows.
     With a limit of 4, tried after the fit, the order stays almost the same.
   - Served by the interactive explorer (`bodart/explorer.html`).
+- **Commander names help when only earlier years are known (`bodart-forward-test-v1`):**
+  [report](../artifacts/bodart-forward-test-v1.md), [design](bodart-forward-test-v1.md). `v8`'s model predicted each of
+  the `995` battles from earlier years alone, so without the hint found in `v8`'s own tests. The `299` battles with a
+  commander who had at least 3 earlier ones decide.
+  - There names gain `+14.3` in log score (`-0.0482` log loss per battle, 95% interval -0.0790 to -0.0118), more than in
+    each of 20 invented worlds in which commanders do not matter (at most +3.4) and more than each of 19 shuffled lists
+    (at most +2.4). Without Napoleon's battles it is `+6.0`, against +2.6 and +2.4. The gain is about as large as
+    expected if `v8` is right.
+  - Ratings from earlier years promised 35.9 wins above average and 35.6 came: 0.99 for each one promised (0.55 to 1.54),
+    without Napoleon's battles 0.92 (0.16 to 1.75).
+  - Worked out after the run: `+13.5` of the `+14.3` comes from battles since 1789. The 78 earlier ones are too few to
+    tell. Ratings below average again show nothing: they are rare (72 of 389 cases), because men with a poor record
+    rarely got another battle, and these men did no worse than average ones.
 - **Wins above an average commander (`bodart-wins-above-average-v1`):**
   [report](../artifacts/bodart-wins-above-average-v1.md), [design](bodart-wins-above-average-v1.md). `v8`'s ratings
   turned into wins, without a new fit: how many more wins each of the `186` ranked commanders was worth in his battles
@@ -45,7 +58,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Worked out after the run: a commander who loses a battle is often not given another, so one known from later
     years had probably won. This hint also helps commander names in `v8`'s checks on hidden years and decades. In
     the battles without it their gain is smaller (`-0.0206` and `-0.0119` log loss per battle), and both intervals
-    include zero. The final test does not rest on it.
+    include zero. The final test does not rest on it, and the forward test has no such hint.
   - It is the model's reckoning, not wins above replacement. Most single numbers are rough: on invented winners the
     typical error was 0.7 wins, where the true numbers were 1.3 wins from average (both root mean squares).
 - **The new model passed one test on unseen battles (`bodart-final-test-v1`):**
@@ -123,16 +136,13 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Predict only forward in time.** The checks on hidden years contain a hint: whoever is known from later years had
-   probably won ([numbers](../artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests)). A model that
-   knows only the battles before the one it predicts has no such hint. This needs new fits but no new data. A design has
-   to come first, with a trial on invented winners that shows how clear the answer can be.
-2. **A second source for a fresh test.** Bodart's book has no unseen battle left. T. B. Harbottle's *Dictionary of
+1. **A second source, for a fresh test and for commanders before 1789.** Bodart's book has no unseen battle left, and
+   before 1789 it has too few battles of the same men to show whether ratings hold. T. B. Harbottle's *Dictionary of
    Battles* (1904) reportedly gives the commanders and troop numbers of about 1,500 battles of all ages (a review of
    1904, not checked yet). Its text is in the public domain in the USA
    ([Project Gutenberg no. 60156](https://www.gutenberg.org/ebooks/60156), one text file of 0.9 MB). It has not been
    downloaded, and every download needs the owner's yes.
-3. **A fresh test on the project's own Civil War list** needs no download but would be too weak. Only `64` of its
+2. **A fresh test on the project's own Civil War list** needs no download but would be too weak. Only `64` of its
    battles that are new to `v8` have troop numbers for both sides and a commander whom `v8` knows. If the model is right,
    commander names would show a clear gain on them in only 19% of cases.
 

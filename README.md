@@ -19,8 +19,17 @@ stay visible, and estimates do not establish causal wins above replacement.
   Marlborough is ranked for the first time and comes second to Eugene of Savoy. Commander names also help
   to predict decades the model was not told about (log loss `0.5910` instead of `0.6109`), which `v7` left
   open. If every decade counts the same, that gain is not clear, and part of it comes from
-  [a hint](artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later. Only Napoleon's 95%
-  interval excludes zero, so nearby ranks mean little: Bianchi's third place rests on three battles.
+  [a hint](artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later. A test without the
+  hint (next item) confirms that names help. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
+  little: Bianchi's third place rests on three battles.
+- **[Do a commander's earlier battles predict his next ones? (`bodart-forward-test-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-forward-test-v1.html)**
+  ([report](artifacts/bodart-forward-test-v1.md), [CSV](artifacts/bodart-forward-test-v1.csv),
+  [design](docs/bodart-forward-test-v1.md)): **Yes.** The model went through 169 years in order and predicted every
+  battle from earlier years alone. In the 299 battles in which a commander already had three or more behind him, names
+  improve the predictions (log loss `0.5185` instead of `0.5666`), also without Napoleon's battles (`0.5547`
+  instead of `0.5795`), and about as much as expected if `v8` is right. Ratings from earlier years promised 35.9
+  wins above average, and 35.6 came. Nearly the whole gain comes from battles since 1789; there are too few
+  earlier ones to tell.
 - **[How many wins was each commander worth? (`bodart-wins-above-average-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-wins-above-average-v1.html)**
   ([report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv),
   [design](docs/bodart-wins-above-average-v1.md)): **Napoleon was worth about 21 wins more than an average commander**
@@ -52,6 +61,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | Experiment | Scope | Key held-out result | Links |
 | --- | --- | --- | --- |
 | **Ratings `v8`** | 995 rows (all checked), 44 nations, 29 decades | `0.5910` battle / `0.5937` decade (nations without commanders: `0.6109` / `0.5972`; troop numbers only: `0.6667` / `0.6929`) | [Report](artifacts/bodart-ratings-v8.md), [CSV](artifacts/bodart-ratings-v8.csv) |
+| **Forward in time `v1`** | 995 rows in 169 years, each predicted from earlier years only | On the 299 with a commander of 3 or more earlier battles `0.5185` (nations without commanders `0.5666`, troop numbers only `0.6551`), on all `0.5911` (`0.6137`, `0.6690`). Names pass, with and without Napoleon's battles | [Report](artifacts/bodart-forward-test-v1.md), [CSV](artifacts/bodart-forward-test-v1.csv) |
 | **Wins above average `v1`** | The 186 ranked commanders of `v8` | For each win above average promised from other years, 0.86 (0.52 to 1.43) came; without Napoleon's battles 0.76 (0.27 to 1.55) | [Report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv) |
 | Ratings `v7` (replaced by v8) | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
 | **One test on unseen battles `v1`** | 107 battles, models fitted to 888 others | New model `0.5086`, `v7`'s `0.5658`, nations without commanders `0.5989`, troop numbers only `0.6481`. All three questions fixed in advance: yes | [Report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv) |
@@ -115,7 +125,7 @@ python3 -m generalship inspect TN003   # inspect one engagement (Shiloh)
 ```
 
 Individual Bodart reports can be regenerated without refitting via `make bodart-ratings-v8`,
-`make bodart-wins-above-average`, `make bodart-nation-confounding`, `make bodart-graded-vs-binary`, etc.
+`make bodart-forward-test`, `make bodart-wins-above-average`, `make bodart-nation-confounding`, etc.
 (see [Makefile](Makefile)). Historical fitting jobs are explicit commands; ordinary tests and
 reproduction never rerun them.
 

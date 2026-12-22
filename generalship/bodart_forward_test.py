@@ -20,6 +20,7 @@ from . import bodart_commander_robustness as rb
 from . import bodart_common as bc
 from . import bodart_final_test as ft
 from . import bodart_ratings_v6 as v6
+from . import bodart_ratings_v7 as v7
 from . import bodart_ratings_v8 as v8
 from . import bodart_spreads as sp
 from . import bodart_wins_above_average as waa
@@ -462,8 +463,38 @@ def verify(root):
     again = assemble(root, run['git_rev'], rows, old, simulation, {k: run[k] for k in ('passes', 'compared')})
     require(bc.approx_equal(again, run, TOLERANCE), 'summaries differ')
     check_starts(root, rows, run, simulation)
-    require((root / REPORT).read_text(encoding='utf-8') == render_report(run), 'report differs')
+    require((root / REPORT).read_text(encoding='utf-8') == render_report(complete(root, run)), 'report differs')
     require((root / CSV_OUT).read_text(encoding='utf-8') == render_csv(run), 'table differs')
+
+
+# ---------- a closer look, worked out after the run ----------
+
+def complete(root, run):
+    """The run with what the report shows beside it. The saved run stays as it is."""
+    return run | {'closer_look': closer_look(in_time(read_json(Path(root) / v8.COHORT)['rows']), run)}
+
+
+def closer_look(rows, run):
+    """On which battles with a rated commander the gain rests, and what came of ratings below average."""
+    scores = {kind: [log_scores(rows, _numbers(line)) for line in run['passes'][kind]] for kind in ('new', 'nation', 'shuffled')}
+    use, battles = uses(rows), {r['id']: r for r in rows}
+
+    def part(chosen):
+        sums = {kind: [math.fsum(own[i] for i in chosen) for own in each] for kind, each in scores.items()}
+        without = math.fsum(sums['nation']) / len(sums['nation'])
+        gain = math.fsum(sums['new']) / len(sums['new']) - without
+        return {'battles': len(chosen), 'gain': gain, 'beaten': sum(x - without < gain for x in sums['shuffled'])}
+
+    below = [(battles[i], u, own, average) for i, u, own, average in run['compared'] if own <= average]
+    others = sorted({u for _, u, *_ in run['compared']} - {v7.NAPOLEON})
+    return {
+        'periods': {name: part([i for i in use['rated'] if start < rows[i]['year'] <= end]) for start, (name, end) in zip((0, *PERIODS.values()), PERIODS.items())},
+        'before_1789': part([i for i in use['rated'] if rows[i]['year'] < 1789]),
+        'with_napoleon': part([i for i in use['rated'] if v7.NAPOLEON in v8.everyone(rows[i])]),
+        'one_more_left_out': {u: part([i for i in use['rated_without_napoleon'] if u not in v8.everyone(rows[i])]) for u in others},
+        'below': {'cases': len(below), 'of': len(run['compared']), 'commanders': len({u for _, u, *_ in below}), 'won': sum(waa.won(r, u) for r, u, *_ in below), 'expected': math.fsum(own for *_, own, _ in below),
+                  'average': math.fsum(average for *_, average in below), 'luck': math.sqrt(math.fsum(own * (1 - own) for *_, own, _ in below))},
+    }
 
 
 # ---------- report ----------
@@ -578,6 +609,32 @@ def trial_lines(run):
     return out
 
 
+def closer_lines(run):
+    """The part of the report that was worked out after the run."""
+    look, answers = run['closer_look'], run['answers']
+    early, one, below, lists = look['before_1789'], look['with_napoleon'], look['below'], PASSES['shuffled']
+    unit, least = min(look['one_more_left_out'].items(), key=lambda x: x[1]['gain'])
+    return [
+        'This part was worked out after the run.',
+        '',
+        '**Mostly since 1789.** The battles with a rated commander by period:',
+        '',
+        '| Period | Number | Gain from names | Shuffled lists that did worse |',
+        '|---|---:|---:|---:|',
+        *(f"| {name} | {p['battles']} | {p['gain']:+.1f} | {p['beaten']} of {lists} |" for name, p in look['periods'].items()),
+        '',
+        f"In the {early['battles']} battles before 1789 the gain is only {early['gain']:+.1f}, and {lists - early['beaten']} of {lists} shuffled lists gained more. That is no evidence against names, because so few battles could not show "
+        'much. But for commanders such as Turenne, Eugene of Savoy or Frederick the Great the test leaves the question open.',
+        '',
+        f"**Not one man's work, but Napoleon counts most.** He commanded in {one['battles']} of the {answers['rated']['battles']} battles, and they bring {one['gain']:+.1f} of the {answers['rated']['gain']:+.1f}. If one more commander is left out with him, whoever he is, the names still "
+        f"gain more than all {lists} shuffled lists. The gain is then smallest without {run['names'][unit]} ({least['gain']:+.1f}).",
+        '',
+        f"**Ratings below average show nothing.** Earlier years put a commander below average in only {below['cases']} of {below['of']} cases, and mostly by little. If results had no influence on who fights again, it would be about half, as in the "
+        f"invented worlds. So men with a poor record rarely got another battle, as the [check on hidden years](bodart-wins-above-average-v1.md#why-men-below-average-did-better-than-promised) had shown before. Those {below['cases']} cases should have brought {below['expected']:.1f} wins with these commanders and {below['average']:.1f} with average ones. They won "
+        f"{below['won']}. Luck alone moves such a number by about {below['luck']:.0f}, so this may be chance. It is no evidence that a rating below average means anything.",
+    ]
+
+
 def _spread(own):
     return f'{own[1]:+.1f} ({own[0]:+.1f} to {own[2]:+.1f})'
 
@@ -593,7 +650,8 @@ def render_report(run):
         f"The model went through {run['years']} years in order of time and predicted every battle from the winners of earlier years alone. In {main['battles']} of {run['scores']['all']['battles']} battles at least one "
         f"commander was rated: he had {KNOWN} or more battles in earlier years. There the model named {models['new']['called_right']} winners with commander names, {models['nation']['called_right']} with nations and troop "
         f"numbers only, and {models['troops']['called_right']} with troop numbers alone. Names change the log loss, a measure of how far the chances were from what happened, by {v6._change(main['change'])} per battle. "
-        'A minus sign is a gain.',
+        f"A minus sign is a gain. Nearly the whole gain comes from battles since 1789, and the {run['closer_look']['before_1789']['battles']} earlier ones are too few to tell "
+        '([closer look](#a-closer-look), worked out after the run).',
         '',
         f"**{HOLDS[promise(run['answers'], holds)]}** A rating promises how many more wins a commander brings than an average one in his place, or how many fewer. In the same battles these differences should add up to "
         f"{holds['promised']:.0f} wins, and they came to {holds['came']:.0f}.",
@@ -649,6 +707,10 @@ def render_report(run):
         f'The commanders with at least {OFTEN} such battles:',
         '',
         *commander_lines(run),
+        '',
+        '## A closer look',
+        '',
+        *closer_lines(run),
         '',
         '## Are the chances right?',
         '',
@@ -707,7 +769,7 @@ def render_csv(run):
 
 def main(argv=None):
     return bc.run_experiment_cli(__doc__, prepare_fn=prepare_before_run, run_fn=run_experiment, render_md_fn=render_report, render_csv_fn=render_csv, verify_fn=verify,
-                                 cohort_path=SIMULATION, run_path=RUN, report_path=REPORT, csv_path=CSV_OUT, argv=argv)
+                                 cohort_path=SIMULATION, run_path=RUN, report_path=REPORT, csv_path=CSV_OUT, complete_fn=complete, argv=argv)
 
 
 if __name__ == '__main__':

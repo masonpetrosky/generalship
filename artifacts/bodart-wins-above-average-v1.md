@@ -137,7 +137,7 @@ v8 was tested on hidden years and decades too, and there the hint helps commande
 | other decades | `-0.0198` (-0.0317 to -0.0047), 995 battles | `-0.0407` (-0.0676 to -0.0055), 275 battles | `-0.0119` (-0.0262 to +0.0058), 720 battles |
 | the battles never seen before | `-0.0904` (-0.1410 to -0.0070), 107 battles | `-0.0796` (-0.1354 to -0.0089), 27 battles | `-0.0940` (-0.1540 to +0.0154), 80 battles |
 
-Without the hint the gain in other years and decades is smaller, and its interval includes zero. In the one test on battles never seen before the gain is as large without the hint, but 80 battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness.
+Without the hint the gain in other years and decades is smaller, and its interval includes zero. In the one test on battles never seen before the gain is as large without the hint, but 80 battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness. A [later test](bodart-forward-test-v1.md) predicts every battle from earlier years only, so it has no such hint, and there commander names help clearly.
 
 ## Does it depend on our choices?
 

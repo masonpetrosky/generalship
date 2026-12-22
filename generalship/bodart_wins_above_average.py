@@ -585,7 +585,8 @@ def closer_lines(run):
     for key, label in {**SCHEME_NAMES, 'unseen': 'the battles never seen before'}.items():
         out.append(f'| {label} | ' + ' | '.join(f"{v6._change(c)}, {c['battles']} battles" for c in look['names'][key].values()) + ' |')
     return [*out, '', "Without the hint the gain in other years and decades is smaller, and its interval includes zero. In the one test on battles never seen before the gain is as large without the hint, "
-                      f"but {look['names']['unseen']['no_hint']['battles']} battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness."]
+                      f"but {look['names']['unseen']['no_hint']['battles']} battles are too few to settle it alone. The checks of earlier versions on hidden years and decades have the same weakness. "
+                      f'A [later test]({v8.LATER_TEST_AT}) predicts every battle from earlier years only, so it has no such hint, and there commander names help clearly.']
 
 
 def choice_lines(run):

@@ -12,6 +12,43 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Forward test of commander names (`bodart-forward-test-v1`), 2026-12-22
+
+The owner agreed to a test in which every battle is predicted only from earlier ones ([design](bodart-forward-test-v1.md), [report](../artifacts/bodart-forward-test-v1.md), [table](../artifacts/bodart-forward-test-v1.csv)). `v8`'s own tests had also known later years. That gave commander names a hint, because whoever is known from later years had probably won. The design, code, tests and a trial on invented winners were pushed first (`e17530c`), then the result of the single run (`fa7cd16`). `v8`'s model went through the 169 years with a battle, from 1619 to 1905. For each year it estimated everything anew from the years before and predicted the battles of that year.
+
+**Primary-verified results.** Names pass on all four sets of battles. The gain is the log score with names minus the log score without them, added up over the battles.
+
+| Battles | Number | Gain | Largest in 20 worlds in which commanders do not matter | Largest with 19 shuffled lists | Log loss with names, without names, with troop numbers only |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **With a commander who has at least 3 earlier battles** | 299 | `+14.3` | +3.4 | +2.4 | `0.5185`, `0.5666`, `0.6551` |
+| The same without Napoleon's | 245 | `+6.0` | +2.6 | +2.4 | `0.5547`, `0.5795`, `0.6545` |
+| All | 995 | `+22.5` | +7.1 | +4.2 | `0.5911`, `0.6137`, `0.6690` |
+| All without Napoleon's | 929 | `+14.7` | +6.2 | +4.0 | `0.6048`, `0.6207`, `0.6705` |
+
+By the rule fixed in the design, a commander's earlier battles help to predict his next ones, and not only in Napoleon's case. The gain is about as large as expected if `v8` is right: 5 of 20 lists with winners invented by its rules gained more.
+
+- **Ratings keep their promise.** In the 299 battles, ratings from earlier years promised 35.9 more wins than average commanders would have brought, and 35.6 came. That is `0.99` for each one promised (0.55 to 1.54), and `0.92` without Napoleon's battles (0.16 to 1.75).
+- **With one or two earlier battles the help is not clear.** In the 249 battles in which no commander had more, names change the log loss by `-0.0076` (-0.0330 to +0.0120), and the model names fewer winners with them (176) than without them (185).
+- **Names help a little even where nobody is known yet** (447 battles, `-0.0137`, -0.0244 to -0.0049). That can come from knowing better which earlier wins to credit to a nation.
+
+**Worked out after the run.**
+
+- **Mostly since 1789.** The 221 battles since 1789 bring `+13.5` of the `+14.3`. In the 78 before, the gain is `+0.8`, and 2 of 19 shuffled lists gained more. Even in the 20 invented worlds in which `v8` is right, the middle gain there was only +1.1. So these battles are too few, and for commanders such as Turenne, Eugene of Savoy or Frederick the Great the question stays open.
+- **Napoleon counts most.** He commanded in 54 of the 299 battles, and they bring `+8.3`. If one more commander is left out with him, whoever he is, names still gain more than all 19 shuffled lists. The gain is then smallest without Wellington (`+4.2`).
+- **Ratings below average again show nothing.** Only 72 of 389 cases are rated below average. In the invented worlds, where results have no influence on who fights again, it was half of them (middle value 195). So men with a poor record rarely got another battle. These 72 cases should have brought 36.6 wins, and 39.1 with average commanders. They won 43. Luck alone moves such a number by about 3.8.
+
+**What it means for `v8`.** The hint had left open whether `v8`'s gain for hidden years was real. Here no such hint is possible, and names help clearly. `v8` did not change. Its report, the report on wins, the explorer and the README now say what came out.
+
+**Before the design was fixed.** Everything was tried on invented winners. At first the gain over all 995 battles was to decide, with a mark of +3, at which the winners are 20 times as probable with names as without. The trial showed that this is not enough. A gain can come from battles in which nobody is known yet, and shuffled names alone reached +4.5. So the battles with a rated commander decide, and the marks come from worlds in which commanders do not matter and from shuffled lists. The second question could not rest on its interval alone, which would have spoken for the ratings in 2 of those 20 worlds. In 17 of the 20 worlds in which `v8` is right, the final rule finds that names help.
+
+**How it was done.** At every step the chances are averaged over all possible ratings instead of drawing one set. That gave the same chances as `v8`'s way in about a ninth of the time. The trial took 100 passes through the years and the single run 41, in 19 minutes.
+
+**Checks.** The default action recomputes every summary and repeats the first 12 years of 15 passes. A recount with separate code found no wrong number. A second method with separate code and other mathematics (expectation propagation instead of random draws, spreads fixed at `v8`'s middle values) predicted all 995 battles once more. Its chances typically differ by 0.005 from those of the module with the same spreads, which is the module's random noise, and the gains agree: `+18.1` and `+17.7` on the 299 battles. Both are larger than in the run, because these spreads come from all battles. The figures for the invented worlds before 1789 and below average, the recount and the second method were worked out beside the project and are not saved in it.
+
+**Mistakes, found and corrected.** All were found before the run. The first rule was too weak (see above). A sentence prepared for one of the possible outcomes named a cause that the test cannot show. Another would have called almost any gain "within the range to expect", so the report now says how many invented lists gained more.
+
+**What follows.** What stays open are the commanders before 1789, and that needs more battles than Bodart gives. T. B. Harbottle's *Dictionary of Battles* (1904) could bring them ([roadmap](roadmap.md#next-queued-options)). It has not been downloaded.
+
 ## Wins above an average commander (`bodart-wins-above-average-v1`), 2026-12-22
 
 The owner agreed to turn the ratings into wins above an average commander ([design](bodart-wins-above-average-v1.md), [report](../artifacts/bodart-wins-above-average-v1.md), [table](../artifacts/bodart-wins-above-average-v1.csv), [explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)). The design, code, tests and a trial on invented winners were pushed first (`43e0b6c`), then the result of the single run (`09414a5`). For each battle of a ranked commander the model gives the chance of winning with him, and with an average commander in his place. The differences, added up over his battles, are his wins above average. It is called that and not WAR, because nobody has defined who the replacement would be.
