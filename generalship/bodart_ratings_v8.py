@@ -606,7 +606,7 @@ def render_report(run):
         '',
         '### Smaller networks',
         '',
-        'These cannot be compared with the list above or with one another.',
+        'No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.',
         '',
         *network_lines(run),
         '',

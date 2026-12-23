@@ -51,7 +51,7 @@ The other 60 are in the [table](../artifacts/bodart-ratings-v8.csv) and the inte
 
 ### Smaller networks
 
-These cannot be compared with the list above or with one another.
+No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.
 
 | Network | Years | Ranked commanders, best first |
 |---:|---|---|

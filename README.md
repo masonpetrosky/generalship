@@ -7,6 +7,39 @@ from historical sources (independent of Arsht’s dataset, code, and ranking). T
 exploratory project for fun: provisional estimates, uncertain inputs, and unsuccessful experiments
 stay visible, and estimates do not establish causal wins above replacement.
 
+## The ranking
+
+**[All 186 commanders in one list](artifacts/ranking.md)**, 1619–1905
+([website, sortable](https://masonpetrosky.github.io/generalship/ranking.html), [CSV](artifacts/ranking.csv)). The first 20:
+
+| Place | Commander | Wins above average | Rating | Won–lost | Nation | Years |
+|---:|---|---:|---:|:---:|---|---|
+| 1 | Napoleon | +20.8 | +2.64 | 56–10 | France | 1796–1815 |
+| 2 | Frederick the Great | +3.4 | +1.49 | 12–3 | Prussia / Germany | 1741–1762 |
+| 3 | Wellington | +3.3 | +2.10 | 18–0 | Britain | 1808–1815 |
+| 4 | Archduke Karl | +2.8 | +0.85 | 11–11 | Austria / Empire | 1793–1809 |
+| 5 | Eugene of Savoy | +2.8 | +1.93 | 10–3 | Austria / Empire, Britain, Netherlands | 1697–1717 |
+| 6 | Wittgenstein | +2.0 | +1.61 | 6–3 | Russia | 1812–1813 |
+| 7 | Ulysses S. Grant | +1.8 | +1.35 | 7–1 | United States | 1862–1864 |
+| 8 | Moreau | +1.8 | +0.65 | 13–5 | France | 1796–1800 |
+| 9 | Condé | +1.7 | +1.64 | 7–3 | France, Spain, Fronde | 1643–1674 |
+| 10 | Suvorov | +1.6 | +1.81 | 9–0 | Austria / Empire, Russia | 1773–1799 |
+| 11 | Robert E. Lee | +1.4 | +0.85 | 5–5 | Confederacy | 1862–1864 |
+| 12 | Gouvion Saint-Cyr | +1.4 | +1.29 | 10–1 | France | 1799–1812 |
+| 13 | Melas | +1.2 | +1.32 | 7–1 | Austria / Empire | 1799–1800 |
+| 14 | Schwarzenberg | +1.1 | +1.03 | 8–1 | Austria / Empire | 1805–1814 |
+| 15 | Davout | +1.1 | +1.10 | 6–1 | France | 1805–1812 |
+| 16 | Ferdinand of Brunswick | +1.0 | +1.00 | 5–2 | Britain, Prussia / Germany | 1758–1762 |
+| 17 | Kutuzov | +1.0 | +0.96 | 4–4 | Russia | 1805–1812 |
+| 18 | Ricardos | +1.0 | +1.27 | 3–1 | Spain | 1793 |
+| 19 | Turenne | +1.0 | +0.63 | 8–3 | France, Sweden, Spain | 1645–1675 |
+| 20 | Osman Pasha (1877) | +0.9 | +1.07 | 3–2 | Ottomans | 1877 |
+
+*Wins above average* is how many more wins the model credits to a commander than to an average one in his place.
+*Rating* is how good he looks per battle. Only Napoleon's place is certain, and places in the middle mean little.
+Where no battles link two commanders, their order is a guess: that an average commander was equally good in every
+war. The [list](artifacts/ranking.md) explains how to read it, and who is missing.
+
 ## Current headline results
 
 - **[Commander ratings v8: interactive explorer](https://masonpetrosky.github.io/generalship/bodart/explorer.html)**

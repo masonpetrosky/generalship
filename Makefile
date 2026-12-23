@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check check-serial lint typecheck reproduce bodart-army-sizes harbottle-check bodart-forward-test bodart-wins-above-average bodart-ratings-v8 bodart-final-test bodart-spreads bodart-nation-drift bodart-ratings-v7 bodart-page-readings bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check check-serial lint typecheck reproduce ranking bodart-army-sizes harbottle-check bodart-forward-test bodart-wins-above-average bodart-ratings-v8 bodart-final-test bodart-spreads bodart-nation-drift bodart-ratings-v7 bodart-page-readings bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) scripts/run_checks.py
 
@@ -42,6 +42,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_forward_test
 	$(PYTHON) -m generalship.harbottle_check
 	$(PYTHON) -m generalship.bodart_army_sizes
+	$(PYTHON) -m generalship.ranking
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -86,6 +87,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_forward_test --write
 	$(PYTHON) -m generalship.harbottle_check --write
 	$(PYTHON) -m generalship.bodart_army_sizes --write
+	$(PYTHON) -m generalship.ranking --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -175,6 +177,9 @@ bodart-forward-test:
 
 harbottle-check:
 	$(PYTHON) -m generalship.harbottle_check --write
+
+ranking:
+	$(PYTHON) -m generalship.ranking --write
 
 bodart-army-sizes:
 	$(PYTHON) -m generalship.bodart_army_sizes --write

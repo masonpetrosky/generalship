@@ -119,6 +119,16 @@ JS = """
   for (const box of [network, nation, century, least]) box.addEventListener('change', render);
   form.addEventListener('reset', () => setTimeout(() => choose('main'), 0));
   choose('main');
+
+  function open() {  // a link to one commander shows his battles at once
+    const card = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!card || !card.matches('.bx-card')) return;
+    if (card.hidden) form.reset();
+    card.querySelector('details').open = true;
+    card.scrollIntoView();
+  }
+  window.addEventListener('hashchange', open);
+  open();
 })();
 """
 
@@ -137,6 +147,11 @@ VIEWS = {
                                    'A different scale: '
                                    'from −1 for a crushing defeat to +1 for a crushing victory.'),
 }
+
+
+def anchor(unit):
+    """The id of a commander's card, for links from other pages."""
+    return 'unit-' + unit.replace(' ', '-')
 
 
 def _signed(x, digits=2):
@@ -204,7 +219,7 @@ class BodartExplorer:
         tags = [f'{label}: #{modes[k]["rank"]}' for label, k in (('v8 rating', 'main'), ('Wins above average', 'wins'), ("v7's assumptions", 'v7_model'), ('Without nations', 'without_nation'))]
         tags += [f'Graded: {_place(modes.get("graded"), run["graded"]["estimates"])}', f'v7: {_place(_in_v7(e), filter(None, map(_in_v7, run["estimates"])))}']
         return (
-            f'<article class="bx-card" id="unit-{esc(e["unit"].replace(" ", "-"))}" data-network="{e["network"]}" '
+            f'<article class="bx-card" id="{esc(anchor(e["unit"]))}" data-network="{e["network"]}" '
             f'data-battles="{e["battles"]}" data-nations="{esc(",".join(e["nations"]))}" '
             f'data-centuries="{",".join(sorted({str(r["year"] // 100 + 1) for r in battles}))}" '
             f'data-search="{esc(" ".join(sorted(words)).lower())}" data-modes="{esc(json.dumps(modes, separators=(",", ":")))}">'
@@ -261,8 +276,8 @@ class BodartExplorer:
             f'{esc(v8.LATER_LOOK).replace("a hint", LATER_LOOK_LINK)} {esc(v8.LATER_TEST).replace("A test without this hint", LATER_TEST_LINK)}</p>'
             '<p class="bx-caution">The v8 rating is in log-odds of winning. Zero is an average commander, '
             f'given his nation and time; +1 turns an even battle into a {bc.sigmoid(1):.0%} chance of winning, +2 into {bc.sigmoid(2):.0%}. <strong>Nearby ranks mean little:</strong> '
-            f'{esc(v6.interval_note(run))}. Commanders in different networks are not linked by any battle and cannot be compared. This is prediction from one source, not a causal '
-            f'effect or wins above replacement. {esc(v8.LATER_SIZES).replace("A later test", LATER_SIZES_LINK)}</p>'
+            f'{esc(v6.interval_note(run))}. No battle links commanders in different networks, so comparing them would be a guess. <a href="../ranking.html">The full ranking</a> makes this guess and puts all of them '
+            f'into one list. This is prediction from one source, not a causal effect or wins above replacement. {esc(v8.LATER_SIZES).replace("A later test", LATER_SIZES_LINK)}</p>'
             '<div class="bx-stats">'
             f'<span>Log loss on {test["battles"]} battles the model had never seen: <strong>{test["models"]["new"]["battle_log_loss"]:.4f}</strong> '
             f'(troop numbers only {test["models"]["troops"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'

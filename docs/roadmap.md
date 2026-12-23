@@ -18,6 +18,10 @@ be maximally rigorous.
 
 ### Current state (2026-12-22)
 
+- **The full ranking:** [one list of all `186` rated commanders](../artifacts/ranking.md), ordered by wins above average.
+  It is what the project is for, so it comes first in the README and on the website, and every new version of the
+  ratings has to update it. Between commanders whom no battles link, the order rests on the guess that an average
+  commander was equally good in every war. The list knows nobody from before 1618 or after 1905.
 - **Current ratings (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
   [design](bodart-ratings-v8.md). `186` ranked commanders from `995` battles, all with checked troop numbers. The
   model is that of `bodart-spreads-v1`: it estimates how much commanders and nations differ, gives nations a part

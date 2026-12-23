@@ -12,6 +12,18 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## One list of all 186 commanders, 2026-12-22
+
+The owner asked: "Do we actually have like a full general rankings list anywhere? That's the whole point of this." There was none. The ratings of `v8` were split into 36 lists, because no battles link those groups of commanders. The report printed the first 30 of the largest one, and the small ones in a separate table. The other 60 of the largest one stood only in a table file and in the explorer.
+
+Now there is [one list](../artifacts/ranking.md) with places 1 to 186. It also has its own page on the website, where it can be sorted by any column, and the first 20 stand at the top of the README.
+
+- **Order:** by wins above average, which counts the whole career. By the rating per battle, a commander with three battles can come third (Bianchi). The rating stands beside it.
+- **Guess:** groups that no battles link are compared as if an average commander had been equally good in every war. The reports on `v8` and on wins above average still keep the groups apart, and now point to the list.
+- **Limits:** only Napoleon's place is certain. 169 of the 186 are within one win of average, and from place 50 to place 120 the number falls by only 0.4 wins. Nobody from before 1618 or after 1905 is in the list.
+
+Nothing was fitted, and no rating changed. The list is made from the saved results (`generalship/ranking.py`).
+
 ## Search for a larger list of battles before 1789, 2026-12-22
 
 In the forward test only 78 battles before 1789 count, and about 290 are needed for a clear answer. The owner agreed to a search for a larger list. It was only a search: no source was added, no model was fitted and no rating changed. While it was running, the owner relaxed the standard: "I'm fine with making educated guesses about army sizes. This is just a fun activity. It doesn't have to be maximally academically rigorous." So lists without army sizes were looked at again, and Wikipedia, which had been set aside, was counted properly.

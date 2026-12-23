@@ -71,6 +71,23 @@ class SiteTests(unittest.TestCase):
                     broken.append((str(path.relative_to(self.out)), href))
         self.assertEqual(broken, [])
 
+    def test_the_full_ranking_has_its_own_page_and_comes_first(self):
+        page = (self.out / 'ranking.html').read_text(encoding='utf-8')
+        names = re.findall(r'<tr><td class=n>\d+</td><td><a href="bodart/explorer\.html#(unit-[^"]+)">', page)
+        cards = {i for i in self.pages[self.out / 'bodart/explorer.html'].ids if i.startswith('unit-')}
+        self.assertEqual(len(names), len(cards))
+        self.assertEqual({html.unescape(n) for n in names}, cards)
+        self.assertIn('Click a column heading', page)
+        self.assertNotIn('On the website', page)
+        self.assertIn('<script src="ranking.js" defer>', page)
+        self.assertTrue((self.out / 'ranking.js').is_file())
+        self.assertEqual((self.out / 'downloads/ranking.csv').read_bytes(), (ROOT / 'artifacts/ranking.csv').read_bytes())
+        home = (self.out / 'index.html').read_text(encoding='utf-8')
+        self.assertLess(home.index('id="the-ranking"'), home.index('Napoleonic research'))
+        for path in ('index.html', 'bodart/explorer.html', 'results/index.html'):
+            menu = re.search(r'<nav>.*?</nav>', (self.out / path).read_text(encoding='utf-8')).group()
+            self.assertEqual(re.findall(r'>([^<]+)</a>', menu)[:2], ['Generalship', 'Ranking'])
+
     def test_commander_comparison_preserves_negative_result_and_evidence_links(self):
         page = (self.out / 'results/artifacts-commander-comparison-v1.html').read_text()
         self.assertIn('a better ranking is not demonstrated', page)
@@ -290,7 +307,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>', page)
         self.assertLess(page.index('class="bx-caution"'), page.index('class="bx-list"'))
         for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nations', 'Graded by losses', '95% of draws',
-                     'cannot be compared', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v8.csv'):
+                     'comparing them would be a guess', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v8.csv'):
             self.assertIn(text, page)
         for mode in ('main', 'wins', 'v7_model', 'without_nation', 'graded'):
             self.assertIn(f'data-mode="{mode}"', page)

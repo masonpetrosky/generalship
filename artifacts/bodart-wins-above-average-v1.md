@@ -45,7 +45,7 @@ This is the largest network of commanders linked by battles, with 90 ranked. At 
 
 ### Smaller networks
 
-These cannot be compared with the list above or with one another.
+No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.
 
 | Network | Years | Ranked commanders, most wins above average first |
 |---:|---|---|
