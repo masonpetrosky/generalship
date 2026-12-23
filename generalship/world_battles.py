@@ -21,6 +21,7 @@ from . import wikitext as wt
 from .sources import read_json
 
 RAW = 'data/raw/wikipedia-2026-12-22/battle-tables.jsonl.gz'
+ADDED = 'data/world/added-battles-v1.json'  # battles that the saved tables lack
 DECISIONS = 'data/world/decisions-v1.json'
 NATIONS = 'data/world/nations-v1.json'
 BESIEGERS = 'data/world/besiegers-v1.json'  # who besieged whom, read from the texts of the articles
@@ -61,7 +62,8 @@ UNKNOWN = '?'  # stands for a commander nobody knows; he counts as a different p
 
 def articles(root):
     with gzip.open(Path(root) / RAW, 'rt', encoding='utf-8') as f:
-        return [json.loads(line) for line in f]
+        saved = [json.loads(line) for line in f]
+    return saved + [{'title': title, 'rev': a['revision'], **a} for title, a in read_json(Path(root) / ADDED)['battles'].items()]
 
 
 # ---------- one article ----------
@@ -124,7 +126,7 @@ def read_article(article, decided, group):
         links = links | {name: namesakes[who] for name, who in links.items() if who in namesakes} | namesakes
     date, where = wt.plain(box.get('date', '')), decided['kinds'].get(title) or kind(article, box)
     year = decided['years'].get(title) or wt.read_year(date, title) or wt.read_year('', article.get('description', ''))
-    row = {'battle': title, 'page': title, 'revision': article['rev'], 'year': year, 'day': wt.read_day(date), 'kind': where, 'besieger': decided['besiegers'].get(title, '') if where == 'siege' else '', 'war': wt.read_war(box, year), 'bodart': '', 'source': 'wikipedia',
+    row = {'battle': article.get('name', title), 'page': title, 'revision': article['rev'], 'year': year, 'day': wt.read_day(date), 'kind': where, 'besieger': decided['besiegers'].get(title, '') if where == 'siege' else '', 'war': wt.read_war(box, year), 'bodart': '', 'source': 'wikipedia',
            'part_of': [links.get(t, t) for e in wt.entries(box.get('partof', '')) for t, _ in e['links']]}
     for k, side in zip('12', 'ab'):
         listed = wt.entries(box.get('commander' + k, ''))
@@ -236,14 +238,14 @@ def from_bodart(b, page, name, decided, group):
         row['commander_' + side] = list(dict.fromkeys(people.get(x) or '~' + x for x in b.get('joint_' + side) or [b[side]]))
         row['nation_' + side] = group(b['nation_' + side])
         row['size_' + side] = (b['personnel_' + side], 'men', False)
-    if page and not name and page['result'] in ('a', 'b', 'draw') and b['id'] not in decided['lexicon_stands']:
+    if page and not name and page['result'] in ('a', 'b', 'draw'):
         def fit(x, y):
             return len(set(row['commander_' + x]) & {*page['named_' + y], *page['commander_' + y]})
         same, other = fit('a', 'a') + fit('b', 'b'), fit('a', 'b') + fit('b', 'a')
         if same == other:  # no commander in common: the nations tell which side is which
             same, other = (sum(row['nation_' + x] == page['nation_' + y] for x, y in pairs) for pairs in (('aa', 'bb'), ('ab', 'ba')))
         winner = page['result'] if same > other else {'a': 'b', 'b': 'a', 'draw': 'draw'}[page['result']]
-        if page['result'] == 'draw' or same != other and winner != row['result']:
+        if b['id'] not in decided['lexicon_stands'] and (page['result'] == 'draw' or same != other and winner != row['result']):
             row['result'] = 'draw'
         if same != other:
             for side, there in zip('ab', 'ab' if same > other else 'ba'):

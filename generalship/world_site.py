@@ -605,7 +605,7 @@ class WorldPages:
             'The rest is luck and everything the model does not know.</p>'
             + self.surprises() + '<h2>What the ranking by battles cannot tell you</h2><ul>'
             '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
-            '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts only where something looked odd, so now and then the wrong one gets the credit.</li>'
+            '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts for all battles of the 100 greatest generals, and elsewhere only where something looked odd. So now and then the wrong one gets the credit.</li>'
             '<li>It measures battles won beyond what was to be expected, and nothing else. Conquests, planning, supply, politics and the art of avoiding a battle do not show up here. A high place does not make somebody a better general in every sense, let alone a good person.</li>'
             f'<li>For {s["size_guessed_share"]:.0%} of the battles we found no number for at least one of the armies. There we made our best guess, from what is known about the campaign or from similar battles of the same war and time. '
             'Such a guess can easily be twice too large or too small. Very large armies from before 1500 were made smaller, because the chroniclers exaggerated. The pages mark our guesses with “about”.</li>'

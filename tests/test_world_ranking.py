@@ -284,7 +284,7 @@ class SavedList(unittest.TestCase):
         mongols, ships = tally('Mongols', 1200, 1227, genghis.key), tally('Britain', 1780, 1805, nelson.key, True)
         self.assertGreater(mongols['won'], 2 * mongols['lost'])
         self.assertGreater(ships['won'], 2 * ships['lost'])
-        self.assertEqual((alexander.won, alexander.battles), (15, 15))
+        self.assertEqual((alexander.won, alexander.battles), (17, 17))
         lost = ' '.join(f.name for f in nelson.fights if f.result == 'lost')
         self.assertIn('Tenerife', lost)
         self.assertIn('Boulogne', lost)

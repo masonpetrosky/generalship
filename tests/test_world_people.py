@@ -9,7 +9,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PEOPLE, TEXTS, BATTLES = 'data/world/people-v1.json', 'data/raw/wikipedia-2026-12-22/introductions.jsonl.gz', 'data/world/battles-v1.csv'
+PEOPLE, BATTLES = 'data/world/people-v1.json', 'data/world/battles-v1.csv'
+TEXTS = [f'data/raw/wikipedia-2026-12-{day}/introductions.jsonl.gz' for day in ('22', '23')]
 BEGAN_BEFORE = {'Fazıl Ahmed Pasha'}  # he was a boy when the siege of Candia began and took it over later
 WORKED_OUT = {('Tokugawa Ieyasu', '250'), ('Jan Karol Chodkiewicz', '11000'), ('Almanzor', '56')}  # from 1603 to 1868; 'almost 11,000' for 10,868; 'about fifty-six campaigns'
 
@@ -21,13 +22,15 @@ def years(life):
     return (None, known[0]) if life.startswith('died') else (known[0], known[1] if len(known) > 1 else None)
 
 
-@unittest.skipUnless((ROOT / TEXTS).exists(), 'the introductions are not here')
+@unittest.skipUnless(all((ROOT / path).exists() for path in TEXTS), 'the introductions are not here')
 class Descriptions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.people = json.loads((ROOT / PEOPLE).read_text(encoding='utf-8'))
-        with gzip.open(ROOT / TEXTS, 'rt', encoding='utf-8') as lines:
-            cls.texts = {t['title']: t for t in map(json.loads, lines)}
+        cls.texts = {}
+        for path in TEXTS:
+            with gzip.open(ROOT / path, 'rt', encoding='utf-8') as lines:
+                cls.texts |= {t['title']: t for t in map(json.loads, lines)}
         cls.fights = defaultdict(list)
         with (ROOT / BATTLES).open(encoding='utf-8', newline='') as f:
             for row in csv.DictReader(f):

@@ -5,6 +5,17 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## The battles of the first 100 of the greatest generals, 2026-12-23
+
+From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
+
+- `top-100-battle-introductions.jsonl.gz` (384,405 bytes): the introductions of 1,294 articles, or sections of articles, about battles of these 100 people, each with
+  its revision number. Where a decision rests on something further down or on the article about a person, those sentences are there too (32 texts).
+- `introductions.jsonl.gz` (1,727 bytes): the introductions of the articles about five people who came into the ranking because of this work.
+
+`data/world/added-battles-v1.json` has 16 battles that the saved tables lack. Eight have Wikipedia's own table. For the other eight the article has none, so we wrote a
+small one from its text, and the file says so for each. Hashes are in `data/world/sources.json`.
+
 ## Sentences about army sizes, and the article on Selma, 2026-12-23
 
 From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:

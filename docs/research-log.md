@@ -12,6 +12,28 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Who really led the battles of the first 100, 2026-12-23
+
+Both lists credit most battles to whoever Wikipedia's table names first. So far only questionable cases had been read. The owner agreed to read the article about every battle led by one of the
+first 100 of the greatest generals.
+
+- **What was read:** 1,372 battles, 1,176 of them for the first time. That includes Hernán Cortés, Henry IV of France, Lord Roberts and Tilly, who were in the first 100 after one of the calculations. 13 more are only in Bodart's lexicon and have no article.
+- **Leaders:** 47 were wrong, about 4 in 100 of the newly read battles. Most were rulers credited with what their officers did: Mehmed II for five battles, Shapur II, Akbar, Abbas and Peter the Great
+  for two or three each, Napoleon for the sieges of Toulon and Fort Bard. At Leipzig, Schwarzenberg now shares the command with Alexander I, Blücher and Bernadotte. At Khan Baghdadi another Mustafa Kemal was meant.
+  No result had to be changed.
+- **Missing battles:** 20 were added. Four were in the saved tables but could not be read by the program (Chrysopolis, Orbic, Panamarathukotta, Mankot). The other 16 are in
+  [`added-battles-v1.json`](../data/world/added-battles-v1.json), among them Alexander's Aornos and Mallian campaign, Timur's Smyrna and Baghdad, Nobunaga's three sieges of Nagashima and William the Conqueror's
+  defeats at Dol and Sainte-Suzanne. One battle left the table, because neither commander is known any more (Acre 1179).
+- **Left out on purpose:** articles about whole campaigns or several battles at once, sieges without a clear result (Thimert, Prague 1757) and Slobodyshche, which may never have happened. About 80 battles that
+  the articles mention have no article of their own.
+- **Ranking by battles:** Mehmed the Conqueror 2 to 14, Peter the Great 55 to 107, Shapur II 143 to 1,619, Akbar the Great 343 to 1,380, Jean Victor Moreau 18 to 26;
+  Alexander the Great 38 to 30, Gebhard Leberecht von Blücher 342 to 185, Robert Blake 133 to 102. Napoleon stays first with 69 of 83 battles (before: 71 of 85).
+- **The greatest generals:** Mehmed the Conqueror 2 to 4, Timur 4 to 3, Alexander the Great 8 to 6, Peter the Great 20 to 35, Akbar the Great 79 to 143, Shapur II 84 to 237;
+  Constantine the Great 29 to 19, Blücher 181 to 138.
+  No old grade changed. Jesús González Ortega came into the first 200 by battles in a first calculation (now 208) and was graded, so 484 are in the list.
+- **A rule put right:** for battles where the lexicon decides the winner, a leader set by hand was ignored. That mattered only at Párkány, where Sobieski and Charles of Lorraine now share the command.
+- **Hidden battles:** 67.2% right instead of 67.4%, log loss 0.605 instead of 0.603. This was not expected to help the predictions, and it did not. Splits and battles are not quite the same.
+
 ## What heirs did with an army later no longer counts, 2026-12-23
 
 The owner asked why Saladin had fallen to 1,895 in battle, agreed to the correction and asked about Philip II of Macedon too.

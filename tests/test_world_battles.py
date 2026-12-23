@@ -30,7 +30,7 @@ def lexicon(**fields):
 
 
 class Rules(unittest.TestCase):
-    def derive(self, articles, bodart=(), besiegers=None, **decided):
+    def derive(self, articles, bodart=(), besiegers=None, added=(), **decided):
         """The table that follows from a few articles, a few battles of the lexicon and some decisions, by name of the battle."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -39,11 +39,17 @@ class Rules(unittest.TestCase):
             with gzip.open(root / wb.RAW, 'wt', encoding='utf-8') as f:
                 f.writelines(json.dumps(a) + '\n' for a in articles)
             (root / wb.DECISIONS).write_text(json.dumps(NOTHING | decided))
+            (root / wb.ADDED).write_text(json.dumps({'battles': {a['title']: {'name': a['name'], 'revision': 1, 'description': '', 'box': a['box']} for a in added}}))
             (root / wb.BESIEGERS).write_text(json.dumps({'besiegers': besiegers or {}}))
             (root / wb.NATIONS).write_text(json.dumps({'groups': [['France', 'fr[ae]n'], ['Spain', 'spa[in]']]}))
             (root / wb.BODART).write_text(json.dumps({'rows': list(bodart)}))
             rows, why = wb.derive(root)
         return {r['battle']: r for r in rows}, why
+
+    def test_added_battles_count_like_the_saved_ones_and_keep_their_own_name(self):
+        rows, _ = self.derive([article('Battle of Rocroi', 1643, '[[Condé]]', '[[Melo]]')], added=[article('Sieges of Lens#Second siege', 1648, '[[Condé]]', '[[Leopold]]') | {'name': 'Second siege of Lens'}])
+        self.assertEqual({name: (r['page'], r['commander_a'], r['commander_b']) for name, r in rows.items()},
+                         {'Battle of Rocroi': ('Battle of Rocroi', 'Condé', 'Melo'), 'Second siege of Lens': ('Sieges of Lens#Second siege', 'Condé', 'Leopold')})
 
     def test_the_first_name_of_a_side_is_in_charge_and_the_others_are_only_named(self):
         rows, _ = self.derive([article('Battle of A', 1643, '[[Louis, Grand Condé]]<br>[[Jean de Gassion]]', '[[Francisco de Melo]]')])
@@ -131,6 +137,12 @@ class Rules(unittest.TestCase):
         rows, _ = self.derive([page], [lexicon(a='Ludwig XIV.')], commanders={'Battle of Rocroi': {'a': ['Louis, Grand Condé']}}, bodart_people={'Melo': 'Francisco de Melo'}, bodart_battles={'B1': 'Battle of Rocroi'})
         self.assertEqual(rows['Battle of Rocroi']['commander_a'], 'Louis, Grand Condé')
 
+    def test_where_the_lexicon_stands_its_winner_counts_but_a_leader_given_by_hand_still_does(self):
+        page = article('Battle of Rocroi', 1643, '[[Louis, Grand Condé]]', '[[Francisco de Melo]]', result='Spanish victory')
+        same = {'bodart_people': {'Enghien': 'Louis, Grand Condé', 'Melo': 'Francisco de Melo'}, 'bodart_battles': {'B1': 'Battle of Rocroi'}, 'commanders': {'Battle of Rocroi': {'a': ['Jean de Gassion']}}}
+        found = [self.derive([page], [lexicon()], lexicon_stands=stands, **same)[0]['Battle of Rocroi'] for stands in ([], ['B1'])]
+        self.assertEqual([(r['result'], r['commander_a']) for r in found], [('draw', 'Jean de Gassion'), ('a', 'Jean de Gassion')])
+
     def test_a_nation_given_by_hand_wins_over_both_sources(self):
         page = article('Battle of Rocroi', 1643, '[[Louis, Grand Condé]]', '[[Francisco de Melo]]', b='The allies')
         same = {'bodart_people': {'Enghien': 'Louis, Grand Condé', 'Melo': 'Francisco de Melo'}, 'bodart_battles': {'B1': 'Battle of Rocroi'}}
@@ -186,9 +198,11 @@ class SavedTable(unittest.TestCase):
         decided = read_json(ROOT / wb.DECISIONS)
         tables = {a['title']: a['box'] for a in wb.articles(ROOT)}
         texts = {}
-        for day in ('22', '23'):
-            with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-{day}/battle-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
-                texts |= {a['title']: a for a in map(json.loads, f)}
+        for name in ('22/battle-introductions', '23/battle-introductions', '23/top-100-battle-introductions'):
+            with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-{name}.jsonl.gz', 'rt', encoding='utf-8') as f:
+                for a in map(json.loads, f):  # an article may be in two files, with other passages in each
+                    a['passages'] = [*texts.get(a['title'], {}).get('passages', ()), *a.get('passages', ())]
+                    texts[a['title']] = a
         self.assertEqual((set(decided['commanders']) | set(decided['winners'])) - set(texts), {'Battle of Oum Souigh'})  # this article has only a table
 
         def words(text):
@@ -205,14 +219,27 @@ class SavedTable(unittest.TestCase):
                     unnamed.append((page, person))
         self.assertEqual(unnamed, [])
 
+    def test_the_added_battles_are_in_the_table_and_their_articles_are_saved(self):
+        added = read_json(ROOT / wb.ADDED)
+        with gzip.open(ROOT / added['texts'], 'rt', encoding='utf-8') as f:
+            texts = {a['title']: a for a in map(json.loads, f)}
+        with gzip.open(ROOT / wb.RAW, 'rt', encoding='utf-8') as f:
+            self.assertEqual({json.loads(line)['title'] for line in f} & set(added['battles']), set())
+        for page, battle in added['battles'].items():
+            self.assertEqual((self.by_page[page]['battle'], self.by_page[page]['revision']), (battle['name'], str(battle['revision'])), page)
+            self.assertEqual(texts[page]['revision'], battle['revision'], page)
+            self.assertTrue(texts[page]['introduction'], page)
+
     def test_every_siege_has_a_besieger_or_a_reason_why_not(self):
         saved, sieges = read_json(ROOT / wb.BESIEGERS), {r['page'] or r['bodart']: r for r in self.rows if r['kind'] == 'siege'}
         self.assertEqual((set(saved['besiegers']) | set(saved['unclear']), set(saved['besiegers']) & set(saved['unclear'])), (set(sieges), set()))
         self.assertEqual({r['besieger'] for r in self.rows if r['kind'] != 'siege'}, {''})
         self.assertEqual({page: r['besieger'] for page, r in sieges.items() if r['besieger']}, saved['besiegers'])
         self.assertLess(len(saved['unclear']), 0.02 * len(sieges))
-        with gzip.open(ROOT / 'data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
-            texts = {a['title']: a['introduction'] or a['text'] for a in map(json.loads, f)}
+        texts = {}
+        for name in ('top-100-battle-introductions', 'siege-introductions'):
+            with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-23/{name}.jsonl.gz', 'rt', encoding='utf-8') as f:
+                texts |= {a['title']: a['introduction'] or a['text'] for a in map(json.loads, f)}
         self.assertEqual({page for page, r in sieges.items() if not texts.get(page) and r['page']}, set())
 
     def test_famous_sieges_have_the_right_besieger(self):

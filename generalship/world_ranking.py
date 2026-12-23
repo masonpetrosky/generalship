@@ -513,7 +513,7 @@ def battle_name(b):
 
 
 def article(page):
-    return f'https://en.wikipedia.org/wiki/{quote(page.replace(" ", "_"))}' if page else ''
+    return f'https://en.wikipedia.org/wiki/{quote(page.replace(" ", "_"), safe="/#")}' if page else ''
 
 
 def short_record(key, name, who, own, below, score):
