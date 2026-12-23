@@ -98,7 +98,7 @@ class SiteTests(unittest.TestCase):
         for g in world.generals:
             own = (self.out / f'generals/{g.slug}.html').read_text(encoding='utf-8')
             self.assertIn(f'<h1>{html.escape(g.name)}</h1><p class="role">{html.escape(g.who)}', own)
-            self.assertIn(html.escape(g.story), own)
+            self.assertTrue(all(f'<p>{html.escape(p)}</p>' in own for p in g.long) if g.long else html.escape(g.story) in own, g.name)
             self.assertEqual(own[own.index('<h2>All battles</h2>'):].count('<tr><td class="n">'), g.battles, g.name)
         self.assertEqual((self.out / 'downloads/ranking.csv').read_bytes(), (ROOT / wr.TABLE).read_bytes())
 

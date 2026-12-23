@@ -38,6 +38,7 @@ from .world_battles import DECISIONS, UNKNOWN
 
 BATTLES = 'data/world/battles-v1.csv'
 PEOPLE = 'data/world/people-v1.json'
+STORIES = 'data/world/stories-v1.json'  # longer stories about the first of the greatest generals
 RESULT = 'artifacts/world-ranking-v1.json'
 REPORT = 'artifacts/ranking.md'
 TABLE = 'artifacts/ranking.csv'
@@ -426,6 +427,7 @@ def load(root):
     root = Path(root)
     battles, saved, about = {b.id: b for b in read_battles(root)}, read_json(root / RESULT), read_json(root / PEOPLE)
     people, asked = about['people'], about['asked_for']
+    stories = {key: [p['text'] for p in story] for key, story in read_json(root / STORIES)['stories'].items()}
 
     def named(keys):
         return [(p, 'unknown' if p.startswith(UNKNOWN) else people.get(p, {}).get('name') or plain_name(p)) for p in keys]
@@ -457,7 +459,7 @@ def load(root):
         nations += sorted({plain_name(side.nation) for _, side, *_ in own[key] if side.nation} - {*nations})  # somebody may look for Germany and mean Prussia
         wars = [w for w, _ in Counter(b.war for b, *_ in own[key] if b.war).most_common()]
         generals.append(SimpleNamespace(
-            key=key, slug=short, name=name, who=person.get('who', ''), story=person.get('story', ''), life=person.get('life', ''), linked=not key.startswith('~'),
+            key=key, slug=short, name=name, who=person.get('who', ''), story=person.get('story', ''), long=stories.get(key, []), life=person.get('life', ''), linked=not key.startswith('~'),
             place=place, score=result['score'], places=result['places'], more=math.fsum(f.worth * ({'won': 1.0, 'lost': 0.0, 'undecided': 0.5}[f.result] - f.chance) for f in fights), worth=math.fsum(f.worth for f in fights) / len(fights), low=result['low'], high=result['high'], rating=result['rating'], battles=len(fights), won=count['won'], lost=count['lost'], drawn=count['undecided'],
             expected=math.fsum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, wars=wars, fights=fights, below=below.get(key, []),
             kinds=by_kind(fights, result['by_kind'])))

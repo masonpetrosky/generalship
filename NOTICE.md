@@ -95,11 +95,12 @@ article's history (`https://en.wikipedia.org/w/index.php?title=TITLE&action=hist
 articles on sieges. For 99 of them it also has the text of the article. Two smaller files in the same folder hold sentences about army sizes from 428
 articles and the introduction of one more article on a battle. Two more hold the introductions of 1,294 articles, or sections of articles, on battles of the
 first 100 of the greatest generals (`top-100-battle-introductions.jsonl.gz`) and of five more on generals (`introductions.jsonl.gz`).
+`story-passages.jsonl.gz` in the same folder holds 1,581 sentences from 65 articles. The longer stories in `data/world/stories-v1.json` were written for this project and checked against them.
 
 `data/world/battles-v1.csv` was made from these tables and from Bodart's lexicon: Generalship picked the commander in
 charge on each side, read the winner and the army sizes, estimated the sizes that were missing, merged spellings and corrected what it found to be wrong. In
 `data/world/people-v1.json` the descriptions of 1,989 people were written for this project. The others are Wikipedia's
-short descriptions, slightly shortened. These two files, the ranking made from them (`artifacts/world-ranking-v1.json`,
+short descriptions, slightly shortened. These two files, the longer stories, the ranking made from them (`artifacts/world-ranking-v1.json`,
 `artifacts/ranking.md` and `artifacts/ranking.csv`) and the public pages of the website may be used under the same
 licence, CC BY-SA 4.0. Neither Wikipedia's authors nor the Wikimedia Foundation endorse them.
 

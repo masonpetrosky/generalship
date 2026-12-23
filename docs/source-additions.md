@@ -5,6 +5,13 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Passages behind the longer stories, 2026-12-23
+
+From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
+
+- `story-passages.jsonl.gz` (97,549 bytes): 1,581 sentences from 65 articles about the first 25 of the greatest generals and their battles, each article with its revision
+  number. References and headings were left out. [`data/world/stories-v1.json`](../data/world/stories-v1.json) says which sentences each paragraph rests on. The hash is in `data/world/sources.json`.
+
 ## The battles of the first 100 of the greatest generals, 2026-12-23
 
 From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:

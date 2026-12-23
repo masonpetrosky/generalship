@@ -120,6 +120,8 @@ people with an article in at least 50 language editions of Wikipedia.
   introductions of the articles and on single sentences from further down, both saved in
   the two files `introductions.jsonl.gz` in `data/raw`, and on the battles. 46 people have no article, so only the table speaks for them. A test looks up every number in them. Names and facts were compared with
   the sources by a program and by reading. The other 721 have Wikipedia's own short description, slightly shortened.
+- **Longer stories.** The first 25 of [the greatest generals](greatest-generals-v1.md) have one of four paragraphs instead of the short story. Each paragraph names the sentences it
+  rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz`. A test looks up every number and name.
 - **Years of life.** From the first sentence of the article or its short description, for 2,493 of the 2,658. The others
   are people whose article does not give them there.
 
@@ -257,6 +259,7 @@ a battle before the age of 13 or after death.
 | [`data/world/battles-v1.csv`](../data/world/battles-v1.csv) | The battles |
 | [`data/world/added-battles-v1.json`](../data/world/added-battles-v1.json) | Battles that the saved tables lack |
 | [`data/world/people-v1.json`](../data/world/people-v1.json) | Names, descriptions, years of life |
+| [`data/world/stories-v1.json`](../data/world/stories-v1.json) | Longer stories of the first 25 of the greatest generals |
 | [`data/world/decisions-v1.json`](../data/world/decisions-v1.json) | What was decided by hand |
 | [`data/world/sizes-v1.json`](../data/world/sizes-v1.json) | Army sizes estimated by hand |
 | [`data/world/besiegers-v1.json`](../data/world/besiegers-v1.json) | Who besieged whom |

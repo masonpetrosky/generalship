@@ -81,6 +81,7 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .record { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 28px 0 8px; padding: 0; }
 .record div { margin: 0; } .record dt { color: var(--soft); font-size: 1rem; } .record dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
 .story { font-size: 1.3rem; line-height: 1.5; max-width: 60ch; margin: 18px 0 0; }
+.tale p { max-width: 62ch; line-height: 1.6; }
 .wars { margin: 12px 0 0; max-width: 66ch; } .person { padding-top: 44px; } .person .role { font-size: 1.3rem; color: var(--soft); margin: 8px 0 0; } .life { white-space: nowrap; }
 .years { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 8px; padding: 0; list-style: none; }
 .years li { display: flex; flex-direction: column; gap: 4px; } .years b { font-weight: 400; color: var(--soft); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; }
@@ -499,8 +500,8 @@ class WorldPages:
         life = f' <span class="life">({esc(g.life)})</span>' if g.life else ''
         body = (
             f'<main class="wrap person"><h1>{esc(g.name)}</h1><p class="role">{esc(g.who)}{life}</p>'
-            + (f'<p class="story">{esc(g.story)}</p>' if g.story else '') + (f'<p class="wars">{esc(in_wars(g.wars))}</p>' if g.wars else '')
-            + self.impact(g) + '<h2>In battle</h2>'
+            + (f'<p class="story">{esc(g.story)}</p>' if g.story and not g.long else '') + (f'<p class="wars">{esc(in_wars(g.wars))}</p>' if g.wars else '')
+            + self.impact(g) + ('<section class="tale"><h2>The story</h2>' + ''.join(f'<p>{esc(p)}</p>' for p in g.long) + '</section>' if g.long else '') + '<h2>In battle</h2>'
             + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Score</dt><dd>{wr.signed(g.score)}</dd></div>'
             f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
             + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'

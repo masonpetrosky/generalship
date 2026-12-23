@@ -12,6 +12,19 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Longer stories for the first 25, 2026-12-23
+
+The owner asked for the stories after they were suggested as the next step and as a possible start for a video script.
+
+- **What they are:** four short paragraphs each, 216 to 284 words: how somebody rose, the greatest win, the worst mistake or darkest side, and why the place is so high. They replace the short story on the
+  pages of these 25. Muhammad and Stephen the Great had none before.
+- **How they were checked:** written in our own words from the articles about the 25 and their main battles. Every paragraph names the sentences it rests on
+  ([`stories-v1.json`](../data/world/stories-v1.json)), and these were read again after writing. After that, 80 of the 438 sentences were corrected or reworded, many because the source did not carry a detail. A test looks up every number in the sentences of its
+  paragraph and every name in those of its story. Names that open a sentence are not covered by the test, only by reading.
+- **Limits:** the only source is Wikipedia, so its mistakes are in here too. Where the articles disagree, the story takes the more careful version or leaves the point out. Old accounts, such as Caesar's pirates or Khalid's camels, are told as
+  stories. Which win was the greatest and which mistake the worst is our own judgement. This work was checked by its author and not reviewed by anybody else.
+- No grade, battle or place changed. If somebody new enters the first 25, a test fails until there is a story.
+
 ## Who really led the battles of the first 100, 2026-12-23
 
 Both lists credit most battles to whoever Wikipedia's table names first. So far only questionable cases had been read. The owner agreed to read the article about every battle led by one of the
