@@ -1,7 +1,7 @@
 {
  "kind": "generalship-stories",
  "version": 1,
- "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz behind each paragraph: article, then the numbers of the passages, counted from 0.",
+ "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz (for Murad II in more-story-passages.jsonl.gz) behind each paragraph: article, then the numbers of the passages, counted from 0.",
  "stories": {
   "Napoleon": [
    {
@@ -699,6 +699,36 @@
     "rests_on": {
      "Nurhaci": [0, 2, 4, 5, 26, 36, 39],
      "Battle of Ningyuan": [3, 4]
+    }
+   }
+  ],
+  "Murad II": [
+   {
+    "text": "Murad became sultan at 16 and had to fight for the throne at once. The Byzantine emperor set free a rival, Mustafa, who beat one of his armies and called himself sultan. But many of Mustafa’s men changed sides, and he was put to death. Then Murad besieged Constantinople, but had to give up when his 13-year-old brother was sent to rebel against him. He caught the boy and had him executed.",
+    "rests_on": {
+     "Murad II": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+   },
+   {
+    "text": "In 1444, worn out by war and the loss of a son, he made peace and left the throne to his son Mehmed, who was 12. Then Hungary broke the truce and a crusade marched against the empire, so Murad was called back. At Varna the young king of Poland and Hungary charged straight at him and almost reached his tent, but fell. The crusaders were nearly wiped out. Four years later he beat their commander, John Hunyadi, again in a battle of three days at Kosovo.",
+    "rests_on": {
+     "Murad II": [9],
+     "Battle of Varna": [0, 1, 2, 3, 4, 5, 6, 7],
+     "Battle of Kosovo (1448)": [0, 1]
+    }
+   },
+   {
+    "text": "He cut off Thessalonica for years until its people nearly starved, and stormed it in 1430. The plundering lasted three days, and a witness wrote that 7,000 people were taken as slaves. Of perhaps 40,000 inhabitants about 2,000 were left. At Kosovo his men killed everybody who was still in the enemy camp. In Albania he never beat Skanderbeg, who broke his siege of Krujë shortly before Murad died in 1451.",
+    "rests_on": {
+     "Siege of Thessalonica (1422–1430)": [0, 1, 2, 3, 4],
+     "Battle of Kosovo (1448)": [2, 3]
+    }
+   },
+   {
+    "text": "The empire he took over had not yet got back all it had lost when Timur crushed it in 1402. He added land in Anatolia and the Balkans, and after Kosovo Hungary could no longer afford to attack. That left his son free to take Constantinople in 1453. He is this high because he stopped two great attacks from Europe and left an empire that was ready for more.",
+    "rests_on": {
+     "Murad II": [10, 11, 12],
+     "Battle of Kosovo (1448)": [4, 5]
     }
    }
   ]

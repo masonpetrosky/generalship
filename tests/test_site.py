@@ -91,6 +91,17 @@ class SiteTests(unittest.TestCase):
             self.assertIn('in our ranking of the greatest generals', own)
         self.assertEqual((self.out / 'downloads/greatest-generals.csv').read_bytes(), (ROOT / gg.TABLE).read_bytes())
 
+    def test_famous_names_further_down_have_a_page_that_says_why(self):
+        page, world = (self.out / 'where-is-hannibal.html').read_text(encoding='utf-8'), wr.load(ROOT)
+        places = {x.key: x.place for x in gg.load(ROOT, world)}
+        by_key = {g.key: g for g in world.generals}
+        self.assertEqual(re.findall(r'<h2><a href="generals/([^"]+)\.html">', page), [by_key[k].slug for k in world.surprises])
+        for key in world.surprises:
+            self.assertGreater(places[key], 100, key)  # else the page is wrong about them
+            self.assertIn(f'<p>{html.escape(by_key[key].long[-1])}</p>', page)
+        for name in ('index.html', 'greatest.html'):
+            self.assertIn('href="where-is-hannibal.html"', (self.out / name).read_text(encoding='utf-8'))
+
     def test_every_general_has_a_place_a_description_and_a_page(self):
         page, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), wr.load(ROOT)
         self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [g.slug for g in world.generals])
@@ -129,7 +140,7 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
-        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
+        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'where-is-hannibal.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
             text = html.unescape(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8')))
             self.assertEqual(research.findall(text), [], path.name)
 

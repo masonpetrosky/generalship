@@ -5,6 +5,18 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Battles and stories of 25 famous generals further down, 2026-12-23
+
+From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
+
+- `famous-battle-introductions.jsonl.gz` (111,795 bytes): the introductions of 266 articles about battles of these people and of a few who came into the first 200 through the corrections and of a few who came into the first 200 through the corrections and of a few who came into the first 200 through the corrections, each with its revision number. Where a decision rests on something further
+  down or on the article about a person, those sentences are there too (68 texts).
+- `famous-story-passages.jsonl.gz` (49,958 bytes): 644 passages of one to a few sentences from 61 articles about these people and their battles. [`data/world/surprises-v1.json`](../data/world/surprises-v1.json)
+  says which of them each paragraph of a story rests on.
+- `more-story-passages.jsonl.gz` (2,550 bytes): 32 passages from 4 articles for the story of Murad II, who came into the first 25.
+
+The table of the siege of Savannah in 1864 was already saved but names no sides, so its sides, leaders and winner were set by hand from the text. Hashes are in `data/world/sources.json`.
+
 ## The battles of places 101 to 200 of the greatest generals, 2026-12-23
 
 From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:

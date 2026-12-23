@@ -198,7 +198,7 @@ class SavedTable(unittest.TestCase):
         decided = read_json(ROOT / wb.DECISIONS)
         tables = {a['title']: a['box'] for a in wb.articles(ROOT)}
         texts = {}
-        for name in ('22/battle-introductions', '23/battle-introductions', '23/top-100-battle-introductions', '23/places-101-200-battle-introductions'):
+        for name in ('22/battle-introductions', '23/battle-introductions', '23/top-100-battle-introductions', '23/places-101-200-battle-introductions', '23/famous-battle-introductions'):
             with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-{name}.jsonl.gz', 'rt', encoding='utf-8') as f:
                 for a in map(json.loads, f):  # an article may be in two files, with other passages in each
                     a['passages'] = [*texts.get(a['title'], {}).get('passages', ()), *a.get('passages', ())]
@@ -239,7 +239,7 @@ class SavedTable(unittest.TestCase):
         self.assertEqual({page: r['besieger'] for page, r in sieges.items() if r['besieger']}, saved['besiegers'])
         self.assertLess(len(saved['unclear']), 0.02 * len(sieges))
         texts = {}
-        for name in ('places-101-200-battle-introductions', 'top-100-battle-introductions', 'siege-introductions'):
+        for name in ('famous-battle-introductions', 'places-101-200-battle-introductions', 'top-100-battle-introductions', 'siege-introductions'):
             with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-23/{name}.jsonl.gz', 'rt', encoding='utf-8') as f:
                 texts |= {a['title']: a['introduction'] or a['text'] for a in map(json.loads, f)}
         self.assertEqual({page for page, r in sieges.items() if not texts.get(page) and r['page']}, set())

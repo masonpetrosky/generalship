@@ -39,6 +39,7 @@ from .world_battles import DECISIONS, UNKNOWN
 BATTLES = 'data/world/battles-v1.csv'
 PEOPLE = 'data/world/people-v1.json'
 STORIES = 'data/world/stories-v1.json'  # longer stories about the first of the greatest generals
+SURPRISES = 'data/world/surprises-v1.json'  # the same for famous names further down
 RESULT = 'artifacts/world-ranking-v1.json'
 REPORT = 'artifacts/ranking.md'
 TABLE = 'artifacts/ranking.csv'
@@ -427,7 +428,8 @@ def load(root):
     root = Path(root)
     battles, saved, about = {b.id: b for b in read_battles(root)}, read_json(root / RESULT), read_json(root / PEOPLE)
     people, asked = about['people'], about['asked_for']
-    stories = {key: [p['text'] for p in story] for key, story in read_json(root / STORIES)['stories'].items()}
+    surprises = read_json(root / SURPRISES)['stories']
+    stories = {key: [p['text'] for p in story] for key, story in (read_json(root / STORIES)['stories'] | surprises).items()}
 
     def named(keys):
         return [(p, 'unknown' if p.startswith(UNKNOWN) else people.get(p, {}).get('name') or plain_name(p)) for p in keys]
@@ -477,7 +479,7 @@ def load(root):
                'asked_never_in_charge': sum(p in below and p not in saved['people'] for p in asked), 'asked_away': sorted(named([p])[0][1] for p in asked if p in away and p not in saved['people']),
                'asked_missing': sorted(plain_name(p) for p in asked if p not in below and p not in away and p not in saved['people'])}
     return SimpleNamespace(generals=generals, others=others, battles=values, battle_count=len(values), first_year=min(b.year for b in values), last_year=max(b.year for b in values), summary=summary,
-                           weights=saved['weights'], test=saved['test'], ranked=ranked)
+                           weights=saved['weights'], test=saved['test'], ranked=ranked, surprises=list(surprises))
 
 
 def by_kind(fights, scores):

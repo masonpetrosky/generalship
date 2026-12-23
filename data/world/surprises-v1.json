@@ -1,0 +1,711 @@
+{
+ "kind": "generalship-stories",
+ "version": 1,
+ "about": "Longer stories about 25 famous generals who are not among the first 100 of the greatest, in our own words. The last paragraph says why. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/famous-story-passages.jsonl.gz behind each paragraph: article, then the numbers of the passages, counted from 0.",
+ "stories": {
+  "Hannibal": [
+   {
+    "text": "Hannibal was a son of the Carthaginian general Hamilcar. The story goes that his father took the boy along to war only after he swore never to be a friend of Rome. At 26 he was commander-in-chief. When he attacked Saguntum, a city in Spain allied with Rome, a great war began. Then he surprised the Romans by leading an army with war elephants over the Alps into Italy in 218 BC.",
+    "rests_on": {
+     "Hannibal": [0, 1, 2, 3, 4],
+     "Battle of Cannae": [0]
+    }
+   },
+   {
+    "text": "At Cannae in 216 BC he faced a Roman army larger than his own. He put his least reliable foot soldiers in the centre and gave them room to fall back. The Romans pushed after them, into the trap. His Libyan soldiers closed in from the sides, and his cavalry struck from behind. Only a few Romans got away. At least 50,000 were killed or captured.",
+    "rests_on": {
+     "Battle of Cannae": [1, 2, 3],
+     "Hannibal": [5, 6, 7, 8]
+    }
+   },
+   {
+    "text": "He could be merciless. When Saguntum fell, he offered to let its people go with nothing but their clothes. They refused and burned their homes, and he had every one of them put to death. In Italy he won battles but could not win the war. The Romans would not surrender and slowly wore him down. After nearly 15 years he was called home to defend Carthage, and Scipio Africanus beat him at Zama in 202 BC. Years later, in exile and betrayed to the Romans, he is said to have taken poison.",
+    "rests_on": {
+     "Siege of Saguntum": [0, 1, 2],
+     "Battle of Cannae": [4],
+     "Hannibal": [9, 10, 11, 12],
+     "Battle of Zama": [0]
+    }
+   },
+   {
+    "text": "Whenever disaster threatened, Romans would cry that Hannibal was at the gates. He is still counted among the greatest generals of the ancient world. He is not higher because Carthage lost the war. The peace took away all its lands outside Africa and even some inside it. From then on Carthage stood below Rome, and all his famous victories could not change that.",
+    "rests_on": {
+     "Hannibal": [13, 14],
+     "Battle of Zama": [1]
+    }
+   }
+  ],
+  "Robert E. Lee": [
+   {
+    "text": "Lee was one of the best students at West Point and became an army engineer. In the Mexican War he found ways to attack that the enemy had left open. In 1861 he was offered a senior Union command, but he followed his home state, Virginia, out of the Union. In June 1862 he took over the Army of Northern Virginia and drove the Union army away from Richmond.",
+    "rests_on": {
+     "Robert E. Lee": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "His greatest win was probably Chancellorsville in May 1863. Joseph Hooker’s Union army was nearly twice as big as his. Lee broke the usual rules and divided his army. He sent Stonewall Jackson around Hooker’s open flank, and the Union troops there were routed. Some historians call it Lee’s “perfect battle”. It cost him Jackson, who was shot by his own side.",
+    "rests_on": {
+     "Robert E. Lee": [5, 6, 7],
+     "Battle of Chancellorsville": [0, 1, 2]
+    }
+   },
+   {
+    "text": "Then he invaded the North and was badly beaten at Gettysburg. On the third day, against the advice of his best corps commander, he sent about 12,000 men across open ground at the middle of the Union line. They were shot to pieces. “All this has been my fault,” he said. There is a darker side too. Lee enslaved people. One who ran away and was caught, Wesley Norris, said that Lee had him whipped. In the war Lee’s soldiers kidnapped free Black farmers and sold them into slavery, and he did not stop them.",
+    "rests_on": {
+     "Battle of Gettysburg": [0, 1, 2],
+     "Robert E. Lee": [8, 9, 10, 11, 12, 13, 14]
+    }
+   },
+   {
+    "text": "Lee is famous because he so often beat armies much larger than his own. He is not higher because he lost the war. Both of his invasions of the North failed, and his bold attacks cost men the South could not spare. Ulysses S. Grant set out to wear his army down, and Lee surrendered to him in April 1865.",
+    "rests_on": {
+     "Robert E. Lee": [15, 16, 17, 18]
+    }
+   }
+  ],
+  "Horatio Nelson, 1st Viscount Nelson": [
+   {
+    "text": "Nelson was a clergyman’s son from Norfolk. An uncle who was a captain got him into the navy in 1771, and he was seasick all his life. Flying stones at Calvi cost him most of the sight in his right eye. At Cape St Vincent in 1797 he broke out of the line against orders. He led his men aboard one Spanish ship and then across her deck onto a second.",
+    "rests_on": {
+     "Horatio Nelson, 1st Viscount Nelson": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    }
+   },
+   {
+    "text": "In 1798 Nelson hunted Napoleon’s fleet for more than two months. On 1 August he found the French warships at anchor in Aboukir Bay. He attacked at once. Some of his ships slipped in between the French and the shore, so the enemy was hit from both sides. The flagship Orient blew up. Only two French ships of the line and two frigates escaped, and Napoleon’s army was trapped in Egypt.",
+    "rests_on": {
+     "Battle of the Nile": [0, 1, 2, 3, 4],
+     "Horatio Nelson, 1st Viscount Nelson": [11, 12]
+    }
+   },
+   {
+    "text": "His darkest hour came at Naples. Rebels there had surrendered because they were promised safe passage to France. Nelson seized their ships and handed hundreds over for trial and execution. He had Francesco Caracciolo, a former admiral, tried without defence witnesses and hanged the same afternoon. He also sided with slave owners against the campaign to end slavery. Earlier, in 1797, an attack on Tenerife had failed and cost him his right arm.",
+    "rests_on": {
+     "Horatio Nelson, 1st Viscount Nelson": [13, 14, 15, 16, 17, 18, 19, 20, 21]
+    }
+   },
+   {
+    "text": "At Trafalgar in 1805 he had 27 ships against 33. He broke the enemy line, and 18 French and Spanish ships were taken or destroyed. The British lost none, but a French marksman killed Nelson. Britain’s command of the sea was not tested for over a century. He is not higher because he won at sea, and even Trafalgar did little to change the war on land.",
+    "rests_on": {
+     "Battle of Trafalgar": [0, 1, 2, 3, 4],
+     "Horatio Nelson, 1st Viscount Nelson": [22]
+    }
+   }
+  ],
+  "Erwin Rommel": [
+   {
+    "text": "Rommel made his name in the Italian mountains in the First World War. In three days in October 1917, he and 150 men took 9,000 prisoners by striking from the side and from behind. In 1940 he led a tank division through France so fast that even the German high command sometimes lost track of it. It was called the ghost division.",
+    "rests_on": {
+     "Erwin Rommel": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "In North Africa the high command told him to hold a line. But Hitler urged him on, and he attacked. His greatest win was Gazala in 1942. He made a false attack in the north and sent his main force round the southern end of the British line. Then he took the port of Tobruk in a day, with around 32,000 prisoners. Hitler made him a field marshal, and both sides called him the Desert Fox.",
+    "rests_on": {
+     "Erwin Rommel": [4, 5, 6, 7],
+     "Battle of Gazala": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "He chased the British into Egypt, but his supplies ran short. At El Alamein in late 1942 he was down to about 150 tanks against some 800, and he had to retreat. German troops in North Africa also raped Jewish women and took part in killings. There is no clear proof that Rommel knew of particular crimes. But he knew of plans for an SS unit that was to murder Jews if his army broke through.",
+    "rests_on": {
+     "Battle of Gazala": [4],
+     "Erwin Rommel": [8, 9, 10, 11, 12]
+    }
+   },
+   {
+    "text": "In 1944 he was linked to the plot to kill Hitler. He could choose suicide or a trial, and he took poison. Propaganda on both sides had made him a legend. He is not higher because his wins did not last. He often fought against larger forces and moved boldly. But he had to retreat across Libya to Tunisia. In March 1943 his last attack in Africa was beaten, and he left Africa for good.",
+    "rests_on": {
+     "Erwin Rommel": [13, 14, 15, 16, 17, 18, 19, 20]
+    }
+   }
+  ],
+  "Charles XII of Sweden": [
+   {
+    "text": "Charles could ride by the age of four, and at fifteen he was king of Sweden. In 1700 Denmark–Norway, Saxony–Poland–Lithuania and Russia attacked his empire together, hoping to profit from a young and inexperienced ruler. They had picked the wrong one. Charles landed in Denmark with 8,000 men and forced it to make peace within months.",
+    "rests_on": {
+     "Charles XII of Sweden": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "Next came the Russians, who were besieging Narva with almost four times his numbers. In November 1700 Charles attacked in a blizzard and cut their army in two. Many who ran drowned in the river. About 10,000 Russians died, while the Swedish army lost 667 men. Then he beat Augustus II, the king of Poland, at Kliszow in 1702 and put a man of his own on the Polish throne.",
+    "rests_on": {
+     "Charles XII of Sweden": [5, 6, 7]
+    }
+   },
+   {
+    "text": "After Narva, Peter the Great of Russia had asked for peace, and Charles had refused. That was his great mistake. In late 1707 he marched east with some 35,000 men. He lost his supplies, and a harsh winter wore his soldiers down. At Poltava in July 1709 a wounded foot kept him from leading, and the attack ended in disaster. Charles fled to the Ottoman Empire, and what was left of his army surrendered.",
+    "rests_on": {
+     "Charles XII of Sweden": [8, 9, 10, 11, 12, 13]
+    }
+   },
+   {
+    "text": "He came home after five years and went on fighting. In 1718 he was shot in the head in the trenches before the fortress of Fredriksten in Norway. Nobody knows for certain who fired, though a shot from the fortress is likely. Later he became a national hero, the young warrior king. He is not higher because his brilliant victories ended in a lost war. Sweden’s empire ended within years of his death.",
+    "rests_on": {
+     "Charles XII of Sweden": [14, 15, 16, 17, 18, 19, 20]
+    }
+   }
+  ],
+  "Subutai": [
+   {
+    "text": "Subutai was a commoner, and the story goes that his father was a blacksmith. At 14 he left home to join the future Genghis Khan. At 22 he went alone to an enemy camp, pretended to be a deserter and said that the Mongols were far away. The enemy dropped their guard, and the Mongols surrounded them. Genghis called him one of his “dogs of war”.",
+    "rests_on": {
+     "Subutai": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "His most famous win was Mohi in 1241, against the Hungarians. They held the river crossing, so the Mongols hurled stones to clear the bank. Meanwhile Subutai secretly built another bridge to the south and crossed with a large force. The Hungarians fell back into their camp and were surrounded. Then the Mongols left a gap open on purpose. The Hungarians rushed through it and were cut down. More than 10,000 fighting men died.",
+    "rests_on": {
+     "Subutai": [5, 6, 7, 8, 9, 10, 11]
+    }
+   },
+   {
+    "text": "In Georgia he and his partner Jebe killed people and wrecked the land to make the king fight. When Kaifeng, the capital of the Jin dynasty in China, fell after a long siege, he wanted to execute everyone in it. Only his ruler Ögedei stopped him. In Hungary he ruined the fields, and people who had hidden came back to starve. Some historians say that a quarter to a half of the population may have died.",
+    "rests_on": {
+     "Subutai": [12, 13, 14, 15, 16, 17, 18],
+     "Siege of Kaifeng (1232)": [0]
+    }
+   },
+   {
+    "text": "Subutai directed more than 20 campaigns and conquered more land than any other commander in history. Centuries later Rommel and Patton studied the Mongol campaigns. He is not higher because he served under others, and the credit has to be shared. He was the planner for Genghis and Ögedei, and the attack on Europe was in name commanded by Batu Khan. In China his first attempt to break through to Henan failed.",
+    "rests_on": {
+     "Subutai": [19, 20, 21, 22, 17, 23]
+    }
+   }
+  ],
+  "George S. Patton": [
+   {
+    "text": "Patton struggled with reading and writing as a student, but he was a fine athlete. He came fifth in the modern pentathlon at the 1912 Olympics in Stockholm. In 1916 he joined the hunt for Pancho Villa in Mexico, and a shoot-out there made him known. In the First World War he led American tanks in their first battle and walked in front of them into a village held by the Germans.",
+    "rests_on": {
+     "George S. Patton": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+   },
+   {
+    "text": "In August 1944 his Third Army went into action in Normandy and raced across France. One of his finest hours came that December, when American troops were trapped in Bastogne. Eisenhower asked how soon he could come to help. “As soon as you’re through with me,” Patton said. He had guessed what was coming and had plans ready. He swung his men north in the middle of winter, and on 26 December the first of them reached the town.",
+    "rests_on": {
+     "George S. Patton": [9, 10, 11, 12, 13, 14]
+    }
+   },
+   {
+    "text": "He nearly ruined himself in Sicily in 1943. He slapped two soldiers who were in hospital with battle fatigue, and Eisenhower made him apologise. When his troops murdered prisoners at Biscari, his first idea was to pass the dead off as snipers. After the war he was slow to remove Nazis from office in Bavaria, and he called Jewish survivors lower than animals.",
+    "rests_on": {
+     "George S. Patton": [15, 16, 17, 18, 19, 20, 21, 22, 23]
+    }
+   },
+   {
+    "text": "He lost his command and died in December 1945, twelve days after a car accident. People remember his ivory-handled revolver, his speeches full of swear words and his love of speed. He is not higher because he led one army in a much bigger plan. In France he served under Bradley and Eisenhower, who could turn his plans down. His army fought for only 281 days.",
+    "rests_on": {
+     "George S. Patton": [24, 25, 26, 27, 28, 9, 29, 30, 31]
+    }
+   }
+  ],
+  "Erich von Manstein": [
+   {
+    "text": "Manstein was the son of a Prussian general. In October 1939 he did not like the plan for attacking France. He wanted to surprise the French by sending the tanks through the forests of the Ardennes and then on to the English Channel at top speed. His chiefs had him moved to another post. But Hitler met him and approved a changed version of his ideas. The attack on France was a great success.",
+    "rests_on": {
+     "Erich von Manstein": [0, 1, 2, 3, 4, 5]
+    }
+   },
+   {
+    "text": "His own big win came at Kharkov in early 1943. The Red Army had broken through, and two German army groups were in danger of being surrounded. Hitler came to the front, and after three days of talks he let Manstein strike back. The Soviet side thought he would retreat and did not see the attack coming. Three Soviet armies were destroyed, and the German front was saved from falling apart.",
+    "rests_on": {
+     "Erich von Manstein": [6, 7, 8, 9, 10]
+    }
+   },
+   {
+    "text": "His army helped to murder the Jews of the Crimea. His command gave an SS killing unit vehicles, fuel and drivers. One captain saw a massacre of women and children and asked Manstein to stop the murders. The captain said that Manstein told him to forget it and think about fighting the Red Army. In November 1941 he had signed an order that called for “harsh punishment of Jewry”. In 1949 a court convicted him of war crimes.",
+    "rests_on": {
+     "Erich von Manstein": [11, 12, 13, 14, 15, 16, 17]
+    }
+   },
+   {
+    "text": "He was sentenced to eighteen years in prison but was free again in 1953. His bestselling memoirs attacked Hitler and passed over the moral side of the war, and he became a legend. He is not higher because his wins could not turn the war around. He failed to rescue the army at Stalingrad. The attack at Kursk in 1943 failed too, and Hitler dismissed him in March 1944.",
+    "rests_on": {
+     "Erich von Manstein": [18, 19, 20, 21, 22, 23]
+    }
+   }
+  ],
+  "Heinz Guderian": [
+   {
+    "text": "Guderian ran a radio station for the army in the First World War. After it he studied tanks and wrote for an army journal. In the 1930s he helped to create the German tank divisions, gave them their radio system and showed Hitler how they would work. When Germany attacked Poland, he rode in a command car with a radio, close to the fighting.",
+    "rests_on": {
+     "Heinz Guderian": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+   },
+   {
+    "text": "His big win came at Sedan in May 1940. His tanks came through the Ardennes and reached the river Meuse. His superior, Kleist, wanted the main attack further west, but Guderian ignored him. His men got across the river and broke the French line. On 20 May the Germans reached the Channel. The strongest Allied armies were cut off, and France was soon defeated.",
+    "rests_on": {
+     "Battle of Sedan (1940)": [0, 1, 2, 3, 4],
+     "Heinz Guderian": [8]
+    }
+   },
+   {
+    "text": "In 1941 he helped to trap huge Soviet armies at Minsk and Kiev. Then he was sent against Moscow with most of his tanks out of order. The attack failed, he refused to pass on Hitler’s order to stand fast, and he lost his command. His troops also shot captured Soviet political officers. One of his own generals said the order came from him, and he himself reported 170 such victims. In 1944 he also played a large part in the revenge on Warsaw after its people rose against the Germans.",
+    "rests_on": {
+     "Heinz Guderian": [9, 10, 11, 12, 13, 14, 15, 16, 17],
+     "Battle of Kiev (1941)": [0]
+    }
+   },
+   {
+    "text": "Hitler gave him an estate in Poland whose people had been driven out. After the war he denied the crimes and wrote a bestseller that made him the only father of the German tank force. Others had worked on it too. He is famous because he showed what fast tanks could do. He is not higher because he led one part of the army under other men, and his great drive into the Soviet Union failed before Moscow.",
+    "rests_on": {
+     "Heinz Guderian": [18, 19, 20, 21, 22, 23, 7, 24],
+     "Battle of Sedan (1940)": [5]
+    }
+   }
+  ],
+  "Võ Nguyên Giáp": [
+   {
+    "text": "Giáp was a history teacher who had never been trained as a soldier. In 1940 he slipped across the border into China. His wife was arrested, and guards beat her to death in prison. In December 1944 he led a small unit against French outposts. Two French officers were killed, and the Vietnamese soldiers inside surrendered. Later he built an army that could stand up to the French.",
+    "rests_on": {
+     "Võ Nguyên Giáp": [0, 1, 2, 3, 4, 5, 6]
+    }
+   },
+   {
+    "text": "The win that ended the war with France was Dien Bien Phu. In December 1953 the French set up a strong camp there in a valley. His men moved their big guns into place by hand and dug them into the mountains around it, where they were protected from French planes. He attacked on 13 March 1954. In April, after heavy losses, he had his men dig trenches closer and closer to the French. After 54 days the French surrendered, and the next day their government said that it would leave Vietnam.",
+    "rests_on": {
+     "Võ Nguyên Giáp": [7, 8, 9, 10, 11, 12],
+     "Battle of Dien Bien Phu": [0, 1]
+    }
+   },
+   {
+    "text": "He also had bad defeats. In January 1951 he struck straight for Hanoi. At Vĩnh Yên he threw a whole division at the French in one great wave, and they answered with napalm from the air. He was hard on rivals too. In 1946, while his leader Ho Chi Minh was away in France, Giáp shut down newspapers that attacked the government and had rival leaders locked up.",
+    "rests_on": {
+     "Battle of Vĩnh Yên": [0, 1, 2, 3],
+     "Võ Nguyên Giáp": [13, 14, 15]
+    }
+   },
+   {
+    "text": "He is famous as the teacher who beat France and then outlasted the United States. He is not higher because he lost many battles on the way, and because others led the last part of the war. He was against the Tết Offensive of 1968. After the failed attack of 1972 he was replaced as commander in the field. When victory came in 1975, the glory went to Văn Tiến Dũng.",
+    "rests_on": {
+     "Võ Nguyên Giáp": [0, 12, 16, 17, 18, 19, 20]
+    }
+   }
+  ],
+  "Attila": [
+   {
+    "text": "Attila and his older brother Bleda took over the Huns in 434, when their uncle died. The next year they met the envoys of the Eastern Roman Empire, all of them on horseback. The Romans agreed to pay twice as much gold as before. In 441 the brothers invaded the Balkans all the same. When Bleda died, probably around 445, Attila ruled alone.",
+    "rests_on": {
+     "Attila": [0, 1, 2, 3, 4, 5]
+    }
+   },
+   {
+    "text": "His greatest success came in 443. His men brought battering rams and siege towers, and strong cities fell. They destroyed a Roman army outside Constantinople, but the double walls stopped them. The emperor Theodosius still had to admit defeat. He agreed to hand over 6,000 pounds of gold, and the yearly payment was tripled. In 447 Attila came again, beat another Roman army at the Utus and plundered as far as Thermopylae.",
+    "rests_on": {
+     "Attila": [6, 7, 8, 9]
+    }
+   },
+   {
+    "text": "At Naissus his men massacred the people, and a visitor later found the river bank full of bones. In 451 he invaded Gaul and got as far as Orléans. There the Romans and Visigoths turned him back. They caught him on the Catalaunian Plains, and after the battle he was in retreat. The next year he razed Aquileia in Italy so completely that it was hard to tell where it had stood.",
+    "rests_on": {
+     "Attila": [10, 11, 12, 13, 14, 15, 16, 17]
+    }
+   },
+   {
+    "text": "In Italy he met Pope Leo and turned back. He died in 453. The story goes that he began to bleed at the feast for his new marriage. People called him “the Scourge of God”, and he lived on in Germanic legend. He is not higher because he could not take Constantinople, was stopped in Gaul, and left an empire that did not last. His sons wanted to divide it among themselves, the peoples under them revolted, and it soon collapsed.",
+    "rests_on": {
+     "Attila": [18, 19, 20, 21, 22, 12, 23, 24, 25]
+    }
+   }
+  ],
+  "Pyrrhus of Epirus": [
+   {
+    "text": "Pyrrhus was a small child when his father lost the throne of Epirus and the family fled. He was made king as a boy and driven out again at seventeen. His ally Ptolemy gave him men and money, and he won his throne back in 297 BC. He shared it with another king, Neoptolemus, but soon the two were plotting against each other. Pyrrhus struck first. He invited Neoptolemus to dinner and had him murdered.",
+    "rests_on": {
+     "Pyrrhus of Epirus": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+   },
+   {
+    "text": "The Greek city of Tarentum in Italy asked him to lead its war against Rome. He came in 280 BC with 20 war elephants. At Heraclea neither side could break the other. A bodyguard wearing his armour was killed, and his men thought Pyrrhus was dead. He rode along the line bare-headed to show he was alive. Then he sent in the elephants. The Roman horses had never seen such animals and bolted. His cavalry charged into the confusion and finished the job.",
+    "rests_on": {
+     "Pyrrhus of Epirus": [9, 10, 11, 12, 13],
+     "Battle of Heraclea": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "His victories cost too much. After he beat the Romans again at Asculum, he is said to have warned that one more win like that would ruin him. He won cities in Sicily from Carthage, but ruled so harshly that the Sicilians turned against him. In 272 BC he was trapped in the streets of Argos. A soldier’s mother threw a roof tile at him from above, and he was beheaded.",
+    "rests_on": {
+     "Pyrrhus of Epirus": [14, 15, 16, 17, 18, 19],
+     "Battle of Argos": [0]
+    }
+   },
+   {
+    "text": "We still call a win that costs too much a Pyrrhic victory. He is not higher because what he won did not last. He was driven out of Macedon and out of Sicily, and he lost almost everything he had gained in Italy. When the news of his death came, even Tarentum, the city that had called him in, surrendered to Rome.",
+    "rests_on": {
+     "Pyrrhus of Epirus": [20, 15, 21, 22, 23, 10, 24]
+    }
+   }
+  ],
+  "Joan of Arc": [
+   {
+    "text": "Joan was a farmer’s daughter from Domrémy. She said that Saint Michael first appeared to her when she was thirteen. Later her visions told her to help Charles, the French heir who had not yet been crowned. The commander of a nearby garrison sent her home, but she came back until he let her go. She put on men’s clothes, rode to Charles with six soldiers and promised to free Orléans and lead him to his coronation.",
+    "rests_on": {
+     "Joan of Arc": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+   },
+   {
+    "text": "She was about seventeen when she reached Orléans in April 1429. She had no formal command, but she was always where the fighting was hardest, holding her banner. When the commanders wanted to stop, she pushed them on. An arrow hit her near the shoulder, and she came back for the final assault. Nine days after her arrival the English gave up the siege. After another victory at Patay, Charles was crowned at Reims with Joan at his side.",
+    "rests_on": {
+     "Joan of Arc": [8, 9, 10, 11, 12]
+    }
+   },
+   {
+    "text": "The attack on Paris in September 1429 failed, and so did the siege of La Charité. In May 1430 she was captured outside Compiègne by the Burgundians, Frenchmen who sided with the English. The English paid 10,000 livres for her and put her on trial for heresy. There is no sign that Charles tried to save her. On 30 May 1431 she was burned at the stake, aged about nineteen.",
+    "rests_on": {
+     "Joan of Arc": [13, 14, 15, 16, 17, 18, 19, 20]
+    }
+   },
+   {
+    "text": "In 1456 a new court threw out the verdict, and in 1920 she became a saint. A village girl had given a beaten army new hope, and the English never got going again. She is not higher because she fought for only about a year, often beside commanders such as the Duke of Alençon. The war itself was won several decades later.",
+    "rests_on": {
+     "Joan of Arc": [21, 22, 23, 24, 25, 26, 27]
+    }
+   }
+  ],
+  "Richard I of England": [
+   {
+    "text": "Richard was a younger son of Henry II of England, and nobody expected him to be king. By 16 he had an army of his own. He joined a revolt against his father, lost, and fell weeping at his feet. In 1179 he took the castle of Taillebourg, which had seemed impossible to capture. Ten years later he fought his father again, together with Philip II of France, and won. Two days later Henry was dead and Richard was king.",
+    "rests_on": {
+     "Richard I of England": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+   },
+   {
+    "text": "On the Third Crusade he conquered Cyprus on the way and helped to take Acre. Then he marched south, and at Arsuf in September 1191 Saladin tried to break up his army. Richard kept his men in close order and waited. When the Knights Hospitaller charged, he threw everyone in behind them. Saladin’s army broke, and the coast around Jaffa was in crusader hands.",
+    "rests_on": {
+     "Richard I of England": [8, 9, 10],
+     "Battle of Arsuf": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "Before that march he had done something terrible. When talks about their ransom broke down, he had 2,700 Muslim prisoners from Acre beheaded. Saladin then killed his own Christian prisoners. Richard’s army came close to Jerusalem and turned back in cold and rain. In June 1192 it came within sight of the city, but the leaders quarrelled, and it turned back again.",
+    "rests_on": {
+     "Siege of Acre (1189–1191)": [0, 1, 2, 3],
+     "Richard I of England": [11, 12, 13]
+    }
+   },
+   {
+    "text": "On the way home he was caught near Vienna and held for a huge ransom. In 1199 a crossbow bolt killed him at a tiny castle he was besieging. Later the Robin Hood tales took him in, and his three lions still stand for England. He is not higher because he never took Jerusalem and got only a three-year truce. He left no lawful child, and after him his family’s empire began to fall apart.",
+    "rests_on": {
+     "Richard I of England": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    }
+   }
+  ],
+  "Stonewall Jackson": [
+   {
+    "text": "Thomas Jackson lost both parents as a boy and was raised mostly by relatives, for years at his uncle’s mill. He started at the bottom of his class at West Point and worked his way up. Later he taught at the Virginia Military Institute, where students called him “Tom Fool”. In 1861, at the First Battle of Bull Run, the Confederate line began to crumble, and his brigade came to the rescue. Another general, Barnard E. Bee, compared him to a stone wall, and the name stuck.",
+    "rests_on": {
+     "Stonewall Jackson": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+   },
+   {
+    "text": "In the spring of 1862 he was sent to the Shenandoah Valley to keep Union troops away from Richmond. He lost the first fight, but he was so bold that his army seemed much bigger than it was. So President Abraham Lincoln held back about 50,000 soldiers who were meant for the attack on Richmond. Then Jackson won five victories with about 17,000 men against a combined 60,000. They marched so fast that people called them “foot cavalry”.",
+    "rests_on": {
+     "Stonewall Jackson": [13, 14, 15, 16]
+    }
+   },
+   {
+    "text": "But in the Seven Days Battles the same man was slow and late. At White Oak Swamp he spent hours on a broken bridge while a battle raged nearby. Jackson owned six enslaved people in the late 1850s. At Harpers Ferry in 1862 his troops seized over 1200 people who had escaped from slavery and forced them back into it.",
+    "rests_on": {
+     "Stonewall Jackson": [17, 18, 19, 20]
+    }
+   },
+   {
+    "text": "At Chancellorsville in May 1863 he led the march that broke the Union flank. After dark his own side shot him by mistake, and he died eight days later. “I have lost my right arm,” said Lee. His feats became a legend. He is not higher because he did much of his work under Lee, died in the middle of the war and fought for the side that lost.",
+    "rests_on": {
+     "Battle of Chancellorsville": [3, 4],
+     "Stonewall Jackson": [21, 22, 23, 24],
+     "Robert E. Lee": [19]
+    }
+   }
+  ],
+  "William Tecumseh Sherman": [
+   {
+    "text": "Sherman lost his father at nine, and a family friend raised him and got him into West Point. In the Civil War the strain of command in Kentucky broke him, and he was sent home to rest. Then he served under Ulysses S. Grant at Shiloh. He was caught unprepared, but he rallied his men, was wounded twice and helped to strike back the next day.",
+    "rests_on": {
+     "William Tecumseh Sherman": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+   },
+   {
+    "text": "In 1864 Grant went east and Sherman took over in the west. He marched on Atlanta, mostly moving around the Confederate army instead of running straight at it. The city fell on September 2, and the news helped Abraham Lincoln win his second election. Then Sherman set out for the sea with 62,000 men. They lived off the land and, by his own count, did more than $100 million in damage. In December he took Savannah and offered it to Lincoln as a Christmas present.",
+    "rests_on": {
+     "William Tecumseh Sherman": [8, 9, 10, 11, 12]
+    }
+   },
+   {
+    "text": "At Chickasaw Bayou in 1862 and Kennesaw Mountain in 1864 his men were thrown back with heavy losses. The darkest side came after the war, in the fight against Native Americans. After warriors killed 81 soldiers in an ambush, he told Grant by telegram that the army must act against the Sioux “even to their extermination, men, women and children”. Later he led the whole army in the Indian Wars. He also encouraged the killing of the bison, to weaken Native American resistance.",
+    "rests_on": {
+     "Battle of Chickasaw Bayou": [0, 1],
+     "Battle of Kennesaw Mountain": [0, 1],
+     "William Tecumseh Sherman": [13, 14, 15, 16]
+    }
+   },
+   {
+    "text": "Sherman is famous for his march to the sea, which was meant to break the South’s will to fight. In April 1865 he accepted the largest surrender of the war, and later he commanded the whole army. He is not higher because he fought much of the war under Grant, and some of his own attacks failed. His most famous march had little fighting in it.",
+    "rests_on": {
+     "William Tecumseh Sherman": [17, 18, 19, 6, 20, 21],
+     "Battle of Chickasaw Bayou": [1]
+    }
+   }
+  ],
+  "Leonidas I": [
+   {
+    "text": "Leonidas was a son of a king of Sparta, but his half-brother Cleomenes came to the throne first. Leonidas later followed him as king. The story goes that a man told him he was no better than the others, except for being king. He answered that he would not be king if he were not better. In 481 BC the Greeks chose him to lead them against the Persians.",
+    "rests_on": {
+     "Leonidas I": [0, 1, 2]
+    }
+   },
+   {
+    "text": "His great moment came in 480 BC at the narrow pass of Thermopylae. He had about 7,000 men, and only about 300 of them were Spartans. The Persian army of Xerxes was many times larger. Xerxes offered to spare the Spartans if they gave up their weapons. The story goes that Leonidas replied, “Come and take them.” For two full days the Greeks blocked the only road and beat back the attacks.",
+    "rests_on": {
+     "Battle of Thermopylae": [0, 1, 2],
+     "Leonidas I": [3, 4]
+    }
+   },
+   {
+    "text": "Then a local man, Ephialtes, told the Persians about a path that led behind the Greeks. Leonidas sent most of the army away and stayed behind to guard the retreat. With him stayed his 300 Spartans and 700 Thespians, men from another Greek city. Up to 900 helots and 400 Thebans may have stayed too. The helots of Messenia were people whom Sparta kept in slavery. Leonidas was killed on the last day. Most of the Thebans are said to have surrendered, and the others fought to the death.",
+    "rests_on": {
+     "Battle of Thermopylae": [3, 4],
+     "Epaminondas": [0],
+     "Leonidas I": [5, 6]
+    }
+   },
+   {
+    "text": "It became one of the most famous last stands in history. A bronze statue of Leonidas stands at Thermopylae, and films still tell the story of the 300 Spartans. He is not higher because his fame rests on this one battle, and he lost it. The Persians went on to capture Athens. The Greeks beat them at Salamis and Plataea only after he was dead.",
+    "rests_on": {
+     "Battle of Thermopylae": [5, 6],
+     "Leonidas I": [7, 8, 9]
+    }
+   }
+  ],
+  "Spartacus": [
+   {
+    "text": "Spartacus is said to have come from Thrace and to have served as a soldier with the Romans. Later he was enslaved and made a gladiator. In 73 BC about 70 gladiators broke out of a training school near Capua with choppers and spits as weapons. They seized wagons full of gladiator arms, chose Spartacus as one of their leaders and made their base on Mount Vesuvius.",
+    "rests_on": {
+     "Spartacus": [0],
+     "Battle of Mount Vesuvius": [0, 1, 2]
+    }
+   },
+   {
+    "text": "Rome sent 3,000 men, who blocked the only known way down and waited for hunger to do the work. The slaves made ropes and ladders from vines, climbed down the cliffs on the other side and wiped out the Roman force. More slaves joined, until there were some 70,000. In 72 BC two Roman consuls, Gellius and Lentulus, joined their armies to stop him. Spartacus beat them both in a single battle at Picenum, his greatest victory.",
+    "rests_on": {
+     "Battle of Mount Vesuvius": [3, 4, 5],
+     "Battle of Picenum": [0, 1]
+    }
+   },
+   {
+    "text": "Spartacus could be cruel. When the Romans beat his fellow leader Crixus, who died in the battle, he took revenge. He made 300 Roman prisoners fight each other to the death. In 71 BC Crassus brought him to battle. The story goes that Spartacus first killed his own horse. If he won he would have plenty of horses, and if he lost he would not need one. He tried to reach Crassus himself, was badly wounded and died fighting. Afterwards 6,000 captured rebels were crucified.",
+    "rests_on": {
+     "Battle of Picenum": [2, 3],
+     "Spartacus": [1, 2],
+     "Battle of the Silarius River": [0, 1]
+    }
+   },
+   {
+    "text": "People still see Spartacus as a symbol of the fight against oppression, and his story lives on in books, films and television. Voltaire called his war “the only just war in history”. He is not higher because the revolt failed. His army was destroyed, and the thousands who were captured did not go free. They were crucified or killed.",
+    "rests_on": {
+     "Spartacus": [3],
+     "Battle of the Silarius River": [2, 3]
+    }
+   }
+  ],
+  "William Wallace": [
+   {
+    "text": "Wallace came from the lesser nobility, and little is known for certain about his family. An old poem makes him seven feet tall. In 1296 Edward I of England invaded Scotland and forced its king to give up the throne. The next May Wallace killed the English sheriff of Lanark. Other Scottish nobles who had rebelled soon gave in, but Wallace fought on, raiding from Ettrick Forest.",
+    "rests_on": {
+     "William Wallace": [0, 1, 2, 3, 4, 5, 6]
+    }
+   },
+   {
+    "text": "In September 1297 he and another rebel leader, Andrew Moray, faced a much bigger English army at Stirling. Between them was a bridge so narrow that only two horsemen could cross side by side. The Scots waited until part of the English were over. Then their spearmen came down from the high ground and cut those men off. The bridge collapsed, and many English soldiers drowned.",
+    "rests_on": {
+     "William Wallace": [7, 8],
+     "Battle of Stirling Bridge": [0, 1]
+    }
+   },
+   {
+    "text": "The story goes that Wallace had a sword belt made from the skin of Hugh de Cressingham, an English official killed in the battle. Then he plundered northern England and burned 700 villages. In July 1298 Edward beat him at Falkirk. Wallace placed his spearmen in four tight rings, but gaps opened and the English broke through. He escaped, but soon stepped down as Guardian of Scotland, the post in which he had governed for the ousted king.",
+    "rests_on": {
+     "William Wallace": [9, 10, 11, 12, 13, 14, 15],
+     "Battle of Stirling Bridge": [2],
+     "Battle of Falkirk": [0]
+    }
+   },
+   {
+    "text": "In 1305 a Scottish knight handed him over to the English. Tried for treason in London, he answered that he had never sworn loyalty to Edward. He was also charged with atrocities against civilians. He was hanged, drawn and quartered. Poems and the film Braveheart made him a legend far beyond Scotland. He is not higher because he has one great victory, shared with Moray, and he lost to Edward the very next year. After that little is known of what he did.",
+    "rests_on": {
+     "William Wallace": [16, 17, 18, 19, 20, 21, 22]
+    }
+   }
+  ],
+  "El Cid": [
+   {
+    "text": "Rodrigo Díaz came from the lesser nobility. He carried the royal banner of Castile for King Sancho and led his wars against his brothers. Sancho was murdered in 1072, and the crown went to Alfonso, a brother Rodrigo had helped to overthrow. In 1081 he was exiled. He found work with the Muslim rulers of Zaragoza and kept winning. His Arabic name, El Cid, means “the Lord”.",
+    "rests_on": {
+     "El Cid": [0, 1, 2, 3, 4, 5]
+    }
+   },
+   {
+    "text": "In June 1094 he took the city of Valencia for himself. The Almoravids of North Africa sent a large army to get it back. El Cid spread the news that King Alfonso was coming to help. One October night he led most of his men around behind the enemy. At dawn a small group rode out as bait, and he struck the camp from the rear. The Almoravids thought Alfonso had arrived, and they fled.",
+    "rests_on": {
+     "Battle of Cuarte": [0, 1, 2, 3, 4],
+     "El Cid": [6]
+    }
+   },
+   {
+    "text": "He could be ruthless. He took Valencia by hunger, and the people inside ate dogs, rats and even corpses. When the Almoravids besieged him there, he drove the Muslim women and children out to the enemy camp, because they were no use in the fight. He had made a pact with Ibn Jahhaf, the beaten ruler. When he found that Ibn Jahhaf had hidden treasure, he had him arrested and executed.",
+    "rests_on": {
+     "Siege of Valencia (1092–1094)": [0, 1, 2, 3, 4],
+     "Battle of Cuarte": [5]
+    }
+   },
+   {
+    "text": "He died in 1099. The story goes that his wife Jimena had his body put on his horse, Babieca, and that the dead man led his knights to one last victory. He became the national hero of Spain and the star of a great epic poem. He is not higher because what he won did not last. Jimena had to give up Valencia to the Almoravids in 1102. He had often fought for other rulers.",
+    "rests_on": {
+     "El Cid": [7, 8, 9, 10]
+    }
+   }
+  ],
+  "Epaminondas": [
+   {
+    "text": "Epaminondas came from a leading family in Thebes, but he seems to have chosen to live in poverty. In 382 BC the Spartans took over the city. He began to prepare the young men to fight. Then exiles led by his friend Pelopidas slipped into Thebes and killed its rulers. Epaminondas backed them with his young men, and the Spartan garrison had to leave.",
+    "rests_on": {
+     "Epaminondas": [1, 2, 3, 4, 5, 6, 7]
+    }
+   },
+   {
+    "text": "In 371 BC a larger Spartan army met him at Leuctra. Greek armies usually put their best troops on the right. Epaminondas put his on the left, 50 ranks deep, facing the Spartan king. He told his weaker right wing to avoid the fight and draw back. The heavy left wing smashed through, and the king was killed. Sparta’s hold on Greece was broken.",
+    "rests_on": {
+     "Battle of Leuctra": [0, 1],
+     "Epaminondas": [8, 9, 10, 11, 12]
+    }
+   },
+   {
+    "text": "Winning the peace was harder. Many old allies turned against Thebes, and in 362 BC he marched south once more. He tried to surprise Sparta by night, but its king had been warned. So he staked everything on a battle at Mantinea. His left wing broke the enemy line, but he was hit in the chest by a spear. The story goes that he asked who had won. When he heard that his side had, he said, “It is time to die.”",
+    "rests_on": {
+     "Epaminondas": [13, 14, 15, 16, 17, 18, 19]
+    }
+   },
+   {
+    "text": "His finest deed was to free the helots of Messenia, whom Sparta had kept in slavery for some 230 years. The Roman speaker Cicero called him the first man of Greece. He is not higher because the power of Thebes did not outlast him, and because the ancient writers tell us so little about his life. Just 27 years after his death, Alexander the Great destroyed the city.",
+    "rests_on": {
+     "Epaminondas": [0, 20, 21, 22, 23, 24, 25]
+    }
+   }
+  ],
+  "Trajan": [
+   {
+    "text": "Trajan was born in southern Spain, the son of a Roman general. In AD 89 he stood by the emperor Domitian against a revolt on the Rhine, and he made his name fighting Germanic tribes. The next emperor, Nerva, was old, childless and unpopular with the army. After some of the Praetorian Guard revolted, he adopted Trajan as his heir. In 98 Trajan became emperor.",
+    "rests_on": {
+     "Trajan": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "His greatest win was the conquest of Dacia, the kingdom of Decebalus beyond the Danube. A first war ended in a peace, but Decebalus did not keep to it. So Trajan came back. In 106 his army surrounded the capital, Sarmizegetusa. The first assault was thrown back. The Romans bombarded the city, built a platform to break in and at last destroyed the water pipes. The defenders had to give up.",
+    "rests_on": {
+     "Battle of Sarmizegetusa": [0, 1, 2, 3],
+     "Third Battle of Tapae": [0]
+    }
+   },
+   {
+    "text": "In the first war he had stopped to wait for spring, and Decebalus used the winter to attack the Roman province of Moesia. Trajan had to leave the mountains and go after him. He won at Adamclisi, but both sides lost a great many men. The second war was merciless. Trajan set out to wipe out the Dacian kingdom. Some settlements were completely destroyed, and the fortress at the capital was levelled.",
+    "rests_on": {
+     "Third Battle of Tapae": [1],
+     "Battle of Adamclisi": [0, 1],
+     "Battle of Sarmizegetusa": [1, 4, 5]
+    }
+   },
+   {
+    "text": "The senate called him “the best ruler”. In a war against the Parthian Empire he also took Armenia, Mesopotamia and Assyria. When he died in 117, the Roman Empire was larger than at any other time. He is not higher because we know little about most of the fighting he led. The battles we can follow were all against one enemy, Decebalus.",
+    "rests_on": {
+     "Trajan": [5, 6, 7, 8],
+     "Third Battle of Tapae": [2],
+     "Battle of Sarmizegetusa": [0]
+    }
+   }
+  ],
+  "Charlemagne": [
+   {
+    "text": "Charlemagne became king of the Franks in 768, together with his brother Carloman. They marched against a rebellion in Aquitaine, but Carloman went home and Charlemagne finished the war alone. In 771 Carloman suddenly died. Charlemagne moved at once to take his brother’s lands. Carloman’s widow fled with her children to Desiderius, the king of the Lombards.",
+    "rests_on": {
+     "Charlemagne": [0, 1, 2],
+     "Siege of Pavia (773–774)": [0]
+    }
+   },
+   {
+    "text": "His greatest win was over these Lombards. The pope asked him for help against Desiderius, and in 773 he crossed the Alps with an army in two halves. His uncle Bernard led one of them. The Lombards had blocked the way, but scouts found another route, and the defenders fled to Pavia. Charlemagne cut the city off and starved it. In June 774 Desiderius gave up, and Charlemagne made himself king of the Lombards.",
+    "rests_on": {
+     "Siege of Pavia (773–774)": [1, 2, 3, 4],
+     "Charlemagne": [3, 4]
+    }
+   },
+   {
+    "text": "In 778 he invaded Spain and tore down the walls of Pamplona. On the way home the Basques ambushed his rearguard at Roncevaux and killed every man, including Roland, who became a legend. The war against the Saxons was far darker. In 782, the annals say, he had 4,500 Saxon prisoners beheaded at Verden. His armies carried Saxons off into slavery, and his laws punished pagan customs with death.",
+    "rests_on": {
+     "Battle of Roncevaux Pass": [0, 1, 2, 3],
+     "Charlemagne": [5, 6, 7, 8]
+    }
+   },
+   {
+    "text": "On Christmas Day 800 the pope crowned him emperor, the first in the West for over 300 years. He is often called “the father of Europe”. He is not higher because few battles that he led himself are recorded, and one of those is the defeat at Roncevaux. Much of his war in Saxony was burning and laying waste, and in his years as emperor he rarely led an army in person.",
+    "rests_on": {
+     "Charlemagne": [9, 10, 11, 12, 13, 5, 14, 15],
+     "Battle of Roncevaux Pass": [4]
+    }
+   }
+  ],
+  "Louis-Nicolas Davout": [
+   {
+    "text": "Davout came from a poor noble family in Burgundy with a tradition of army service. He took the side of the French Revolution, but he was still removed from active service because of his noble birth. He came back, followed Napoleon to Egypt and won his trust. In 1804 Napoleon made him a marshal. None of the others was as young or had done so little, and many generals held it against him.",
+    "rests_on": {
+     "Louis-Nicolas Davout": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "His great day was 14 October 1806. Napoleon was fighting one Prussian army at Jena. At Auerstedt, Davout ran into the main one with a single corps, just one part of Napoleon’s army. He was outnumbered more than two to one. His men held off attack after attack, then went forward and drove the Prussians from the field. Napoleon did not believe the first report and joked that the marshal, who had poor eyesight, must be seeing double. As a reward, Davout’s men entered Berlin first.",
+    "rests_on": {
+     "Battle of Jena–Auerstedt": [0, 1, 2, 3],
+     "Louis-Nicolas Davout": [5]
+    }
+   },
+   {
+    "text": "In 1812 he marched into Russia with Napoleon. On the retreat he led the rear guard, was judged too slow and was replaced. His darkest act came later, when he held the city of Hamburg for Napoleon through a long siege. He drove up to 25,000 of the city’s poorest people out into the winter cold. Many of them died of cold and hunger.",
+    "rests_on": {
+     "Louis-Nicolas Davout": [6, 7, 8, 9]
+    }
+   },
+   {
+    "text": "Davout is famous as “The Iron Marshal”. He was strict, he forbade his men to plunder, and his corps was trusted with the hardest work. He still held Hamburg when Napoleon gave up the throne in 1814. He is not higher because he did his greatest work as the leader of one corps in Napoleon’s army. In the Waterloo campaign he was kept in Paris as minister of war. Napoleon lost.",
+    "rests_on": {
+     "Louis-Nicolas Davout": [10, 11, 12, 13, 14],
+     "Siege of Hamburg": [0]
+    }
+   }
+  ],
+  "Zhuge Liang": [
+   {
+    "text": "Zhuge Liang was orphaned early. He lived like a peasant and was known as the “Sleeping Dragon”. The warlord Liu Bei came to see him three times. Zhuge Liang gave him a plan: win land in the south and west, join with Sun Quan in the east, and fight Cao Cao in the north. Liu Bei said he was like a fish that had found water.",
+    "rests_on": {
+     "Zhuge Liang": [0, 1, 2, 3, 4]
+    }
+   },
+   {
+    "text": "In 208 Cao Cao came south and beat Liu Bei. Zhuge Liang went to win Sun Quan as an ally. Sun Quan sent 30,000 men, and together they beat Cao Cao at Red Cliffs. Zhuge Liang’s own best campaign was in the south in 225. The story goes that he caught a local leader, Meng Huo, seven times before the man gave up.",
+    "rests_on": {
+     "Zhuge Liang": [5, 6, 7, 8, 9, 10]
+    }
+   },
+   {
+    "text": "His worst failure came in 228. He invaded the state of Wei, and three districts came over to him. But he gave the vanguard to Ma Su, who ignored his orders and was badly beaten at Jieting. The districts were lost again. He had Ma Su executed, took the blame and asked to be demoted. That same winter he attacked the fortress of Chencang. Only 1,000 men held it, but after 20 days he gave up, as more Wei troops were on their way.",
+    "rests_on": {
+     "Zhuge Liang": [11, 12, 13, 14, 15, 16]
+    }
+   },
+   {
+    "text": "In 234 he attacked Wei for the last time. The enemy general Sima Yi stayed in camp, even when he was sent women’s ornaments to mock him. After more than 100 days Zhuge Liang fell ill and died. A famous novel made him a genius who could call up the wind. He is not higher because his attacks on Wei brought no breakthrough. Once he won a battle and had to retreat for lack of supplies.",
+    "rests_on": {
+     "Battle of Wuzhang Plains": [0],
+     "Zhuge Liang": [17, 18, 19, 20, 21, 22]
+    }
+   }
+  ]
+ }
+}

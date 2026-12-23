@@ -81,6 +81,7 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .record { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 28px 0 8px; padding: 0; }
 .record div { margin: 0; } .record dt { color: var(--soft); font-size: 1rem; } .record dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
 .story { font-size: 1.3rem; line-height: 1.5; max-width: 60ch; margin: 18px 0 0; }
+.why { padding: 26px 0; border-bottom: 1px solid var(--line); } .why h2 { margin: 0; } .why .role { margin: 2px 0 0; } .why .bars { max-width: 420px; margin: 14px 0 0; }
 .tale p { max-width: 62ch; line-height: 1.6; }
 .wars { margin: 12px 0 0; max-width: 66ch; } .person { padding-top: 44px; } .person .role { font-size: 1.3rem; color: var(--soft); margin: 8px 0 0; } .life { white-space: nowrap; }
 .years { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 8px; padding: 0; list-style: none; }
@@ -204,6 +205,7 @@ FEW_JS = """
 """
 ICON = "data:image/svg+xml," + quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#1f4f8a' d='M2 7h28v18H2z'/><path stroke='#fff' stroke-width='2.4' d='M2 7l28 18M30 7L2 25'/></svg>")
 HOME = 25  # generals on the first page
+FURTHER = 100  # famous names below this place have a page that says why
 KINDS = {'land': ('In field battles', 'field battles', 'f'), 'siege': ('In sieges', 'sieges', 's'), 'sea': ('At sea', 'battles at sea', 'w')}
 
 
@@ -372,6 +374,7 @@ class WorldPages:
         (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
         self.home()
         self.great()
+        self.further_down()
         self.everyone()
         self.others()
         for g in self.generals:
@@ -394,6 +397,7 @@ class WorldPages:
             f'<p class="note">Every battle {esc(g.name)} commanded, in order. Filled: won.{" Hollow: lost." if g.lost else ""}{" Half: undecided." if g.drawn else ""}</p></div></section>'
             f'<main class="wrap"><h2>The top {HOME}</h2><p>{self.THREE}</p>{self.GREAT_HEAD}<ol class="list great">' + ''.join(map(self.great_row, self.greatest[:HOME])) + '</ol>'
             f'<p><a href="greatest.html">See all {len(self.greatest)}</a></p>'
+            f'{self.where()}'
             f'<h2>The greatest of each age</h2><div class="ages">{ages}</div>'
             f'<h2>The best in battle</h2><p>Forget the wars and the empires: who won more battles than anybody would have expected? This ranking covers {len(self.generals):,} generals and '
             f'{counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p><div class="ages">{kinds}</div></main>')
@@ -421,11 +425,26 @@ class WorldPages:
         ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(x.general.age == key for x in self.greatest))
         body = (
             f'<main class="wrap plain"><h1>The greatest generals</h1><p>{self.THREE}</p>'
-            f'<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p>'
+            f'{self.where()}<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
             f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div></div>'
             f'<p class="count" aria-live="polite">All {len(self.greatest)}</p>{self.GREAT_HEAD}<ol class="list great" data-find>' + ''.join(map(self.great_row, self.greatest)) + '</ol></main>')
         self.write('greatest.html', 'The greatest generals in history', 'The greatest generals in history, ranked by their battles, their wars and what they changed.', body, scripts=('others.js',))
+
+    def where(self):
+        """The way to the famous names further down."""
+        return f'<p>Looking for Hannibal, Nelson or Rommel? <a href="where-is-hannibal.html">Why {len(self.world.surprises)} famous generals are not higher</a></p>'
+
+    def further_down(self):
+        """Famous generals outside the first hundred, each with the last paragraph of the story, which says why."""
+        found = [self.graded[key] for key in self.world.surprises]
+        items = ''.join(
+            f'<section class="why"><h2>{self.link(x.general)}</h2><p class="role">{ordinal(x.place)} of the greatest, {ordinal(x.general.place)} in battle</p>'
+            f'<p>{esc(x.general.long[-1])}</p>{self.parts(x)}</section>' for x in found)
+        body = (
+            f'<main class="wrap plain"><h1>Where is Hannibal?</h1><p>Some of the most famous generals in history are not among our first {FURTHER}. Here are {len(found)} of them, and why. '
+            f'Follow a name for the whole story and all battles.</p><p>{self.THREE}</p>{items}<p><a href="greatest.html">See all {len(self.greatest)} of the greatest generals</a></p></main>')
+        self.write('where-is-hannibal.html', 'Where is Hannibal? Famous generals who are not higher', f'Why {len(found)} famous generals, from Hannibal to Rommel, are not among our first {FURTHER}.', body)
 
     def impact(self, g):
         """What the list of the greatest says about somebody."""
@@ -606,7 +625,7 @@ class WorldPages:
             'The rest is luck and everything the model does not know.</p>'
             + self.surprises() + '<h2>What the ranking by battles cannot tell you</h2><ul>'
             '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
-            '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts for all battles of the 200 greatest generals, and elsewhere only where something looked odd. So now and then the wrong one gets the credit.</li>'
+            '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts for all battles of the 200 greatest generals and of 25 famous ones further down, and elsewhere only where something looked odd. So now and then the wrong one gets the credit.</li>'
             '<li>It measures battles won beyond what was to be expected, and nothing else. Conquests, planning, supply, politics and the art of avoiding a battle do not show up here. A high place does not make somebody a better general in every sense, let alone a good person.</li>'
             f'<li>For {s["size_guessed_share"]:.0%} of the battles we found no number for at least one of the armies. There we made our best guess, from what is known about the campaign or from similar battles of the same war and time. '
             'Such a guess can easily be twice too large or too small. Very large armies from before 1500 were made smaller, because the chroniclers exaggerated. The pages mark our guesses with “about”.</li>'

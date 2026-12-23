@@ -12,6 +12,27 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Where is Hannibal? 25 famous generals further down, 2026-12-23
+
+Many readers will look for Hannibal, Lee, Nelson or Rommel near the top and not find them. The owner agreed to check their battles, write their stories and explain their places on a page of its own.
+
+- **Who:** 25 famous names outside the first 100 of the greatest, chosen by hand before anything was read. The list is in [`surprises-v1.json`](../data/world/surprises-v1.json).
+- **What was read:** every article about a battle that one of them led and that nobody had read before, and those of people whom the corrections moved close to place 200. 248 battles were read for the first time.
+- **Leaders:** those of 59 battles were changed, about 1 in 4. That is far more than in the first two rounds. Some of it is shared command, but many were plain mistakes: Fitz John Porter and not McClellan led at Malvern Hill and Gaines’ Mill,
+  Rehnskiöld commanded at Poltava because Charles XII was wounded, Rommel shared the command against Battleaxe, and Rupertus and not Vandegrift held Henderson Field.
+- **Results and missing battles:** the Tagus (220 BC) and Savannah (1864) had no readable winner and are now in. Marietta and the Tianshui revolts are out, because the first is counted battle by battle and the second is not one battle. The siege of the legations in Peking had been
+  left out by mistake since the first version: a leader set by hand stood on the wrong side, so the same man led both. All leaders set by hand were then compared with the sides of the tables, and no other mistake of this kind was found.
+- **The greatest generals:** Hannibal 317 to 298, Lee 316 to 338, Nelson 323 to 336, Rommel 352 to 321, Subutai 167 to 145, Charles XII 429 to 443. None of the 25 reached the first 100, and no grade was changed. Outside the 25, McClellan fell from 83 to 257 in battle and Vandegrift from 174 to 338,
+  and Joseph E. Johnston rose from 307 to 160.
+- **New grades:** Boris Sheremetev, Prince Henry of Prussia, Joseph E. Johnston, Alauddin Khalji and Filipp Golikov came into the first 200 by battles. An agent graded them without seeing the first grades, and no two grades were three points apart.
+  This moved the common scale a little, and Murad II passed Nurhaci for place 25. So he has a longer story too, and Nurhaci keeps his.
+- **The stories:** four paragraphs each, and the last one says why this person is not higher. Agents compared every sentence with its sources and asked for 51 corrections, which were made: wrong order, missing crimes, claims such as "his greatest win" that no source makes,
+  and phrases too close to the article.
+- **Hidden battles:** 67.2% right instead of 67.4%, log loss 0.604 instead of 0.603. As before, correcting leaders does not make the predictions better.
+- **Not changed, and why:** at Gonaïves (1794) two articles contradict each other about whether Toussaint Louverture was there. Sanfengshan stays with Tolui, whom the introduction credits, and not with Subutai. A few battles are missing because the program takes a heading in the table for a commander on both sides
+  (Akhaltsikhe, Engen, Azov 1637 and 1736).
+- This work was checked by its author and by agents of the same model, not reviewed by anybody else.
+
 ## Who really led the battles of places 101 to 200, 2026-12-23
 
 The owner agreed to the same check for the next hundred of the greatest generals, and to short stories for everybody in the first 200 who had none.
