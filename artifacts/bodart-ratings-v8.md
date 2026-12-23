@@ -45,13 +45,13 @@ Commanders are ranked only against others they are linked to through battles. Th
 | 29 | 9–72 | Moreau | France | 13–5 | `+0.65` (-0.76 to +2.05) | 24 | 15 |
 | 30 | 5–81 | Archduke Johann | Austria / Empire | 3–3 | `+0.65` (-1.21 to +2.50) | 43 | 29 |
 
-The other 60 are in the [table](../artifacts/bodart-ratings-v8.csv) and the interactive explorer. A dash means that v7 did not rank the commander in its largest network. Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.
+The other 60 are in the [table](../artifacts/bodart-ratings-v8.csv). A dash means that v7 did not rank the commander in its largest network. Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.
 
 **Some places need a word.** Bianchi is third after three victories, two of them over armies more than twice the size of his. With so few battles he could stand almost anywhere. Alvinczy won only two of his four battles, but all four were against Napoleon. Wellington won all of his 18 battles, and without nations he comes before Napoleon.
 
 ### Smaller networks
 
-No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.
+No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md), which uses many more battles, makes this guess and puts everyone into one list.
 
 | Network | Years | Ranked commanders, best first |
 |---:|---|---|
@@ -241,7 +241,7 @@ Agreement is the rank correlation with the main order in the largest network; 1 
 
 ## How decisive the victories were
 
-In 900 battles each side had one commander and Bodart gives both sides' losses. A second model grades these results by the losses as well as the winner, from -1 for a crushing defeat to +1 for a crushing victory. It keeps v5's method: troop numbers and commander, without nations. Predicting other years, its typical error (RMSE) is `0.6623`, against `0.7241` from troop numbers alone. The table and explorer show its ranks beside the main ones.
+In 900 battles each side had one commander and Bodart gives both sides' losses. A second model grades these results by the losses as well as the winner, from -1 for a crushing defeat to +1 for a crushing victory. It keeps v5's method: troop numbers and commander, without nations. Predicting other years, its typical error (RMSE) is `0.6623`, against `0.7241` from troop numbers alone. The table shows its ranks beside the main ones.
 
 ## Limits
 

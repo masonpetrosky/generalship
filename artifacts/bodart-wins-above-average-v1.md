@@ -37,7 +37,7 @@ The three add up to the battles he won. The number grows with the number of batt
 | 19 | 11–74 | Hereditary Prince of Orange (1793–1794) | Austria / Empire; Netherlands | 3 | 2 | 0.8 | **+0.5** (-0.4 to +1.5) | +0.7 | 12 |
 | 20 | 12–61 | Bianchi | Austria / Empire | 3 | 3 | 1.4 | **+0.5** (-0.1 to +1.5) | +1.1 | 3 |
 
-This is the largest network of commanders linked by battles, with 90 ranked. At its other end stand Masséna (-1.0), Clerfayt (-0.7), Pichegru (-0.7), Jourdan (-0.6), Hotze (-0.6). All 186 ranked commanders are in the [table](../artifacts/bodart-wins-above-average-v1.csv) and the interactive explorer.
+This is the largest network of commanders linked by battles, with 90 ranked. At its other end stand Masséna (-1.0), Clerfayt (-0.7), Pichegru (-0.7), Jourdan (-0.6), Hotze (-0.6). All 186 ranked commanders are in the [table](../artifacts/bodart-wins-above-average-v1.csv).
 
 **Most numbers are small and uncertain.** 169 of the 186 commanders are within one win of average. The 95% range lies wholly above zero for Napoleon, Wellington and Eugene of Savoy, and wholly below zero for nobody.
 
@@ -45,7 +45,7 @@ This is the largest network of commanders linked by battles, with 90 ranked. At 
 
 ### Smaller networks
 
-No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.
+No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md), which uses many more battles, makes this guess and puts everyone into one list.
 
 | Network | Years | Ranked commanders, most wins above average first |
 |---:|---|---|

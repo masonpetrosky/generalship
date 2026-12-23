@@ -1,0 +1,1156 @@
+{
+ "groups": [
+  [
+   "Britain",
+   "^britain$"
+  ],
+  [
+   "United States",
+   "^usa_union$"
+  ],
+  [
+   "Confederate States",
+   "^usa_confederate$"
+  ],
+  [
+   "Parliament (England)",
+   "^england_parliament$"
+  ],
+  [
+   "Naples and Sicily",
+   "^naples$"
+  ],
+  [
+   "Coalition against France",
+   "^allied_coalition$|^(?:first|second|sixth|seventh) coalition$"
+  ],
+  [
+   "Saxony",
+   "^saxony$|^(?:electorate|duchy|kingdom) of saxony$"
+  ],
+  [
+   "Bavaria",
+   "^bavaria$|^(?:electorate|duchy|kingdom) of bavaria$|^history of bavaria$"
+  ],
+  [
+   "Bohemia",
+   "^bohemia_insurgents$|^(?:duchy|kingdom) of bohemia$|^lands of the bohemian crown$|^czech lands"
+  ],
+  [
+   "Hesse",
+   "^hesse$|^landgraviate of hesse"
+  ],
+  [
+   "Hanover",
+   "^hanover$|^(?:electorate|kingdom) of hanover$"
+  ],
+  [
+   "Irish rebels",
+   "^ireland_insurgents$"
+  ],
+  [
+   "Tyrolean rebels",
+   "^tyrol_insurgents$"
+  ],
+  [
+   "Monmouth rebels",
+   "^england_insurgents$"
+  ],
+  [
+   "Confederation of the Rhine",
+   "^rhine_confederation$"
+  ],
+  [
+   "Anglo-Saxons",
+   "^wessex|^mercia|^northumbria|^kingdom of (?:northumbria|wessex|mercia|east anglia|kent|essex|sussex)|^anglo-saxon"
+  ],
+  [
+   "Córdoba",
+   "^emirate of cordoba|^caliphate of cordoba|cordoba$"
+  ],
+  [
+   "Delhi Sultanate",
+   "^delhi sultanate|^khalji|^tughlaq|^lodi|dynasty \\(delhi"
+  ],
+  [
+   "Confederate States",
+   "^confederate states(?! of lanao)|^confederate army(?! \\(peru)|^confederacy \\(american|^cs army|^csa$|^confederate government"
+  ],
+  [
+   "United States",
+   "^united states(?! of venezuela)|^union \\(american|^union army|^thirteen colonies|^united colonies|^confederation period|^continental army|^patriot \\(american|^american revolution|^usa$|^us$|^union$|^american expeditionary|^patriots?$|^continental "
+  ],
+  [
+   "Republic of Texas",
+   "^(?:republic of )?texas|^texian"
+  ],
+  [
+   "French Resistance",
+   "french resistance"
+  ],
+  [
+   "Vichy France",
+   "vichy"
+  ],
+  [
+   "France",
+   "^france|^kingdom of france|^french|^(?:first|second|third|fourth) french|^early modern france|^july monarchy|^bourbon restoration|^free france|^new france|^history of france|^army of (?:italy|the rhine)|^valois|^armagnac|^house of valois|^french royal|^royal army \\(france|^kingdom of the french"
+  ],
+  [
+   "Parliament (England)",
+   "^roundhead|^parliamentarian|^new model|^parliament of england"
+  ],
+  [
+   "Royalists (England)",
+   "^cavalier|^royalists?$"
+  ],
+  [
+   "Britain",
+   "^uk\\b|^ukgbni|^royal air force|^special air service|^henry i of england|^supporters of henry i$|^monmouth rebellion|^kingdom of england|^england$|^commonwealth of england|^the protectorate|^kingdom of great britain|^great britain|^united kingdom(?! of (?:portugal|the netherlands|poland))|^british(?! band)|^royal navy|^east india company|^angevin empire|^government of the united kingdom|^anglo-|^english|^presidency|^bengal presidency|^bombay|^madras|^company rule|^ukgbi"
+  ],
+  [
+   "Australia",
+   "^australia"
+  ],
+  [
+   "Canada",
+   "^canad|^province of canada"
+  ],
+  [
+   "Scotland",
+   "^kingdom of scotland|^scotland|^kingdom of alba$|^scottish"
+  ],
+  [
+   "Spanish Republic",
+   "^second spanish republic|^spanish republic|republican faction"
+  ],
+  [
+   "Nationalist Spain",
+   "nationalist faction|^francoist spain|^nationalist spain"
+  ],
+  [
+   "Spain",
+   "^spain|^spanish|^habsburg spain|^kingdom of spain|^history of spain|^enlightenment (?:in )?spain|^restoration \\(spain|^restoration spain|^philip v|^governorate|^viceroyalty|^captaincy general|^catholic monarchs|^new spain|^crown of spain|^mid-nineteenth-century spain|^bourbon spain|^royalist \\(spanish|^royalists \\(spanish|^bourbonists"
+  ],
+  [
+   "Castile",
+   "^crown of castile|^kingdom of castile|^castile"
+  ],
+  [
+   "Aragon",
+   "^crown of aragon|^kingdom of aragon|^aragon"
+  ],
+  [
+   "Portugal",
+   "^portug|^united kingdom of portugal|^kingdom of portugal|^first portuguese|^estado novo \\(portugal"
+  ],
+  [
+   "Netherlands",
+   "^dutch|^netherlands|^united provinces$|^union of utrecht|^kingdom of the netherlands|^united kingdom of the netherlands|^batavian|^states army|^kingdom of holland|^geuzen|^royal netherlands|^wic$|^voc$"
+  ],
+  [
+   "Belgium",
+   "^belgi"
+  ],
+  [
+   "Sweden",
+   "^sweden|^swedish|^kingdom of sweden|^history of sweden|^union between sweden"
+  ],
+  [
+   "Denmark",
+   "^denmark|^kingdom of denmark|^danish(?!mend)|^kalmar union"
+  ],
+  [
+   "Norway",
+   "^norw|^kingdom of norway"
+  ],
+  [
+   "Austria",
+   "^habsburg monarchy|^habsburg|^austria|^archduchy of austria|^duchy of austria|^austrian|^imperial (?:army|troops|forces)|^holy roman empire|^imperial$|^house of habsburg|^kingdom of austria|^cisleithania|^charles v, holy"
+  ],
+  [
+   "Germany",
+   "^kingdom of prussia|^prussia(?!n confederation)|^duchy of prussia|^german(?!ic)|^weimar|^nazi|^north german|^brandenburg|^electorate of brandenburg|^wehrmacht|^free state of prussia"
+  ],
+  [
+   "German kings",
+   "^kingdom of germany|^east francia"
+  ],
+  [
+   "Soviet Union",
+   "^soviet|^russian sfsr|^russian soviet|^red army|^bolshevik|^ukrainian soviet|^russian socialist|^ussr|^workers\\' and peasants\\' red"
+  ],
+  [
+   "White Russians",
+   "^white (?:movement|army|russ)|^armed forces of south russia|^volunteer army|^russian state"
+  ],
+  [
+   "Russia",
+   "^russia|^russian|^tsardom(?! of bulgaria)|^grand duchy of moscow|^grand principality of moscow|^muscov|^principality of moscow|^imperial russia"
+  ],
+  [
+   "Kievan Rus",
+   "^kievan rus|^rus\\'? people|^rus\\'?$"
+  ],
+  [
+   "Poland",
+   "^polish|^united kingdom of poland|^poland|^kingdom of poland|^crown of the kingdom of poland|^duchy of poland|^second polish|^duchy of warsaw|^congress poland|^civitas schinesghe|^kosciuszko|^duchy of (?:krakow|masovia|sandomierz)"
+  ],
+  [
+   "Lithuania",
+   "^grand duchy of lithuania|^lithuania|^kingdom of lithuania"
+  ],
+  [
+   "Barbary states",
+   "^ottoman algeria|^ottoman tunis|^ottoman tripoli|^regency of|^barbary|^beylik of tunis|^deylik|^eyalet of tunis|^algiers|^ottoman algiers|^karamanli"
+  ],
+  [
+   "Turkey",
+   "^turk(?:ey|ish)|^grand national assembly|^ankara gov|^government of the grand national"
+  ],
+  [
+   "Ottoman Empire",
+   "^ottoman"
+  ],
+  [
+   "Rome",
+   "^optimates|^pompeians|^roman senate|^pompey|^populares|^caesarians|^julius caesar|^caesar\\'s faction|^senate of rome|^mark antony|^octavian$|^augustus$|^(?:forces of )?(?:licinius|constantine)$|^maxentian|^septimius severus|^pescennius niger|^(?:forces of )?maximinus|^otho$|^vitellius|^macrinus|^elagabalus|^gordian i$|^procopius$|^sullans|^marians|^sertori|^decius\\'s army|^philip\\'s army|^aemilianus|^trebonianus|^maximus of hispania|^honorius|^late roman army|^catilinarian|^ricimer|^orestes$|^julius nepos|^second triumvirate|^roman (?:republic|empire|kingdom|britain)|^western roman|^ancient rome|^principate|^rome$|^severan|^constantin|^gallic empire"
+  ],
+  [
+   "Byzantium",
+   "^byzantine|^eastern roman|^empire of nicaea|^byzantium|^east roman"
+  ],
+  [
+   "Carthage",
+   "^ancient carthage|^carthag"
+  ],
+  [
+   "Athens",
+   "^classical athens|^athens|^delian league"
+  ],
+  [
+   "Sparta",
+   "^sparta|^peloponnesian league"
+  ],
+  [
+   "North Macedonia",
+   "^(?:north |republic of )?macedonia$"
+  ],
+  [
+   "Macedon",
+   "^macedon|^antigonid|^kingdom of macedon|^argead"
+  ],
+  [
+   "Syracuse",
+   "^syracuse|^magna graecia"
+  ],
+  [
+   "Thebes",
+   "^thebes|^boeotia"
+  ],
+  [
+   "Epirus",
+   "^epirus|^kingdom of epirus"
+  ],
+  [
+   "Seleucids",
+   "^seleucid"
+  ],
+  [
+   "Ptolemies",
+   "^ptolem"
+  ],
+  [
+   "Persia (Achaemenid)",
+   "^achaemenid|^first persian|^persian empire"
+  ],
+  [
+   "Persia (Sasanian)",
+   "^sasan|^sassan"
+  ],
+  [
+   "Parthia",
+   "^parthia"
+  ],
+  [
+   "Samnites",
+   "^samni"
+  ],
+  [
+   "Goths",
+   "^goths|^visigoth|^ostrogoth|^kingdom of the visigoths|^thervingi|^greuthungi"
+  ],
+  [
+   "Vandals",
+   "^vandal|^kingdom of the vandals"
+  ],
+  [
+   "Huns",
+   "^hun(?:s|nic)"
+  ],
+  [
+   "Franks",
+   "^frank|^francia|^austrasia|^neustria|^west francia|^kingdom of the franks|^carolingian|^merovingian|^frankish"
+  ],
+  [
+   "Lombards",
+   "^lombards|^kingdom of the lombards"
+  ],
+  [
+   "Vikings",
+   "^viking|^great heathen|^danelaw|^danes \\(|^norsemen|^kingdom of dublin|^norse"
+  ],
+  [
+   "Early Caliphate",
+   "^rashidun|^first islamic|^islamic state of medina|^muhammad$|^muslims$"
+  ],
+  [
+   "Umayyads",
+   "^umayyad"
+  ],
+  [
+   "Abbasids",
+   "^abbasid"
+  ],
+  [
+   "Fatimids",
+   "^fatimid"
+  ],
+  [
+   "Ayyubids",
+   "^ayyubid"
+  ],
+  [
+   "Mamluks",
+   "^mamluk(?! dynasty \\((?:delhi|iraq)| dynasty of iraq| dynasty of delhi)|^bahri|^burji"
+  ],
+  [
+   "Almoravids",
+   "^almoravid"
+  ],
+  [
+   "Almohads",
+   "^almohad"
+  ],
+  [
+   "Seljuks",
+   "^seljuk|^seljuq|^sultanate of rum"
+  ],
+  [
+   "Crusaders",
+   "^crusad|^kingdom of jerusalem|^principality of antioch|^county of (?:edessa|tripoli)|^knights templar|^first crusade|^second crusade|^third crusade|^latin empire"
+  ],
+  [
+   "Hospitallers",
+   "^knights hospitaller|^hospitaller|^sovereign military|^order of saint john|^knights of malta"
+  ],
+  [
+   "Teutonic Order",
+   "^teutonic|^state of the teutonic|^livonian|^sword brethren"
+  ],
+  [
+   "Golden Horde",
+   "^golden horde|^great horde"
+  ],
+  [
+   "Mongols",
+   "^mongol|^yuan dynasty|^ilkhan|^chagatai"
+  ],
+  [
+   "Timurids",
+   "^timurid"
+  ],
+  [
+   "Mughals",
+   "^mughal"
+  ],
+  [
+   "Marathas",
+   "^maratha"
+  ],
+  [
+   "Sikhs",
+   "^sikh|^khalsa|^akal sena|^first sikh|^dal khalsa|^sukerchakia"
+  ],
+  [
+   "Ghaznavids",
+   "^ghaznavid"
+  ],
+  [
+   "Ghurids",
+   "^ghurid"
+  ],
+  [
+   "Vijayanagara",
+   "^vijaynagar|^siege of adavani|^battle of tungabhadra river|^vijayanagar"
+  ],
+  [
+   "Afghans",
+   "^durrani|^hotak|^emirate of afghanistan|^afghan|^sadozai|^barakzai|^kingdom of afghanistan|^pashtun"
+  ],
+  [
+   "Iran",
+   "^safavid|^afsharid|^qajar|^zand|^iran|^pahlavi|^islamic republic of iran|^imperial state of iran"
+  ],
+  [
+   "Han China",
+   "^han dynasty|^eastern han|^western han"
+  ],
+  [
+   "Wei",
+   "^cao wei|^cao cao"
+  ],
+  [
+   "Shu Han",
+   "^shu han|^liu bei"
+  ],
+  [
+   "Wu",
+   "^eastern wu|^sun quan"
+  ],
+  [
+   "Tang China",
+   "^tang"
+  ],
+  [
+   "Song China",
+   "^song dynasty|^southern song|^northern song"
+  ],
+  [
+   "Ming China",
+   "^ming|^southern ming"
+  ],
+  [
+   "Qing China",
+   "^qing|^later jin \\(1616|^manchu"
+  ],
+  [
+   "Republic of China",
+   "^republic of china|^nationalist (?:government|china)|^kuomintang|^national revolutionary army|^taiwan"
+  ],
+  [
+   "Communist China",
+   "^people\\'s republic of china|^chinese communist|^chinese soviet|^people\\'s liberation army(?! of macedonia|, nepal)|^china$|^eighth route|^chinese red|^communist party of china"
+  ],
+  [
+   "Taira",
+   "^taira"
+  ],
+  [
+   "Minamoto",
+   "^minamoto"
+  ],
+  [
+   "Oda",
+   "^oda "
+  ],
+  [
+   "Takeda",
+   "^takeda"
+  ],
+  [
+   "Uesugi",
+   "^uesugi|^nagao"
+  ],
+  [
+   "Hōjō",
+   "^(?:later|late)? ?hojo"
+  ],
+  [
+   "Tokugawa",
+   "^tokugawa|^matsudaira"
+  ],
+  [
+   "Toyotomi",
+   "^toyotomi"
+  ],
+  [
+   "Japan",
+   "^empire of japan|^japan|^imperial japan|^meiji|^government of meiji"
+  ],
+  [
+   "North Korea",
+   "^north korea|^korean people"
+  ],
+  [
+   "South Korea",
+   "^south korea|^first republic of korea"
+  ],
+  [
+   "Korea",
+   "^joseon|^korean? empire"
+  ],
+  [
+   "North Vietnam",
+   "^north viet|^viet minh|^democratic republic of vietnam|^viet cong|^people\\'s army of vietnam|^vietnam$|^vietnam people|^national liberation front(?! (?:of|\\((?!south vietnam|vietnam)))"
+  ],
+  [
+   "South Vietnam",
+   "^south viet|^state of vietnam|^republic of vietnam"
+  ],
+  [
+   "Lancaster",
+   "^house of lancaster|^lancastrian"
+  ],
+  [
+   "York",
+   "^house of york|^yorkist"
+  ],
+  [
+   "Jacobites",
+   "^jacobit"
+  ],
+  [
+   "Swiss",
+   "^(?:old )?swiss|^switzerland"
+  ],
+  [
+   "Venice",
+   "^republic of venice|^venice|^venetian"
+  ],
+  [
+   "Genoa",
+   "^republic of genoa|^genoa"
+  ],
+  [
+   "Italy",
+   "^royal italian army|^kingdom of italy(?! \\(holy)|^italy|^italian(?! rebels)|^kingdom of sardinia|^duchy of savoy|^savoy|^sardinia|^fascist italy|^county of savoy|^piedmont|^kingdom of piedmont"
+  ],
+  [
+   "Naples and Sicily",
+   "^kingdom of (?:naples|sicily|the two sicilies)|^two sicilies"
+  ],
+  [
+   "Papal States",
+   "^papal|^papacy"
+  ],
+  [
+   "Hungary",
+   "^kingdom of hungary|^principality of hungary|^hungar|^royal hungary|^magyar|^kuruc"
+  ],
+  [
+   "Bulgaria",
+   "^first bulgarian|^second bulgarian|^bulgaria|^kingdom of bulgaria|^principality of bulgaria|^tsardom of bulgaria"
+  ],
+  [
+   "Serbia",
+   "^serbia|^kingdom of serbia|^serbian|^principality of serbia|^revolutionary serbia"
+  ],
+  [
+   "Greece",
+   "^greece|^kingdom of greece|^first hellenic|^greek|^second hellenic|^filiki"
+  ],
+  [
+   "Romania",
+   "^romania|^kingdom of romania"
+  ],
+  [
+   "Cossacks",
+   "^zaporozh|^cossack|^hetmanate"
+  ],
+  [
+   "Georgia",
+   "^kingdom of georgia"
+  ],
+  [
+   "Ethiopia",
+   "^ethiopia"
+  ],
+  [
+   "Boers",
+   "^boer|^south african republic|^orange free|^transvaal|^voortrekker"
+  ],
+  [
+   "Zulu",
+   "^zulu"
+  ],
+  [
+   "Mexico",
+   "^mexico|^mexican(?! drug)|^first mexican|^second federal republic of mexico|^centralist republic|^constitutionalists|^united mexican"
+  ],
+  [
+   "Argentina",
+   "^argent|^united provinces of (?:the )?(?:rio|south)|^buenos aires"
+  ],
+  [
+   "Brazil",
+   "^brazil|^empire of brazil"
+  ],
+  [
+   "Chile",
+   "^chile"
+  ],
+  [
+   "Peru",
+   "^peru(?!gia)|^confederate army \\(peru"
+  ],
+  [
+   "Gran Colombia",
+   "^gran colombia|^united provinces of new granada|^second republic of venezuela|^third republic of venezuela|^first republic of venezuela|^republic of colombia"
+  ],
+  [
+   "Grand Alliance",
+   "^list of participants in the nine years"
+  ],
+  [
+   "Comuneros",
+   "^list of people associated with the revolt of the comuneros"
+  ],
+  [
+   "South Africa",
+   "^(?:union of |republic of )?south africa$"
+  ],
+  [
+   "Canada",
+   "^(?:dominion of )?canada$"
+  ],
+  [
+   "New Zealand",
+   "^(?:dominion of )?new zealand$"
+  ],
+  [
+   "Israel",
+   "^israel$|^israel defense|^haganah|^state of israel"
+  ],
+  [
+   "New Kingdom of Egypt",
+   "^egyptian empire"
+  ],
+  [
+   "Egypt",
+   "^egypt|^united arab republic|^muhammad ali dynasty|^khedivate|^kingdom of egypt|^sultanate of egypt"
+  ],
+  [
+   "Syrian opposition",
+   "^syrian (?:opposition|interim|national coalition|rebels?|free army|salvation|national army)|^free syrian army"
+  ],
+  [
+   "Syrian Kurds",
+   "^syrian democratic forces|^people\\'s defense units|^people\\'s protection units|^ypg$"
+  ],
+  [
+   "Syria",
+   "^syria|^ba\\'athist syria"
+  ],
+  [
+   "Iraqi insurgents",
+   "^iraqi (?:insurg|rebel)"
+  ],
+  [
+   "Iraq",
+   "^iraq|^ba\\'athist iraq|^kingdom of iraq"
+  ],
+  [
+   "Pakistani Taliban",
+   "^pakistani taliban|^tehrik-i-taliban|^tehreek-e-taliban"
+  ],
+  [
+   "Pakistan",
+   "^pakistan(?! national congress)|^dominion of pakistan"
+  ],
+  [
+   "India",
+   "^india$|^indian union$|^dominion of india|^republic of india|^indian army"
+  ],
+  [
+   "Ukraine",
+   "^ukraine$"
+  ],
+  [
+   "Confederate States",
+   "^csa\\b|^confederate(?: cavalry| department.*)?$|^missouri state guard"
+  ],
+  [
+   "United States",
+   "^usa\\b|^patriots? \\(|^army of the potomac|^union (?:cavalry|supply)|^various union|^u\\.s\\. army|^army of northeastern virginia|^green mountain boys|^vermont republic|^committees of safety"
+  ],
+  [
+   "Germany",
+   "^ger\\b|^luftwaffe|^kriegsmarine|^waffen-ss|^schutzstaffel|^high seas fleet|^imperial german army|^selbstschutz|^margraviate of brandenburg|^prince-bishopric of prussia"
+  ],
+  [
+   "Italy",
+   "^ita\\b|^kingdom of the south$"
+  ],
+  [
+   "Communist China",
+   "^prc\\b|^communist-controlled china|^east china field army|^northeast democratic allied army|^new fourth army"
+  ],
+  [
+   "Soviet Union",
+   "^rsfsr|^nkvd|^communist party of the soviet union|^ukrainian ssr|^khorezm psr|^taurida soviet"
+  ],
+  [
+   "White Russians",
+   "^south russia$|^don army$|^army of wrangel|^regional government of northwest russia"
+  ],
+  [
+   "Russia",
+   "^don cossacks|^black sea cossack"
+  ],
+  [
+   "France",
+   "^provisional government of the french republic|^royaume de france|^capetian|^republican france|^government of national defence|^operation barkhane|^montagnard|^proclamation of the abolition"
+  ],
+  [
+   "Vendean rebels",
+   "arm[a-z]* catholique et royale|^catholic and royal arm|^vendean|^chouan"
+  ],
+  [
+   "Spain",
+   "^reign of (?:ferdinand vii|isabella ii)|^first spanish republic|^iberian union|^army of flanders|^tercio|^bourbon reforms|^empire of charles v"
+  ],
+  [
+   "Castile",
+   "^crown of castille|^castilian isabel|^isabella supporters|^henry (?:of trastamara|ii of castile)|^(?:peter|pedro) (?:of castile|the cruel)|^alfonso vi of castile|^sancho ii of castile"
+  ],
+  [
+   "Portugal",
+   "^history of portugal|^estado da india|^estado novo$|^condado portucalense|^county of portugal"
+  ],
+  [
+   "Netherlands",
+   "^states[- ]general|^sovereign principality of the united netherlands|^west india company|^army of the states"
+  ],
+  [
+   "Sweden",
+   "^gustavian|^age of liberty|^sture party|^john iii of sweden|^forces under duke john"
+  ],
+  [
+   "Denmark",
+   "^history of denmark"
+  ],
+  [
+   "Norway",
+   "^history of norway|^petty kingdoms of norway|^norgesveldet"
+  ],
+  [
+   "Poland",
+   "^history of poland|^home army$|^january uprising|^november uprising|^bar confederation|^provisional government of the republic of poland|^people\\'s republic of poland|^(?:lesser|greater) poland"
+  ],
+  [
+   "Lithuania",
+   "^republic of lithuania"
+  ],
+  [
+   "Scotland",
+   "^covenanter|^parliament of scotland|^bruce (?:royalist|loyalist)|^clan bruce"
+  ],
+  [
+   "Ireland under the English crown",
+   "^(?:kingdom|lordship) of ireland|^royal irish constabulary"
+  ],
+  [
+   "Irish Republican Army",
+   "^irish republican army|^provisional (?:ira|irish republican)|^irish volunteers|^army of the irish republic"
+  ],
+  [
+   "Byzantium",
+   "^bardas skleros|^nikephoros|^michael vi strat|^isaac i kom|^john (?:v|vi) (?:palaiologos|kantakouzenos)"
+  ],
+  [
+   "Ottoman Empire",
+   "^(?:musa|suleyman|isa|mustafa|mehmed) (?:celebi|i)$|^kucuk mustafa|^army of (?:bayezid ii|prince selim)|^kayi$|^osman i$"
+  ],
+  [
+   "Mughals",
+   "^aurangzeb|^dara shikoh|^shah shuja|^bahadur shah i$|^azam shah|^sayyid brothers"
+  ],
+  [
+   "Golden Horde",
+   "^mamai|^tokhtamysh"
+  ],
+  [
+   "Mongols",
+   "^borjigin|^tem[uü]jin"
+  ],
+  [
+   "Tokugawa",
+   "^eastern army|^eastern forces"
+  ],
+  [
+   "Toyotomi",
+   "^western army|^western forces|^ishida mitsunari|^azuchi"
+  ],
+  [
+   "Republic of China",
+   "^government of the republic of china|^chiang kai-shek"
+  ],
+  [
+   "North Korea",
+   "^democratic people\\'s republic of korea"
+  ],
+  [
+   "South Korea",
+   "^third republic of korea"
+  ],
+  [
+   "Israel",
+   "^israel"
+  ],
+  [
+   "Chile",
+   "^republic of chile|^liberal republic$|^government junta of chile|^old fatherland|^new fatherland"
+  ],
+  [
+   "Mexico",
+   "^federal government of mexico|^porfiriato|^centralist (?:mexico|government)|^restored republic|^second mexican republic|^federal army$"
+  ],
+  [
+   "Bolivia",
+   "^bolivia|^republic of bolivia|^history of bolivia|^\\d\\w+ bolivian"
+  ],
+  [
+   "Paraguay",
+   "^paraguay|^republic of paraguay|^\\d\\w+ paraguayan"
+  ],
+  [
+   "Peru",
+   "^history of peru"
+  ],
+  [
+   "Brazil",
+   "^first brazilian republic"
+  ],
+  [
+   "Colonies of New England",
+   "^massachusetts bay|^province of massachusetts|^new england"
+  ],
+  [
+   "Dominican Republic",
+   "^(?:second )?dominican republic|^dominican rebels"
+  ],
+  [
+   "Haiti",
+   "haiti$"
+  ],
+  [
+   "Bulgaria",
+   "^history of independent bulgaria"
+  ],
+  [
+   "Bosnia and Herzegovina",
+   "^republic of bosnia|^bosnia and herz|^army of the republic of bosnia|^arbih"
+  ],
+  [
+   "Republika Srpska",
+   "republika srpska"
+  ],
+  [
+   "Herzeg-Bosnia",
+   "herzeg-bosnia"
+  ],
+  [
+   "Croatia",
+   "^croatia$|^republic of croatia|^socialist republic of croatia"
+  ],
+  [
+   "Serbian Krajina",
+   "serbian krajina|^sao "
+  ],
+  [
+   "Yugoslavia",
+   "yugoslavia$|^armed forces of serbia and montenegro"
+  ],
+  [
+   "Montenegro",
+   "montenegro$"
+  ],
+  [
+   "Chechens",
+   "^chechen|^chechnya|^vilayat nokhchicho"
+  ],
+  [
+   "Moldavia",
+   "moldavia$"
+  ],
+  [
+   "Hussites",
+   "hussite|^taborite|^orebites|^sirotci"
+  ],
+  [
+   "Burgundy",
+   "^burgundian (?:state)?$|^burgundian$|^duchy of burgundy|^county of burgundy"
+  ],
+  [
+   "Milan",
+   "milan$|ambrosian republic"
+  ],
+  [
+   "Florence",
+   "florence$"
+  ],
+  [
+   "Huguenots",
+   "^huguenot"
+  ],
+  [
+   "Normans",
+   "^normans|^italo-norman|^duchy of normandy"
+  ],
+  [
+   "Brittany",
+   "^(?:duchy|kingdom|duke) of brittany|^bretons"
+  ],
+  [
+   "Aquitaine",
+   "aquitaine$"
+  ],
+  [
+   "León",
+   "^kingdom of leon"
+  ],
+  [
+   "Galicia–Volhynia",
+   "^(?:kingdom|principality) of galicia.volhynia"
+  ],
+  [
+   "Cilician Armenia",
+   "cilicia$|cilician armenia"
+  ],
+  [
+   "Hospitallers",
+   "^history of malta under"
+  ],
+  [
+   "Alamanni",
+   "^al[ae]manni"
+  ],
+  [
+   "Gauls",
+   "^gauls?$|^gallic|^gaesatae|^insubres"
+  ],
+  [
+   "Numidia",
+   "numidia$"
+  ],
+  [
+   "Assyria",
+   "^assyria$|^neo-assyrian"
+  ],
+  [
+   "Babylon",
+   "babylon"
+  ],
+  [
+   "Germanic peoples",
+   "^germanic"
+  ],
+  [
+   "Saudi Arabia",
+   "^emirate of (?:diriyah|ne?a?jd|riyadh)|saudi state|^ikhwan|^house of saud|^sultanate of nejd|^kingdom of hejaz and nejd|^ibn saud"
+  ],
+  [
+   "Aghlabids",
+   "aghlabid"
+  ],
+  [
+   "Hamdanids",
+   "^hamdanid"
+  ],
+  [
+   "Zengids",
+   "^zengid|^saladin\\'s syrian"
+  ],
+  [
+   "Zirids",
+   "^zirid"
+  ],
+  [
+   "Hammadids",
+   "^hammadid"
+  ],
+  [
+   "Hafsids",
+   "^hafsid"
+  ],
+  [
+   "Marinids",
+   "^marinid"
+  ],
+  [
+   "Wattasids",
+   "^wattasid"
+  ],
+  [
+   "Saadians",
+   "^saadi"
+  ],
+  [
+   "Morocco",
+   "^morocco|^(?:\\')?ala(?:wi|ouite)|^sultanate of morocco"
+  ],
+  [
+   "Artuqids",
+   "^artu[qk]id"
+  ],
+  [
+   "Khwarazm",
+   "^khwar[ae]zm"
+  ],
+  [
+   "Bukhara",
+   "bukhara"
+  ],
+  [
+   "Libya",
+   "jamahiriya|^politics of libya|gaddafi loyal|^pro-gaddafi"
+  ],
+  [
+   "Senussi",
+   "^s[ae]nus+i"
+  ],
+  [
+   "Mahdists",
+   "^mahdist"
+  ],
+  [
+   "Abdelkader",
+   "^emirate of (?:abdelkader|mascara)"
+  ],
+  [
+   "Islamic State",
+   "^islamic state(?: of iraq.*| in libya| - west.*| in the greater.*|)$|^isil$|^iswap"
+  ],
+  [
+   "Taliban",
+   "^taliban|^islamic emirate of afghanistan"
+  ],
+  [
+   "Al-Shabaab",
+   "al-shabaab"
+  ],
+  [
+   "Azawad",
+   "azawad$"
+  ],
+  [
+   "Chad",
+   "^chad|^military of chad"
+  ],
+  [
+   "Uganda",
+   "uganda$"
+  ],
+  [
+   "Rhodesia",
+   "rhodesia$"
+  ],
+  [
+   "Azerbaijan",
+   "^(?:republic of )?azerbaijan$"
+  ],
+  [
+   "Mysore",
+   "mysore$"
+  ],
+  [
+   "Bijapur",
+   "bijapur|^adil shahi"
+  ],
+  [
+   "Golconda",
+   "^golconda|^qutb shahi|^ibrahim quli qutb"
+  ],
+  [
+   "Ahmadnagar",
+   "ahmad?nagar|ahmednagar"
+  ],
+  [
+   "Bengal",
+   "^bengal subah|^nawabs? of bengal"
+  ],
+  [
+   "Mewar",
+   "mewar"
+  ],
+  [
+   "Sur Empire",
+   "^suri? empire"
+  ],
+  [
+   "Nepal",
+   "^kingdom of nepal|^gorkha|^nepal army"
+  ],
+  [
+   "Cholas",
+   "chola"
+  ],
+  [
+   "Rajputs",
+   "^rajputs?$"
+  ],
+  [
+   "Aceh",
+   "aceh"
+  ],
+  [
+   "Johor",
+   "johor"
+  ],
+  [
+   "Burma",
+   "^konbaung|^toungoo|^taungoo"
+  ],
+  [
+   "Nguyễn dynasty",
+   "^nguyen (?:dynasty|monarchy)|^dai nam"
+  ],
+  [
+   "Philippine revolutionaries",
+   "^(?:first )?philippine (?:republic|revolutionary)|^(?:dictatorial|revolutionary) government of the philippines|^katipunan"
+  ],
+  [
+   "Mōri",
+   "^mori "
+  ],
+  [
+   "Shimazu",
+   "^shimazu"
+  ],
+  [
+   "Ōtomo",
+   "^otomo"
+  ],
+  [
+   "Imagawa",
+   "^imagawa"
+  ],
+  [
+   "Apache",
+   "apache(?: people)?$"
+  ],
+  [
+   "Cheyenne",
+   "cheyenne(?: people| indians)?$"
+  ],
+  [
+   "Lakota",
+   "^lakota|^sioux$|^hunkpapa|^brule and oglala|^miniconjou"
+  ],
+  [
+   "Dakota",
+   "^(?:santee )?dakota|^santee|^mdewakanton"
+  ],
+  [
+   "Creek",
+   "^(?:muscogee|creek|red sticks)"
+  ],
+  [
+   "Rio Grande rebels",
+   "^piratini|^riograndense|^ragamuffin|^juliana"
+  ],
+  [
+   "Patriotes",
+   "^patriotes?(?: movement)?$"
+  ],
+  [
+   "Carlists",
+   "^carlis"
+  ],
+  [
+   "Somali pirates",
+   "^piracy (?:in|off the coast of) somalia"
+  ]
+ ]
+}

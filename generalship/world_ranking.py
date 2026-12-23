@@ -1,0 +1,445 @@
+"""One ranking of generals from all periods of history, by the battles they won beyond what an average general would have won.
+
+The battles come from data/world/battles-v1.csv, who the generals were from data/world/people-v1.json. The chance of
+each side depends on the size of the armies, on the nation (always, and in that quarter century) and on who was in charge.
+How much each of these counts is worked out from the battles themselves.
+Everybody in charge at least three times gets a place. So does everybody the owner asked for and everybody famous, if they
+were in charge at all. Famous means an article in at least FAMOUS language editions of Wikipedia.
+`--run` estimates all of this by random draws and saves the result, `--write` rewrites the list, and the default action
+checks that the saved result belongs to the data and that a short new run agrees with it.
+"""
+
+import argparse
+import csv
+import io
+import json
+import math
+import random
+import re
+from collections import Counter, defaultdict
+from functools import partial
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, NamedTuple
+from urllib.parse import quote
+
+from . import bodart_common as bc
+from .bodart_spreads import polya_gamma
+from .parallel import pmap
+from .sources import digest, read_json
+from .wikitext import fold
+from .world_battles import DECISIONS, UNKNOWN
+
+BATTLES = 'data/world/battles-v1.csv'
+PEOPLE = 'data/world/people-v1.json'
+RESULT = 'artifacts/world-ranking-v1.json'
+REPORT = 'artifacts/ranking.md'
+TABLE = 'artifacts/ranking.csv'
+WEBSITE = 'https://masonpetrosky.github.io/generalship/'
+
+NEEDED = 3  # battles in charge for a place in the list
+FAMOUS = 50  # language editions of Wikipedia with an article: enough for a place with fewer battles
+OLD = 1500  # before this year chronicles are the main source for army sizes; they exaggerate so much that the sizes are left out
+LIMIT = math.log(10)  # an army more than ten times as large counts as ten times as large
+SPAN = 25  # years for which the strength of a nation is taken to be the same
+PARTS = ('nation', 'time', 'person')
+EARLIER = {'Britain': (1707, 'England'), 'Austria': (1648, 'Holy Roman Empire'), 'Germany': (1871, 'Prussia'), 'Italy': (1861, 'Savoy and Sardinia'), 'Iran': (1935, 'Persia'), 'North Vietnam': (1955, 'Viet Minh')}
+START = {'size': 2.0, 'nation': 0.7, 'time': 0.5, 'person': 0.8}  # the first one stays as it is and leaves the weight of the army sizes wide open
+WIDEST = 3.0  # before seeing the data, every spread between 0 and this is taken to be equally likely
+CHAINS, SWEEPS, DROP, THIN = 8, 3000, 500, 10
+HIDE = 5  # parts of the battles for the test with hidden battles
+AGES = (('ancient', 'Ancient world (before 500)', 500), ('medieval', 'Middle Ages (500 to 1500)', 1500), ('gunpowder', 'Pike and musket (1500 to 1788)', 1789),
+        ('napoleonic', 'Age of Napoleon (1789 to 1815)', 1816), ('nineteenth', 'From Waterloo to 1913', 1914), ('world-wars', 'World wars (1914 to 1945)', 1946),
+        ('modern', 'Since 1946', 10000))
+
+require = partial(bc.require, prefix='World ranking')
+
+
+class Side(NamedTuple):
+    nation: str
+    people: tuple  # those in charge; they share the credit equally
+    size: float | None
+    also: tuple = ()  # others who fought there under them
+
+
+class Battle(NamedTuple):
+    id: str
+    name: str
+    year: int
+    kind: str  # land, siege or sea
+    a: Side
+    b: Side
+    unit: str  # men or ships
+    result: str  # a, b or draw
+    source: str  # wikipedia, bodart or both
+    page: str  # Wikipedia article, if there is one
+    war: str = ''
+
+
+def twice(weight):
+    """The chance of winning with an army twice as large, everything else being equal."""
+    return 2 ** weight / (1 + 2 ** weight)
+
+
+def read_battles(root):
+    out = []
+    with (Path(root) / BATTLES).open(encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            a, b = (Side(r[f'nation_{s}'], tuple(p if p != UNKNOWN else UNKNOWN + r['id'] + s for p in r[f'commander_{s}'].split(' | ')), float(r[f'size_{s}']) if r[f'size_{s}'] else None,
+                         tuple(p for p in r[f'also_{s}'].split(' | ') if p)) for s in 'ab')
+            out.append(Battle(r['id'], r['battle'], int(r['year']), r['kind'], a, b, r['unit'], r['result'], r['source'], r['page'], r['war']))
+    return out
+
+
+# ---------- the model ----------
+
+def larger(battle):
+    """(whose numbers these are, how much larger the army of side a was as a logarithm), or None where the sizes do not count.
+
+    The lexicon's numbers come from one careful hand and say more about the winner than those in Wikipedia's tables,
+    and walls and ships change what numbers are worth, so each of these groups of battles has a weight of its own.
+    """
+    if not battle.a.size or not battle.b.size or battle.year < OLD:
+        return None
+    return battle.kind if battle.source == 'wikipedia' else 'lexicon', max(-LIMIT, min(LIMIT, math.log(battle.a.size / battle.b.size)))
+
+
+class Model:
+    """Log odds = weight times the size of the armies + nation (always + in that quarter century) + those in charge, side a minus side b.
+
+    Battles in `hidden` take no part in the estimate; the chain predicts them.
+    """
+
+    def __init__(self, battles, hidden=(), parts=('size', *PARTS)):
+        self.names, self.part, self.index = [], [], {}
+        self.rows, self.hidden = [self.row(b, parts) for b in battles], [self.row(b, parts) for b in hidden]
+        self.points = [{'a': 1.0, 'b': 0.0, 'draw': 0.5}[b.result] for b in battles]
+        self.touch = [[] for _ in self.names]
+        for n, row in enumerate(self.rows):
+            for i, v in row:
+                self.touch[i].append((n, v))
+        self.people, self.sizes = ([i for i, part in enumerate(self.part) if part == k] for k in ('person', 'size'))
+
+    def row(self, battle, parts):
+        """The unknowns that decide a battle, each with how much it counts for side a."""
+        size = larger(battle)
+        keys = [('size', *size)] if size else []
+        for side, sign in ((battle.a, 1.0), (battle.b, -1.0)):
+            keys += [('person', p, sign / len(side.people)) for p in side.people]
+            if side.nation:
+                keys += [('nation', side.nation, sign), ('time', (side.nation, math.floor(battle.year / SPAN)), sign)]
+        row = defaultdict(float)
+        for part, name, value in keys:
+            if part in parts:
+                if (part, name) not in self.index:
+                    self.index[part, name] = len(self.names)
+                    self.names.append(name)
+                    self.part.append(part)
+                row[self.index[part, name]] += value
+        return [(i, v) for i, v in row.items() if v]
+
+
+def chain(job, model):
+    """One series of random draws (Gibbs sampling): its averages, and every tenth draw of each score."""
+    seed, sweeps, drop = job
+    rng = random.Random(seed)
+    gauss, sqrt, exp = rng.gauss, math.sqrt, math.exp
+    n = len(model.names)
+    x, eta, spread = [0.0] * n, [0.0] * len(model.rows), dict(START)
+    member = {k: [i for i in range(n) if model.part[i] == k] for k in PARTS}
+    kappa = [y - 0.5 for y in model.points]
+    rating, score, expected, hidden = [0.0] * n, [0.0] * n, defaultdict(float), [0.0] * len(model.hidden)
+    spreads, draws, kept = [], [], 0
+    for t in range(sweeps):
+        weight = [polya_gamma(z, rng) for z in eta]
+        prior = {k: s ** -2 for k, s in spread.items()}
+        for i, touch in enumerate(model.touch):
+            old, precision, total = x[i], prior[model.part[i]], 0.0
+            for b, v in touch:
+                w = weight[b] * v
+                precision += w * v
+                total += v * kappa[b] - w * (eta[b] - v * old)
+            x[i] = total / precision + gauss(0, 1) / sqrt(precision)
+            step = x[i] - old
+            for b, v in touch:
+                eta[b] += v * step
+        for k in (k for k in PARTS if len(member[k]) > 1):
+            squares, shape = sum(x[i] ** 2 for i in member[k]), (len(member[k]) - 1) / 2
+            for _ in range(50):
+                value = sqrt(squares / 2 / rng.gammavariate(shape, 1))
+                if value < WIDEST:
+                    spread[k] = value
+                    break
+        if t < drop:
+            continue
+        kept += 1
+        now = []
+        for i in model.people:
+            total = 0.0
+            for b, v in model.touch[i]:
+                sign = 1 if v > 0 else -1
+                chance, without = 1 / (1 + exp(-sign * eta[b])), 1 / (1 + exp(-sign * (eta[b] - v * x[i])))
+                total += chance - without
+                expected[i, b] += without
+            score[i] += total
+            rating[i] += x[i]
+            now.append(total)
+        for i in model.sizes:
+            rating[i] += x[i]
+        for b, row in enumerate(model.hidden):
+            hidden[b] += 1 / (1 + exp(-sum(v * x[i] for i, v in row)))
+        spreads.append([spread[k] for k in PARTS])
+        if kept % THIN == 0:
+            draws.append(now)
+    return {'rating': [rating[i] / kept for i in model.people], 'score': [score[i] / kept for i in model.people], 'expected': {k: v / kept for k, v in expected.items()},
+            'spreads': [sum(c) / kept for c in zip(*spreads)], 'weights': [rating[i] / kept for i in model.sizes], 'hidden': [p / kept for p in hidden], 'draws': draws}
+
+
+def quantile(values, q):
+    values = sorted(values)
+    at = q * (len(values) - 1)
+    low = math.floor(at)
+    return values[low] + (at - low) * (values[min(low + 1, len(values) - 1)] - values[low])
+
+
+def estimate(battles, asked=(), chains=CHAINS, sweeps=SWEEPS, drop=DROP, seed=2026, workers=None):
+    """Scores of everybody who was in charge: in full for those who get a place in the list, only the score for the others."""
+    model = Model(battles)
+    runs = pmap(chain, [(f'{seed}-{c}', sweeps, drop) for c in range(chains)], model, workers)
+    fought = Counter(p for b in battles for s in (b.a, b.b) for p in s.people)
+    people, others = {}, {}
+    for n, i in enumerate(model.people):
+        name, means = model.names[i], [r['score'][n] for r in runs]
+        if name.startswith(UNKNOWN):
+            continue
+        if fought[name] < NEEDED and name not in asked:
+            others[name] = round(sum(means) / chains, 2)
+            continue
+        draws = [d[n] for r in runs for d in r['draws']]
+        people[name] = {
+            'score': round(sum(means) / chains, 3), 'low': round(quantile(draws, 0.05), 2), 'high': round(quantile(draws, 0.95), 2),
+            'rating': round(sum(r['rating'][n] for r in runs) / chains, 3), 'noise': round(math.dist(means, [sum(means) / chains] * chains) / chains, 4),
+            'expected': {battles[b].id: round(sum(r['expected'][i, b] for r in runs) / chains, 3) for b, _ in model.touch[i]}}
+    return {'spreads': {k: round(sum(r['spreads'][j] for r in runs) / chains, 3) for j, k in enumerate(PARTS)},
+            'weights': {model.names[i]: round(sum(r['weights'][j] for r in runs) / chains, 3) for j, i in enumerate(model.sizes)},
+            'battles': len(battles), 'unknowns': len(model.names), 'people': people, 'others': others}
+
+
+def predict_part(job, battles):
+    """The chances of side a in one part of the battles, worked out from all the others."""
+    parts, part, sweeps, drop, seed = job
+    hidden = split(battles)[part]
+    model = Model([b for n, b in enumerate(battles) if n not in hidden], [battles[n] for n in hidden], parts)
+    return dict(zip(hidden, chain((f'{seed}-{parts}-{part}', sweeps, drop), model)['hidden']))
+
+
+def split(battles):
+    """The battles in HIDE random parts, always the same ones."""
+    order = list(range(len(battles)))
+    random.Random(5).shuffle(order)
+    return [dict.fromkeys(sorted(order[k::HIDE])) for k in range(HIDE)]
+
+
+def hidden_battles(battles, sweeps=600, drop=120, seed=2026, workers=None):
+    """Does it help to know who was in charge? Every fifth of the battles is hidden once and predicted from the others, with and without names."""
+    versions = {'with_names': ('size', *PARTS), 'without_names': ('size', 'nation', 'time')}
+    jobs = [(parts, part, sweeps, drop, seed) for parts in versions.values() for part in range(HIDE)]
+    found = pmap(predict_part, jobs, battles, workers)
+    fought = Counter(p for b in battles for s in (b.a, b.b) for p in s.people)
+    decided = [n for n, b in enumerate(battles) if b.result != 'draw']
+    experienced = [n for n in decided if all(max(fought[p] for p in s.people) >= 5 for s in (battles[n].a, battles[n].b))]
+    out: dict[str, Any] = {}
+    for group, members in (('all', decided), ('experienced', experienced)):  # the second: on both sides somebody with at least five battles
+        out[group] = {'battles': len(members)}
+        for v, name in enumerate(versions):
+            chance = {n: p for part in found[v * HIDE:(v + 1) * HIDE] for n, p in part.items()}
+            given = [chance[n] if battles[n].result == 'a' else 1 - chance[n] for n in members]  # what the winner was given
+            out[group][name] = {'right': round(sum((p > 0.5) + 0.5 * (p == 0.5) for p in given) / len(given), 4), 'log_loss': round(-sum(map(math.log, given)) / len(given), 4)}
+    return out
+
+
+# ---------- the list ----------
+
+def welcome(root):
+    """Those who get a place with fewer battles: the names the owner asked for, and the famous ones."""
+    about = read_json(Path(root) / PEOPLE)
+    return {*about['asked_for'], *(p for p, languages in about['famous'].items() if languages >= FAMOUS)}
+
+
+def slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', fold(name)).strip('-')
+
+
+def number(size, unit):
+    if size is None:
+        return ''
+    return f'{size:,.0f} ships' if unit == 'ships' else f'{round(size, -int(math.log10(size)) + 2) if size >= 1000 else size:,.0f}'
+
+
+def country(nation, year):
+    """What readers call a nation in that year. The table keeps one name for all of its history, so that its strength carries over."""
+    before, name = EARLIER.get(nation, (0, ''))
+    return name if name and year < before else plain_name(nation)
+
+
+def age_of(years):
+    middle = sorted(years)[len(years) // 2]
+    return next(key for key, _, end in AGES if middle < end)
+
+
+def load(root):
+    """Everything the pages need, in the order of the ranking."""
+    root = Path(root)
+    battles, saved, about = {b.id: b for b in read_battles(root)}, read_json(root / RESULT), read_json(root / PEOPLE)
+    people, asked = about['people'], about['asked_for']
+
+    def named(keys):
+        return [(p, 'unknown' if p.startswith(UNKNOWN) else people.get(p, {}).get('name') or plain_name(p)) for p in keys]
+    own, below = defaultdict(list), defaultdict(list)
+    for b in sorted(battles.values(), key=lambda b: (b.year, battles_order(b))):
+        for side, other, letter in ((b.a, b.b, 'a'), (b.b, b.a, 'b')):
+            outcome = 'undecided' if b.result == 'draw' else 'won' if b.result == letter else 'lost'
+            for p in side.people:
+                own[p].append((b, side, other, outcome))
+            for p in side.also:
+                below[p].append(SimpleNamespace(name=battle_name(b), year=b.year, result=outcome, url=article(b.page), leaders=named(side.people)))
+    order = sorted(saved['people'], key=lambda p: (-saved['people'][p]['score'], -saved['people'][p]['rating'], p))
+    generals, used = [], set()
+    for place, key in enumerate(order, 1):
+        result, person = saved['people'][key], people.get(key, {})
+        fights = []
+        for b, side, other, outcome in own[key]:
+            fights.append(SimpleNamespace(
+                name=battle_name(b), year=b.year, kind=b.kind, result=outcome, chance=result['expected'][b.id], own=side.size, enemy=other.size, own_text=number(side.size, b.unit),
+                enemy_text=number(other.size, b.unit), url=article(b.page), foes=named(other.people), nation=country(side.nation, b.year)))
+        name = person.get('name') or plain_name(key)
+        short = slug(name)
+        short = short if short and short not in used else next(s for s in (f'{short}-{n}' for n in range(2, 99)) if s not in used)
+        used.add(short)
+        count, years = Counter(f.result for f in fights), [f.year for f in fights]
+        nations = [n for n, _ in Counter(f.nation for f in fights if f.nation).most_common()]
+        nations += sorted({plain_name(side.nation) for _, side, *_ in own[key] if side.nation} - {*nations})  # somebody may look for Germany and mean Prussia
+        wars = [w for w, _ in Counter(b.war for b, *_ in own[key] if b.war).most_common()]
+        generals.append(SimpleNamespace(
+            key=key, slug=short, name=name, who=person.get('who', ''), story=person.get('story', ''), life=person.get('life', ''), linked=not key.startswith('~'),
+            place=place, score=result['score'], low=result['low'], high=result['high'], rating=result['rating'], battles=len(fights), won=count['won'], lost=count['lost'], drawn=count['undecided'],
+            expected=sum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, wars=wars, fights=fights, below=below.get(key, [])))
+    away = {*read_json(root / DECISIONS)['not_in_charge']}  # rulers and ministers who gave orders from home
+    short = {*(p for p in saved['others'] if not p.startswith('~')), *(p for p in asked if p not in saved['people'] and (p in below or p in away))}
+    others = [short_record(key, named([key])[0][1], people.get(key, {}).get('who', ''), own.get(key, []), below.get(key, []), saved['others'].get(key, 0.0)) for key in short]
+    others.sort(key=lambda g: (slug(g.name), g.key))
+    unlisted = sum(p.startswith('~') for p in saved['others'])  # without an article there is nothing more to say about them
+    values = list(battles.values())
+    sources = Counter(b.source for b in values)
+    chronicles = [(b.a.size > b.b.size) == (b.result == 'a') for b in values if b.year < OLD and b.kind == 'land' and b.result != 'draw' and b.a.size and b.b.size and b.a.size != b.b.size]
+    summary = {'unlisted': unlisted, 'from_wikipedia': sources['wikipedia'] + sources['both'], 'from_bodart': sources['bodart'] + sources['both'], 'in_both': sources['both'],
+               'size_unknown_share': sum(not (b.a.size and b.b.size) for b in values) / len(values), 'old_smaller_won': 1 - sum(chronicles) / max(1, len(chronicles)), 'within_one': sum(abs(g.score) < 1 for g in generals),
+               'asked': len(asked), 'asked_ranked': sum(p in saved['people'] for p in asked), 'few': sum(g.battles < NEEDED for g in generals),
+               'asked_never_in_charge': sum(p in below and p not in saved['people'] for p in asked), 'asked_away': sorted(named([p])[0][1] for p in asked if p in away and p not in saved['people']),
+               'asked_missing': sorted(plain_name(p) for p in asked if p not in below and p not in away and p not in saved['people'])}
+    return SimpleNamespace(generals=generals, others=others, battles=values, battle_count=len(values), first_year=min(b.year for b in values), last_year=max(b.year for b in values), summary=summary,
+                           weights=saved['weights'], test=saved['test'])
+
+
+def battles_order(b):
+    """Battles of one year keep the order of the table, which follows their dates."""
+    return int(re.sub(r'\D', '', b.id) or 0)
+
+
+def plain_name(key):
+    return re.sub(r'\s*\([^)]*\)$', '', key.lstrip('~'))
+
+
+def battle_name(b):
+    """The name without a year in brackets, which the pages show anyway."""
+    return re.sub(r'\s*\([^()]*\d[^()]*\)$', '', b.name)
+
+
+def article(page):
+    return f'https://en.wikipedia.org/wiki/{quote(page.replace(" ", "_"))}' if page else ''
+
+
+def short_record(key, name, who, own, below, score):
+    """Somebody with too few battles for a place in the list, or none at all."""
+    count, all_years = Counter(outcome for *_, outcome in own), [b.year for b, *_ in own] + [f.year for f in below]
+    return SimpleNamespace(key=key, name=name, who=who, linked=not key.startswith('~'), score=score, battles=len(own), won=count['won'], lost=count['lost'], drawn=count['undecided'], below=len(below),
+                           first=min(all_years, default=None), last=max(all_years, default=None), nation=next((country(side.nation, b.year) for b, side, *_ in own if side.nation), ''))
+
+
+# ---------- what is saved ----------
+
+def settings():
+    return {'needed': NEEDED, 'famous': FAMOUS, 'old': OLD, 'span': SPAN, 'widest': WIDEST, 'chains': CHAINS, 'sweeps': SWEEPS, 'drop': DROP}
+
+
+def run(root):
+    battles = read_battles(root)
+    result = {'battles_sha256': digest(Path(root) / BATTLES), 'settings': settings(), 'test': hidden_battles(battles)} | estimate(battles, welcome(root))
+    (Path(root) / RESULT).write_text(json.dumps(result, ensure_ascii=False, indent=0, sort_keys=True) + '\n', encoding='utf-8')
+    return result
+
+
+def span(g):
+    first, last = (f'{-y} BC' if y < 0 else f'AD {y}' if y < 100 else str(y) for y in (g.first, g.last))
+    return first if first == last else f'{first}–{last}'
+
+
+def signed(x):
+    text = f'{x:+.1f}'
+    return ('0.0' if text in ('+0.0', '-0.0') else text).replace('-', '−')
+
+
+def table(generals):
+    """The ranking as a Markdown table."""
+    lines = ['| Place | General | Who was that? | Wins above average | Won–lost–undecided | Years |', '|---:|---|---|---:|:---:|---|']
+    for g in generals:
+        lines.append(f'| {g.place:,} | {g.name} | {g.who.replace("|", "/")} | {signed(g.score)} | {g.won}–{g.lost}–{g.drawn} | {span(g)} |')
+    return '\n'.join(lines)
+
+
+def render_report(world):
+    first = world.generals[0]
+    return (f'# All {len(world.generals):,} generals, ranked\n\n'
+            f'[On the website]({WEBSITE}ranking.html) you can search this list, and every general has a page with all battles.\n\n'
+            f'The score is the number of battles a general won beyond what an average general would have won in the same place. {first.name} won {first.won} of {first.battles} battles. '
+            f'With the same armies and the same enemies, an average general would have won about {first.expected:.0f}. Some of the difference was probably luck, so the score is a bit lower: {signed(first.score)}. '
+            f'The list holds everyone who was in charge in at least {NEEDED} of our {world.battle_count:,} battles, and {world.summary["few"]} well-known ones with fewer. Most scores are close together, so places in the middle mean little. '
+            f'[How it works]({WEBSITE}how-it-works.html)\n\n{table(world.generals)}\n')
+
+
+def render_table(world):
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    writer.writerow('place general who life wins_above_average low_90 high_90 rating battles won lost undecided average_general_would_have_won first_year last_year nation wikipedia_article'.split())
+    for g in world.generals:
+        writer.writerow([g.place, g.name, g.who, g.life, f'{g.score:.2f}', f'{g.low:.2f}', f'{g.high:.2f}', f'{g.rating:.2f}', g.battles, g.won, g.lost, g.drawn, f'{g.expected:.1f}', g.first, g.last, g.nation, g.key if g.linked else ''])
+    return out.getvalue()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--run', action='store_true')
+    parser.add_argument('--write', action='store_true')
+    args = parser.parse_args(argv)
+    root = args.root
+    if args.run:
+        run(root)
+    saved = read_json(root / RESULT)
+    require(saved['battles_sha256'] == digest(root / BATTLES), 'the saved result belongs to another table of battles')
+    require(saved['settings'] == settings(), 'the saved result was computed with other settings')
+    world = load(root)
+    for path, text in ((REPORT, render_report(world)), (TABLE, render_table(world))):
+        if args.write:
+            (root / path).write_text(text, encoding='utf-8')
+        require((root / path).read_text(encoding='utf-8') == text, 'out of date: ' + path)
+    short = estimate(read_battles(root), welcome(root), chains=4, sweeps=260, drop=60, seed=7)
+    gaps = sorted(abs(short['people'][p]['score'] - r['score']) / (0.25 + 0.05 * abs(r['score'])) for p, r in saved['people'].items())
+    require(short['people'].keys() == saved['people'].keys() and short['others'].keys() == saved['others'].keys(), 'the saved result has other people in it')
+    require(gaps[-1] < 3 and gaps[len(gaps) // 2] < 0.5, f'a new short run disagrees with the saved result: {gaps[-1]:.1f}')
+    require(all(abs(short['weights'][k] - w) < 0.25 for k, w in saved['weights'].items()), 'a new short run gives the army sizes another weight')
+    print(f'World ranking: {len(world.generals):,} generals from {world.battle_count:,} battles, led by ' + ', '.join(f'{g.name} ({signed(g.score)})' for g in world.generals[:5]))
+
+
+if __name__ == '__main__':
+    main()

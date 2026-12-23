@@ -1,7 +1,6 @@
 """The static explorer (generalship/site.py): it builds offline and every internal link and anchor resolves."""
 
 import html
-import json
 import re
 import tempfile
 import unittest
@@ -10,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from generalship import world_ranking as wr
 from generalship.site import build_site, markdown, slug
 from generalship.sources import read_json
 
@@ -71,22 +71,53 @@ class SiteTests(unittest.TestCase):
                     broken.append((str(path.relative_to(self.out)), href))
         self.assertEqual(broken, [])
 
-    def test_the_full_ranking_has_its_own_page_and_comes_first(self):
-        page = (self.out / 'ranking.html').read_text(encoding='utf-8')
-        names = re.findall(r'<tr><td class=n>\d+</td><td><a href="bodart/explorer\.html#(unit-[^"]+)">', page)
-        cards = {i for i in self.pages[self.out / 'bodart/explorer.html'].ids if i.startswith('unit-')}
-        self.assertEqual(len(names), len(cards))
-        self.assertEqual({html.unescape(n) for n in names}, cards)
-        self.assertIn('Click a column heading', page)
-        self.assertNotIn('On the website', page)
-        self.assertIn('<script src="ranking.js" defer>', page)
-        self.assertTrue((self.out / 'ranking.js').is_file())
-        self.assertEqual((self.out / 'downloads/ranking.csv').read_bytes(), (ROOT / 'artifacts/ranking.csv').read_bytes())
-        home = (self.out / 'index.html').read_text(encoding='utf-8')
-        self.assertLess(home.index('id="the-ranking"'), home.index('Napoleonic research'))
-        for path in ('index.html', 'bodart/explorer.html', 'results/index.html'):
-            menu = re.search(r'<nav>.*?</nav>', (self.out / path).read_text(encoding='utf-8')).group()
-            self.assertEqual(re.findall(r'>([^<]+)</a>', menu)[:2], ['Generalship', 'Ranking'])
+    def test_the_first_page_answers_the_question_and_the_menu_is_short(self):
+        page, world = (self.out / 'index.html').read_text(encoding='utf-8'), wr.load(ROOT)
+        self.assertIn('<h1>Who was the greatest general in history?</h1>', page)
+        self.assertIn(f'By our count, <a href="generals/{world.generals[0].slug}.html">{html.escape(world.generals[0].name)}</a>.', page)
+        self.assertEqual(page.count('<li data-p='), 25)
+        menu = page[page.index('<header'):page.index('</header>')]
+        self.assertEqual(re.findall(r'>([^<]+)</a>', menu), ['Generalship', 'All generals', 'How it works'])
+
+    def test_every_general_has_a_place_a_description_and_a_page(self):
+        page, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), wr.load(ROOT)
+        self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [g.slug for g in world.generals])
+        self.assertEqual([g.name for g in world.generals if not g.who], [])
+        for g in world.generals:
+            own = (self.out / f'generals/{g.slug}.html').read_text(encoding='utf-8')
+            self.assertIn(f'<h1>{html.escape(g.name)}</h1><p class="role">{html.escape(g.who)}', own)
+            self.assertIn(html.escape(g.story), own)
+            self.assertEqual(own[own.index('<h2>All battles</h2>'):].count('<tr><td class="n">'), g.battles, g.name)
+        self.assertEqual((self.out / 'downloads/ranking.csv').read_bytes(), (ROOT / wr.TABLE).read_bytes())
+
+    def test_pages_for_everyone_use_plain_words(self):
+        research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
+        for path in (self.out / 'index.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
+            text = html.unescape(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8')))
+            self.assertEqual(research.findall(text), [], path.name)
+
+    def test_short_records_and_the_wish_list_are_explained(self):
+        world, how = wr.load(ROOT), (self.out / 'how-it-works.html').read_text(encoding='utf-8')
+        page = (self.out / 'others.html').read_text(encoding='utf-8')
+        self.assertEqual(page[page.index('<ul class="few">'):].count('<li>'), len(world.others))
+        self.assertIn(f'His data name {world.summary["asked"]:,} people with at least three battles. {world.summary["asked_ranked"]:,} of them are in our ranking', how)
+        self.assertIn('Missing is only Mike Inveso, because none of our battles names this person.', how)
+        self.assertIn('So are Adolf Hitler, Joseph Stalin, Muammar Gaddafi, Ronald Reagan and Saddam Hussein, who gave orders from afar', how)
+        self.assertEqual(page.count('gave orders from afar, led no battle in person'), 5)
+
+    def test_a_general_with_a_single_battle_gets_a_sentence_that_fits(self):
+        world = wr.load(ROOT)
+        once = next(g for g in world.generals if g.battles == 1)
+        page = (self.out / f'generals/{once.slug}.html').read_text(encoding='utf-8')
+        self.assertIn('would have won this battle', page)
+        self.assertNotIn('1 battle.', page)
+
+    def test_research_notes_keep_the_details_and_the_old_address_still_works(self):
+        notes = (self.out / 'research.html').read_text(encoding='utf-8')
+        self.assertIn('Napoleonic research', notes)
+        menu = re.search(r'<nav>.*?</nav>', (self.out / 'results/index.html').read_text(encoding='utf-8')).group()
+        self.assertEqual(re.findall(r'>([^<]+)</a>', menu)[:2], ['Generalship', 'Research notes'])
+        self.assertIn('url=../ranking.html', (self.out / 'bodart/explorer.html').read_text(encoding='utf-8'))
 
     def test_commander_comparison_preserves_negative_result_and_evidence_links(self):
         page = (self.out / 'results/artifacts-commander-comparison-v1.html').read_text()
@@ -124,7 +155,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/ratings-v1/cohort.json', 'bodart-ratings-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-ratings-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-ratings-v1.html', (self.out / 'research.html').read_text())
 
     def test_alias_rerun_shows_comparison_and_retains_scoped_evidence(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v2.html').read_text()
@@ -141,7 +172,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/aliases-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/aliases-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-ratings-v2.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-ratings-v2.html', (self.out / 'research.html').read_text())
 
     def test_syw_comparison_shows_results_and_retains_checked_sources(self):
         page = (self.out / 'results/artifacts-bodart-syw-v1.html').read_text()
@@ -158,7 +189,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/syw-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/syw-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-syw-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-syw-v1.html', (self.out / 'research.html').read_text())
 
     def test_v3_rerun_shows_paired_comparison_and_retains_checked_sources(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v3.html').read_text()
@@ -176,7 +207,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/ratings-v3/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/ratings-v3/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-ratings-v3.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-ratings-v3.html', (self.out / 'research.html').read_text())
 
     def test_1701_1714_comparison_shows_results_and_retains_checked_sources(self):
         page = (self.out / 'results/artifacts-bodart-1701-1714-v1.html').read_text()
@@ -193,7 +224,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/1701-1714-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/1701-1714-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-1701-1714-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-1701-1714-v1.html', (self.out / 'research.html').read_text())
 
     def test_graded_pilot_shows_comparison_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-graded-v1.html').read_text()
@@ -204,7 +235,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/graded-v1/cohort.json', 'bodart-graded-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-graded-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-graded-v1.html', (self.out / 'research.html').read_text())
 
     def test_graded_1701_replication_shows_comparison_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-graded-1701-v1.html').read_text()
@@ -215,7 +246,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/graded-1701-v1/cohort.json', 'bodart-graded-1701-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-graded-1701-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-graded-1701-v1.html', (self.out / 'research.html').read_text())
 
     def test_graded_multi_shows_comparison_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-graded-multi-v1.html').read_text()
@@ -225,7 +256,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/graded-multi-v1/cohort.json', 'bodart-graded-multi-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-graded-multi-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-graded-multi-v1.html', (self.out / 'research.html').read_text())
 
     def test_tyw_comparison_shows_results_and_retains_checked_sources(self):
         page = (self.out / 'results/artifacts-bodart-tyw-v1.html').read_text()
@@ -242,7 +273,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/tyw-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/tyw-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-tyw-v1.html', (self.out / 'research.html').read_text())
 
     def test_louis_xiv_comparison_shows_results_and_retains_checked_sources(self):
         page = (self.out / 'results/artifacts-bodart-louis-xiv-v1.html').read_text()
@@ -259,7 +290,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/louis-xiv-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/louis-xiv-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-louis-xiv-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-louis-xiv-v1.html', (self.out / 'research.html').read_text())
 
     def test_page_readings_show_counts_and_retain_their_scans(self):
         page = (self.out / 'results/artifacts-bodart-page-readings-v1.html').read_text()
@@ -276,7 +307,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data/bodart/page-readings-v1/sources.json', sources)
         for source in read_json(ROOT / 'data/bodart/page-readings-v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-page-readings-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-page-readings-v1.html', (self.out / 'research.html').read_text())
 
     def test_era_slope_experiment_shows_results_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-era-slope-v1.html').read_text()
@@ -286,7 +317,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/era-slope-v1/cohort.json', 'bodart-era-slope-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-era-slope-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-era-slope-v1.html', (self.out / 'research.html').read_text())
 
     def test_graded_vs_binary_shows_head_to_head_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-graded-vs-binary-v1.html').read_text()
@@ -296,53 +327,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/graded-vs-binary-v1/cohort.json', 'bodart-graded-vs-binary-v1-cohort.json')]:
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-graded-vs-binary-v1.html', (self.out / 'index.html').read_text())
-
-    def test_bodart_explorer_shows_every_ranked_commander_with_the_limits_first(self):
-        page = (self.out / 'bodart/explorer.html').read_text()
-        run = read_json(ROOT / 'artifacts/bodart-ratings-v8.json')
-        ranked = [e for e in run['estimates'] if e['rank'] is not None]
-        self.assertEqual((page.count('class="bx-card"'), len(ranked)), (186, 186))
-        for e in ranked:
-            self.assertIn(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>', page)
-        self.assertLess(page.index('class="bx-caution"'), page.index('class="bx-list"'))
-        for text in (f'{len(ranked)} of {len(ranked)} ranked commanders', 'decades', 'Without nations', 'Graded by losses', '95% of draws',
-                     'comparing them would be a guess', 'Loss margin', 'costlier for the winner', '../downloads/bodart-ratings-v8.csv'):
-            self.assertIn(text, page)
-        for mode in ('main', 'wins', 'v7_model', 'without_nation', 'graded'):
-            self.assertIn(f'data-mode="{mode}"', page)
-        card = page[page.index('<h2 class="bx-name">Marlborough</h2>'):]
-        card = card[:card.index('</article>')]
-        self.assertEqual((card.count('with Eugene of Savoy'), card.count('<tr><td>')), (3, 6))  # Blenheim, Oudenarde and Malplaquet were shared
-        self.assertNotIn('Eugen', card[:card.index('</p>')])  # and his printed names are his own
-        frederick = page[page.index('<h2 class="bx-name">Frederick the Great</h2>'):]
-        old = [e['v7'] for e in run['estimates'] if e['v7'] and e['v7']['rank'] is not None and e['v7']['network'] == 7]
-        self.assertIn(f'v7: #2 of {len(old)}<', frederick[:frederick.index('</article>')])  # his network in v7 was a small one
-        self.assertTrue((self.out / 'bodart/explorer.css').is_file())
-        self.assertTrue((self.out / 'bodart/explorer.js').is_file())
-        self.assertIn('bodart/explorer.html', (self.out / 'index.html').read_text())
-
-    def test_bodart_explorer_shows_what_each_commander_was_worth_in_wins(self):
-        page, wins = (self.out / 'bodart/explorer.html').read_text(), read_json(ROOT / 'artifacts/bodart-wins-above-average-v1.json')
-        chances = {(i, u): average for i, u, _, average in wins['chances']}
-        self.assertEqual(page.count('With an average commander in his place, the model expects'), 186)
-        for e in wins['commanders']:
-            card = page[page.index(f'<h2 class="bx-name">{html.escape(e["name"])}</h2>'):]
-            card = card[:card.index('</article>')]
-            sign = '−' if e['above'] < 0 else '+'
-            self.assertIn(f'the model expects {e["average"]:.1f} wins. Wins above average: <strong>{sign}{abs(e["above"]):.1f}</strong>', card)
-            self.assertIn(f'Wins above average: #{e["rank"]}<', card)
-        napoleon = next(e for e in wins['commanders'] if e['name'] == 'Napoleon')
-        card = page[page.index('<h2 class="bx-name">Napoleon</h2>'):]
-        card = card[:card.index('</article>')]
-        own = [average for (_, u), average in chances.items() if u == napoleon['unit']]
-        self.assertEqual(len(own), 66)
-        for average in own:
-            self.assertIn(f'<td class="num">{average:.0%}</td>', card)
-        limits = json.loads(html.unescape(page.split('data-limits="')[1].split('"')[0]))
-        self.assertGreaterEqual(limits['wins'], max(abs(x) for e in wins['commanders'] for x in e['range_95']))
-        self.assertIn('../results/artifacts-bodart-wins-above-average-v1.html', page)
-        self.assertIn('comes from <a href="../results/artifacts-bodart-wins-above-average-v1.html#the-same-hint-in-v8s-tests">a hint</a> found later.', page)
+        self.assertIn('artifacts-bodart-graded-vs-binary-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_wins_above_average_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-wins-above-average-v1.html').read_text()
@@ -353,7 +338,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/wins-above-average-v1/simulation.json', 'bodart-wins-above-average-v1-simulation.json')):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-wins-above-average-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-wins-above-average-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_forward_test_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-forward-test-v1.html').read_text()
@@ -363,8 +348,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/forward-test-v1/simulation.json', 'bodart-forward-test-v1-simulation.json')):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-forward-test-v1.html', (self.out / 'index.html').read_text())
-        self.assertIn('<a href="../results/artifacts-bodart-forward-test-v1.html">A test without this hint</a>, which predicts every battle from earlier years only,', (self.out / 'bodart/explorer.html').read_text())
+        self.assertIn('artifacts-bodart-forward-test-v1.html', (self.out / 'research.html').read_text())
         self.assertIn('id="a-closer-look"', page)
 
     def test_bodart_army_sizes_report_and_downloads(self):
@@ -375,9 +359,8 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/army-sizes-v1/simulation.json', 'bodart-army-sizes-v1-simulation.json')):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-army-sizes-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-army-sizes-v1.html', (self.out / 'research.html').read_text())
         self.assertIn('id="the-real-sizes-of-other-books"', page)
-        self.assertIn('<a href="../results/artifacts-bodart-army-sizes-v1.html">A later test</a> shows that the ratings hardly depend on exact army sizes.', (self.out / 'bodart/explorer.html').read_text())
 
     def test_harbottle_check_report_downloads_and_source(self):
         page = (self.out / 'results/artifacts-harbottle-check-v1.html').read_text()
@@ -390,7 +373,7 @@ class SiteTests(unittest.TestCase):
         for source in read_json(ROOT / 'data/harbottle/v1/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
             self.assertIn(source['sha256'], sources)
-        self.assertIn('artifacts-harbottle-check-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-harbottle-check-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_v8_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v8.html').read_text()
@@ -405,7 +388,7 @@ class SiteTests(unittest.TestCase):
         sources = (self.out / 'sources.html').read_text()
         for source in read_json(ROOT / 'data/bodart/ratings-v8/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-ratings-v8.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-ratings-v8.html', (self.out / 'research.html').read_text())
 
     def test_bodart_v7_report_downloads_and_scans(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v7.html').read_text()
@@ -422,7 +405,7 @@ class SiteTests(unittest.TestCase):
         sources = (self.out / 'sources.html').read_text()
         for source in read_json(ROOT / 'data/bodart/ratings-v7/sources.json')['sources']:
             self.assertIn('id="' + source['id'] + '"', sources)
-        self.assertIn('artifacts-bodart-ratings-v7.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-ratings-v7.html', (self.out / 'research.html').read_text())
 
     def test_bodart_nation_drift_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-nation-drift-v1.html').read_text()
@@ -433,7 +416,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/nation-drift-v1/simulation.json', 'bodart-nation-drift-v1-simulation.json')):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-nation-drift-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-nation-drift-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_spreads_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-spreads-v1.html').read_text()
@@ -444,7 +427,7 @@ class SiteTests(unittest.TestCase):
                              ('data/bodart/spreads-v1/simulation.json', 'bodart-spreads-v1-simulation.json')):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-spreads-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-spreads-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_final_test_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-final-test-v1.html').read_text()
@@ -455,7 +438,7 @@ class SiteTests(unittest.TestCase):
                              *((f'data/bodart/final-test-v1/{part}.json', f'bodart-final-test-v1-{part}.json') for part in ('battles', 'predictions', 'readings', 'decisions'))):
             self.assertIn('../downloads/' + name, page)
             self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
-        self.assertIn('artifacts-bodart-final-test-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('artifacts-bodart-final-test-v1.html', (self.out / 'research.html').read_text())
 
     def test_bodart_v6_report_and_downloads(self):
         page = (self.out / 'results/artifacts-bodart-ratings-v6.html').read_text()

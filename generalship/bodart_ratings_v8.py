@@ -448,7 +448,6 @@ LATER_LOOK = 'Part of this gain comes from a hint found later.'  # in the openin
 LATER_LOOK_AT = 'bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests'
 LATER_TEST = 'A test without this hint, which predicts every battle from earlier years only, confirms that commander names help.'  # after LATER_LOOK; the tests of bodart_forward_test compare it with the result
 LATER_TEST_AT = 'bodart-forward-test-v1.md'
-LATER_SIZES = 'A later test shows that the ratings hardly depend on exact army sizes.'  # in the explorer; the tests of bodart_army_sizes compare both texts with the result
 LATER_SIZES_AT = 'bodart-army-sizes-v1.md'
 LATER_SIZES_WHY = (
     f"**Army sizes, tested later.** The model takes Bodart's troop numbers as exact. A [later test]({LATER_SIZES_AT}) gave all battles other sizes, which differ from his as much as another book's do. "
@@ -599,14 +598,14 @@ def render_report(run):
         '',
         *ranking_lines(run),
         '',
-        f'The other {len(order) - TOP} are in the [table](../{CSV_OUT}) and the interactive explorer. A dash means that v7 did not rank the commander in its largest network. '
+        f'The other {len(order) - TOP} are in the [table](../{CSV_OUT}). A dash means that v7 did not rank the commander in its largest network. '
         'Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.',
         '',
         *SURPRISES,
         '',
         '### Smaller networks',
         '',
-        'No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.',
+        'No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md), which uses many more battles, makes this guess and puts everyone into one list.',
         '',
         *network_lines(run),
         '',
@@ -685,7 +684,7 @@ def render_report(run):
         '',
         f"In {run['graded']['battles']} battles each side had one commander and Bodart gives both sides' losses. A second model grades these results by the losses as well as the winner, from -1 for a "
         "crushing defeat to +1 for a crushing victory. It keeps v5's method: troop numbers and commander, without nations. Predicting other years, its typical error (RMSE) is "
-        f"`{run['graded']['errors']['commander']:.4f}`, against `{run['graded']['errors']['force_only']:.4f}` from troop numbers alone. The table and explorer show its ranks beside the main ones.",
+        f"`{run['graded']['errors']['commander']:.4f}`, against `{run['graded']['errors']['force_only']:.4f}` from troop numbers alone. The table shows its ranks beside the main ones.",
         '',
         '## Limits',
         '',

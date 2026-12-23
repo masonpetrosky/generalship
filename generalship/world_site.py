@@ -1,0 +1,517 @@
+"""The pages for everyone: the ranking, one page per general and how it works.
+
+They are for people who like generals, not for researchers, so they use plain words and leave out everything about
+versions, networks and checks. The research pages (site.py) keep those details. The signature of the pages is the row
+of battle blocks, drawn like the units on a campaign map: filled for a battle won, hollow for one lost.
+"""
+
+import html
+import math
+import random
+import re
+from urllib.parse import quote
+
+from . import world_ranking as wr
+
+FONT = '"Gill Sans Nova", "Gill Sans", "Gill Sans MT", Seravek, Calibri, "Noto Sans", sans-serif'
+CSS = """
+:root { --paper: #eef2ec; --sheet: #f9fbf7; --ink: #14283a; --soft: #4e606c; --line: #cbd5ce; --win: #1f4f8a; --loss: #b23a2e;
+        --hill: #8d6b3a; --hover: #e1e9e6; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #10202d; --sheet: #162a39; --ink: #e8eff1; --soft: #a6b7c0; --line: #2d4454; --win: #86b6e6; --loss: #ee8f81;
+          --hill: #c4a36a; --hover: #1c3445; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.55 FONT; word-spacing: .05em; }
+a { color: var(--win); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--hill); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.top { background: var(--sheet); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-top: 14px; padding-bottom: 14px; }
+.top a { color: var(--ink); text-decoration: none; } .top a:hover { text-decoration: underline; }
+.top .brand { font-weight: 700; font-size: 1.25rem; margin-right: auto; }
+.foot { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 48px; color: var(--soft); font-size: 1rem; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.6rem; line-height: 1.2; margin: 56px 0 12px; } h3 { font-size: 1.2rem; margin: 28px 0 4px; }
+p { max-width: 68ch; } .soft { color: var(--soft); }
+
+.hero { position: relative; background: var(--sheet); border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero .hills { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--hill); opacity: .45; -webkit-mask-image: linear-gradient(90deg, #0000 34%, #000 66%); mask-image: linear-gradient(90deg, #0000 34%, #000 66%); }
+.hero .wrap { position: relative; padding-top: 64px; padding-bottom: 48px; }
+.hero h1 { max-width: 15ch; }
+.hero .answer { font-size: clamp(1.25rem, 2.4vw, 1.55rem); line-height: 1.4; max-width: 44ch; margin: 20px 0 28px; }
+.hero .note { margin: 12px 0 0; color: var(--soft); font-size: 1rem; }
+
+.strip { display: flex; flex-wrap: wrap; gap: 3px 2px; align-content: center; }
+.strip i { width: 11px; height: 7px; background: var(--win); }
+.strip i.l { background: none; box-shadow: inset 0 0 0 1.5px var(--loss); }
+.strip i.d { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--win); }
+.strip.big { gap: 6px 4px; } .strip.big i { width: 24px; height: 15px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 250px 5.6rem; gap: 2px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list li[hidden] { display: none; }
+.list .place { font-size: 1.35rem; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.list .name { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+.list .name a { color: var(--ink); text-decoration: none; } .list .name a:hover { text-decoration: underline; }
+.list .who { display: block; line-height: 1.4; }
+.list .when { display: block; color: var(--soft); font-size: 1rem; }
+.list .score { font-size: 1.5rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.head { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 250px 5.6rem; gap: 20px; color: var(--soft); font-size: 1rem; line-height: 1.25; border-bottom: 2px solid var(--ink); padding: 0 0 8px; align-items: end; }
+.head span:first-child, .head span:last-child { text-align: right; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin: 28px 0 24px; }
+.tools label { display: block; font-size: 1rem; color: var(--soft); }
+.tools input, .tools select { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--soft); border-radius: 3px; padding: 8px 10px; height: 46px; max-width: 100%; }
+.tools input { width: 21rem; }
+.count { margin: 0 0 8px; }
+
+.record { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 28px 0 8px; padding: 0; }
+.record div { margin: 0; } .record dt { color: var(--soft); font-size: 1rem; } .record dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.story { font-size: 1.3rem; line-height: 1.5; max-width: 60ch; margin: 18px 0 0; }
+.wars { margin: 12px 0 0; max-width: 66ch; } .person { padding-top: 44px; } .person .role { font-size: 1.3rem; color: var(--soft); margin: 8px 0 0; } .life { white-space: nowrap; }
+.years { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 8px; padding: 0; list-style: none; }
+.years li { display: flex; flex-direction: column; gap: 4px; } .years b { font-weight: 400; color: var(--soft); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.years .strip.big { gap: 4px; }
+.feats { padding: 0; margin: 8px 0 0; list-style: none; max-width: 70ch; } .feats li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } th { font-weight: 400; color: var(--soft); font-size: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 18px 9px 0; border-bottom: 1px solid var(--line); } thead th { border-bottom: 2px solid var(--ink); vertical-align: bottom; line-height: 1.25; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } td.r { white-space: nowrap; }
+td.r i { display: inline-block; width: 18px; height: 11px; margin-right: 8px; background: var(--win); } td.r.l i { background: none; box-shadow: inset 0 0 0 1.5px var(--loss); }
+td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--win); }
+.next { display: flex; justify-content: space-between; gap: 20px; margin-top: 56px; }
+.ages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; margin-top: 20px; }
+.ages h3 { margin: 0 0 6px; } .ages ol { margin: 0; padding: 0; list-style: none; } .ages li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.ages li span { font-variant-numeric: tabular-nums; }
+.few { list-style: none; margin: 0; padding: 0; columns: 320px; column-gap: 40px; } .few li { break-inside: avoid; padding: 5px 0; line-height: 1.35; } .few li[hidden] { display: none; } .few span { display: block; color: var(--soft); font-size: 1rem; } .few .role { color: var(--ink); }
+.plain { padding-top: 44px; } .plain p, .plain > ul:not([class]) li { max-width: 66ch; } .plain > ul:not([class]) li { margin: 6px 0; }
+.under { margin: 0; padding: 0; list-style: none; columns: 340px; column-gap: 40px; } .under li { break-inside: avoid; padding: 5px 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; } .wrap { padding-left: 18px; padding-right: 18px; } .top .wrap { gap: 4px 18px; } .top .wrap a:not(.brand) { font-size: 1rem; } .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
+  .list li { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
+  .list .place { font-size: 1.1rem; padding-top: .15rem; } .list .score { font-size: 1.3rem; grid-area: 1 / 3; } .list .strip { grid-column: 2 / 4; margin-top: 4px; }
+  .head { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 12px; } .head span:nth-child(3) { display: none; }
+  .strip.big i { width: 16px; height: 10px; } .record dd { font-size: 1.6rem; } .record { gap: 12px 28px; }
+  .tools input { width: 100%; } .tools > div { flex: 1 1 100%; } .tools > div.half { flex: 1 1 40%; } .tools select { width: 100%; }
+  .story, .person .role { font-size: 1.15rem; } .hero .hills { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+""".replace('FONT', FONT)
+LIST_JS = """
+(() => {
+  const list = document.querySelector('.list'), items = Array.from(list.children), count = document.querySelector('.count');
+  const find = document.getElementById('find'), age = document.getElementById('age'), order = document.getElementById('order');
+  const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  const text = items.map(li => plain(li.textContent + ' ' + li.dataset.s)), more = document.getElementById('more');
+  const by = {
+    score: (a, b) => a.dataset.p - b.dataset.p, battles: (a, b) => b.dataset.n - a.dataset.n || a.dataset.p - b.dataset.p,
+    first: (a, b) => a.dataset.y - b.dataset.y, name: (a, b) => a.querySelector('a').textContent.localeCompare(b.querySelector('a').textContent)
+  };
+  function show() {
+    const words = plain(find.value).split(/\\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach((li, i) => {
+      const ok = (!age.value || li.dataset.a === age.value) && words.every(w => text[i].includes(w));
+      li.hidden = !ok;
+      n += ok;
+    });
+    count.textContent = n === items.length ? `All ${n.toLocaleString('en')} generals` : n === 0 ? 'Nobody in the ranking fits. Try a shorter name, a country or another age.' : `${n.toLocaleString('en')} of ${items.length.toLocaleString('en')} generals`;
+    more.href = 'others.html' + (find.value ? '?' + new URLSearchParams({find: find.value}) : '');
+    const q = new URLSearchParams();
+    if (find.value) q.set('find', find.value);
+    if (age.value) q.set('age', age.value);
+    if (order.value !== 'score') q.set('order', order.value);
+    history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
+  }
+  function sort() { list.append(...items.slice().sort(by[order.value])); show(); }
+  const q = new URLSearchParams(location.search);
+  find.value = q.get('find') || '';
+  age.value = q.get('age') || '';
+  order.value = by[q.get('order')] ? q.get('order') : 'score';
+  find.addEventListener('input', show);
+  age.addEventListener('change', show);
+  order.addEventListener('change', sort);
+  document.querySelector('.tools').hidden = false;
+  sort();
+})();
+"""
+FEW_JS = """
+(() => {
+  const items = Array.from(document.querySelectorAll('.few li')), count = document.querySelector('.count'), find = document.getElementById('find');
+  const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(), text = items.map(li => plain(li.textContent));
+  function show() {
+    const words = plain(find.value).split(/\\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach((li, i) => { li.hidden = !words.every(w => text[i].includes(w)); n += !li.hidden; });
+    count.textContent = n === items.length ? `All ${n.toLocaleString('en')}` : n === 0 ? 'Nobody fits. Try a shorter name or a country.' : `${n.toLocaleString('en')} of ${items.length.toLocaleString('en')}`;
+    history.replaceState(null, '', find.value ? '?' + new URLSearchParams({find: find.value}) : location.pathname);
+  }
+  find.value = new URLSearchParams(location.search).get('find') || '';
+  find.addEventListener('input', show);
+  document.querySelector('.tools').hidden = false;
+  show();
+})();
+"""
+ICON = "data:image/svg+xml," + quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#1f4f8a' d='M2 7h28v18H2z'/><path stroke='#fff' stroke-width='2.4' d='M2 7l28 18M30 7L2 25'/></svg>")
+HOME = 25  # generals on the first page
+
+
+def esc(x):
+    return html.escape('' if x is None else str(x))
+
+
+def hills(width=1200, height=460, seed=7, count=9, step=10):
+    """Contour lines of a few invented hills, as on a campaign map (marching squares over a sum of bell curves)."""
+    rng = random.Random(seed)
+    peaks = [(rng.uniform(0, width), rng.uniform(0, height), rng.uniform(.5, 1.1), rng.uniform(60, 170), rng.uniform(40, 110), rng.uniform(0, math.pi)) for _ in range(count)]
+
+    def z(x, y):
+        total = 0.0
+        for px, py, tall, long, wide, turn in peaks:
+            dx, dy = x - px, y - py
+            u, v = dx * math.cos(turn) + dy * math.sin(turn), dy * math.cos(turn) - dx * math.sin(turn)
+            total += tall * math.exp(-(u / long) ** 2 - (v / wide) ** 2)
+        return total
+    grid = [[z(i * step, j * step) for i in range(width // step + 1)] for j in range(height // step + 1)]
+    ends = {1: [(3, 0)], 2: [(0, 1)], 3: [(3, 1)], 4: [(1, 2)], 5: [(3, 2), (1, 0)], 6: [(0, 2)], 7: [(3, 2)], 8: [(2, 3)], 9: [(2, 0)],
+            10: [(0, 3), (2, 1)], 11: [(2, 1)], 12: [(1, 3)], 13: [(1, 0)], 14: [(0, 3)]}
+    paths = []
+    for n, level in enumerate((.18, .3, .42, .54, .66, .78, .9, 1.02, 1.14)):
+        links = {}
+        for j in range(len(grid) - 1):
+            for i in range(len(grid[0]) - 1):
+                corner = grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]
+                sides = (((i, j), (i + 1, j), 0, 1), ((i + 1, j), (i + 1, j + 1), 1, 2), ((i, j + 1), (i + 1, j + 1), 3, 2), ((i, j), (i, j + 1), 0, 3))
+                for pair in ends.get(sum((v > level) << k for k, v in enumerate(corner)), ()):
+                    spots = []
+                    for side in pair:
+                        (x0, y0), (x1, y1), p, q = sides[side]
+                        t = (level - corner[p]) / (corner[q] - corner[p])
+                        spots.append((round((x0 + t * (x1 - x0)) * step, 1), round((y0 + t * (y1 - y0)) * step, 1)))
+                    links.setdefault(spots[0], []).append(spots[1])
+                    links.setdefault(spots[1], []).append(spots[0])
+        used = set()
+        for start in sorted(links, key=lambda p: (len(links[p]), p)):
+            if start in used:
+                continue
+            line = [start]
+            used.add(start)
+            while (to := next((q for q in links[line[-1]] if q not in used), None)) is not None:
+                used.add(to)
+                line.append(to)
+            if len(line) < 6:
+                continue
+            closed = len(line) > 3 and start in links[line[-1]]
+            points = line[::2] if len(line) > 14 else line
+            follow = [*points[1:], points[0] if closed else points[-1]]
+            d = f'M{points[0][0]:g} {points[0][1]:g}' + ''.join(
+                f'Q{a[0]:g} {a[1]:g} {(a[0] + b[0]) / 2:g} {(a[1] + b[1]) / 2:g}' for a, b in zip(follow, follow[1:]))
+            paths.append(f'<path d="{d}{"Z" if closed else ""}" stroke-width="{1.7 if n % 4 == 3 else .9}"/>')
+    return (f'<svg class="hills" viewBox="0 0 {width} {height}" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">'
+            + ''.join(paths) + '</svg>')
+
+
+def ordinal(n):
+    return f'{n:,}' + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+
+
+def year(y):
+    return f'{-y} BC' if y < 0 else f'AD {y}' if y < 100 else str(y)
+
+
+def years(first, last):
+    if first == last:
+        return year(first)
+    if first < 0 and last < 0:
+        return f'{-first}–{-last} BC'
+    return f'{year(first)}–{last}' if first > 0 else f'{year(first)}–{year(last)}'
+
+
+def counted(n, one, many=None):
+    return f'{n:,} {one if n == 1 else many or one + "s"}'
+
+
+def record(g):
+    """'56 won, 10 lost, 2 undecided', without the parts that are zero (but always with the wins)."""
+    return ', '.join([f'{g.won} won'] + [f'{n} {word}' for n, word in ((g.lost, 'lost'), (g.drawn, 'undecided')) if n])
+
+
+def blocks(fights, big=False, title=True):
+    label = ', '.join(f'{sum(f.result == r for f in fights)} {r}' for r in ('won', 'lost', 'undecided') if any(f.result == r for f in fights))
+    marks = {'won': '', 'lost': ' class=l', 'undecided': ' class=d'}
+    return (f'<span class="strip{" big" if big else ""}" role="img" aria-label="{label}">'
+            + ''.join(f'<i{marks[f.result]}{f""" title="{esc(f.name)}, {year(f.year)}: {f.result}" """.rstrip() if title else ""}></i>' for f in fights) + '</span>')
+
+
+def about(x):
+    """A number of battles in words that do not promise more than the model knows."""
+    return f'about {round(x)}' if x >= 1.5 else 'about 1' if x >= .5 else 'hardly any'
+
+
+def listed(names):
+    """'a, b and c'"""
+    return ', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else ''.join(names)
+
+
+def in_wars(wars, most=4):
+    """'Fought in the Peninsular War and the War of the Fifth Coalition.'"""
+    if not wars:
+        return ''
+    names = [w if re.match(r"World War|Operation\b|[\w-]+(?: [\w-]+)?['’]s?\b|(?:King|Queen)\b", w) else 'the ' + w for w in wars[:most]]
+    return f'Fought in {listed([*names, "other wars"] if len(wars) > most else names)}.'
+
+
+def odds(p):
+    """A chance in plain words."""
+    if p < .125:
+        return f'about 1 time in {round(1 / p)}'
+    for top, words in ((.225, 'about 1 time in 5'), (.29, 'about 1 time in 4'), (.37, 'about 1 time in 3'), (.45, 'about 4 times in 10'), (.55, 'about half the time'),
+                       (.63, 'about 6 times in 10'), (.71, 'about 2 times in 3'), (.775, 'about 3 times in 4'), (.875, 'about 4 times in 5')):
+        if p < top:
+            return words
+    return 'about 9 times in 10'
+
+
+class WorldPages:
+    def __init__(self, site):
+        self.site = site
+        self.available = (site.root / wr.RESULT).is_file()
+        if self.available:
+            self.world = wr.load(site.root)
+            self.generals = self.world.generals
+            self.by_key = {g.key: g for g in self.generals}
+
+    def write(self, rel, title, summary, body, depth=0, scripts=()):
+        up = '../' * depth
+        page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                f'<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><meta property="og:title" content="{esc(title)}">'
+                f'<meta property="og:description" content="{esc(summary)}"><link rel="icon" href="{ICON}"><link rel="stylesheet" href="{up}generals.css">'
+                + ''.join(f'<script src="{up}{s}" defer></script>' for s in scripts)
+                + f'</head><body><header class="top"><div class="wrap"><a class="brand" href="{up}index.html">Generalship</a>'
+                f'<a href="{up}ranking.html">All generals</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
+                f'<footer class="foot"><div class="wrap">A hobby project, made for fun. Battles from <a href="https://en.wikipedia.org/wiki/Lists_of_battles">Wikipedia</a> '
+                f'and from Gaston Bodart’s war lexicon of 1908. <a href="{up}how-it-works.html">How it works</a>, <a href="{up}research.html">research notes</a>, '
+                f'<a href="{self.site.repository}">code and data</a>.</div></footer></body></html>\n')
+        path = self.site.out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page, encoding='utf-8')
+        self.site.pages += 1
+
+    def link(self, g, up=''):
+        return f'<a href="{up}generals/{g.slug}.html">{esc(g.name)}</a>'
+
+    def row(self, g, strip_titles=False):
+        words = ' '.join(dict.fromkeys([g.nation, *g.nations, g.key]))
+        return (f'<li data-p={g.place} data-n={g.battles} data-y={g.first} data-a={g.age} data-s="{esc(words)}"><span class="place">{g.place:,}</span><div><span class="name">{self.link(g)}</span>'
+                f'<span class="who">{esc(g.who)}</span><span class="when">{years(g.first, g.last)}, {record(g)}</span></div>{blocks(g.fights, title=strip_titles)}'
+                f'<span class="score">{wr.signed(g.score)}</span></li>')
+
+    HEAD = '<div class="head"><span>Place</span><span>General</span><span>Battles, in order</span><span>Wins above average</span></div>'
+
+    def build(self):
+        (self.site.out / 'generals.css').write_text(CSS.lstrip(), encoding='utf-8')
+        (self.site.out / 'generals.js').write_text(LIST_JS.lstrip(), encoding='utf-8')
+        (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
+        self.home()
+        self.everyone()
+        self.others()
+        for g in self.generals:
+            self.general(g)
+        self.how()
+
+    def home(self):
+        first, world = self.generals[0], self.world
+        ages = ''.join(
+            f'<section><h3><a href="ranking.html?age={key}">{esc(label)}</a></h3><ol>'
+            + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.score)}</span></li>' for g in [g for g in self.generals if g.age == key][:5]) + '</ol></section>'
+            for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
+        body = (
+            f'<section class="hero">{hills()}<div class="wrap"><h1>Who was the greatest general in history?</h1>'
+            f'<p class="answer">By our count, {self.link(first)}. He won {first.won} of his {first.battles} battles. With the same armies and the same enemies, '
+            f'an average general would have won {about(first.expected)}.</p>{blocks(first.fights, big=True)}'
+            f'<p class="note">Every battle he commanded, in order. Filled: won. Hollow: lost.{" Half: undecided." if first.drawn else ""}</p></div></section>'
+            f'<main class="wrap"><h2>The top {HOME}</h2><p>The score says how many battles a general won beyond what an average general would have won in the same place, after taking off a share for luck. '
+            f'It covers {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p>{self.HEAD}<ol class="list">'
+            + ''.join(self.row(g, strip_titles=True) for g in self.generals[:HOME]) + '</ol>'
+            f'<p><a href="ranking.html">See all {len(self.generals):,} generals</a></p>'
+            f'<h2>The best of each age</h2><div class="ages">{ages}</div>'
+            '<h2>How far can you trust this?</h2><p>'
+            f'{self.first_place()} Further down it gets close: a single battle more or less can move a general by dozens of places. '
+            'The score only counts battles, not strategy, supply or politics, and only for the general who was in charge. <a href="how-it-works.html">How it works</a></p></main>')
+        self.write('index.html', 'Who was the greatest general in history?', f'{len(self.generals):,} generals from {year(world.first_year)} to {world.last_year}, ranked by the battles they won beyond what an average general would have won.', body)
+
+    def first_place(self):
+        first, near = self.generals[0], max(self.generals[1:100], key=lambda g: g.high)
+        if first.low > near.high:
+            return f'{esc(first.name)}’s first place is safe, even if luck played a big part.'
+        return f'{esc(first.name)} comes first, but with a little less luck it could just as well be {esc(near.name)}.'
+
+    def everyone(self):
+        ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
+        body = (
+            f'<main class="wrap plain"><h1>All {len(self.generals):,} generals</h1><p>The score says how many battles a general won beyond what an average general would have won in the same place, after taking off a share for luck. '
+            f'<a href="how-it-works.html">How it works</a></p><p>Somebody is missing? <a id="more" href="others.html">{len(self.world.others):,} more generals</a> led in only one or two battles, which is too few to rank them.</p>'
+            '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
+            f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div>'
+            '<div class="half"><label for="order">Order</label><select id="order"><option value="score">Best first</option><option value="battles">Most battles first</option>'
+            '<option value="first">Oldest first</option><option value="name">By name</option></select></div></div>'
+            f'<p class="count" aria-live="polite">All {len(self.generals):,} generals</p>{self.HEAD}<ol class="list">' + ''.join(self.row(g) for g in self.generals) + '</ol></main>')
+        self.write('ranking.html', f'All {len(self.generals):,} generals, ranked', 'Every general in one list, with a short description of who each one was. Search by name or country.', body, scripts=('generals.js',))
+
+    def others(self):
+        def item(g):
+            name = f'<a href="{esc(wr.article(g.key))}">{esc(g.name)}</a>' if g.linked else esc(g.name)
+            who = f'<span class="role">{esc(g.who)}</span>' if g.who else ''
+            if g.first is None:
+                return f'<li>{name}{who}<span>gave orders from afar, led no battle in person</span></li>'
+            what = record(g) if g.battles else f'{counted(g.below, "battle")} under somebody else'
+            return f'<li>{name}{who}<span>{esc(g.nation) + ", " if g.nation else ""}{years(g.first, g.last)}, {what}</span></li>'
+        body = (
+            f'<main class="wrap plain"><h1>{len(self.world.others):,} more generals</h1><p>In our battles they were in charge only once or twice, or always fought under somebody else. That says too little about them for a place in <a href="ranking.html">the ranking</a>. '
+            f'{self.world.summary["unlisted"]:,} others are left out here, because Wikipedia has no article about them.</p>'
+            '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div></div>'
+            f'<p class="count" aria-live="polite">All {len(self.world.others):,}</p><ul class="few">' + ''.join(map(item, self.world.others)) + '</ul></main>')
+        self.write('others.html', f'{len(self.world.others):,} more generals', 'Generals with too few battles of their own for a place in the ranking.', body, scripts=('others.js',))
+
+    def below(self, g):
+        """Battles in which somebody else was in charge."""
+        if not g.below:
+            return ''
+        items = ''.join(f'<li>{self.battle(f)} ({year(f.year)}), {f.result}, under {self.names(f.leaders, "../")}</li>' for f in g.below)
+        return f'<h2>Fought under somebody else</h2><p>These battles do not count here, because somebody else was in charge.</p><ul class="under">{items}</ul>'
+
+    def feats(self, g):
+        """The wins an average general would most likely have missed, and the defeats he would most likely have avoided."""
+        def line(f):
+            armies = f' with {f.own_text} against {f.enemy_text}' if f.own and f.enemy else ''
+            foe = '' if all(name == 'unknown' for _, name in f.foes) else f' ({self.names(f.foes, "../")})' if armies else f' against {self.names(f.foes, "../")}'
+            return f'<li>{self.battle(f)} ({year(f.year)}){armies}{foe}. An average general would have won this {odds(f.chance)}.</li>'
+        wins = sorted((f for f in g.fights if f.result == 'won' and f.chance < .5), key=lambda f: f.chance)[:3]
+        losses = sorted((f for f in g.fights if f.result == 'lost' and f.chance > .5), key=lambda f: -f.chance)[:2]
+        return ((f'<h2>{"Hardest wins" if len(wins) > 1 else "Hardest win"}</h2><ul class="feats">{"".join(map(line, wins))}</ul>' if wins else '')
+                + (f'<h2>{"Defeats an average general might have avoided" if len(losses) > 1 else "A defeat an average general might have avoided"}</h2><ul class="feats">{"".join(map(line, losses))}</ul>' if losses else ''))
+
+    @staticmethod
+    def battle(f):
+        return f'<a href="{esc(f.url)}">{esc(f.name)}</a>' if f.url else esc(f.name)
+
+    def names(self, people, up):
+        return ', '.join(self.link(self.by_key[k], up) if k in self.by_key else esc(name) for k, name in people)
+
+    def general(self, g):
+        world, groups = self.world, {}
+        for f in g.fights:
+            groups.setdefault(f.year, []).append(f)
+        timeline = ''.join(f'<li>{blocks(own, big=True)}<b>{year(y)}</b></li>' for y, own in groups.items())
+        sized = any(f.own and f.enemy for f in g.fights)
+        rows = ''.join(
+            f'<tr><td class="n">{year(f.year)}</td><td>{self.battle(f)}</td><td class="r{ {"won": "", "lost": " l", "undecided": " d"}[f.result]}"><i></i>{f.result.capitalize()}</td><td>{self.names(f.foes, "../")}</td>'
+            + (f'<td class="n">{f.own_text}</td><td class="n">{f.enemy_text}</td>' if sized else '') + '</tr>' for f in g.fights)
+        i = g.place - 1
+        before, after = (self.generals[i - 1] if i else None), (self.generals[i + 1] if i + 1 < len(self.generals) else None)
+        unknown = any(not (f.own and f.enemy) for f in g.fights)
+        sizes = '<th class="n">Own side</th><th class="n">Enemy</th>' if sized else ''
+        life = f' <span class="life">({esc(g.life)})</span>' if g.life else ''
+        body = (
+            f'<main class="wrap person"><h1>{esc(g.name)}</h1><p class="role">{esc(g.who)}{life}</p>'
+            + (f'<p class="story">{esc(g.story)}</p>' if g.story else '') + (f'<p class="wars">{esc(in_wars(g.wars))}</p>' if g.wars else '')
+            + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Wins above average</dt><dd>{wr.signed(g.score)}</dd></div>'
+            f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
+            + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'
+            f'<p>{self.verdict(g)}</p>'
+            f'<ul class="years">{timeline}</ul>{self.feats(g)}'
+            f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th>{sizes}</tr></thead><tbody>{rows}</tbody></table></div>'
+            + (f'<p class="soft">{"Where a number is missing, both sides count" if sized else "Nobody seems to know how large the armies were, so both sides count"} as equally strong.</p>' if unknown else '') + self.below(g)
+            + (f'<p><a href="{esc(wr.article(g.key))}">Read more about {esc(g.name)} on Wikipedia</a></p>' if g.linked else '')
+            + '<nav class="next" aria-label="Neighbours in the ranking">'
+            + (f'<span>{ordinal(before.place)}: {self.link(before, "../")}</span>' if before else '<span></span>')
+            + (f'<span>{ordinal(after.place)}: {self.link(after, "../")}</span>' if after else '<span></span>') + '</nav></main>')
+        self.write(f'generals/{g.slug}.html', f'{g.name}: {ordinal(g.place)} of {len(world.generals):,} generals', f'{g.who}. {record(g)}. Wins above average: {wr.signed(g.score)}.', body, 1)
+
+    def verdict(self, g):
+        """What the score means for this general, in a few sentences."""
+        more = g.won + g.drawn / 2 - g.expected
+        same = f'With the same armies and the same enemies, an average general would have won {about(g.expected)} of these {counted(g.battles, "battle")}.'
+        between = f'The true value could be anywhere from {wr.signed(g.low)} to {wr.signed(g.high)}.'
+        if g.battles == 1:
+            return f'With the same armies and the same enemy, an average general would have won this battle {odds(g.expected)}. One battle says little about anybody, so the score stays close to average.'
+        if g.battles < wr.NEEDED:
+            both = 'With the same armies and the same enemies, an average general would most likely have lost both battles too.'
+            return f'{both if g.expected < .5 else same} Two battles say little about anybody, so the score stays close to average.'
+        luck, much = ('luck', 'much' if g.battles < 12 else 'some') if g.score > 0 else ('bad luck', 'much' if g.battles < 12 else 'some')
+        if abs(g.score) < .05:
+            return f'{same} That makes this record an average one. {between}'
+        if more * g.score < 0:  # the record looks better or worse than the score, which leans on the other battles of the time
+            return f'{same} Judging by all the other battles of the time, the score is still slightly {"above" if g.score > 0 else "below"} average. {between}'
+        text = same if g.score > 0 else f'{same} That is more than were won here.'
+        if g.low > 0 or g.high < 0:
+            return f'{text} Some of the difference was probably {luck}, so the score is {"lower" if g.score > 0 else "not as low"}, but {luck} alone is unlikely to explain it.'
+        if abs(more) - abs(g.score) > .5:  # the model keeps back what may have been luck
+            return f'{text} {much.capitalize()} of the difference could be {luck}{" with so few battles" if g.battles < 12 else ""}, so the score is only {wr.signed(g.score)}. {between}'
+        return f'{text} It could also be {luck}. {between}'
+
+    @staticmethod
+    def missing(names):
+        if not names:
+            return 'Nobody is missing.'
+        if len(names) > 40:
+            return f'{len(names):,} are missing, because our battles do not name them.'
+        return f'Missing {"is" if len(names) == 1 else "are"} only {esc(listed(names))}, because none of our battles names {"this person" if len(names) == 1 else "them"}.'
+
+    def surprises(self):
+        """Three famous names that many readers will look for further up."""
+        nelson, alexander, genghis = (self.by_key.get(k) for k in ('Horatio Nelson, 1st Viscount Nelson', 'Alexander the Great', 'Genghis Khan'))
+        if not (nelson and alexander and genghis):
+            return ''
+        return ('<h2>Why is my favourite so far down?</h2><p>Three names that surprised us too:</p><ul>'
+                f'<li><b>{self.link(alexander)}</b> won all {alexander.won} of his battles and is still only {ordinal(alexander.place)}. He led nearly every battle that Macedon fought in those years. '
+                'So nobody can tell how much was his work and how much his army’s, and the two share the credit.</li>'
+                f'<li><b>{self.link(genghis)}</b> is {ordinal(genghis.place)}. He won {genghis.won} of {genghis.battles}, but the Mongols won most of their battles under other leaders too.</li>'
+                f'<li><b>{self.link(nelson)}</b> is {ordinal(nelson.place)}. British ships won most sea battles of his time, whoever was in command, and he won {nelson.won} of {nelson.battles}. '
+                'Every battle counts the same, so Trafalgar cannot make up for the failed attacks on Tenerife and Boulogne.</li></ul>')
+
+    def how(self):
+        world, first = self.world, self.generals[0]
+        s = world.summary
+        taker = max(self.generals[:10], key=lambda g: sum(f.kind == 'siege' for f in g.fights))
+        sieges = sum(f.kind == 'siege' for f in taker.fights)
+        body = (
+            '<main class="wrap plain"><h1>How the ranking works</h1>'
+            f'<h2>The score</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
+            f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Some of the difference was probably luck, so the score is a bit lower: {wr.signed(first.score)}.</p>'
+            '<p>If you know baseball, this is the idea behind wins above replacement, except that we compare with an average general and not with a substitute.</p>'
+            f'<h2>What goes in</h2><p>We use {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}: field battles, sieges and sea battles. For each we need to know who won and who was in charge, at least on one side. '
+            f'{s["from_wikipedia"]:,} come from Wikipedia’s articles on battles, {s["from_bodart"]:,} from a war lexicon that Gaston Bodart published in 1908.</p>'
+            '<h2>What an average general would have done</h2><p>A computer model works out each side’s chances from three things:</p><ul>'
+            f'<li><b>The size of the armies.</b> They matter less than you might think. With everything else equal, an army twice as large won about {wr.twice(world.weights["lexicon"]):.0%} of the battles in the lexicon and only {wr.twice(world.weights["land"]):.0%} of the field battles on Wikipedia, '
+            f'where many numbers are guesses and the small army that beat the big one is a favourite story. Before {wr.OLD} we leave the sizes out. '
+            f'If the old numbers were right, the smaller army won {s["old_smaller_won"]:.0%} of those battles. More likely, the chroniclers exaggerated.</li>'
+            f'<li><b>The country.</b> Some countries had better armies than others, whoever led them. The model works that out from all their battles, also for each stretch of {wr.SPAN} years.</li>'
+            '<li><b>The opponent.</b> Beating a great general counts for more than beating a poor one.</li></ul>'
+            '<p>What is left goes to the general. The model is careful with short records: three wins in three battles can be luck, so they do not lift anyone to the top. '
+            'A general who led nearly all battles of a country at one time shares the credit with that country’s army, because nobody can tell the two apart.</p>'
+            f'<h2>Do generals matter at all?</h2><p>A little. We hid every fifth battle and let the model guess the winner from all the others. Knowing only the armies and the countries, it got {world.test["all"]["without_names"]["right"]:.0%} right. '
+            f'Knowing the generals too, it got {world.test["all"]["with_names"]["right"]:.0%} right. Where both generals had at least five battles, names raised it from {world.test["experienced"]["without_names"]["right"]:.0%} to {world.test["experienced"]["with_names"]["right"]:.0%}. '
+            'The rest is luck and everything the model does not know.</p>'
+            + self.surprises() + '<h2>What it cannot tell you</h2><ul>'
+            '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
+            '<li>It counts battles. Planning, supply, politics and the art of avoiding a battle do not show up.</li>'
+            f'<li>For {s["size_unknown_share"]:.0%} of the battles nobody seems to know one of the army sizes. There we count both sides as equally strong.</li>'
+            '<li>An average general counts as equally good in every age. Whether that is true, nobody knows.</li>'
+            f'<li>Wikipedia covers some wars far better than others. {sieges} of the {taker.battles} battles of {esc(taker.name)} are sieges, because one small siege after another of his war has its own article. '
+            'That helps him against generals whose sieges nobody has written about.</li>'
+            '<li>Wikipedia contains mistakes, and so does our reading of it: an AI read the articles, built the model and wrote most of the descriptions. If you find a mistake, <a href="'
+            f'{self.site.repository}/issues">please tell us</a>.</li>'
+            f'<li>Most scores are close together. {s["within_one"]:,} of the {len(self.generals):,} generals are within one win of average, so their places say little.</li></ul>'
+            '<h2>Who is in the list</h2>'
+            f'<p>Everyone who was in charge in at least {wr.NEEDED} of these battles, admirals included. {s["few"]:,} well-known people with fewer are in as well: those with a Wikipedia article in at least {wr.FAMOUS} languages, and the names from the list in the next paragraph. '
+            'Kings and presidents count only where they led the army themselves.</p>'
+            f'<p>The idea for this project came from <a href="https://github.com/ethanarsht/military_rankings">Ethan Arsht’s ranking</a> of 2017. We wanted all of his well-known generals here too. '
+            f'His data name {s["asked"]:,} people with at least three battles. {s["asked_ranked"]:,} of them are in our ranking. '
+            f'{counted(s["asked_never_in_charge"], "more", "more")} fought only under somebody else and are on <a href="others.html">the page with the short records</a>. '
+            + (f'So are {esc(listed(s["asked_away"]))}, who gave orders from afar and never led a battle in person. ' if s['asked_away'] else '') + f'{self.missing(s["asked_missing"])}</p>'
+            '<h2>Where to find the details</h2><p>The <a href="research.html">research notes</a> hold the tests, the earlier versions and the sources. All code and data are <a href="'
+            f'{self.site.repository}">on GitHub</a>. The texts and tables from Wikipedia, and what we made from them, are under the licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></main>')
+        self.write('how-it-works.html', 'How the ranking of generals works', 'How we count the battles a general won beyond what an average general would have won.', body)

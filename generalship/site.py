@@ -13,15 +13,14 @@ import re
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import unquote
 
-from . import ranking
-from .bodart_explorer import BodartExplorer
+from . import world_ranking as wr
 from .bodart_last_pages import source_registry
 from .harbottle_check import source_registry_with_harbottle
 from .napoleonic_comparison import CSS as COMPARISON_CSS
 from .napoleonic_site import NapoleonicPages
 from .sources import read_csv, read_json
+from .world_site import WorldPages
 
 REPOSITORY = 'https://github.com/masonpetrosky/generalship'
 COHORT = 'data/pilot/cohort-v2.json'
@@ -29,7 +28,9 @@ STRENGTH = 'data/estimates/side-strength-v3.json'
 COMMAND = 'data/command/responsibility-v2.json'
 REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
-REPORTS = (('README.md', 'Overview'),
+OVERVIEW = 'docs/research-overview.md'
+REPORTS = ((OVERVIEW, 'Overview of the research'),
+           ('docs/world-ranking-v1.md', 'The ranking of generals: how it is made and what was tested'),
            ('artifacts/bodart-ratings-v8.md', 'Bodart v8: commander ratings from every usable land battle of the book (995 battles)'),
            ('docs/bodart-ratings-v8.md', 'Bodart ratings v8: fixed design and battle list'),
            ('artifacts/bodart-wins-above-average-v1.md', 'Bodart: how many wins was each commander worth?'),
@@ -97,7 +98,8 @@ REPORTS = (('README.md', 'Overview'),
            ('docs/methodology.md', 'Methodology'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
-DOWNLOADS = {ranking.TABLE: 'downloads/ranking.csv',
+DOWNLOADS = {wr.TABLE: 'downloads/ranking.csv',
+             wr.BATTLES: 'downloads/battles.csv',
              'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'artifacts/bodart-ratings-v8.csv': 'downloads/bodart-ratings-v8.csv',
              'artifacts/bodart-ratings-v8.json': 'downloads/bodart-ratings-v8.json',
@@ -246,41 +248,9 @@ code { font-size: .88em; overflow-wrap: anywhere; } .card { background: var(--ca
 .research-status .card { margin: 8px 0; padding: 12px; }
 .research-status p { margin: 6px 0 0; font-size: .9rem; }
 dt { font-weight: 600; } dd { margin: 4px 0 12px; }
-.ranking td:nth-child(5), .ranking td:nth-child(7), .ranking td:nth-child(8), .ranking th:nth-child(5) { white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 th[aria-sort="ascending"] button::after { content: " ▲"; } th[aria-sort="descending"] button::after { content: " ▼"; }
 @media (max-width: 640px) { .research-status { grid-template-columns: 1fr; gap: 0; } }
-"""
-SORT_JS = """
-(() => {
-  const table = document.querySelector('main table');
-  if (!table) return;
-  const body = table.tBodies[0], heads = Array.from(table.tHead.rows[0].cells);
-  const bestFirst = /^(Won|Wins|Rating)/;
-  const value = (row, i) => {
-    const text = row.cells[i].textContent.trim();
-    return /^[+-]?\\d/.test(text) ? parseFloat(text) : text;
-  };
-  let sorted = 0, up = true;
-  heads.forEach((head, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = head.textContent;
-    head.replaceChildren(button);
-    button.addEventListener('click', () => {
-      up = i === sorted ? !up : !bestFirst.test(button.textContent);
-      sorted = i;
-      const rows = Array.from(body.rows).sort((a, b) => {
-        const [x, y] = [value(a, i), value(b, i)];
-        return (up ? 1 : -1) * (typeof x === 'number' ? x - y : x.localeCompare(y));
-      });
-      body.append(...rows);
-      for (const h of heads) h.removeAttribute('aria-sort');
-      head.setAttribute('aria-sort', up ? 'ascending' : 'descending');
-    });
-  });
-  heads[0].setAttribute('aria-sort', 'ascending');
-})();
 """
 
 
@@ -404,7 +374,7 @@ def _list(block, link):
 
 class Site:
     def __init__(self, root, out, commit):
-        self.root, self.out, self.commit = Path(root), Path(out), commit
+        self.root, self.out, self.commit, self.repository = Path(root), Path(out), commit, REPOSITORY
         self.battles = {r['battle']: r for r in read_csv(self.root / 'data/raw/cwsac_battles.csv')}
         self.campaigns = {r['campaign']: r for r in read_csv(self.root / 'data/raw/cwsac_campaigns.csv')}
         self.cohort = read_json(self.root / COHORT)['battle_ids']
@@ -416,7 +386,7 @@ class Site:
         self.registry = {c['id']: c for c in read_json(self.root / REGISTRY)['commanders']}
         self.dossiers = {b: read_json(p) for b in self.cohort if (p := self.root / f'data/evidence/{b}.json').is_file()}
         self.napoleonic = NapoleonicPages(self)
-        self.bodart_explorer = BodartExplorer(self)
+        self.world = WorldPages(self)
         self.run_path = next((p for p in RUNS if (self.root / f'{p}.json').is_file()), None)
         self.run = read_json(self.root / f'{self.run_path}.json') if self.run_path else None
         self.by_campaign = defaultdict(list)
@@ -434,7 +404,6 @@ class Site:
                         if c and c != side['commander_id']:
                             self.named[c].append((b, s, role))
         self.reports = [(p, t) for p, t in REPORTS if (self.root / p).is_file()]
-        self.has_ranking = (self.root / ranking.REPORT).is_file()
         self.pages = 0
 
     # links
@@ -450,7 +419,7 @@ class Site:
             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), path))
             if resolved in DOWNLOADS:
                 return '../' + DOWNLOADS[resolved]
-            if resolved == ranking.REPORT and self.has_ranking:
+            if resolved == wr.REPORT and self.world.available:
                 return '../ranking.html' + (f'#{frag}' if frag else '')
             for p, _ in self.reports:
                 if p == resolved:
@@ -465,9 +434,7 @@ class Site:
     def write(self, rel, title, body, depth, *, styles=(), scripts=()):
         up = '../' * depth
         nap_nav = f'<a href="{up}napoleonic/index.html">Napoleonic Wars</a>' if self.napoleonic.cohort else ''
-        bodart_nav = f'<a href="{up}bodart/explorer.html">Bodart explorer</a>' if self.bodart_explorer.available else ''
-        ranking_nav = f'<a href="{up}ranking.html">Ranking</a>' if self.has_ranking else ''
-        nav = (f'<a class="brand" href="{up}index.html">Generalship</a>{ranking_nav}{bodart_nav}{nap_nav}'
+        nav = (f'<a class="brand" href="{up}index.html">Generalship</a><a href="{up}research.html">Research notes</a>{nap_nav}'
                f'<a href="{up}commanders/index.html">Civil War commanders</a>'
                f'<a href="{up}campaigns/index.html">Civil War campaigns</a><a href="{up}engagements/index.html">Civil War engagements</a>'
                f'<a href="{up}sources.html">Sources</a><a href="{up}results/index.html">Results</a><a href="{REPOSITORY}">GitHub</a>')
@@ -526,14 +493,14 @@ class Site:
         self.out.mkdir(parents=True)
         (self.out / 'style.css').write_text((CSS + COMPARISON_CSS).lstrip(), encoding='utf-8')
         (self.out / '.nojekyll').write_text('', encoding='utf-8')
-        self.home()
-        self.ranking_page()
+        self.world.build()
+        self.research()
+        self.old_addresses()
         self.results()
         self.commanders()
         self.campaign_pages()
         self.engagements()
         self.napoleonic.build()
-        self.bodart_explorer.build()
         self.source_page()
         return {'pages': self.pages, 'output': str(self.out), 'commit': self.commit, 'run': self.run_path}
 
@@ -551,16 +518,17 @@ class Site:
                 f'<a href="{up}results/{self.report_name(self.run_path + ".md")}.html">Report</a> · '
                 f'<a href="{esc(self.blob(self.run_path + ".json"))}">{esc(name)}.json</a></div>')
 
-    def home(self):
+    def research(self):
+        """The door to everything for researchers: what was tested, with which result, and where it is."""
         claims = sum(len(d['claims']) for d in self.dossiers.values())
         cites = sum(len(c['citations']) for d in self.dossiers.values() for c in d['claims'])
         stats = (f'<div class="card"><strong>Civil War research:</strong> {len(self.cohort)} engagements in {len(self.by_campaign)} campaign groups · '
                  f'{len(self.dossiers)} dossiers · {claims:,} claims · {cites:,} citations · {len(self.sources):,} registered sources · '
                  f'{len(self.strength)} engagements in the strength and command ledgers · {len(self.attributed)} commanders credited</div>')
-        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        overview = (self.root / OVERVIEW).read_text(encoding='utf-8')
         nap = (f'<div class="card"><strong><a href="napoleonic/index.html">Napoleonic research</a>:</strong> '
                f'{self.napoleonic.summary()}</div>' if self.napoleonic.cohort else '')
-        self.write('index.html', 'Overview', markdown(readme, self.top_link('README.md')) + nap + stats + self.verdict_box(''), 0)
+        self.write('research.html', 'Research notes', markdown(overview, self.top_link(OVERVIEW)) + nap + stats + self.verdict_box(''), 0)
 
     def top_link(self, source_path):
         """Like doc_link, for pages at the top of the site."""
@@ -569,17 +537,13 @@ class Site:
             return found[3:] if found.startswith('../') else found
         return link
 
-    def ranking_page(self):
-        """The full ranking; its table can be sorted, and each name opens the commander's battles."""
-        if not self.has_ranking:
-            return
-
-        def link(target):
-            page, _, frag = target.partition('#')
-            return f'bodart/explorer.html#{unquote(frag)}' if page == ranking.EXPLORER and self.bodart_explorer.available else self.top_link(ranking.REPORT)(target)
-        (self.out / 'ranking.js').write_text(SORT_JS.lstrip(), encoding='utf-8')
-        text = (self.root / ranking.REPORT).read_text(encoding='utf-8').replace(ranking.FOR_GITHUB, ranking.FOR_WEBSITE)
-        self.write('ranking.html', 'The full ranking', f'<div class="ranking">{markdown(text, link)}</div>', 0, scripts=('ranking.js',))
+    def old_addresses(self):
+        """The first explorer showed only the battles of 1619-1905; its address now leads to the list of everyone."""
+        path = self.out / 'bodart/explorer.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Generalship</title><meta http-equiv="refresh" content="0; url=../ranking.html">'
+                        '<link rel="canonical" href="../ranking.html"></head><body><p>This page has moved: <a href="../ranking.html">all generals</a>.</p></body></html>\n', encoding='utf-8')
+        self.pages += 1
 
     def results(self):
         for source, destination in DOWNLOADS.items():

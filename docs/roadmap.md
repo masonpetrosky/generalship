@@ -13,16 +13,29 @@ consequential exceptions. Develop independently from historical sources and our 
 definitions (do not import Arsht's dataset/code or treat his ranking as a target). Full
 seven-dimension dossiers and unrelated interface features are not the default next task.
 
-**Owner direction (2026-12-22):** educated guesses about army sizes are fine. The project is a fun activity and need not
-be maximally rigorous.
+**Owner directions (2026-12-22):**
+
+- Educated guesses about army sizes are fine. The project is a fun activity and need not be maximally rigorous.
+- The full ranking list is the whole point. It should cover all of history, with the heavy hitters and everyone from the
+  list that started this project (Arsht's), by name only.
+- The audience is people on the internet who like generals, not academics, and the project may become a long YouTube
+  video. So the public pages stay simple, compare no versions, and say who each general was.
 
 ### Current state (2026-12-22)
 
-- **The full ranking:** [one list of all `186` rated commanders](../artifacts/ranking.md), ordered by wins above average.
-  It is what the project is for, so it comes first in the README and on the website, and every new version of the
-  ratings has to update it. Between commanders whom no battles link, the order rests on the guess that an average
-  commander was equally good in every war. The list knows nobody from before 1618 or after 1905.
-- **Current ratings (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
+- **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,607` generals and
+  admirals from `14,803` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
+  the list and a page for each general with a description, the record and the battles.
+  - Napoleon leads with `+26.5`, far ahead of Maurice of Nassau (`+8.6`) and Mehmed the Conqueror (`+8.1`). Most others are close
+    together: `2,480` are within one win of average.
+  - `14,585` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`773` are in both). For
+    40% no army sizes are known for both sides, and these count as equal. Numbers from before 1500 are not used.
+  - On hidden battles the model names 67.2% of the winners with the generals' names and 65.4% without (log loss 0.6047 and 0.6228).
+  - Of the 708 names with at least three battles in Arsht's data, 664 are ranked. 38 fought only under somebody else,
+    5 are rulers who never led a battle in person, and 1 was not found.
+  - Every battle counts the same, and wars with an article for each small siege weigh more. So Maurice of Nassau
+    (34 of 37 battles are sieges) stands high and Nelson low (place 2,584).
+- **The checked ratings behind it (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
   [design](bodart-ratings-v8.md). `186` ranked commanders from `995` battles, all with checked troop numbers. The
   model is that of `bodart-spreads-v1`: it estimates how much commanders and nations differ, gives nations a part
   for their strength at the time, and counts a shared command as the average of its commanders. Of the `1,042` land
@@ -36,7 +49,6 @@ be maximally rigorous.
     years. Both intervals include zero. On the 107 unseen battles it was clearly better.
   - Only Napoleon's interval excludes zero. The ranges of the spreads end close to 2, the most the model allows.
     With a limit of 4, tried after the fit, the order stays almost the same.
-  - Served by the interactive explorer (`bodart/explorer.html`).
 - **Commander names help when only earlier years are known (`bodart-forward-test-v1`):**
   [report](../artifacts/bodart-forward-test-v1.md), [design](bodart-forward-test-v1.md). `v8`'s model predicted each of
   the `995` battles from earlier years alone, so without the hint found in `v8`'s own tests. The `299` battles with a
@@ -163,22 +175,19 @@ be maximally rigorous.
 
 ### Next queued options
 
-1. **More battles before 1789 from Wikipedia, if the owner agrees** (see [open owner decisions](#open-owner-decisions)).
-   About 300 battles would have to count, and there are 78. A [search](research-log.md#search-for-a-larger-list-of-battles-before-1789-2026-12-22)
-   found no old book that is large enough. With Wikipedia's list and guesses for missing army sizes about 170 would
-   count, and with the smaller lists about 200. Bodart's sieges have not been tried. His machine-read table has 228 of
-   them before 1789 (unchecked), but in about 85% the fortress fell, so each says little about its commanders.
-2. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
+1. **Let big battles count more** (see [open owner decisions](#open-owner-decisions)). Today a small siege counts as much as
+   Waterloo. That is the ranking's most visible weakness.
+2. **More descriptions written by hand.** 1,697 of the 2,607 generals have one, 638 with a short story. The others have
+   Wikipedia's short description.
+3. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
    are new to `v8`, with troop numbers for both sides and a commander whom `v8` knows. If the model is right, names
    would show a clear gain on them in only 19% of cases, and Harbottle's new battles hardly change that.
 
 ## Open owner decisions
 
-- **Wikipedia as a source for battles before 1789:** it would roughly double the number of battles that count and of
-  commanders with three or more battles. But Arsht's ranking started from the same lists, and the owner wanted this
-  project to be independent of his work. His data and code would not be used in any case. The list may also be
-  lopsided: in its new battles the larger army won only about half the time. If the answer is yes, the battles would go
-  into a new version, and `v8` would stay as it is.
+- **Should big battles count more?** In `world-ranking-v1` each battle counts the same. Weights by the number of troops would fit
+  what most people mean by a great general, but army sizes are missing for many battles and unreliable before 1500. The rule
+  has to be fixed before looking at who gains from it.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains
@@ -190,9 +199,9 @@ be maximally rigorous.
 | --- | --- |
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
-| 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, army-size, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
-| 4. Inspectable research interface | Static site, `v8` interactive explorer (ratings, wins above average, with and without nations, with `v7`'s assumptions, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
+| 2. Baseline audit and expanded coverage | `14,803` battles of all ages from Wikipedia and Bodart, read by a program with doubtful cases decided by hand. ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
+| 3. Enriched prediction and command inference | One ranking for all of history (`world-ranking-v1`). Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, army-size, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
+| 4. Inspectable research interface | Static site for everybody: the ranking with search, a page for each general and a plain explanation; reports and Napoleonic pilot views under research notes. The `v8` explorer is retired. Wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)
 

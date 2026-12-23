@@ -12,6 +12,43 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## A ranking of all history, for everybody, 2026-12-22
+
+The owner found the explorer cluttered and too academic. The pages should be for people on the internet who like generals, without comparisons of versions. They also asked for the heavy hitters, at least everybody from the list that started this project, and for a description of who each general was. So Wikipedia, until then an open decision, became a source. Army sizes may be guessed.
+
+**Result.** [One list](../artifacts/ranking.md) of 2,607 generals and admirals from 14,803 battles between 1457 BC and 2017 ([method](world-ranking-v1.md)). It replaces the list of 186 commanders. The ratings of `v8` and their tests stay as they are.
+
+| Place | General | Won–lost–undecided | Wins above average |
+| ---: | --- | :---: | ---: |
+| 1 | Napoleon | 70–11–3 | +26.5 |
+| 2 | Maurice of Nassau | 32–5–0 | +8.6 |
+| 3 | Mehmed the Conqueror | 26–3–1 | +8.1 |
+| 4 | Hannibal | 15–9–3 | +5.9 |
+| 5 | Duke of Wellington | 36–4–4 | +5.7 |
+| 6 | Nathan Bedford Forrest | 15–2–0 | +5.1 |
+| 7 | Alexander Suvorov | 22–1–0 | +4.9 |
+| 8 | Timur (Tamerlane) | 20–0–0 | +4.9 |
+| 9 | Robert E. Lee | 11–12–8 | +4.7 |
+| 10 | Ahmad Shah Durrani | 17–3–1 | +4.4 |
+
+- **Names from Arsht's data.** Only the names were used, to see who was missing. Of 708 with at least three battles there, 664 are ranked here, 38 fought only under somebody else, 5 are rulers who gave orders from afar, and 1 was not found (Mike Inveso).
+- **Do names help?** On hidden battles the model names 67.2% of the winners with the generals' names and 65.4% without (log loss 0.6047 and 0.6228, 13,983 battles). Where both generals have at least five battles it is 72.2% and 69.7%.
+- **Who they were.** Every general has a description. 1,697 were written for this list, 638 of them with a short story, from the introductions of the articles, which are saved. The other 910 have Wikipedia's short description.
+
+**How it was done.** A program read the summary tables of 18,789 articles, found through Wikipedia's lists of battles and the navigation boxes of the wars, and took the date, the sides, the commanders, the army sizes and the winner from each. What it could not read or got wrong was decided by hand: 693 winners, the commanders of 280 battles, and 642 articles that are not about one battle or cannot be used for another reason. The model is that of `v8`, with stretches of 25 years for a nation's strength at the time, weights of their own for sieges and sea battles, and undecided battles as half a win for each side.
+
+**Mistakes, found and corrected before publication.**
+
+- Army sizes from before 1500 made the predictions of hidden battles worse, because the chronicles exaggerate. They are left out.
+- Two checks of the winners found six wrong ones.
+- The first draft of the pages gave the years of reign as years of life for about 35 rulers, Napoleon among them. The years now come from the first sentence of each article. Comparing them with the battles then showed 17 battles with the wrong person, for example a living historian at a battle of 1779, six led by a child, and two wrong years. After that the ranking was worked out again.
+- The first draft left out war crimes and massacres in the descriptions of about 80 people, many of them convicted. They are named now, as far as the articles name them.
+- Five rulers from Arsht's data had been counted as missing, though they are in the articles as heads of state.
+
+**The website.** The first page shows the first 25, the ranking page everybody, with a search. Each general has a page that says who that was and shows the record, the hardest wins and all battles. "How it works" explains the score in plain words. No public page compares versions any more. The explorer is gone, and its address leads to the ranking. Reports and designs are under "research notes".
+
+**Limits.** Every battle counts the same, and Wikipedia covers some wars siege by siege. 34 of the 37 battles of Maurice of Nassau, who is second, are sieges. 2,480 of the 2,607 are within one win of average, so their places say little. The tables were read by a program and checked in parts, so mistakes remain.
+
 ## One list of all 186 commanders, 2026-12-22
 
 The owner asked: "Do we actually have like a full general rankings list anywhere? That's the whole point of this." There was none. The ratings of `v8` were split into 36 lists, because no battles link those groups of commanders. The report printed the first 30 of the largest one, and the small ones in a separate table. The other 60 of the largest one stood only in a table file and in the explorer.

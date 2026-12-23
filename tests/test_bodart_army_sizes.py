@@ -534,9 +534,9 @@ class PublishedRunTests(unittest.TestCase):
         self.assertEqual(v8.LATER_SIZES_AT, Path(az.REPORT).name)
         self.assertIn('by a [later test](bodart-army-sizes-v1.md): they hardly depend on it.', (ROOT / 'artifacts/harbottle-check-v1.md').read_text(encoding='utf-8'))
 
-    def test_the_numbers_in_the_readme_and_the_roadmap(self):
+    def test_the_numbers_in_the_overview_and_the_roadmap(self):
         level, books = self.run_file['levels']['whole'], self.run_file['levels']['other_books']
-        readme, roadmap = (' '.join((ROOT / path).read_text(encoding='utf-8').split()) for path in ('README.md', 'docs/roadmap.md'))
+        readme, roadmap = (' '.join((ROOT / path).read_text(encoding='utf-8').split()) for path in ('docs/research-overview.md', 'docs/roadmap.md'))
         moves = f"a typical rating moves by {az.typical_move(self.run_file, 'whole'):.2f} points, "
         self.assertIn(moves + f'its own uncertainty being {az.typical_uncertainty(self.run_file):.1f}, and Napoleon stays first.', readme)
         self.assertIn(f"`{level['agreement'][1]:.3f}` (rank correlation), but what troop numbers count for falls to {level['slope'][1] / self.run_file['v8']['slope'][1]:.0%} |", readme)

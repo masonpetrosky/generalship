@@ -628,7 +628,7 @@ def render_report(run):
         *ranking_lines(run),
         '',
         f"This is the largest network of commanders linked by battles, with {len(order)} ranked. At its other end stand " + ', '.join(f"{e['name']} ({_wins(e['above'])})" for e in order[:-BOTTOM - 1:-1])
-        + f'. All {len(everyone)} ranked commanders are in the [table](../{CSV_OUT}) and the interactive explorer.',
+        + f'. All {len(everyone)} ranked commanders are in the [table](../{CSV_OUT}).',
         '',
         f"**Most numbers are small and uncertain.** {sum(abs(e['above']) < 1 for e in everyone)} of the {len(everyone)} commanders are within one win of average. The 95% range lies wholly above zero for "
         f"{_listed(clear)}, and wholly below zero for {_listed(below)}.",
@@ -637,7 +637,7 @@ def render_report(run):
         '',
         '### Smaller networks',
         '',
-        'No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md) makes this guess and puts all of them into one list.',
+        'No battle links these to the list above or to one another, so comparing them would be a guess. [The full ranking](ranking.md), which uses many more battles, makes this guess and puts everyone into one list.',
         '',
         *network_lines(run),
         '',

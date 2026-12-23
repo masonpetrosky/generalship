@@ -528,8 +528,8 @@ class PublishedRunTests(unittest.TestCase):
             self.assertIn(f'A [later test]({v8.LATER_TEST_AT}) predicts every battle from earlier years only, so it has no such hint', report)
         self.assertEqual(v8.LATER_TEST_AT, Path(fw.REPORT).name)
 
-    def test_the_numbers_in_the_readme(self):
-        readme, scores, check = (ROOT / 'README.md').read_text(encoding='utf-8'), self.run_file['scores'], self.run_file['held_up']['all']
+    def test_the_numbers_in_the_overview(self):
+        readme, scores, check = (ROOT / 'docs/research-overview.md').read_text(encoding='utf-8'), self.run_file['scores'], self.run_file['held_up']['all']
         own = readme[readme.index('(`bodart-forward-test-v1`)'):readme.index('(`bodart-wins-above-average-v1`)')]
         for name in ('rated', 'rated_without_napoleon'):
             with_names, without = (scores[name]['models'][m]['battle_log_loss'] for m in ('new', 'nation'))

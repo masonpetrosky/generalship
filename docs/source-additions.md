@@ -5,6 +5,23 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Wikipedia's articles on battles and generals, 2026-12-22
+
+Texts from the English [Wikipedia](https://en.wikipedia.org/), read on 2026-12-22 one request at a time, in
+`data/raw/wikipedia-2026-12-22/`:
+
+- `battle-tables.jsonl.gz` (10,091,441 bytes): the summary tables of 18,789 articles about battles, unchanged, each with the
+  revision number of its article;
+- `introductions.jsonl.gz` (1,037,477 bytes): texts from 2,553 articles about generals. Where a description was written here it is the
+  introduction and, if needed, single passages from further down. For the others it is the start of the first sentence, which
+  gives the years of life.
+
+Hashes, contents and limits are in `data/world/sources.json`, not in `data/sources.json`. The texts are under the licence
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and so is what was made from them ([notice](../NOTICE.md)).
+Anyone can edit these articles, and many cite few sources. They may draw on Bodart or on the same older books, so agreement with
+him is not independent proof. The owner agreed to use Wikipedia on 2026-12-22. What was made from it is in
+[the method of the ranking](world-ranking-v1.md).
+
 ## Harbottle's *Dictionary of Battles*, 2026-12-22
 
 T. B. Harbottle, *Dictionary of Battles, from the Earliest Date to the Present Time* (London: Swan

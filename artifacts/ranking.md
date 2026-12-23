@@ -1,213 +1,2615 @@
-# The full ranking
+# All 2,607 generals, ranked
 
-**All 186 commanders we can rate, in one list.** Only Napoleon's place is certain, and places in the middle mean little ([why](#how-far-to-trust-it)). The battles are from 1619 to 1905, so there is no Caesar and no Rommel ([who is missing](#who-is-missing)). [On the website](https://masonpetrosky.github.io/generalship/ranking.html) you can sort the list by any column. Each name leads to his battles.
+[On the website](https://masonpetrosky.github.io/generalship/ranking.html) you can search this list, and every general has a page with all battles.
 
-- **Wins above average** decides the place: how many more wins the model credits to him than to an average commander in his place. It grows with the number of battles, so it measures a career.
-- **Rating** is how good he looks per battle. +1 turns an even battle into a 73% chance of winning, +2 into 88%.
-- **Group:** the same number means linked by battles, so the order rests on battles. Between groups it rests on a guess: that an average commander was equally good in every war.
+The score is the number of battles a general won beyond what an average general would have won in the same place. Napoleon won 70 of 84 battles. With the same armies and the same enemies, an average general would have won about 41. Some of the difference was probably luck, so the score is a bit lower: +26.5. The list holds everyone who was in charge in at least 3 of our 14,803 battles, and 433 well-known ones with fewer. Most scores are close together, so places in the middle mean little. [How it works](https://masonpetrosky.github.io/generalship/how-it-works.html)
 
-| Place | Commander | Wins above average | Rating | Won–lost | Nation | Years | 95% range of wins above average | Group |
-|---:|---|---:|---:|:---:|---|---|---|---:|
-| 1 | [Napoleon](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Napoleon-I.%2C-Kaiser-d.-Franzosen) | **+20.8** | +2.64 | 56–10 | France | 1796–1815 | +12.3 to +29.0 | 1 |
-| 2 | [Frederick the Great](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Friedrich-II.%2C-K%C3%B6nig-v.-Preu%C3%9Fen) | **+3.4** | +1.49 | 12–3 | Prussia / Germany | 1741–1762 | 0.0 to +7.1 | 1 |
-| 3 | [Wellington](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wellington%2C-engl.-Gen.) | **+3.3** | +2.10 | 18–0 | Britain | 1808–1815 | +0.2 to +7.9 | 1 |
-| 4 | [Archduke Karl](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Karl%2C-Erzhzg.-v.-%C3%96sterreich) | **+2.8** | +0.85 | 11–11 | Austria / Empire | 1793–1809 | -1.2 to +7.0 | 1 |
-| 5 | [Eugene of Savoy](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Eugen%2C-Pz.-v.-Savoyen%2C-%C3%B6sterr.-Gen.) | **+2.8** | +1.93 | 10–3 | Austria / Empire, Britain, Netherlands | 1697–1717 | +0.1 to +5.8 | 3 |
-| 6 | [Wittgenstein](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wittgenstein%2C-russ.-Gen.) | **+2.0** | +1.61 | 6–3 | Russia | 1812–1813 | 0.0 to +4.1 | 1 |
-| 7 | [Ulysses S. Grant](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Grant%2C-amer.-Gen.-%28Un.%29) | **+1.8** | +1.35 | 7–1 | United States | 1862–1864 | -0.6 to +4.4 | 5 |
-| 8 | [Moreau](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Moreau%2C-V.%2C-frz.-Gen.) | **+1.8** | +0.65 | 13–5 | France | 1796–1800 | -1.8 to +5.0 | 1 |
-| 9 | [Condé](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Cond%C3%A9%2C-franz.-Gen.) | **+1.7** | +1.64 | 7–3 | France, Spain, Fronde | 1643–1674 | -0.4 to +3.9 | 2 |
-| 10 | [Suvorov](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Suworow%2C-russ.-Gen.) | **+1.6** | +1.81 | 9–0 | Austria / Empire, Russia | 1773–1799 | 0.0 to +3.2 | 1 |
-| 11 | [Robert E. Lee](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lee%2C-amer.-Gen.-%28Konf.%29) | **+1.4** | +0.85 | 5–5 | Confederacy | 1862–1864 | -1.4 to +4.3 | 5 |
-| 12 | [Gouvion Saint-Cyr](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Gouvion-St.-Cyr%2C-fz.-Gen.) | **+1.4** | +1.29 | 10–1 | France | 1799–1812 | -0.6 to +3.2 | 1 |
-| 13 | [Melas](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Melas%2C-%C3%B6sterr.-Gen.) | **+1.2** | +1.32 | 7–1 | Austria / Empire | 1799–1800 | -0.5 to +3.2 | 1 |
-| 14 | [Schwarzenberg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Schwarzenberg%2C-%C3%B6sterr.-Gen.-%282%29) | **+1.1** | +1.03 | 8–1 | Austria / Empire | 1805–1814 | -0.9 to +3.4 | 1 |
-| 15 | [Davout](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Davoust%2C-fz.-Gen.) | **+1.1** | +1.10 | 6–1 | France | 1805–1812 | -0.8 to +2.8 | 1 |
-| 16 | [Ferdinand of Brunswick](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Braunschweig%2C-Hz.-Ferdinand%2C-preu%C3%9F.-Gen.) | **+1.0** | +1.00 | 5–2 | Britain, Prussia / Germany | 1758–1762 | -0.9 to +3.1 | 1 |
-| 17 | [Kutuzov](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kutusow%2C-russ.-Gen.) | **+1.0** | +0.96 | 4–4 | Russia | 1805–1812 | -1.0 to +3.1 | 1 |
-| 18 | [Ricardos](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ricardos%2C-span.-Gen.) | **+1.0** | +1.27 | 3–1 | Spain | 1793 | -0.6 to +2.4 | 23 |
-| 19 | [Turenne](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Turenne%2C-franz.-Gen.) | **+1.0** | +0.63 | 8–3 | France, Sweden, Spain | 1645–1675 | -1.5 to +3.8 | 2 |
-| 20 | [Osman Pasha (1877)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Osman-P.%2C-t%C3%BCrk.-Gen.-%283%29) | **+0.9** | +1.07 | 3–2 | Ottomans | 1877 | -0.8 to +2.5 | 22 |
-| 21 | [Alvinczy](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Alvinczy%2C-%C3%B6sterr.-Gen.) | **+0.9** | +1.45 | 2–2 | Austria / Empire | 1796–1797 | -0.1 to +2.3 | 1 |
-| 22 | [Hoche](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hoche%2C-franz.-Gen.) | **+0.8** | +1.00 | 4–1 | France | 1793–1797 | -0.7 to +2.3 | 1 |
-| 23 | [Radetzky](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Radetzky%2C-%C3%B6sterr.-Gen.) | **+0.8** | +1.22 | 7–0 | Austria / Empire | 1848–1849 | -0.7 to +2.8 | 11 |
-| 24 | [Archduke Johann](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Johann%2C-%C3%B6sterr.-Erzhzg.) | **+0.8** | +0.65 | 3–3 | Austria / Empire | 1800–1809 | -1.2 to +2.9 | 1 |
-| 25 | [Coburg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Koburg%2C-Pz.-Josias%2C-%C3%B6st.-Gen.) | **+0.7** | +0.42 | 10–3 | Austria / Empire | 1789–1794 | -2.1 to +3.7 | 1 |
-| 26 | [Haynau](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Haynau%2C-%C3%B6sterr.-Gen.) | **+0.7** | +1.19 | 4–0 | Austria / Empire | 1849 | -0.5 to +2.0 | 10 |
-| 27 | [Marlborough](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Marlborough%2C-engl.-Gen.) | **+0.6** | +1.29 | 6–0 | Britain | 1704–1709 | -0.6 to +2.2 | 3 |
-| 28 | [Mukhtar Pasha](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mukhtar-P.%2C-t%C3%BCrk.-Gen.) | **+0.6** | +0.75 | 3–2 | Ottomans | 1877 | -1.0 to +2.4 | 16 |
-| 29 | [Abercromby](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Abercrombie%2C-engl.-Gen.-%282%29) | **+0.6** | +1.26 | 4–0 | Britain | 1799–1801 | -0.4 to +1.9 | 1 |
-| 30 | [Vendôme](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Vend%C3%B4me%2C-franz.-Gen.) | **+0.5** | +1.20 | 6–0 | France | 1702–1710 | -0.5 to +1.6 | 3 |
-| 31 | [Wallenstein](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wallenstein%2C-%C3%B6sterr.-Gen.) | **+0.5** | +0.91 | 4–1 | Austria / Empire | 1626–1633 | -0.8 to +2.0 | 7 |
-| 32 | [Hereditary Prince of Orange (1793–1794)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Oranien%2C-Erbprinz-v.%2C-holl.-Gen.) | **+0.5** | +1.18 | 2–1 | Austria / Empire, Netherlands | 1793–1794 | -0.4 to +1.5 | 1 |
-| 33 | [Bianchi](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bianchi%2C-%C3%B6sterr.-Gen.) | **+0.5** | +1.97 | 3–0 | Austria / Empire | 1809–1815 | -0.1 to +1.5 | 1 |
-| 34 | [Heister](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Heister%2C-%C3%B6sterr.-Gen.) | **+0.5** | +1.10 | 4–0 | Austria / Empire | 1704–1708 | -0.6 to +1.9 | 27 |
-| 35 | [Charles V of Lorraine](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Karl-V.%2C-Hz.-v.-Lothringen%2C-%C3%B6st.-Gen.) | **+0.5** | +0.82 | 8–1 | Austria / Empire | 1674–1687 | -0.8 to +2.0 | 2 |
-| 36 | [Richepanse](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Richepanse%2C-franz.-Gen.) | **+0.5** | +1.10 | 5–0 | France | 1800 | -0.5 to +1.6 | 1 |
-| 37 | [Lannes](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lannes%2C-franz.-Gen.) | **+0.5** | +1.12 | 4–0 | France | 1800–1808 | -0.6 to +1.5 | 1 |
-| 38 | [Souham](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Souham%2C-franz.-Gen.) | **+0.5** | +1.22 | 3–0 | France | 1794–1810 | -0.4 to +1.3 | 1 |
-| 39 | [Gablenz](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Gablenz%2C-%C3%B6sterr.-Gen.) | **+0.5** | +1.22 | 2–1 | Austria / Empire | 1864–1866 | -0.3 to +1.5 | 4 |
-| 40 | [Friedrich Karl of Prussia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Friedrich-Karl%2C-Prinz-von-Preu%C3%9Fen) | **+0.5** | +1.00 | 9–0 | Prussia / Germany | 1866–1871 | -0.7 to +1.9 | 4 |
-| 41 | [Mercy (1643–1645)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mercy%2C-%C3%B6sterr.-Gen.) | **+0.5** | +0.81 | 2–2 | Austria / Empire | 1643–1645 | -0.8 to +1.8 | 2 |
-| 42 | [Bülow](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-B%C3%BClow%2C-preu%C3%9F.-Gen.) | **+0.4** | +1.02 | 5–0 | Prussia / Germany | 1813–1814 | -0.6 to +1.8 | 1 |
-| 43 | [Louis William of Baden](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Baden%2C-Ludw.%2C-Mkgf.%2C-ksl.-Gen.) | **+0.4** | +0.76 | 4–1 | Austria / Empire | 1688–1702 | -0.7 to +2.0 | 3 |
-| 44 | [Broglie (1758–1761)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Broglie%2C-franz.-Gen.-%282%29) | **+0.4** | +0.89 | 3–1 | France | 1758–1761 | -0.7 to +1.6 | 1 |
-| 45 | [Kościuszko](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kosciuszko%2C-poln.-Gen.) | **+0.4** | +0.72 | 2–2 | Poland | 1792–1794 | -1.0 to +1.8 | 25 |
-| 46 | [Duke of Brunswick-Bevern](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Braunschweig-Bevern%2C-Hz.-v.%2C-preu%C3%9F.-Gen.) | **+0.4** | +0.79 | 2–1 | Prussia / Germany | 1757–1762 | -0.6 to +1.6 | 1 |
-| 47 | [Luxembourg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Luxembourg%2C-franz.-Gen.) | **+0.4** | +0.96 | 6–0 | France | 1677–1693 | -0.7 to +1.7 | 2 |
-| 48 | [Tilly](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Tilly%2C-kaiserl.-Gen.) | **+0.4** | +0.34 | 4–3 | Austria / Empire | 1622–1632 | -1.7 to +2.6 | 7 |
-| 49 | [Brune](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Brune%2C-franz.-Gen.) | **+0.4** | +0.46 | 3–2 | France | 1799–1800 | -1.4 to +2.0 | 1 |
-| 50 | [Wurmser](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wurmser%2C-%C3%B6sterr.-Gen.) | **+0.4** | +0.49 | 5–5 | Austria / Empire | 1779–1797 | -1.3 to +2.0 | 1 |
-| 51 | [Kaunitz (1794)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kaunitz%2C-%C3%B6sterr.-Gen.-%282%29) | **+0.4** | +0.66 | 2–1 | Austria / Empire | 1794 | -0.7 to +1.5 | 1 |
-| 52 | [Methuen](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Methuen%2C-engl.-Gen.) | **+0.4** | +0.59 | 3–1 | Britain | 1899 | -0.9 to +1.7 | 24 |
-| 53 | [Charles XII of Sweden](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Karl-XII.%2C-K%C3%B6nig-v.-Schweden) | **+0.3** | +0.28 | 6–3 | Sweden | 1700–1715 | -1.9 to +2.7 | 9 |
-| 54 | [Max Emanuel of Bavaria](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Max-Emmanuel-v.-Bayern) | **+0.3** | +0.81 | 2–1 | Bavaria, France | 1703–1704 | -0.6 to +1.4 | 3 |
-| 55 | [Dumouriez](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Dumouriez%2C-franz.-Gen.) | **+0.3** | +0.46 | 3–2 | France | 1792–1793 | -0.9 to +1.8 | 1 |
-| 56 | [Murat](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Murat%2C-franz.-Gen.) | **+0.3** | +0.46 | 5–3 | France, Naples | 1805–1815 | -1.1 to +1.9 | 1 |
-| 57 | [La Rochejaquelein](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-La-Rochejacquelin%2C-Vend%C3%A9erchef) | **+0.3** | +0.30 | 4–2 | Vendée | 1793 | -1.7 to +2.4 | 1 |
-| 58 | [Prince Henry of Prussia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Heinrich%2C-Prinz-v.-Preu%C3%9Fen) | **+0.3** | +0.63 | 4–1 | Prussia / Germany | 1759–1762 | -0.8 to +1.6 | 1 |
-| 59 | [Maurice de Saxe](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Sachsen%2C-Moritz-v.%2C-franz.-Gen.) | **+0.3** | +0.90 | 3–0 | France | 1745–1747 | -0.5 to +1.3 | 1 |
-| 60 | [George B. McClellan](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mac-Clellan%2C-amer.-Gen.-%28Un.%29) | **+0.3** | +0.32 | 3–2 | United States | 1862 | -1.5 to +2.2 | 5 |
-| 61 | [William Howe](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Howe%2C-engl.-Gen.) | **+0.3** | +0.87 | 4–0 | Britain | 1775–1777 | -0.6 to +1.6 | 28 |
-| 62 | [Rohan (1635)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Rohan%2C-franz.-Gen.) | **+0.3** | +0.91 | 3–0 | France | 1635 | -0.6 to +1.3 | 26 |
-| 63 | [Diebitsch](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Diebitsch%2C-russ.-Gen.) | **+0.3** | +0.87 | 4–0 | Russia | 1829–1831 | -0.7 to +1.5 | 6 |
-| 64 | [John III Sobieski](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Johann-III.-%28Sobieski%29%2C-Kg.-v.-Polen) | **+0.3** | +0.53 | 3–1 | Poland | 1673–1683 | -1.0 to +1.8 | 2 |
-| 65 | [Hohenzollern](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hohenzollern%2C-%C3%B6st.-Gen.) | **+0.3** | +0.58 | 2–2 | Austria / Empire | 1799–1805 | -0.7 to +1.3 | 1 |
-| 66 | [Beaulieu](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Beaulieu%2C-%C3%B6sterr.-Gen.) | **+0.3** | +0.80 | 2–2 | Austria / Empire | 1793–1796 | -0.5 to +1.4 | 1 |
-| 67 | [Guido Starhemberg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Starhemberg%2C-G.%2C-%C3%B6sterr.-Gen.) | **+0.3** | +0.77 | 2–1 | Austria / Empire | 1710 | -0.6 to +1.3 | 3 |
-| 68 | [Joseph E. Johnston](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Johnston-%28J.%29%2C-amer.-Gen.-%28Konf.%29) | **+0.3** | +0.26 | 2–4 | Confederacy | 1862–1865 | -1.8 to +2.2 | 5 |
-| 69 | [Lewenhaupt](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lewenhaupt%2C-schwed.-Gen.) | **+0.3** | +0.54 | 2–1 | Sweden | 1703–1708 | -0.9 to +1.4 | 18 |
-| 70 | [Ibrahim Pasha of Egypt](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ibrahim-Pascha%2C-egypt.-Gen.) | **+0.3** | +0.76 | 4–0 | Egypt | 1832–1839 | -0.5 to +1.6 | 6 |
-| 71 | [Bernadotte](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bernadotte%2C-franz.-Gen.) | **+0.3** | +0.87 | 4–0 | France | 1806–1813 | -0.5 to +1.1 | 1 |
-| 72 | [Blücher](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bl%C3%BCcher%2C-preu%C3%9F.-Gen.) | **+0.3** | +0.18 | 5–6 | Prussia / Germany, Russia | 1806–1815 | -2.0 to +2.6 | 1 |
-| 73 | [Radetzki (Russian)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Radetzki%2C-russ.-Gen.) | **+0.3** | +0.84 | 3–0 | Russia | 1877–1878 | -0.6 to +1.2 | 38 |
-| 74 | [William T. Sherman](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Sherman%2C-amer.-Gen.-%28Un.%29) | **+0.3** | +0.18 | 6–2 | United States | 1863–1865 | -2.3 to +2.7 | 5 |
-| 75 | [Lambert](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lambert%2C-russ.-Gen.) | **+0.3** | +0.85 | 3–0 | Russia | 1812 | -0.4 to +1.3 | 50 |
-| 76 | [Paskevich](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Paskiewitsch%2C-russ.-Gen.) | **+0.3** | +0.82 | 5–0 | Russia | 1828–1849 | -0.7 to +1.4 | 6 |
-| 77 | [Rosecrans](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Rosecrans%2C-amer.-Gen.-%28Un.%29) | **+0.2** | +0.45 | 2–1 | United States | 1862–1863 | -0.9 to +1.4 | 5 |
-| 78 | [Laudon](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Laudon%2C-%C3%B6sterr-Gen.) | **+0.2** | +0.53 | 3–1 | Austria / Empire, Russia | 1758–1760 | -0.9 to +1.3 | 1 |
-| 79 | [Cronje](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Cronje%2C-Burengeneral) | **+0.2** | +0.46 | 2–1 | Boers | 1899–1900 | -1.0 to +1.4 | 24 |
-| 80 | [Kléber](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kleber%2C-franz.-Gen.) | **+0.2** | +0.83 | 3–0 | France | 1793–1800 | -0.5 to +1.0 | 1 |
-| 81 | [Oliver Cromwell](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Cromwell%2C-engl.-Gen) | **+0.2** | +0.71 | 4–0 | English Parliament | 1645–1651 | -0.6 to +1.3 | 15 |
-| 82 | [Königsegg (1734–1738)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-K%C3%B6nigsegg%2C-%C3%B6sterr.-Gen.-%282%29) | **+0.2** | +0.57 | 2–1 | Austria / Empire | 1734–1738 | -0.7 to +1.1 | 8 |
-| 83 | [Elsnitz](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Elsnitz%2C-%C3%B6sterr.-Gen.) | **+0.2** | +0.22 | 2–2 | Austria / Empire | 1799–1800 | -1.3 to +1.8 | 1 |
-| 84 | [Crown Prince of Württemberg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-W%C3%BCrttemberg%2C-Kronpz.-v.) | **+0.2** | +0.61 | 4–1 | Austria / Empire | 1814–1815 | -0.6 to +1.1 | 1 |
-| 85 | [Frederick William of Brandenburg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Friedrich-Wilhelm-I.%2C-Kurf%C3%BCrst-v.-Brandenburg) | **+0.2** | +0.47 | 2–1 | Sweden, Austria / Empire, Prussia / Germany | 1656–1675 | -0.6 to +1.2 | 2 |
-| 86 | [Kray](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kray%2C-%C3%B6sterr.-Gen.) | **+0.2** | +0.11 | 5–7 | Austria / Empire | 1793–1800 | -2.2 to +2.8 | 1 |
-| 87 | [Aurelle de Paladines](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Aurelle-de-Paladines%2C-franz.-Gen.) | **+0.2** | +0.58 | 1–2 | France | 1870 | -0.4 to +1.0 | 4 |
-| 88 | [Daun](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Daun-%28Leopold%29%2C-%C3%B6sterr.-Gen.) | **+0.2** | +0.20 | 3–3 | Austria / Empire | 1757–1762 | -1.8 to +2.0 | 1 |
-| 89 | [Sztáray](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Szt%C3%A1rray%2C-%C3%B6sterr.-Gen.) | **+0.2** | +0.23 | 1–3 | Austria / Empire | 1796–1800 | -0.6 to +1.3 | 1 |
-| 90 | [Torstensson](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Torstenson%2C-schwed.-Gen.) | **+0.2** | +0.70 | 4–0 | Sweden | 1642–1645 | -0.6 to +1.1 | 2 |
-| 91 | [Banér](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ban%C3%A9r%2C-schwed.-Gen.) | **+0.1** | +0.66 | 4–0 | Sweden | 1635–1639 | -0.5 to +1.0 | 2 |
-| 92 | [Colli](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Colli%2C-sard.-Gen.) | **+0.1** | +0.23 | 1–3 | Austria / Empire, Sardinia / Italy, Papal States | 1793–1797 | -0.7 to +1.2 | 1 |
-| 93 | [Mansfeld](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mannsfeld%2C-deutsch.-Parteig%C3%A4nger) | **+0.1** | +0.37 | 1–2 | Bohemia, Prussia / Germany, Denmark | 1619–1626 | -0.6 to +1.0 | 7 |
-| 94 | [Joaquín Blake](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Blake-%28Joachim%29%2C-span.-Gen.) | **+0.1** | +0.12 | 1–7 | Spain | 1808–1811 | -1.2 to +1.7 | 1 |
-| 95 | [Lefebvre](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lefebvre%2C-franz.-Gen.) | **+0.1** | +0.28 | 3–2 | France | 1796–1809 | -1.0 to +1.2 | 1 |
-| 96 | [Serbelloni](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Serbelloni%2C-span.-Gen.) | **+0.1** | +0.25 | 1–3 | Spain | 1635–1638 | -1.0 to +1.3 | 26 |
-| 97 | [Duke of York](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-York%2C-engl.-Gen.) | **+0.1** | +0.18 | 3–2 | Britain | 1793–1799 | -1.7 to +2.0 | 1 |
-| 98 | [Davidovich](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Davidovich%2C-%C3%B6sterr.-Gen.) | **+0.1** | +0.31 | 2–2 | Austria / Empire | 1796 | -0.7 to +1.1 | 1 |
-| 99 | [Steinmetz](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Steinmetz%2C-preu%C3%9F.-Gen.) | **+0.1** | +0.63 | 5–0 | Prussia / Germany | 1866–1870 | -0.7 to +0.9 | 4 |
-| 100 | [Enrique O'Donnell](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-O%27Donnell%2C-Enrique) | **+0.1** | +0.22 | 1–2 | Spain | 1810 | -0.7 to +1.1 | 1 |
-| 101 | [Oyama](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Oyama%2C-japan.-Gen.) | **+0.1** | +0.48 | 4–0 | Japan | 1904–1905 | -0.6 to +1.2 | 59 |
-| 102 | [Kuschanz Ali](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kuschanz-Ali%2C-t%C3%BCrk.-Gen.) | **+0.1** | +0.17 | 1–2 | Ottomans | 1810 | -0.9 to +1.3 | 64 |
-| 103 | [Braxton Bragg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bragg%2C-amer.-Gen.%2C-%28Konf.%29) | **+0.1** | +0.11 | 2–2 | Confederacy | 1862–1863 | -1.2 to +1.4 | 5 |
-| 104 | [Villars](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Villars%2C-franz.-Gen.) | **+0.1** | +0.22 | 2–1 | France | 1702–1712 | -0.8 to +1.0 | 3 |
-| 105 | [Gustavus Adolphus](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Gustav-II.-Adolf%2C-K%C3%B6nig-v.-Schweden) | **+0.1** | +0.08 | 4–2 | Sweden | 1626–1632 | -1.7 to +2.0 | 7 |
-| 106 | [Harcourt](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Harcourt%2C-franz.-Gen.) | **+0.1** | +0.15 | 3–1 | France | 1639–1646 | -1.3 to +1.3 | 12 |
-| 107 | [George Washington](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Washington%2C-amer.-Gen.) | **+0.1** | +0.17 | 1–2 | United States | 1776–1777 | -0.7 to +0.9 | 28 |
-| 108 | [Jellachich (1799–1809)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Jellachich%2C-%C3%B6sterr.-Gen.) | **+0.1** | -0.01 | 1–3 | Austria / Empire | 1799–1809 | -1.0 to +1.3 | 1 |
-| 109 | [Barclay de Tolly](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Barclay-de-Tolly%2C-russ.-Gen.) | **+0.1** | +0.15 | 3–2 | Russia | 1807–1814 | -0.8 to +0.9 | 1 |
-| 110 | [Cuesta](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Cuesta%2C-La%2C-span.-Gen.) | **+0.1** | +0.04 | 1–2 | Spain | 1793–1809 | -0.8 to +1.1 | 1 |
-| 111 | [Crown Prince Friedrich Wilhelm of Prussia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Friedrich-Wilhelm%2C-Kronprinz-v.-Preu%C3%9F.) | **0.0** | +0.45 | 3–0 | Prussia / Germany | 1870–1871 | -0.4 to +0.5 | 4 |
-| 112 | [Grenier](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Grenier%2C-franz.-Gen.) | **0.0** | +0.12 | 2–2 | France | 1799–1814 | -0.8 to +1.0 | 1 |
-| 113 | [Yorck](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-York%2C-preu%C3%9F.-Gen.) | **0.0** | +0.03 | 2–3 | Prussia / Germany, Russia | 1812–1814 | -1.4 to +1.4 | 1 |
-| 114 | [Goeben](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Goeben%2C-preu%C3%9F.-Gen.) | **0.0** | +0.44 | 4–0 | Prussia / Germany | 1866–1871 | -0.6 to +0.7 | 17 |
-| 115 | [Augereau](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Augereau%2C-fz.-Gen.) | **0.0** | +0.14 | 2–1 | France | 1794–1814 | -0.8 to +0.8 | 19 |
-| 116 | [Macdonald](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Macdonald%2C-franz.-Gen.) | **0.0** | +0.03 | 3–3 | France | 1794–1814 | -1.3 to +1.5 | 1 |
-| 117 | [Archduke Ferdinand (1805–1809)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ferdinand%2C-Erzhz.-v.-%C3%96sterreich-%282%29) | **0.0** | +0.06 | 2–1 | Austria / Empire | 1805–1809 | -0.8 to +0.8 | 1 |
-| 118 | [Bem](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bem%2C-ungar.-Gen.) | **0.0** | +0.02 | 1–3 | Hungary | 1849 | -1.1 to +1.2 | 10 |
-| 119 | [Ney](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ney) | **0.0** | +0.02 | 6–4 | France | 1799–1815 | -1.8 to +1.8 | 1 |
-| 120 | [Marmont](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Marmont%2C-franz.-Gen.) | **0.0** | -0.24 | 0–3 | France | 1812–1814 | -0.2 to +0.4 | 1 |
-| 121 | [Kuroki](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kuroki%2C-japan.-Gen.) | **0.0** | +0.27 | 3–0 | Japan | 1904 | -0.4 to +0.5 | 36 |
-| 122 | [Manteuffel](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Manteuffel%2C-preu%C3%9F-Gen.) | **0.0** | +0.33 | 3–0 | Prussia / Germany | 1866–1870 | -0.5 to +0.4 | 17 |
-| 123 | [Latour](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Latour%2C-%C3%B6sterr.-Gen.-%282%29) | **0.0** | -0.12 | 1–3 | Austria / Empire | 1794–1796 | -1.1 to +1.4 | 1 |
-| 124 | [Görgey](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-G%C3%B6rgey%2C-ungar.-Gen.) | **0.0** | -0.04 | 1–3 | Hungary | 1849 | -1.2 to +1.2 | 10 |
-| 125 | [Skrzynecki](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Skrzynecki%2C-poln.-Gen.) | **0.0** | -0.05 | 1–2 | Poland | 1831 | -0.8 to +0.8 | 6 |
-| 126 | [Bazaine](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bazaine%2C-fz.-Gen.) | **0.0** | -0.38 | 0–5 | France | 1870 | -0.4 to +0.6 | 4 |
-| 127 | [William I of Prussia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wilhelm-I.%2C-K%C3%B6nig-v.-Preu%C3%9Fen) | **0.0** | +0.27 | 3–0 | Prussia / Germany | 1866–1870 | -0.5 to +0.3 | 4 |
-| 128 | [Schomberg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Schomberg%2C-portug.%2C-franz.%2C-engl.-Gen.) | **0.0** | -0.07 | 2–1 | Portugal, France | 1663–1674 | -0.9 to +1.1 | 2 |
-| 129 | [Kuropatkin](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Kuropatkin%2C-russ.-Gen.) | **0.0** | -0.30 | 0–3 | Russia | 1904–1905 | -0.7 to +0.5 | 59 |
-| 130 | [Garibaldi](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Garibaldi%2C-ital.-Freiheitsk%C3%A4mpf.) | **0.0** | -0.13 | 2–1 | Garibaldi's volunteers, Sardinia / Italy | 1860–1866 | -0.9 to +0.8 | 29 |
-| 131 | [Bennigsen](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bennigsen%2C-russ.-Gen.) | **0.0** | -0.15 | 1–4 | Russia | 1806–1807 | -1.0 to +0.9 | 1 |
-| 132 | [Hiller](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hiller%2C-%C3%B6sterr.-Gen.) | **0.0** | -0.14 | 1–3 | Austria / Empire | 1809 | -0.8 to +1.0 | 1 |
-| 133 | [Maison](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Maison%2C-franz.-Gen) | **0.0** | -0.30 | 1–2 | France | 1813–1814 | -0.7 to +0.6 | 1 |
-| 134 | [Suchet](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Suchet%2C-franz.-Gen.) | **-0.1** | -0.01 | 8–4 | France | 1800–1813 | -2.8 to +2.6 | 1 |
-| 135 | [Desaix](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Desaix) | **-0.1** | -0.03 | 2–1 | France | 1796–1798 | -1.1 to +0.9 | 1 |
-| 136 | [Leganés](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lleganez%2C-span.-Gen.) | **-0.1** | -0.13 | 1–3 | Spain | 1636–1646 | -1.4 to +1.2 | 12 |
-| 137 | [Faidherbe](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Faidherbe%2C-franz.-Gen.) | **-0.1** | -0.49 | 0–4 | France | 1870–1871 | -0.7 to +0.6 | 17 |
-| 138 | [Championnet](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Championnet%2C-franz.-Gen.) | **-0.1** | -0.36 | 1–2 | France | 1798–1799 | -0.7 to +0.7 | 1 |
-| 139 | [Rumyantsev](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Rumj%C3%A4ntzow%2C-russ.-Gen.) | **-0.1** | -0.20 | 2–1 | Russia | 1761–1770 | -1.0 to +0.7 | 35 |
-| 140 | [Sheremetev](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Scheremetjew-russ.-Gen.-%282%29) | **-0.1** | -0.16 | 2–2 | Russia | 1701–1705 | -1.6 to +1.5 | 18 |
-| 141 | [Gages](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Gages%2C-span.-Gen.) | **-0.1** | -0.18 | 3–2 | Spain, France | 1744–1746 | -1.2 to +1.0 | 8 |
-| 142 | [Charles Emmanuel of Sardinia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Karl-Emmanuel-IV.%2C-K%C3%B6nig-von-Sardinien) | **-0.1** | -0.21 | 1–2 | France, Austria / Empire, Sardinia / Italy | 1734–1745 | -1.0 to +0.8 | 8 |
-| 143 | [Bernard of Saxe-Weimar](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bernhard%2C-Hz.-v.-Sachsen-Weimar%2C-schwed.-Gen.) | **-0.1** | -0.19 | 3–1 | Sweden | 1634–1638 | -1.1 to +0.9 | 20 |
-| 144 | [Bagration](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bagration%2C-russ.-Gen.) | **-0.1** | -0.20 | 2–4 | Russia | 1799–1812 | -1.3 to +1.2 | 1 |
-| 145 | [Saint-Julien](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Saint-Julien%2C-%C3%B6sterr.-Gen.) | **-0.1** | -0.28 | 1–2 | Austria / Empire | 1799–1800 | -1.1 to +1.1 | 1 |
-| 146 | [Bucquoy](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Buquoy%2C-%C3%B6sterr.-Gen.) | **-0.1** | -0.37 | 2–1 | Austria / Empire | 1619–1621 | -1.0 to +0.7 | 7 |
-| 147 | [Mortier](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mortier%2C-franz.-Gen.) | **-0.1** | -0.68 | 0–4 | France | 1805–1814 | -0.9 to +0.7 | 1 |
-| 148 | [Reschid Pasha (1829–1832)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Reschid-P.%2C-t%C3%BCrk.-Gen.) | **-0.1** | -0.67 | 0–3 | Ottomans | 1829–1832 | -0.9 to +0.6 | 6 |
-| 149 | [William III](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Wilhelm-III.%2C-K%C3%B6nig-v.-England) | **-0.1** | -0.44 | 1–5 | Netherlands, Britain | 1674–1693 | -1.3 to +0.8 | 2 |
-| 150 | [Hohenlohe (Prussian)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hohenlohe%2C-preu%C3%9F.-Gen.) | **-0.2** | -0.45 | 2–2 | Prussia / Germany, Austria / Empire | 1793–1806 | -1.0 to +0.6 | 1 |
-| 151 | [Soult](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Soult%2C-franz.-Gen.) | **-0.2** | -0.09 | 9–13 | France | 1799–1814 | -3.0 to +2.7 | 1 |
-| 152 | [Karl Wilhelm of Brunswick](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Braunschweig%2C-Hz.-Karl-Wilhelm%2C-preu%C3%9F.-Gen.) | **-0.2** | -0.15 | 4–7 | Britain, Prussia / Germany, Austria / Empire | 1759–1806 | -2.9 to +2.5 | 1 |
-| 153 | [Reynier](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Reynier%2C-franz.-Gen.) | **-0.2** | -0.58 | 1–3 | France, Saxony | 1806–1813 | -1.0 to +0.8 | 1 |
-| 154 | [Auffenberg](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Auffenberg%2C-%C3%B6sterr.-Gen.) | **-0.2** | -0.81 | 0–4 | Austria / Empire | 1799–1805 | -0.8 to +0.6 | 1 |
-| 155 | [Ducrot](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ducrot%2C-franz.-Gen.) | **-0.2** | -0.70 | 0–4 | France | 1870 | -1.1 to +0.7 | 14 |
-| 156 | [Soubise](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Soubise%2C-franz.-Gen.) | **-0.2** | -0.88 | 0–3 | France | 1757–1762 | -0.8 to +0.4 | 1 |
-| 157 | [Victor](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Victor%2C-franz.-Gen.) | **-0.2** | -0.25 | 4–3 | France | 1797–1812 | -1.7 to +1.3 | 1 |
-| 158 | [Schérer](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Sch%C3%A9rer%2C-franz.-Gen.) | **-0.2** | -0.20 | 3–2 | France | 1794–1799 | -1.6 to +1.2 | 1 |
-| 159 | [Christian of Brunswick](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Braunschweig%2C-Hz.-Christian-v.) | **-0.2** | -0.52 | 1–2 | Prussia / Germany | 1622–1623 | -1.3 to +0.7 | 7 |
-| 160 | [Lecourbe](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Lecourbe%2C-franz.-Gen.) | **-0.2** | -0.10 | 5–4 | France | 1799–1800 | -2.8 to +2.1 | 1 |
-| 161 | [De la Rey](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Delarey%2C-Burengeneral) | **-0.2** | -0.78 | 0–3 | Boers | 1899–1900 | -1.1 to +0.6 | 24 |
-| 162 | [Mercy (1709–1734)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mercy%2C-%C3%B6sterr.-Gen.-%283%29) | **-0.2** | -0.83 | 0–3 | Austria / Empire | 1709–1734 | -1.0 to +0.6 | 13 |
-| 163 | [Rákóczi (1704–1708)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-R%C3%A1k%C3%B3czi%2C-ungar.-Insurgentenf%C3%BChrer) | **-0.2** | -0.81 | 0–3 | Hungary | 1704–1708 | -1.3 to +0.6 | 27 |
-| 164 | [Duke of Burgundy](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Burgund%2C-Hz.-v.%2C-franz.-Gen.) | **-0.3** | -0.68 | 1–2 | France | 1702–1708 | -1.1 to +0.6 | 3 |
-| 165 | [Bellegarde](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Bellegarde%2C-%C3%B6sterr.-Gen.) | **-0.3** | -0.53 | 1–3 | Austria / Empire | 1799–1814 | -1.3 to +0.9 | 1 |
-| 166 | [Oudinot](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Oudinot%2C-frz.-Gen.) | **-0.3** | -0.41 | 2–5 | France | 1799–1814 | -1.8 to +1.2 | 1 |
-| 167 | [Duke of Cumberland](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Cumberland%2C-Hz.-v.%2C-engl.-Gen.) | **-0.3** | -0.93 | 0–3 | Britain | 1745–1757 | -1.4 to +0.6 | 1 |
-| 168 | [Steinmann](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Steinman%2C-d%C3%A4n-Gen.) | **-0.3** | -0.99 | 0–3 | Denmark | 1864 | -1.3 to +0.5 | 4 |
-| 169 | [La Unión](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-La-Union%2C-span.-Gen.) | **-0.4** | -0.95 | 0–3 | Spain | 1794 | -1.4 to +0.6 | 19 |
-| 170 | [Schlippenbach](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Schlippenbach%2C-schwed.-Gen.) | **-0.4** | -0.67 | 1–2 | Sweden | 1701–1702 | -1.5 to +0.8 | 18 |
-| 171 | [Charles Albert of Sardinia](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Carlo-Alb.%2C-K%C3%B6nig-v.-Sardinien) | **-0.4** | -0.55 | 1–4 | Sardinia / Italy | 1848–1849 | -2.2 to +1.0 | 11 |
-| 172 | [Eugène de Beauharnais](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Beauharnais%2C-Pz.-Eug.-frz.-Gen.) | **-0.4** | -0.25 | 4–4 | France | 1809–1814 | -2.9 to +2.1 | 1 |
-| 173 | [Steinau](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Steinau%2C-s%C3%A4chs.-Gen.) | **-0.4** | -1.03 | 0–3 | Saxony | 1701–1703 | -1.6 to +0.5 | 9 |
-| 174 | [Daoust](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-D%27Aoust%2C-franz.-Gen.) | **-0.4** | -0.82 | 1–2 | France | 1793 | -1.6 to +0.7 | 23 |
-| 175 | [d'Elbée](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Elb%C3%A9e%2C-Anf%C3%BChrer-d-Vend%C3%A9er) | **-0.5** | -0.91 | 1–2 | Vendée | 1793 | -1.7 to +0.6 | 33 |
-| 176 | [John Bell Hood](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hood%2C-amer.-Gen.%2C-%28Konf.%29) | **-0.5** | -0.70 | 1–4 | Confederacy | 1864 | -2.2 to +1.1 | 5 |
-| 177 | [Prince Karl of Lorraine (1742–1757)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Karl%2C-Prinz-v.-Lothringen%2C-%C3%B6st.-Gen.) | **-0.5** | -0.66 | 2–6 | Austria / Empire, Britain | 1742–1757 | -2.4 to +1.3 | 1 |
-| 178 | [Ott](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Ott%2C-%C3%B6sterr.-Gen.) | **-0.6** | -1.15 | 0–3 | Austria / Empire | 1800 | -1.5 to +0.6 | 1 |
-| 179 | [Villeroi](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Villeroi%2C-franz.-Gen.) | **-0.6** | -1.32 | 0–3 | France | 1701–1706 | -1.8 to +0.4 | 3 |
-| 180 | [Hotze](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Hotze%2C-%C3%B6sterr.-Gen.) | **-0.6** | -0.57 | 2–5 | Austria / Empire | 1793–1799 | -2.4 to +1.4 | 1 |
-| 181 | [Suleiman Pasha (1877)](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Suleiman-P.%2C-t%C3%BCrk.-Gen.-%282%29) | **-0.6** | -1.20 | 0–4 | Ottomans | 1877 | -1.9 to +0.6 | 38 |
-| 182 | [Jourdan](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Jourdan%2C-franz.-Gen.) | **-0.6** | -0.36 | 4–7 | France | 1793–1799 | -3.2 to +2.3 | 1 |
-| 183 | [Pichegru](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Pichegru%2C-franz.-Gen.) | **-0.7** | -0.60 | 3–5 | France | 1794–1795 | -2.9 to +1.4 | 1 |
-| 184 | [Clerfayt](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Clerfayt%2C-%C3%B6sterr.-Gen.) | **-0.7** | -0.50 | 3–5 | Austria / Empire | 1794–1795 | -2.9 to +1.7 | 1 |
-| 185 | [Willisen](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Willisen%2C-deutscher-Gen.) | **-0.7** | -1.63 | 0–3 | Prussia / Germany | 1850 | -1.9 to +0.3 | 34 |
-| 186 | [Masséna](https://masonpetrosky.github.io/generalship/bodart/explorer.html#unit-Mass%C3%A9na%2C-franz.-Gen.) | **-1.0** | -0.30 | 13–11 | France | 1794–1811 | -4.5 to +2.9 | 1 |
-
-Where several nations are shown, he led allied armies, which take the nation Bodart names first, or served more than one state.
-
-## How far to trust it
-
-- **The top:** Napoleon's 95% range lies above everyone else's, so his first place is certain. The ranges of all others overlap.
-- **The middle:** 169 of the 186 are within one win of average. From place 50 to place 120 the number falls by only 0.4 wins.
-- **The lower end** says least. In years hidden from the model, commanders above average kept their promise, but those below did better than promised.
-- **An average commander** in his place has the same troops, nation, opponents and fellow commanders. If one war had better commanders than another, the list does not know it.
-
-## Who is missing
-
-The list knows only land battles from one book, Gaston Bodart's lexicon of 1908, and only those for which it gives the winner, both commanders and both army sizes. A commander needs at least three of them. So nobody from before 1618 or after 1905 is in it, and no admirals.
-
-## Where the numbers come from
-
-They come from [wins above average](bodart-wins-above-average-v1.md) and [ratings v8](bodart-ratings-v8.md), which explain the method and keep the groups apart. Nothing was fitted for this list. It is one model's reckoning from one source, not a causal effect and not wins above replacement. The list is also a [CSV file](../artifacts/ranking.csv).
+| Place | General | Who was that? | Wins above average | Won–lost–undecided | Years |
+|---:|---|---|---:|:---:|---|
+| 1 | Napoleon | French emperor who beat almost every army in Europe | +26.5 | 70–11–3 | 1793–1815 |
+| 2 | Maurice of Nassau | Dutch prince who turned the rebel army into one of the best in Europe | +8.6 | 32–5–0 | 1586–1624 |
+| 3 | Mehmed the Conqueror | Ottoman sultan who took Constantinople at the age of 21 | +8.1 | 26–3–1 | 1453–1478 |
+| 4 | Hannibal | Carthaginian general who crossed the Alps and nearly broke Rome | +5.9 | 15–9–3 | 219 BC–190 BC |
+| 5 | Duke of Wellington | British general who drove the French out of Spain and won at Waterloo | +5.7 | 36–4–4 | 1799–1815 |
+| 6 | Nathan Bedford Forrest | Confederate cavalry general known for fast, aggressive raids | +5.1 | 15–2–0 | 1861–1865 |
+| 7 | Alexander Suvorov | Russian general who never lost a major battle | +4.9 | 22–1–0 | 1769–1799 |
+| 8 | Timur (Tamerlane) | Conqueror from Central Asia, brilliant and extremely brutal | +4.9 | 20–0–0 | 1379–1403 |
+| 9 | Robert E. Lee | Commander of the most powerful Confederate army in the American Civil War | +4.7 | 11–12–8 | 1861–1865 |
+| 10 | Ahmad Shah Durrani | Afghan ruler who founded modern Afghanistan | +4.4 | 17–3–1 | 1748–1764 |
+| 11 | Alexander Farnese, Duke of Parma | Italian general who won back the southern Netherlands for Spain | +4.4 | 17–3–0 | 1579–1592 |
+| 12 | Nader Shah | Persian shah who rebuilt Iran’s power and invaded India | +4.4 | 21–3–1 | 1727–1745 |
+| 13 | Julius Caesar | Roman general who conquered Gaul and then took over Rome | +4.2 | 21–3–0 | 58 BC–45 BC |
+| 14 | Prince Eugene of Savoy | Austria’s greatest general in the wars against the Ottomans and Louis XIV | +3.8 | 15–2–2 | 1691–1717 |
+| 15 | Charles XII of Sweden | Warrior king who fought Russia, Poland and Denmark at once | +3.7 | 20–5–1 | 1700–1718 |
+| 16 | Murad II | Ottoman sultan who beat the crusaders at Varna | +3.6 | 13–3–1 | 1422–1450 |
+| 17 | Mustafa Kemal Atatürk | Turkish field marshal who founded modern Turkey | +3.6 | 11–5–2 | 1911–1922 |
+| 18 | J. E. B. Stuart | Lee’s cavalry commander and scout in the American Civil War | +3.6 | 9–4–9 | 1861–1864 |
+| 19 | Belisarius | Byzantine general who won back North Africa and Italy for the empire | +3.4 | 13–2–1 | 528–559 |
+| 20 | P. G. T. Beauregard | Confederate general who fired the first shots of the American Civil War | +3.3 | 11–2–3 | 1861–1864 |
+| 21 | Gustavus Adolphus of Sweden | Swedish king who changed the course of the Thirty Years’ War | +3.3 | 17–4–1 | 1611–1632 |
+| 22 | Joachim Murat | Napoleon’s dashing cavalry leader, later King of Naples | +3.3 | 14–6–1 | 1805–1815 |
+| 23 | Ibrahim Pasha of Egypt | Egyptian general who beat the Ottoman sultan’s armies | +3.2 | 17–3–0 | 1817–1839 |
+| 24 | Toyotomi Hideyoshi | Peasant’s son who became the ruler of all Japan | +3.1 | 15–0–1 | 1578–1590 |
+| 25 | Stephen the Great of Moldavia | Prince who defended Moldavia against Ottomans, Hungarians and Poles | +3.1 | 15–1–1 | 1467–1502 |
+| 26 | Skanderbeg | Albanian leader who held off the Ottomans for 25 years | +3.0 | 17–2–0 | 1443–1466 |
+| 27 | Yi Sun-sin | Korean admiral who beat the Japanese navy again and again | +2.9 | 11–0–0 | 1592–1598 |
+| 28 | Jean-de-Dieu Soult | Napoleon’s marshal who faced Wellington in Spain, later prime minister of France | +2.9 | 16–15–2 | 1799–1814 |
+| 29 | Jean Victor Moreau | French general who won at Hohenlinden and became Napoleon’s rival | +2.9 | 15–5–0 | 1794–1800 |
+| 30 | Walter Model | German field marshal whom Hitler sent wherever the front was breaking | +2.7 | 8–8–0 | 1942–1945 |
+| 31 | Frederick the Great | Prussian king who held out against half of Europe | +2.7 | 15–5–1 | 1741–1762 |
+| 32 | Cao Cao | Chinese warlord who united northern China as the Han dynasty fell | +2.6 | 14–4–1 | 190–219 |
+| 33 | Takeda Shingen | Japanese warlord known as the “Tiger of Kai” | +2.4 | 24–3–2 | 1542–1573 |
+| 34 | Ibn Saud | Founder and first king of Saudi Arabia | +2.4 | 11–1–0 | 1902–1929 |
+| 35 | Ulysses S. Grant | Union general who won the American Civil War, later U.S. president | +2.4 | 14–3–5 | 1861–1865 |
+| 36 | Prince Rupert of the Rhine | Dashing cavalry general of the king in the English Civil War | +2.4 | 9–9–1 | 1642–1673 |
+| 37 | Jan Žižka | Hussite leader who never lost a battle | +2.4 | 16–0–2 | 1419–1424 |
+| 38 | Michiel de Ruyter | Dutch admiral who beat the English at sea | +2.4 | 8–2–2 | 1652–1676 |
+| 39 | William Howe | British commander-in-chief in the first years of the American War of Independence | +2.2 | 12–1–1 | 1775–1778 |
+| 40 | Alexander the Great | King of Macedon who conquered everything from Greece to India | +2.2 | 15–0–0 | 335 BC–326 BC |
+| 41 | Fedor von Bock | German field marshal who led the failed attack on Moscow in 1941 | +2.2 | 10–3–0 | 1939–1942 |
+| 42 | Stonewall Jackson | Confederate general, Lee’s most trusted commander | +2.2 | 8–2–2 | 1861–1862 |
+| 43 | Khalid ibn al-Walid | Muslim general who led the early Arab conquests of Iraq and Syria | +2.1 | 28–0–1 | 632–638 |
+| 44 | Lord Roberts | British field marshal who won in Afghanistan and South Africa | +2.1 | 11–0–0 | 1878–1900 |
+| 45 | Archduke Charles of Austria | Austrian field marshal, one of Napoleon’s toughest opponents | +2.1 | 11–12–2 | 1793–1809 |
+| 46 | Bernard Montgomery | British general who beat Rommel at El Alamein | +2.0 | 15–1–1 | 1942–1945 |
+| 47 | Suleiman the Magnificent | Ottoman sultan who conquered Hungary and besieged Vienna | +1.9 | 14–4–0 | 1521–1566 |
+| 48 | Louis-Gabriel Suchet | Napoleon’s most successful marshal in Spain | +1.9 | 13–4–0 | 1800–1813 |
+| 49 | Ramón Blanco | Spanish governor of the Philippines and Cuba in the 1890s | +1.9 | 9–0–0 | 1896 |
+| 50 | Aurangzeb | Mughal emperor who fought his brothers for the throne | +1.8 | 10–1–0 | 1638–1704 |
+| 51 | Tipu Sultan | Ruler of Mysore in India who fought the British with rockets | +1.8 | 8–11–0 | 1780–1799 |
+| 52 | Laurent Gouvion Saint-Cyr | French marshal, for Napoleon his best general in defence | +1.8 | 12–2–0 | 1799–1813 |
+| 53 | Shapur I | Persian king who captured a Roman emperor | +1.8 | 9–1–1 | 243–263 |
+| 54 | Count of Tilly | Catholic general who won the first half of the Thirty Years’ War | +1.8 | 8–4–0 | 1622–1632 |
+| 55 | Sulla | First Roman general to march on Rome and seize power | +1.7 | 9–0–1 | 90 BC–82 BC |
+| 56 | Lord Cornwallis | British general who surrendered to Washington at Yorktown | +1.7 | 11–3–0 | 1777–1798 |
+| 57 | Oliver Cromwell | English general who defeated the king and ruled England himself | +1.7 | 14–0–0 | 1643–1651 |
+| 58 | Louis-Nicolas Davout | Napoleon’s “Iron Marshal”, one of his best commanders | +1.7 | 9–1–0 | 1805–1813 |
+| 59 | Charles X Gustav of Sweden | Swedish king who marched his army over the frozen sea to Denmark | +1.7 | 11–3–0 | 1655–1659 |
+| 60 | Abbas the Great | Shah of Iran who drove back the Ottomans and Uzbeks | +1.7 | 10–1–0 | 1598–1625 |
+| 61 | André Masséna | French marshal whom Napoleon called “the dear child of victory” | +1.7 | 21–13–1 | 1794–1811 |
+| 62 | Turenne | French marshal, one of the great generals of the 17th century | +1.7 | 12–4–2 | 1638–1675 |
+| 63 | Erwin Rommel | German field marshal known as the “Desert Fox” | +1.7 | 6–7–4 | 1940–1944 |
+| 64 | Oda Nobunaga | Japanese warlord who began to unite Japan | +1.7 | 13–4–0 | 1552–1582 |
+| 65 | Crown Prince Rupprecht of Bavaria | German army group commander on the Western Front | +1.6 | 6–4–10 | 1914–1917 |
+| 66 | Duke of Marlborough | English general who never lost a battle | +1.6 | 15–0–0 | 1689–1711 |
+| 67 | Constantine the Great | Roman emperor who won three civil wars and became a Christian | +1.6 | 8–0–0 | 312–324 |
+| 68 | Shapur II | Persian king who ruled for seventy years and fought the Romans | +1.6 | 6–2–1 | 338–367 |
+| 69 | Mahmud of Ghazni | Sultan of Ghazni who invaded India again and again and was never beaten | +1.6 | 9–0–1 | 998–1027 |
+| 70 | The Great Condé | French prince who beat the Spanish at Rocroi when he was 21 | +1.5 | 9–3–2 | 1643–1674 |
+| 71 | Georgy Zhukov | Soviet marshal who beat the Germans from Moscow to Berlin | +1.5 | 13–4–0 | 1939–1945 |
+| 72 | Michel Ney | Napoleon’s “bravest of the brave” | +1.5 | 9–6–4 | 1799–1815 |
+| 73 | Paul von Lettow-Vorbeck | German commander who fought on in East Africa through the whole First World War | +1.5 | 7–4–2 | 1914–1918 |
+| 74 | Ivan Paskevich | Russian field marshal who beat Persia, the Ottomans and the Poles | +1.5 | 10–1–0 | 1813–1854 |
+| 75 | Pompey the Great | Roman general who conquered the East and lost to Caesar | +1.4 | 9–3–1 | 81 BC–48 BC |
+| 76 | Baybars | Slave soldier who became Sultan of Egypt and beat crusaders and Mongols | +1.4 | 14–0–0 | 1265–1277 |
+| 77 | Rodion Malinovsky | Soviet marshal who helped to win at Stalingrad and marched into the Balkans | +1.3 | 11–2–2 | 1942–1945 |
+| 78 | Heraclius | Byzantine emperor who beat Persia and then lost to the Arabs | +1.3 | 8–3–0 | 613–638 |
+| 79 | Cardinal-Infante Ferdinand | Spanish prince and cardinal who beat the Swedes at Nördlingen | +1.3 | 9–0–1 | 1635–1640 |
+| 80 | Ahmad Gurey | Imam of the Adal Sultanate, “the left-handed”, who conquered Ethiopia | +1.3 | 8–3–0 | 1525–1543 |
+| 81 | Erich von Manstein | German field marshal who planned the fast attack on France in 1940 | +1.3 | 10–14–0 | 1940–1944 |
+| 82 | Konstantin Rokossovsky | Soviet marshal who went from Stalin's prison to Stalingrad, Kursk and Bagration | +1.3 | 10–1–0 | 1942–1945 |
+| 83 | Michael von Melas | Austrian general who lost to Napoleon at Marengo after an almost certain win | +1.3 | 8–1–0 | 1799–1800 |
+| 84 | Saladin | Muslim sultan who retook Jerusalem from the crusaders | +1.3 | 18–6–2 | 1169–1192 |
+| 85 | Pancho Villa | Guerrilla leader who commanded the Division of the North in the Mexican Revolution | +1.2 | 8–5–0 | 1913–1919 |
+| 86 | Sepp Dietrich | Hitler's chauffeur and bodyguard who became an SS general and a war criminal | +1.2 | 5–0–0 | 1941–1944 |
+| 87 | Marcus Claudius Marcellus | Roman general who fought Hannibal and conquered Syracuse | +1.2 | 6–0–1 | 222 BC–209 BC |
+| 88 | Afonso I of Portugal | First king of Portugal, who took Lisbon from the Moors | +1.2 | 11–3–0 | 1127–1184 |
+| 89 | Bohdan Khmelnytsky | Cossack leader who started the great uprising against Poland | +1.2 | 5–2–4 | 1629–1655 |
+| 90 | Momir Talić | Bosnian Serb general in the war of the 1990s, charged with genocide | +1.2 | 7–0–0 | 1992–1995 |
+| 91 | Selim the Grim | Ottoman sultan who conquered Syria and Egypt in two years | +1.2 | 10–1–0 | 1507–1517 |
+| 92 | Georg von Küchler | German field marshal on the Eastern Front, later convicted of war crimes | +1.2 | 6–2–0 | 1939–1944 |
+| 93 | Prince Schwarzenberg | Austrian field marshal who led the allies against Napoleon at Leipzig | +1.2 | 7–1–1 | 1805–1814 |
+| 94 | Tomitarō Horii | Japanese general who led the march on Port Moresby | +1.2 | 5–2–0 | 1941–1942 |
+| 95 | John III Sobieski | Polish king who saved Vienna from the Ottomans in 1683 | +1.2 | 11–1–1 | 1667–1691 |
+| 96 | Arkan | Serbian gangster and warlord of the Yugoslav Wars | +1.2 | 7–0–0 | 1991–1995 |
+| 97 | Peter the Great | Russian tsar who beat Sweden and founded Saint Petersburg | +1.2 | 7–2–0 | 1702–1722 |
+| 98 | Sarath Fonseka | Army chief who ended the Sri Lankan civil war | +1.2 | 10–0–0 | 2006–2009 |
+| 99 | Tokugawa Ieyasu | Shogun who united Japan and founded a dynasty that ruled for over 250 years | +1.1 | 7–2–1 | 1558–1614 |
+| 100 | Charles Martel | Frankish ruler called “the Hammer”, who won the Battle of Tours | +1.1 | 9–1–0 | 716–737 |
+| 101 | Edward III | English king who started the Hundred Years’ War and won at Crécy | +1.1 | 9–1–2 | 1333–1355 |
+| 102 | John S. Mosby | Confederate raider known as the Gray Ghost | +1.1 | 5–3–2 | 1863–1865 |
+| 103 | Prince of Coburg | Commander of the Austrians against the Ottomans and revolutionary France | +1.1 | 12–5–0 | 1788–1794 |
+| 104 | Ivan Bagramyan | Armenian-born Soviet marshal who drove the Germans out of the Baltic countries | +1.1 | 7–0–1 | 1943–1945 |
+| 105 | José Félix Estigarribia | Paraguayan military officer and politician | +1.1 | 18–6–2 | 1932–1935 |
+| 106 | Ambrose Burnside | Union general remembered for the disaster at Fredericksburg | +1.1 | 9–2–0 | 1862–1864 |
+| 107 | Nikolai Vatutin | Soviet general who freed Kiev in 1943 | +1.1 | 9–2–1 | 1942–1944 |
+| 108 | Jean-Baptiste Bernadotte | French marshal who became King of Sweden | +1.1 | 8–1–0 | 1796–1821 |
+| 109 | Ottavio Piccolomini | Italian nobleman who became a field marshal of the emperor in the Thirty Years' War | +1.1 | 8–0–0 | 1635–1648 |
+| 110 | Carl Gustaf Wrangel | Swedish field marshal and admiral at the end of the Thirty Years' War | +1.1 | 13–3–1 | 1641–1659 |
+| 111 | George Washington | Commander of the Continental Army, later the first U.S. president | +1.1 | 7–6–2 | 1754–1781 |
+| 112 | Tomás de Zumalacárregui | Basque officer who led the Carlists in the Spanish civil war of the 1830s | +1.1 | 6–1–0 | 1834–1835 |
+| 113 | Miguel Grau | Peruvian captain of the ironclad Huáscar, called the "Gentleman of the Seas" | +1.1 | 5–1–1 | 1879 |
+| 114 | Joseph Souham | French general who won at Tourcoing in 1794 while his chief was away | +1.0 | 5–0–0 | 1793–1812 |
+| 115 | Frederick Steele | Union general who captured Little Rock in Arkansas | +1.0 | 7–0–0 | 1861–1864 |
+| 116 | Lee Kwon-mu | North Korean general who led a division and later a corps in the Korean War | +1.0 | 5–2–0 | 1950–1951 |
+| 117 | Mikhail Kutuzov | Russian field marshal who wore down Napoleon in 1812 | +1.0 | 5–3–1 | 1805–1812 |
+| 118 | Louis Botha | Boer general who beat the British at Colenso and Spion Kop | +1.0 | 7–5–0 | 1899–1915 |
+| 119 | Lê Trọng Tấn | North Vietnamese general, second in command of the offensive that ended the Vietnam War | +1.0 | 5–1–0 | 1951–1973 |
+| 120 | Erich von Falkenhayn | German chief of staff who attacked at Verdun | +1.0 | 4–5–6 | 1914–1917 |
+| 121 | Attila the Hun | Ruler of the Huns, called the "Scourge of God" | +1.0 | 5–0–1 | 447–452 |
+| 122 | Lucullus | Roman general who beat the kings of Pontus and Armenia | +1.0 | 8–0–0 | 86 BC–68 BC |
+| 123 | Daniel of Galicia | Prince and later King of Ruthenia, in today’s Ukraine | +1.0 | 6–0–0 | 1218–1245 |
+| 124 | Ivan Sirko | Cossack leader who is said never to have lost a battle | +1.0 | 9–0–1 | 1660–1679 |
+| 125 | Jacob Brown | American general who became a national hero in the War of 1812 | +1.0 | 6–1–0 | 1812–1814 |
+| 126 | Prince Friedrich Karl of Prussia | Prussian prince who led an army at Königgrätz and captured Metz | +1.0 | 14–1–0 | 1864–1871 |
+| 127 | David the Builder | King who made Georgia great and beat the Seljuk Turks at Didgori | +1.0 | 8–0–0 | 1104–1124 |
+| 128 | Heinz Guderian | German tank general who helped to invent the “Blitzkrieg” | +1.0 | 6–2–1 | 1939–1941 |
+| 129 | Babur | Founder of the Mughal Empire in India | +1.0 | 9–5–0 | 1496–1529 |
+| 130 | Thomas Fairfax | "Black Tom", commander of Parliament's New Model Army in the English Civil War | +1.0 | 12–1–1 | 1643–1648 |
+| 131 | Gerd von Rundstedt | German field marshal of the Second World War, commander in the west in 1944 | +1.0 | 6–6–0 | 1939–1944 |
+| 132 | Charles V, Duke of Lorraine | Commander who helped to save Vienna and drove the Ottomans out of Hungary | +1.0 | 10–4–0 | 1674–1687 |
+| 133 | Karađorđe | Leader of the first Serbian uprising against the Ottomans | +0.9 | 11–1–0 | 1804–1810 |
+| 134 | Maurice de Saxe | Marshal of France who beat the British at Fontenoy | +0.9 | 8–0–0 | 1741–1748 |
+| 135 | Hugh Gough | Irish general of the British Army who fought in China and India | +0.9 | 13–1–2 | 1841–1849 |
+| 136 | Atif Dudaković | Bosnian general who held the besieged town of Bihać from 1992 to 1995 | +0.9 | 7–4–0 | 1992–1995 |
+| 137 | Louis William of Baden | German prince called “Turkish Louis” for his victories over the Ottomans | +0.9 | 6–2–0 | 1686–1703 |
+| 138 | George B. McClellan | Union general who built up the Army of the Potomac but hesitated to use it | +0.9 | 6–2–5 | 1861–1862 |
+| 139 | Simón Bolívar | The “Liberator”, who freed half of South America from Spain | +0.9 | 10–3–0 | 1813–1824 |
+| 140 | Marquess of Montrose | Scottish nobleman who won six battles for the king in one year | +0.9 | 7–3–0 | 1639–1650 |
+| 141 | Gaiseric | King of the Vandals who plundered Rome in 455 | +0.9 | 5–1–0 | 428–468 |
+| 142 | Hōjō Ujiyasu | Japanese warlord known as the “Lion of Sagami” | +0.9 | 6–0–0 | 1530–1569 |
+| 143 | Friedrich Wilhelm von Bülow | Prussian general who saved Berlin from the French in 1813 | +0.9 | 6–0–1 | 1813–1814 |
+| 144 | James Longstreet | Lee’s “Old War Horse”, his most important corps commander | +0.9 | 6–5–1 | 1862–1874 |
+| 145 | Peng Dehuai | Chinese general who commanded in the Korean War | +0.9 | 7–9–0 | 1940–1951 |
+| 146 | Erich Hoepner | German tank general, executed for his part in the plot against Hitler | +0.9 | 5–1–1 | 1939–1941 |
+| 147 | Ranjit Singh | Founder of the Sikh Empire | +0.9 | 9–1–0 | 1797–1835 |
+| 148 | Katō Kiyomasa | Japanese lord, one of Hideyoshi's famous Seven Spears, who fought in Korea | +0.9 | 6–1–0 | 1592–1600 |
+| 149 | Louis XIII | King of France who broke the power of the Huguenots at La Rochelle | +0.9 | 7–1–3 | 1621–1629 |
+| 150 | Konishi Yukinaga | Christian Japanese warlord who led the invasion of Korea | +0.9 | 7–2–0 | 1592–1598 |
+| 151 | Józef Piłsudski | Founder of modern Poland, who beat the Red Army at Warsaw in 1920 | +0.9 | 6–2–3 | 1914–1920 |
+| 152 | Robert the Bruce | Scottish king who won his country’s independence from England | +0.9 | 8–3–0 | 1306–1322 |
+| 153 | Marshal Luxembourg | French marshal who captured so many flags that he was called the “Upholsterer of Notre-Dame” | +0.9 | 8–0–0 | 1672–1693 |
+| 154 | Drastamat "Dro" Kanayan | Armenian commander, briefly defense minister of the first Armenian republic | +0.8 | 5–0–1 | 1918–1920 |
+| 155 | Louis XIV | The Sun King, who spent the years of peace preparing for the next war | +0.8 | 9–0–0 | 1667–1692 |
+| 156 | James G. Blunt | Doctor and abolitionist who became a Union general in the West | +0.8 | 7–1–1 | 1862–1864 |
+| 157 | Sadasiva Raya | Emperor of Vijayanagara in name, while Rama Raya ruled | +0.8 | 6–0–0 | 1542–1543 |
+| 158 | Philip Sheridan | Grant’s hard-hitting cavalry commander in the American Civil War | +0.8 | 8–2–2 | 1864–1865 |
+| 159 | Guy Carleton | British governor who saved Quebec from the Americans in 1775 | +0.8 | 5–1–0 | 1775–1776 |
+| 160 | Duke of Vendôme | French marshal who saved the Spanish throne for Louis XIV’s grandson | +0.8 | 7–0–1 | 1697–1710 |
+| 161 | Alexander Yegorov | Officer of the tsar who became one of the first five Marshals of the Soviet Union | +0.8 | 5–3–0 | 1919–1920 |
+| 162 | Joseph Radetzky | Austrian field marshal who beat the Italians in his eighties | +0.8 | 7–1–0 | 1848–1849 |
+| 163 | Ludwig von Gablenz | Austrian general who beat the Danes in 1864 and faced the Prussians in 1866 | +0.8 | 4–2–0 | 1864–1866 |
+| 164 | Simon de Montfort the Elder | French knight who led the crusade against the Cathars in southern France | +0.8 | 6–4–0 | 1210–1217 |
+| 165 | Julius Jacob von Haynau | Austrian general called the "Hyena of Brescia" for his cruelty | +0.8 | 4–0–1 | 1849 |
+| 166 | Alivardi Khan | Nawab of Bengal who fought off the Marathas for ten years | +0.8 | 6–0–1 | 1740–1749 |
+| 167 | José María Morelos | Priest who led the Mexican War of Independence | +0.8 | 8–2–1 | 1810–1815 |
+| 168 | Özdemiroğlu Osman Pasha | Ottoman grand vizier, remembered as the conqueror of the Caucasus | +0.8 | 7–0–1 | 1569–1585 |
+| 169 | Seleucus I Nicator | General of Alexander the Great who won the largest part of his empire | +0.8 | 5–1–0 | 311 BC–281 BC |
+| 170 | Gouverneur K. Warren | Union general who saved Little Round Top at Gettysburg | +0.8 | 5–0–1 | 1863–1865 |
+| 171 | Jugurtha | King of Numidia in North Africa who fought Rome for years | +0.8 | 5–1–0 | 113 BC–106 BC |
+| 172 | Basil II | Byzantine emperor known as the “Bulgar-Slayer” | +0.8 | 6–2–0 | 986–1022 |
+| 173 | Jan Karol Chodkiewicz | Polish-Lithuanian commander who destroyed a Swedish army at Kircholm | +0.8 | 7–1–0 | 1603–1621 |
+| 174 | Edward I of England | English king known as "Longshanks" and "Hammer of the Scots" | +0.8 | 5–1–0 | 1265–1304 |
+| 175 | Duke of Alba | Spain's "Iron Duke", who tried to crush the Dutch revolt | +0.8 | 6–0–0 | 1542–1580 |
+| 176 | Alexios I Komnenos | Byzantine emperor who saved his empire and called for the First Crusade | +0.8 | 5–1–0 | 1078–1116 |
+| 177 | Stanisław Koniecpolski | Polish commander who fought Swedes, Tatars and Cossacks | +0.8 | 6–0–2 | 1624–1644 |
+| 178 | Wade Hampton III | Rich plantation owner who became a Confederate cavalry general | +0.8 | 3–3–5 | 1863–1865 |
+| 179 | Sher Shah Suri | Afghan ruler who drove the Mughals out of India for a while | +0.8 | 6–0–0 | 1534–1544 |
+| 180 | Nurhaci | Founder of the Manchu state whose descendants became emperors of China | +0.8 | 8–2–0 | 1618–1626 |
+| 181 | Ivan Bohun | Cossack colonel and friend of Bohdan Khmelnytsky | +0.8 | 4–0–0 | 1651–1655 |
+| 182 | Antonio Ricardos | Spanish general who invaded France in 1793 | +0.8 | 6–1–0 | 1793 |
+| 183 | Karim Khan Zand | Ruler who brought peace to Iran after forty years of war | +0.7 | 5–1–0 | 1752–1762 |
+| 184 | Ioan Culcer | Romanian general who led an army into Transylvania in 1916 | +0.7 | 13–4–0 | 1913–1916 |
+| 185 | Philip the Good | Duke of Burgundy who ruled one of the richest states of Europe | +0.7 | 7–1–0 | 1426–1465 |
+| 186 | John Hunyadi | Hungarian general who saved Belgrade from the Ottomans | +0.7 | 5–3–1 | 1441–1456 |
+| 187 | Imad al-Din Zengi | Ruler of Mosul and Aleppo who took Edessa from the crusaders in 1144 | +0.7 | 9–0–0 | 1130–1145 |
+| 188 | Gustav III of Sweden | Swedish king who led his fleet against Russia and was later murdered | +0.7 | 5–0–1 | 1789–1790 |
+| 189 | Ahmed Ali al-Mwawi | Commander of the Egyptian army that invaded Israel in 1948 | +0.7 | 4–1–1 | 1948 |
+| 190 | Pietro Badoglio | Italian marshal who conquered Ethiopia and later replaced Mussolini | +0.7 | 7–1–1 | 1929–1936 |
+| 191 | Totila | King of the Ostrogoths who won back nearly all of Italy | +0.7 | 5–1–0 | 542–552 |
+| 192 | Jean Lannes | One of Napoleon’s most daring marshals and a personal friend | +0.7 | 5–0–0 | 1800–1808 |
+| 193 | Hans Karl von Diebitsch | Prussian-born Russian field marshal who beat the Ottomans in 1829 | +0.7 | 5–0–0 | 1829–1831 |
+| 194 | Alexander Danilovich Menshikov | Peter the Great's friend, who rose from nothing to rule Russia | +0.7 | 5–0–0 | 1700–1711 |
+| 195 | Prithvi Narayan Shah | King of Gorkha who united Nepal | +0.7 | 8–0–0 | 1744–1769 |
+| 196 | Akbar the Great | Mughal emperor who conquered most of India | +0.7 | 6–0–0 | 1556–1576 |
+| 197 | Bey-Bulat Taymiev | Chechen leader against the Russian conquest of the Caucasus | +0.7 | 5–1–0 | 1802–1825 |
+| 198 | Ambrogio Spinola | Genoese nobleman who became one of Spain's best generals | +0.7 | 6–2–0 | 1604–1624 |
+| 199 | Father John Murphy | Irish priest who led the rebels of Wexford in 1798 | +0.7 | 4–1–0 | 1798 |
+| 200 | Edmund Allenby | British general who took Jerusalem from the Ottomans in the First World War | +0.7 | 8–2–1 | 1914–1918 |
+| 201 | Louis-Joseph de Montcalm | French general who died defending Quebec | +0.7 | 4–1–0 | 1756–1759 |
+| 202 | Maarten Tromp | Dutch admiral who destroyed a Spanish fleet at the Battle of the Downs | +0.7 | 4–2–3 | 1639–1653 |
+| 203 | Peter Wittgenstein | Russian field marshal who saved Saint Petersburg from the French in 1812 | +0.7 | 5–4–1 | 1812–1828 |
+| 204 | Aleksandr Vasilevsky | Soviet chief of staff who planned with Zhukov and later crushed the Japanese in Manchuria | +0.7 | 7–0–0 | 1942–1945 |
+| 205 | Leo Phokas | Byzantine general on the eastern border, brother of an emperor | +0.7 | 4–0–0 | 949–960 |
+| 206 | Fyodor Tolbukhin | Soviet marshal who took Crimea and drove the Germans from the Balkans | +0.7 | 8–1–1 | 1943–1945 |
+| 207 | James Norton | Englishman who commanded ships of Brazil's navy in the 1820s | +0.7 | 4–0–3 | 1826–1828 |
+| 208 | José de Urrea | Mexican general who won every battle he fought in the Texas Revolution | +0.7 | 4–1–0 | 1836–1839 |
+| 209 | Sigbert Heister | Austrian field marshal who fought the Hungarian rebels of Rákóczi | +0.7 | 4–0–0 | 1704–1708 |
+| 210 | Shah Ismail I | Founder of the Safavid dynasty, who made Iran a Shia country | +0.7 | 4–1–0 | 1501–1514 |
+| 211 | Porfirio Díaz | General who fought the French and then ruled Mexico for over thirty years | +0.6 | 5–0–0 | 1866–1876 |
+| 212 | Antigonus the One-Eyed | General who tried to keep Alexander the Great’s empire together | +0.6 | 5–3–1 | 319 BC–301 BC |
+| 213 | Cristóbal de Mondragón | Spanish officer who fought the Dutch rebels until he was a very old man | +0.6 | 4–1–0 | 1572–1595 |
+| 214 | Guru Gobind Singh | Tenth Sikh guru, who was a warrior, poet and philosopher | +0.6 | 9–4–0 | 1682–1705 |
+| 215 | Alexandros Papagos | Greek commander who beat the Italians and won the Greek Civil War | +0.6 | 8–1–0 | 1940–1949 |
+| 216 | Piet Joubert | Commander of the Transvaal's army in both Boer Wars | +0.6 | 5–1–0 | 1881–1900 |
+| 217 | Aurelian | Roman emperor who put a broken empire back together in five years | +0.6 | 6–1–0 | 271–274 |
+| 218 | Gonzalo de Córdoba, “El Gran Capitán” | Spanish general who made his infantry the best in Europe | +0.6 | 5–0–0 | 1496–1503 |
+| 219 | Mithridates the Great | King of Pontus, one of the most dangerous enemies Rome ever had | +0.6 | 4–5–0 | 89 BC–66 BC |
+| 220 | Marshal Villars | French marshal who saved France at the end of Louis XIV’s wars | +0.6 | 5–1–0 | 1702–1733 |
+| 221 | Genghis Khan | Founder of the Mongol Empire | +0.6 | 10–2–0 | 1187–1221 |
+| 222 | Henry IV of France | King who fought for his throne in the French Wars of Religion | +0.6 | 6–3–0 | 1587–1597 |
+| 223 | Manuel Baquedano | Chilean general who beat Peru and Bolivia in the War of the Pacific | +0.6 | 5–0–0 | 1880–1881 |
+| 224 | Kaloyan of Bulgaria | Bulgarian tsar who captured the crusaders’ emperor | +0.6 | 6–0–0 | 1201–1207 |
+| 225 | Robert Blake | Admiral who built up England’s navy under Cromwell | +0.6 | 5–1–1 | 1644–1657 |
+| 226 | Bolesław the Brave | First King of Poland | +0.6 | 5–0–1 | 1005–1022 |
+| 227 | Vicente Rojo | Chief of staff of the Spanish Republic, seen as one of the best commanders of the civil war | +0.6 | 3–3–0 | 1936–1938 |
+| 228 | Pyrrhus of Epirus | Greek king whose costly wins gave us the “Pyrrhic victory” | +0.6 | 6–5–0 | 280 BC–272 BC |
+| 229 | Nelson A. Miles | American general of the Indian Wars and the Spanish–American War | +0.6 | 5–0–0 | 1865–1877 |
+| 230 | Georgios Grivas | Guerrilla leader who fought the British in Cyprus | +0.6 | 4–1–0 | 1955–1958 |
+| 231 | Black Hawk | Sauk war leader who fought for his people's land | +0.6 | 3–3–2 | 1814–1832 |
+| 232 | Tomoyuki Yamashita | Japanese general called the “Tiger of Malaya” | +0.6 | 4–3–0 | 1941–1945 |
+| 233 | Julian | Roman emperor and philosopher who died fighting the Persians | +0.6 | 8–2–0 | 356–363 |
+| 234 | Charles-François Dumouriez | French general who saved the Revolution at Valmy and then changed sides | +0.6 | 5–2–0 | 1771–1793 |
+| 235 | Owain Glyndŵr | Last Welshman to lead a great revolt against English rule | +0.6 | 3–0–1 | 1401–1403 |
+| 236 | Chief Joseph | Leader of the Nez Perce who led his people on a long retreat from the U.S. Army | +0.6 | 4–2–1 | 1877 |
+| 237 | John B. Magruder | Confederate general called “Prince John”, who retook Galveston | +0.6 | 2–0–3 | 1861–1863 |
+| 238 | Félix María Calleja | Spanish general who fought the first rebels of Mexico and became viceroy | +0.6 | 3–1–0 | 1811–1813 |
+| 239 | Jean-Charles Pichegru | French general who conquered the Netherlands and then betrayed the Revolution | +0.6 | 6–5–0 | 1793–1795 |
+| 240 | Otto Liman von Sanders | German general who led the Ottoman defence of Gallipoli | +0.6 | 5–5–0 | 1915–1918 |
+| 241 | Lord Methuen | British general who was beaten at Magersfontein in the Boer War | +0.6 | 6–2–0 | 1899–1902 |
+| 242 | Jean-Baptiste Kléber | French general who took over the army in Egypt from Napoleon | +0.6 | 5–1–0 | 1793–1800 |
+| 243 | Frederick Henry, Prince of Orange | Dutch prince who took one Spanish fortress after another | +0.6 | 6–2–1 | 1627–1645 |
+| 244 | Muhammad II of Khwarazm | Shah of a great Central Asian empire that the Mongols destroyed | +0.6 | 3–1–1 | 1204–1210 |
+| 245 | Richard O'Connor | British general who destroyed a much larger Italian army in North Africa | +0.6 | 6–0–0 | 1940–1944 |
+| 246 | Batu Khan | Grandson of Genghis Khan who conquered Russia and founded the Golden Horde | +0.6 | 11–2–0 | 1236–1242 |
+| 247 | Jean de Lattre de Tassigny | French general of both world wars, who then fought in Vietnam | +0.6 | 6–1–0 | 1944–1951 |
+| 248 | Muhammad Shaybani | Uzbek khan who took Central Asia from Timur's heirs | +0.6 | 4–3–0 | 1480–1510 |
+| 249 | Rodolfo Graziani | Italian general known for his brutality in Libya and Ethiopia | +0.6 | 6–4–0 | 1931–1944 |
+| 250 | Cyrus the Great | Founder of the Persian Empire, the largest the world had seen until then | +0.6 | 5–0–1 | 552 BC–539 BC |
+| 251 | Agha Petros | Leader of the Assyrian fighters in the First World War | +0.6 | 6–0–0 | 1917–1920 |
+| 252 | Rana Sanga | Rajput king who beat his neighbours and lost to Babur | +0.6 | 4–1–1 | 1519–1527 |
+| 253 | Artúr Görgei | Chemist who became the best general of the Hungarian revolution | +0.6 | 4–1–2 | 1848–1849 |
+| 254 | Osman I | Founder of the Ottoman Empire, which is named after him | +0.6 | 5–0–0 | 1285–1317 |
+| 255 | Willem Leyel | Danish sea captain who governed Tranquebar in India | +0.6 | 5–0–1 | 1643–1644 |
+| 256 | Nebuchadnezzar II | King of Babylon who destroyed Jerusalem | +0.6 | 5–1–0 | 605 BC–586 BC |
+| 257 | Albrecht von Wallenstein | Bohemian warlord who raised whole armies for the Catholic side in the Thirty Years’ War | +0.6 | 4–2–0 | 1626–1633 |
+| 258 | Matthew Ridgway | American general who turned the Korean War around | +0.5 | 11–1–2 | 1944–1951 |
+| 259 | Emil Holmdahl | American soldier of fortune in the Mexican Revolution | +0.5 | 4–1–0 | 1911–1913 |
+| 260 | Gaius Marius | Roman general who saved Italy from Germanic tribes and was consul seven times | +0.5 | 4–0–0 | 106 BC–101 BC |
+| 261 | Emir Abdelkader | Religious scholar who led Algeria's fight against the French | +0.5 | 8–6–0 | 1831–1847 |
+| 262 | Banastre Tarleton | British cavalry leader in the southern colonies during the American War of Independence | +0.5 | 5–3–1 | 1780–1781 |
+| 263 | Pepin the Short | King of the Franks and father of Charlemagne | +0.5 | 7–0–0 | 752–767 |
+| 264 | Douglas MacArthur | American general of the Pacific War and the Korean War | +0.5 | 15–2–1 | 1941–1951 |
+| 265 | Charles VII of France | King who won the Hundred Years' War | +0.5 | 6–1–0 | 1429–1453 |
+| 266 | Marquess of Newcastle | Commander of the king’s army in the north in the English Civil War | +0.5 | 3–3–1 | 1642–1644 |
+| 267 | Godert de Ginkel | Dutch general who won the war in Ireland for William of Orange | +0.5 | 5–0–1 | 1691–1702 |
+| 268 | Pierre André de Suffren | French admiral who fought the British in five battles off India | +0.5 | 1–0–5 | 1781–1783 |
+| 269 | Scipio Africanus | Roman general who defeated Hannibal | +0.5 | 6–1–0 | 209 BC–202 BC |
+| 270 | Omer Vrioni | Ottoman Albanian commander in the Greek War of Independence | +0.5 | 4–4–0 | 1821–1828 |
+| 271 | Hong Taiji | Manchu ruler who founded China’s Qing dynasty | +0.5 | 4–1–0 | 1627–1641 |
+| 272 | Sancho d'Avila | Spanish general who fought the Dutch rebels | +0.5 | 4–1–0 | 1568–1580 |
+| 273 | Shōjirō Iida | Japanese general who conquered Burma in 1942 | +0.5 | 4–0–0 | 1942 |
+| 274 | Jerzy Sebastian Lubomirski | Polish nobleman who fought Swedes and Russians and then his own king | +0.5 | 5–1–0 | 1656–1666 |
+| 275 | Baldwin I of Jerusalem | Crusader who became the first King of Jerusalem | +0.5 | 8–4–1 | 1098–1113 |
+| 276 | John II Komnenos | Byzantine emperor known as John the Good | +0.5 | 5–2–0 | 1119–1140 |
+| 277 | Prince Henry of Prussia | Brother of Frederick the Great and one of his best generals | +0.5 | 5–1–0 | 1759–1762 |
+| 278 | Archduke John of Austria | Austrian archduke, beaten at Hohenlinden and later regent of Germany | +0.5 | 4–3–0 | 1800–1809 |
+| 279 | Marshal de Broglie | French marshal of the Seven Years’ War | +0.5 | 4–1–0 | 1758–1761 |
+| 280 | Timur Shah Durrani | Second ruler of the Afghan empire, son of Ahmad Shah | +0.5 | 4–1–0 | 1761–1788 |
+| 281 | Raymond VI of Toulouse | Count who was excommunicated because he put up with the Cathars | +0.5 | 4–1–0 | 1211–1217 |
+| 282 | Uzun Hasan | Ruler of Iran and Iraq who challenged Mehmed the Conqueror | +0.5 | 4–3–0 | 1461–1473 |
+| 283 | Baldwin III of Jerusalem | Crusader king who ruled Jerusalem for twenty years and died young | +0.5 | 3–2–1 | 1147–1158 |
+| 284 | Carl Johan Adlercreutz | Swedish general from Finland who later arrested his own king | +0.5 | 4–0–0 | 1808 |
+| 285 | Almanzor | Ruler of Muslim Spain who led dozens of campaigns against the Christian kingdoms | +0.5 | 5–0–0 | 981–1000 |
+| 286 | Halil Sami Bey | Ottoman colonel who held back the British and French when they landed at Gallipoli in 1915 | +0.5 | 3–0–0 | 1915 |
+| 287 | Edward Bruce | Robert the Bruce's brother, who tried to become king of Ireland | +0.5 | 5–1–1 | 1307–1318 |
+| 288 | Dagobert Sigmund von Wurmser | Austrian field marshal whom Napoleon beat in Italy | +0.5 | 5–7–0 | 1779–1797 |
+| 289 | Álvaro Obregón | General who beat Pancho Villa in the Mexican Revolution and became president | +0.5 | 4–0–0 | 1913–1927 |
+| 290 | Mōri Motonari | Japanese warlord who started small and conquered the west of Japan | +0.5 | 5–1–0 | 1517–1569 |
+| 291 | Admiral de Grasse | French admiral whose victory trapped the British at Yorktown | +0.5 | 3–2–0 | 1781–1782 |
+| 292 | Nizam-ul-Mulk, Asaf Jah I | Mughal general who became the first Nizam of Hyderabad | +0.5 | 4–1–0 | 1720–1743 |
+| 293 | George S. Patton | American tank general, famous for his speed and his big mouth | +0.5 | 9–0–1 | 1943–1945 |
+| 294 | Charles IX of Sweden | King of Sweden and father of Gustavus Adolphus | +0.5 | 4–2–0 | 1597–1605 |
+| 295 | Máximo Gómez | Dominican general who led the Cuban rebels against Spain | +0.5 | 5–1–0 | 1874–1895 |
+| 296 | George Stoneman | Union cavalry general and later governor of California | +0.5 | 5–1–0 | 1863–1865 |
+| 297 | Shigeyoshi Inoue | Japanese admiral of the Second World War, an early champion of naval aircraft | +0.5 | 2–0–2 | 1941–1942 |
+| 298 | Ali İhsan Pasha | Ottoman general of the First World War in Iraq and Persia | +0.5 | 4–0–0 | 1916–1918 |
+| 299 | Sydir Kovpak | Leader of the Soviet partisans in Ukraine | +0.5 | 4–0–0 | 1941–1942 |
+| 300 | Edward Pellew | British frigate captain and admiral who bombarded Algiers in 1816 | +0.5 | 6–0–1 | 1793–1816 |
+| 301 | Gabriel Molitor | French general who stopped Suvorov in the Swiss mountains | +0.5 | 3–1–0 | 1799–1823 |
+| 302 | Mahmud Hotak | Afghan who conquered Persia in 1722 | +0.5 | 5–0–0 | 1720–1723 |
+| 303 | Oleksander Hrekov | Ukrainian general who led the Chortkiv offensive against Poland in 1919 | +0.5 | 3–1–0 | 1919 |
+| 304 | Alexander von Kluck | German general whose army came close to Paris in 1914 | +0.5 | 3–0–1 | 1914 |
+| 305 | Jacques Dugommier | French general who took Toulon with the young Napoleon | +0.5 | 4–0–0 | 1794 |
+| 306 | John Monash | Australian engineer who became one of the best generals of the First World War | +0.5 | 7–0–0 | 1918 |
+| 307 | Antoine Richepanse | French general who fought at Hohenlinden and crushed the rebels of Guadeloupe | +0.5 | 5–0–0 | 1800 |
+| 308 | José Miaja | General who defended Madrid in the Spanish Civil War | +0.5 | 2–2–2 | 1936–1937 |
+| 309 | Bernardo de Gálvez | Spanish governor of Louisiana who helped the American Revolution | +0.5 | 4–0–0 | 1779–1781 |
+| 310 | Venkatapati Raya | Emperor who brought Vijayanagara back to strength for a while | +0.5 | 5–0–0 | 1590–1608 |
+| 311 | Demosthenes the general | Athenian general who won at Pylos and died in Sicily | +0.5 | 4–0–0 | 426 BC–425 BC |
+| 312 | György Klapka | One of the leading Hungarian generals in the war of independence of 1848 and 1849 | +0.5 | 4–1–1 | 1849 |
+| 313 | Mahadaji Shinde | Maratha ruler of Gwalior who built a modern army | +0.5 | 3–1–1 | 1771–1788 |
+| 314 | Theodoric the Great | King of the Ostrogoths who conquered Italy | +0.5 | 5–1–0 | 489–493 |
+| 315 | Alfonso III of Asturias | King who pushed the border of Christian Spain south | +0.5 | 4–0–0 | 878–901 |
+| 316 | Alauddin Khalji | Sultan of Delhi who kept the Mongols out of India | +0.5 | 5–0–0 | 1293–1308 |
+| 317 | Dionysius I of Syracuse | Greek tyrant who made Syracuse the strongest city of the west | +0.4 | 7–5–1 | 405 BC–376 BC |
+| 318 | William I of the Netherlands | First King of the Netherlands, who fought revolutionary France as a young prince | +0.4 | 3–2–0 | 1793–1806 |
+| 319 | Enver Pasha | Ottoman minister of war in the First World War | +0.4 | 4–4–1 | 1913–1921 |
+| 320 | Jubal Early | Confederate general who marched to the edge of Washington in 1864 | +0.4 | 4–6–1 | 1863–1865 |
+| 321 | James Douglas | Robert the Bruce's most feared captain | +0.4 | 4–0–0 | 1314–1319 |
+| 322 | Alexander Zakharchenko | Leader of the pro-Russian separatists in Donetsk | +0.4 | 5–2–0 | 2014–2015 |
+| 323 | Bernardino Caballero | Paraguayan general who became president after the war | +0.4 | 3–6–0 | 1867–1870 |
+| 324 | Abiaka | Seminole chief whose resistance kept his people in Florida | +0.4 | 3–0–0 | 1837–1838 |
+| 325 | Suhayl al-Hasan | Syrian government commander in the civil war | +0.4 | 10–0–0 | 2013–2017 |
+| 326 | Muhammad | Prophet and founder of Islam, who also led its first battles | +0.4 | 10–1–1 | 624–630 |
+| 327 | Bertrand du Guesclin | Breton knight who won back France from the English | +0.4 | 4–0–0 | 1354–1373 |
+| 328 | George Rodney | British admiral who beat the French fleet at the Saintes in 1782 | +0.4 | 5–0–1 | 1759–1782 |
+| 329 | Franz von Mercy | Bavarian commander who beat the French in the Thirty Years’ War | +0.4 | 2–1–1 | 1643–1645 |
+| 330 | Quintus Caecilius Metellus Pius | Roman politician and general, Pontifex Maximus, consul | +0.4 | 3–0–1 | 82 BC–75 BC |
+| 331 | Belek Ghazi | Turkish lord who captured two crusader princes | +0.4 | 4–0–0 | 1120–1124 |
+| 332 | Roger of Lauria | Admiral of Aragon and Sicily, one of the best of the Middle Ages | +0.4 | 6–0–0 | 1283–1300 |
+| 333 | Salah Rais | Ottoman privateer who became ruler of Algiers | +0.4 | 5–1–0 | 1552–1555 |
+| 334 | Sertorius | Roman rebel who held Spain against the Senate for years | +0.4 | 2–0–2 | 80 BC–75 BC |
+| 335 | William II of the Netherlands | Dutch prince who was wounded at Waterloo and later became king | +0.4 | 5–0–0 | 1831 |
+| 336 | Wehib Pasha | Ottoman general who later helped Ethiopia against Italy | +0.4 | 3–2–0 | 1918 |
+| 337 | Joan of Arc | Young woman from a village who turned the Hundred Years’ War for France | +0.4 | 6–1–0 | 1428–1430 |
+| 338 | Henri de Rohan | Leader of the French Protestants, the Huguenots | +0.4 | 3–2–1 | 1622–1635 |
+| 339 | Sennacherib | Assyrian king who marched on Jerusalem and destroyed Babylon | +0.4 | 5–0–0 | 701 BC–689 BC |
+| 340 | Harold Alexander | British commander in North Africa and Italy in the Second World War | +0.4 | 7–0–0 | 1942–1945 |
+| 341 | Badis ibn Habus | Berber king of Granada | +0.4 | 5–0–0 | 1038–1065 |
+| 342 | Stanisław Żółkiewski | Polish commander who took Moscow in 1610 | +0.4 | 6–1–0 | 1596–1620 |
+| 343 | Uesugi Kenshin | Japanese warlord known as the “Dragon of Echigo” | +0.4 | 2–1–2 | 1553–1577 |
+| 344 | Günther Lütjens | German admiral who went down with the Bismarck | +0.4 | 2–1–1 | 1940–1941 |
+| 345 | William Rosecrans | Union general whose career ended at Chickamauga | +0.4 | 5–1–0 | 1861–1863 |
+| 346 | Charat Singh | Sikh leader and grandfather of Ranjit Singh | +0.4 | 5–1–0 | 1761–1764 |
+| 347 | Shamil Basayev | Chechen guerrilla leader who also ordered terrorist attacks | +0.4 | 4–1–0 | 1992–2004 |
+| 348 | Robert Clive | Clerk of the East India Company who won Bengal for Britain | +0.4 | 5–0–0 | 1751–1757 |
+| 349 | Ahmed bin Salem | Abdelkader's commander in the mountains of Kabylia | +0.4 | 3–1–0 | 1840–1846 |
+| 350 | Theodosius the Great | Last emperor who ruled the whole Roman Empire | +0.4 | 3–1–0 | 378–394 |
+| 351 | Joaquín de la Pezuela | Spanish viceroy who defended Peru against the independence armies | +0.4 | 3–0–0 | 1813–1815 |
+| 352 | Henry V of England | English king who won at Agincourt | +0.4 | 5–0–0 | 1415–1421 |
+| 353 | Klas Horn | Swedish admiral of the war against Denmark in the 1560s | +0.4 | 4–2–1 | 1564–1566 |
+| 354 | Li Zongren | Chinese warlord who beat the Japanese at Taierzhuang | +0.4 | 3–3–2 | 1930–1941 |
+| 355 | Álvaro de Bazán | Spain's great admiral in the time of Philip II | +0.4 | 4–0–0 | 1563–1583 |
+| 356 | Jan Zamoyski | Polish chancellor and general, one of the most powerful men in the country | +0.4 | 7–0–0 | 1587–1602 |
+| 357 | Cezayirli Gazi Hasan Pasha | Ottoman admiral who rebuilt the fleet and became grand vizier | +0.4 | 2–1–1 | 1770–1788 |
+| 358 | Gu Zhutong | Chinese general under Chiang Kai-shek | +0.4 | 3–0–0 | 1930–1941 |
+| 359 | Wolf Junge | Captain of the German battleship Tirpitz | +0.4 | 2–0–1 | 1944 |
+| 360 | William Loring | American who fought for the Union, the South and Egypt | +0.4 | 3–0–0 | 1862–1863 |
+| 361 | Richard the Lionheart | English king who fought Saladin in the Third Crusade | +0.4 | 4–0–0 | 1189–1198 |
+| 362 | Simon Spoor | Dutch commander in the war against Indonesia's independence | +0.4 | 2–0–1 | 1947–1948 |
+| 363 | Ghazwiyya ibn Yusuf | Berber commander who helped to found the Fatimid empire | +0.4 | 4–0–0 | 907–909 |
+| 364 | Sverre of Norway | Rebel leader who became king of Norway | +0.4 | 4–0–0 | 1178–1194 |
+| 365 | Abd el-Krim | Leader of the Rif, who beat Spain in the Moroccan mountains | +0.4 | 4–1–0 | 1921–1925 |
+| 366 | Omar Pasha | Austrian deserter who became an Ottoman field marshal | +0.4 | 3–0–0 | 1853–1862 |
+| 367 | George Maniakes | Byzantine general said to have been almost a giant | +0.4 | 4–0–0 | 1031–1040 |
+| 368 | Henri Gouraud | French general of the colonies, Champagne and Syria | +0.4 | 5–1–0 | 1912–1920 |
+| 369 | Ricimer | General who ruled the dying Roman West through puppet emperors | +0.4 | 4–0–0 | 456–472 |
+| 370 | Jean-Louis Raduit de Souches | French-born field marshal of Austria who quarrelled with everybody | +0.4 | 4–2–0 | 1645–1664 |
+| 371 | Martin | Byzantine general of Emperor Justinian against the Persians and Goths | +0.4 | 4–2–0 | 540–557 |
+| 372 | Joseph Lane | General of the war with Mexico and first governor of Oregon | +0.4 | 6–0–0 | 1847–1853 |
+| 373 | Piet Hein | Dutch admiral who captured the Spanish treasure fleet | +0.4 | 3–0–0 | 1627–1629 |
+| 374 | John Paul Jones | Naval hero of the American Revolution | +0.4 | 3–0–0 | 1776–1779 |
+| 375 | Frederick William, the Great Elector | Ruler who laid the ground for Prussia's rise | +0.4 | 5–3–0 | 1656–1678 |
+| 376 | Giorgi Mazniashvili | General of the short-lived Georgian republic | +0.4 | 4–0–0 | 1918–1921 |
+| 377 | Nikolai Yudenich | Russian general who beat the Ottomans in the First World War | +0.4 | 5–2–0 | 1915–1919 |
+| 378 | Ferdinand of Brunswick | German general who kept the French out of Hanover in the Seven Years’ War | +0.4 | 6–3–1 | 1758–1762 |
+| 379 | Petro Sahaidachny | Cossack hetman who turned raiders into a regular army | +0.4 | 6–0–0 | 1602–1618 |
+| 380 | Bohemond of Taranto | Norman prince, the best general of the First Crusade | +0.4 | 5–3–0 | 1083–1107 |
+| 381 | Álvaro de Bazán the Younger | Spanish admiral and son of a more famous one | +0.4 | 5–1–0 | 1602–1625 |
+| 382 | Stefan Czarniecki | Polish national hero who wore down the Swedes with guerrilla warfare | +0.4 | 11–10–3 | 1653–1664 |
+| 383 | Mesud I | Sultan of the Turks of Anatolia | +0.4 | 3–0–0 | 1146–1148 |
+| 384 | Ali Mughayat Syah | First sultan of Aceh on Sumatra | +0.4 | 3–0–0 | 1521–1528 |
+| 385 | Nikolai Ruzsky | Russian general of World War I who took part in the fall of the last tsar | +0.4 | 3–1–1 | 1914–1915 |
+| 386 | Andrew Cunningham | British admiral who beat the Italian navy in the Mediterranean | +0.4 | 6–1–2 | 1940–1943 |
+| 387 | Sigurd the Crusader | First king who went on a crusade to the Holy Land himself | +0.4 | 4–0–0 | 1109–1110 |
+| 388 | Hulegu Khan | Mongol ruler who destroyed Baghdad | +0.4 | 5–0–0 | 1256–1260 |
+| 389 | Minamoto no Yoshitsune | Japan’s most famous samurai general of the Middle Ages | +0.4 | 4–1–0 | 1184–1189 |
+| 390 | Brian Boru | High King of Ireland who broke the power of the Vikings | +0.4 | 4–0–0 | 968–1014 |
+| 391 | Ahmed Muhtar Pasha | Ottoman field marshal who held back the Russians in the Caucasus | +0.4 | 4–4–0 | 1876–1877 |
+| 392 | George Meade | Union general who beat Lee at Gettysburg, three days after taking command | +0.4 | 2–0–2 | 1863 |
+| 393 | Francis Marion | American militia leader known as the Swamp Fox | +0.4 | 4–0–0 | 1780–1781 |
+| 394 | Alfred Pleasonton | Union cavalry commander in the Gettysburg campaign | +0.4 | 3–1–3 | 1862–1864 |
+| 395 | Rabih az-Zubayr | Sudanese warlord and slave trader who conquered an empire around Lake Chad | +0.4 | 4–1–1 | 1893–1900 |
+| 396 | Mehmed I | Sultan who put the Ottoman Empire back together | +0.4 | 4–1–0 | 1403–1420 |
+| 397 | Antonio López de Santa Anna | Mexican general and president who stormed the Alamo | +0.4 | 4–6–1 | 1829–1847 |
+| 398 | Joseph Mower | Union general whom Sherman called the boldest young officer he had | +0.4 | 4–0–0 | 1863–1864 |
+| 399 | Wilhelm List | German field marshal who overran the Balkans in 1941, convicted of war crimes | +0.4 | 3–2–0 | 1939–1942 |
+| 400 | Shi Le | Former slave who became emperor in northern China | +0.4 | 4–0–0 | 311–328 |
+| 401 | Taira no Tomomori | Commander of the Taira clan in Japan’s Genpei War | +0.4 | 3–0–0 | 1180–1183 |
+| 402 | Haim Bar-Lev | Israeli general and later minister | +0.4 | 5–0–0 | 1948–1970 |
+| 403 | Manuel II Palaiologos | Byzantine emperor who begged Europe for help against the Ottomans | +0.4 | 4–1–0 | 1383–1422 |
+| 404 | Stilicho | General with a Vandal father who defended the Western Roman Empire | +0.4 | 5–1–0 | 402–406 |
+| 405 | Valdemar the Great | King who made Denmark strong again | +0.4 | 4–0–0 | 1157–1181 |
+| 406 | József Alvinczi | Austrian field marshal who handed Napoleon his first defeats | +0.4 | 2–2–0 | 1796–1797 |
+| 407 | Maximilian von Spee | German admiral who won at Coronel and died at the Falklands | +0.4 | 3–1–0 | 1914 |
+| 408 | Mór Perczel | Hungarian general of the revolution of 1848 | +0.4 | 6–3–0 | 1848–1849 |
+| 409 | Armando Diaz | Italian commander who stopped the Austrians and won the war of 1918 | +0.4 | 4–0–0 | 1917–1918 |
+| 410 | Benedict Arnold | American general who became the most famous traitor in U.S. history | +0.4 | 4–2–0 | 1775–1781 |
+| 411 | George Crook | American general of the Indian Wars who hunted Geronimo | +0.4 | 9–2–3 | 1862–1876 |
+| 412 | Zhou Yu | Chinese general who beat Cao Cao at Red Cliffs | +0.4 | 4–0–0 | 208 |
+| 413 | Matthias Corvinus | King of Hungary who took Vienna | +0.4 | 4–2–1 | 1463–1486 |
+| 414 | Henri, Count of Harcourt | French nobleman who relieved Casale and took Turin | +0.4 | 4–1–0 | 1639–1646 |
+| 415 | Occhiali | Italian captive who became grand admiral of the Ottoman fleet | +0.4 | 5–1–0 | 1567–1574 |
+| 416 | Himilco | Carthaginian general in the wars over Sicily | +0.4 | 4–2–0 | 405 BC–397 BC |
+| 417 | Syr ibn Abi Bakr | Berber general who conquered Muslim Spain for the Almoravids | +0.4 | 3–0–0 | 1094–1111 |
+| 418 | Christopher Newport | English privateer who brought the first settlers to Virginia | +0.3 | 4–0–0 | 1590–1603 |
+| 419 | Baidar | Grandson of Genghis Khan who led the Mongols into Poland | +0.3 | 4–0–0 | 1241 |
+| 420 | George Wootten | Australian general of the New Guinea campaign, a solicitor before the war | +0.3 | 6–0–0 | 1940–1945 |
+| 421 | Frederick Bianchi | Austrian general who beat Murat in Italy in 1815 | +0.3 | 4–1–0 | 1809–1815 |
+| 422 | Antonio Maceo | Cuban guerrilla leader known as the Bronze Titan | +0.3 | 5–1–0 | 1895–1896 |
+| 423 | John Schofield | Union general who beat Hood at Franklin | +0.3 | 5–1–1 | 1862–1865 |
+| 424 | Count of Porto Alegre | Brazilian general known as the Gloved Centaur | +0.3 | 6–0–0 | 1852–1867 |
+| 425 | Tewodros II of Ethiopia | Emperor who united Ethiopia and killed himself when the British came | +0.3 | 4–2–0 | 1848–1868 |
+| 426 | José de San Martín | Liberator of Argentina, Chile and Peru | +0.3 | 4–1–0 | 1813–1821 |
+| 427 | Antiochus III the Great | King who rebuilt the Seleucid Empire and then lost to Rome | +0.3 | 4–3–0 | 217 BC–189 BC |
+| 428 | Han Xin | Chinese general who won the empire for the first Han emperor | +0.3 | 4–0–0 | 205 BC–203 BC |
+| 429 | Franz Böhme | Austrian-born German general in the Balkans and Norway, charged with the massacre of thousands of Serbian civilians | +0.3 | 4–0–0 | 1941 |
+| 430 | Cornelis Evertsen the Youngest | Dutch admiral who won back New York for a year | +0.3 | 3–1–0 | 1672–1690 |
+| 431 | Andrew Jackson | American general who beat the British at New Orleans, later president | +0.3 | 4–0–1 | 1813–1815 |
+| 432 | August Karl von Goeben | Prussian general | +0.3 | 7–0–1 | 1866–1871 |
+| 433 | Henri de la Rochejaquelein | Leader of the royalist rebels of the Vendée at only 21 | +0.3 | 7–3–0 | 1793 |
+| 434 | Mehmed IV Giray | Crimean khan who fought beside Poland against Russia | +0.3 | 2–0–1 | 1655–1662 |
+| 435 | Ludwig von der Tann | Bavarian general in the war against France in 1870 | +0.3 | 5–1–0 | 1870 |
+| 436 | Baldwin II of Jerusalem | Crusader king of Jerusalem who was twice taken prisoner | +0.3 | 4–4–0 | 1104–1130 |
+| 437 | Arthur Currie | Militia gunner who rose to lead the Canadian Corps | +0.3 | 6–0–0 | 1917–1918 |
+| 438 | William W. Averell | Union cavalry general, later rich from an invention for laying asphalt | +0.3 | 4–1–2 | 1863–1864 |
+| 439 | Paul Kray | Austrian general who beat the French in Italy in 1799 | +0.3 | 7–8–1 | 1793–1800 |
+| 440 | William Henry Harrison | American general against Tecumseh, later president for 31 days | +0.3 | 4–0–0 | 1811–1813 |
+| 441 | Philip Augustus | King who made France great and won at Bouvines | +0.3 | 4–1–0 | 1188–1214 |
+| 442 | Hadj Ahmed Chabane | Dey of Algiers who beat Morocco and Tunis | +0.3 | 4–0–0 | 1679–1694 |
+| 443 | Thomas Bugeaud | French marshal who conquered Algeria with a hard hand | +0.3 | 4–1–0 | 1844–1846 |
+| 444 | Baldomero Espartero | Spanish general who won the First Carlist War and ruled as regent | +0.3 | 3–1–0 | 1836–1839 |
+| 445 | Grigory Romodanovsky | Russian general in the wars over Ukraine | +0.3 | 4–1–0 | 1658–1677 |
+| 446 | Bonnie Prince Charlie | Prince who tried to win back the British throne in 1745 | +0.3 | 3–2–0 | 1745–1746 |
+| 447 | Louis Faidherbe | Governor of Senegal who later led a French army against the Prussians | +0.3 | 2–3–2 | 1855–1871 |
+| 448 | Johan August Sandels | Swedish general who beat the Russians in Finland in 1808 | +0.3 | 3–1–0 | 1808–1813 |
+| 449 | Frederick III of Denmark | King who saved Copenhagen but lost a third of Denmark to Sweden | +0.3 | 2–0–1 | 1644–1659 |
+| 450 | William "Grumble" Jones | Bad-tempered but able Confederate cavalry general | +0.3 | 3–2–0 | 1863–1864 |
+| 451 | David Farragut | First admiral of the US Navy, who took New Orleans and Mobile Bay | +0.3 | 4–0–0 | 1862–1864 |
+| 452 | Deng Hua | Chinese general of the Korean War | +0.3 | 3–0–0 | 1950–1953 |
+| 453 | Hussain Nizam Shah I | Sultan of Ahmadnagar, one of the victors of Talikota | +0.3 | 2–1–1 | 1557–1565 |
+| 454 | Constantine V | Byzantine emperor who fought Arabs and Bulgars | +0.3 | 3–1–0 | 756–774 |
+| 455 | Adam Ludwig Lewenhaupt | Swedish general who surrendered the army after Poltava | +0.3 | 3–2–0 | 1703–1709 |
+| 456 | Guillaume Brune | French marshal who drove the British and Russians out of Holland | +0.3 | 3–2–0 | 1799–1800 |
+| 457 | Mahmud Begada | The most famous sultan of Gujarat, on the throne at thirteen | +0.3 | 4–0–0 | 1459–1487 |
+| 458 | Ottavio d'Aragona | Sicilian galley commander in Spanish service | +0.3 | 4–0–0 | 1613–1617 |
+| 459 | Edward the Elder | Son of Alfred the Great who won back much of England from the Danes | +0.3 | 4–0–0 | 892–918 |
+| 460 | Boiorix | King of the Cimbri who destroyed a Roman army at Arausio | +0.3 | 3–1–0 | 113 BC–101 BC |
+| 461 | Niketas Ooryphas | Byzantine admiral who beat the raiders from Crete | +0.3 | 3–0–0 | 866–873 |
+| 462 | Alexander Leslie, Earl of Leven | Scottish field marshal who served Sweden and then fought in the English Civil War | +0.3 | 4–1–1 | 1640–1645 |
+| 463 | Theodore II Laskaris | Emperor of the Greek state of Nicaea | +0.3 | 3–0–0 | 1254–1256 |
+| 464 | Frederick Cunliffe | British commander in the conquest of German Cameroon | +0.3 | 4–0–0 | 1914–1915 |
+| 465 | Henry of Flanders | Crusader who became Latin emperor in Constantinople | +0.3 | 3–1–0 | 1205–1211 |
+| 466 | Ardashir I | Founder of the Sasanian Empire of Persia | +0.3 | 3–0–0 | 224–240 |
+| 467 | Mustafa II | Ottoman sultan who lost to Prince Eugene at Zenta | +0.3 | 3–0–0 | 1695–1696 |
+| 468 | Winrich von Kniprode | Grand Master of the Teutonic Knights for 31 years | +0.3 | 3–0–0 | 1348–1370 |
+| 469 | Prince Leopold of Bavaria | German field marshal on the Eastern Front who took Warsaw | +0.3 | 4–0–0 | 1916–1918 |
+| 470 | John "Rip" Ford | Texas Ranger who won the last battle of the American Civil War | +0.3 | 4–0–0 | 1858–1865 |
+| 471 | Ma Zhancang | Chinese Muslim general in the fighting for Kashgar | +0.3 | 4–0–0 | 1933–1934 |
+| 472 | Jan Smuts | Boer commander who later led South Africa beside Britain | +0.3 | 4–1–0 | 1901–1916 |
+| 473 | Janusz Radziwiłł | Lithuanian prince, one of the richest and most powerful men in his country | +0.3 | 4–2–2 | 1649–1655 |
+| 474 | Xu Shiyou | Novice of the Shaolin Temple who became a Chinese general | +0.3 | 5–0–0 | 1947–1979 |
+| 475 | Duke Albrecht of Württemberg | Last crown prince of Württemberg, who led a German army in World War I | +0.3 | 2–1–1 | 1914–1915 |
+| 476 | Vladimir Smirnov | Russian army commander of the First World War | +0.3 | 2–0–1 | 1915 |
+| 477 | Takuro Matsui | Japanese general who took part in the conquest of Malaya | +0.3 | 3–1–0 | 1941–1942 |
+| 478 | Antigonus II Gonatas | King of Macedon who beat the invading Gauls | +0.3 | 4–1–0 | 277 BC–246 BC |
+| 479 | Ernst Gideon von Laudon | Austrian field marshal, one of the toughest opponents of Frederick the Great | +0.3 | 5–2–1 | 1758–1789 |
+| 480 | Light-Horse Harry Lee | American cavalry leader and father of Robert E. Lee | +0.3 | 3–0–0 | 1778–1781 |
+| 481 | John Norris | English soldier of Elizabeth's wars in France, Flanders and Ireland | +0.3 | 4–1–0 | 1580–1585 |
+| 482 | Gustaf Otto Stenbock | Swedish field marshal and admiral | +0.3 | 4–0–1 | 1655–1659 |
+| 483 | Samuel Ryan Curtis | Union general and congressman who won Pea Ridge and Westport in the far west | +0.3 | 4–1–0 | 1862–1864 |
+| 484 | Bartolomé Mitre | General, writer and first president of united Argentina | +0.3 | 7–2–0 | 1859–1867 |
+| 485 | Maksym Kryvonis | Cossack leader of the great uprising against Poland in 1648 | +0.3 | 2–0–1 | 1648 |
+| 486 | Pedro de Zubiaur | Spanish sea captain in the war against England | +0.3 | 3–2–0 | 1590–1605 |
+| 487 | Chu Huy Mân | North Vietnamese general of the wars against France and the United States | +0.3 | 2–3–1 | 1965–1968 |
+| 488 | Fidel Dávila | Franco's general in northern Spain | +0.3 | 6–0–0 | 1937–1938 |
+| 489 | Aruj Barbarossa | Corsair who made himself Sultan of Algiers | +0.3 | 4–1–0 | 1504–1518 |
+| 490 | Anton Denikin | White general who marched on Moscow in 1919 | +0.3 | 4–4–0 | 1915–1920 |
+| 491 | Heraclius II of Georgia | King who defended Georgia against its powerful neighbours | +0.3 | 4–2–0 | 1739–1795 |
+| 492 | Sheikh Mansur | Chechen leader of the first great revolt against Russia in the Caucasus | +0.3 | 2–5–3 | 1785–1791 |
+| 493 | Íñigo Fernández de Velasco | Constable of Castile who put down the revolt of the Comuneros | +0.3 | 3–0–0 | 1520–1521 |
+| 494 | Maksim Purkayev | Soviet general of the Second World War | +0.3 | 3–0–0 | 1942–1945 |
+| 495 | Alfonso XI of Castile | King who beat the Moors at Río Salado and died of the plague at Gibraltar | +0.3 | 4–3–0 | 1330–1349 |
+| 496 | Sancho II of Castile | King who took his brothers' kingdoms, with El Cid at his side | +0.3 | 3–0–0 | 1063–1072 |
+| 497 | Nikolaus von Falkenhorst | German general who conquered Norway in 1940, convicted of war crimes | +0.3 | 3–2–0 | 1939–1942 |
+| 498 | Boris Sheremetev | Peter the Great’s field marshal in the war against Sweden | +0.3 | 5–2–1 | 1695–1709 |
+| 499 | Max Emanuel of Bavaria | Elector of Bavaria who stormed Belgrade and later sided with France | +0.3 | 4–2–0 | 1688–1708 |
+| 500 | Anton Tus | Air force general who built up Croatia's army in 1991 | +0.3 | 3–2–1 | 1991–1992 |
+| 501 | Charles Mangin | French general of the First World War, nicknamed the Butcher | +0.3 | 4–0–0 | 1912–1918 |
+| 502 | Johannes Frießner | German general on the Eastern Front | +0.3 | 2–3–1 | 1944 |
+| 503 | Charles XI of Sweden | King who saved southern Sweden from the Danes | +0.3 | 3–0–0 | 1676–1677 |
+| 504 | Johann Matthias von der Schulenburg | German general who saved Corfu for Venice | +0.3 | 1–1–2 | 1704–1716 |
+| 505 | Isoroku Yamamoto | Japanese admiral behind the attack on Pearl Harbor | +0.3 | 2–1–1 | 1941–1943 |
+| 506 | Joseph Brant | Mohawk leader who fought for the British in the American Revolution | +0.3 | 3–0–0 | 1778–1779 |
+| 507 | Edward the Black Prince | English prince who captured the King of France at Poitiers | +0.3 | 3–0–0 | 1356–1370 |
+| 508 | Mohammed Abdullah Hassan | Somali poet and preacher who fought the British for twenty years | +0.3 | 4–0–0 | 1900–1913 |
+| 509 | Charles-Pierre Augereau | Marshal of Napoleon who shone in Italy in 1796 | +0.3 | 4–1–0 | 1794–1814 |
+| 510 | Petro Doroshenko | Cossack hetman who changed sides between his strong neighbours | +0.3 | 4–0–0 | 1666–1672 |
+| 511 | János Damjanich | Hungarian national hero of 1849 | +0.3 | 3–0–0 | 1848–1849 |
+| 512 | Stringer Lawrence | British officer known as the father of the Indian Army | +0.3 | 4–0–0 | 1748–1753 |
+| 513 | The Mahdi, Muhammad Ahmad | Religious leader who drove Egypt and Britain out of Sudan | +0.3 | 3–2–0 | 1881–1885 |
+| 514 | Hoàng Cầm | North Vietnamese general of the Vietnam War | +0.3 | 2–4–1 | 1965–1975 |
+| 515 | Tihomir Blaškić | Bosnian Croat general who was convicted of war crimes | +0.3 | 4–1–1 | 1992–1994 |
+| 516 | Kilij Arslan | Turkish sultan, the first Muslim ruler to fight the crusaders | +0.3 | 4–3–0 | 1096–1107 |
+| 517 | Võ Nguyên Giáp | Vietnamese general who beat the French and wore down the Americans | +0.3 | 7–7–0 | 1944–1967 |
+| 518 | Archibald Douglas, Earl of Angus | Scottish nobleman who fought for power around the young James V | +0.3 | 3–0–0 | 1520–1548 |
+| 519 | Francisco Pizarro | Spanish conquistador who destroyed the Inca Empire | +0.3 | 3–0–0 | 1525–1532 |
+| 520 | Laval Nugent | Irishman who became a general in Austria | +0.3 | 3–0–0 | 1813–1815 |
+| 521 | András Hadik | Hungarian field marshal who captured Berlin in the Seven Years' War | +0.3 | 3–0–0 | 1757–1762 |
+| 522 | Valery Gerasimov | Chief of the Russian general staff since 2012, wanted for alleged war crimes in Ukraine | +0.3 | 3–0–0 | 2000–2014 |
+| 523 | Ivane Andronikashvili | Georgian prince who beat much larger Turkish armies in the Crimean War | +0.3 | 3–0–0 | 1853–1854 |
+| 524 | Louis Marie de Lescure | French nobleman who led the royalist rebels in the Vendée | +0.3 | 3–0–1 | 1793 |
+| 525 | Osman Nuri Pasha | Ottoman field marshal, the defender of Plevna | +0.3 | 3–4–0 | 1877 |
+| 526 | Bonifatius | Roman general and governor of Africa | +0.3 | 3–1–0 | 413–432 |
+| 527 | Radko Dimitriev | Bulgarian general who beat the Ottomans in the First Balkan War | +0.3 | 4–1–3 | 1912–1916 |
+| 528 | Jean Humbert | French general who landed in Ireland in 1798 | +0.3 | 2–1–0 | 1798 |
+| 529 | Jean Nicolas Houchard | French general who won at Hondschoote and was guillotined all the same | +0.3 | 3–0–0 | 1792–1793 |
+| 530 | Mark Prevost | British officer who fought in Georgia in the American Revolution | +0.3 | 3–0–0 | 1777–1779 |
+| 531 | Ehsan Ali | Commander on Pakistan's side in the first war over Kashmir | +0.3 | 3–0–0 | 1948 |
+| 532 | Ivaz Mehmed Pasha | Ottoman grand vizier who won back Belgrade in 1739 | +0.3 | 4–0–0 | 1737–1739 |
+| 533 | John C. Pemberton | Confederate general who had to surrender Vicksburg to Grant | +0.3 | 2–3–0 | 1863 |
+| 534 | Charles de Lambert | French royalist who fought Napoleon as a Russian general | +0.3 | 3–0–0 | 1812 |
+| 535 | Cniva | Gothic king who killed a Roman emperor in battle | +0.3 | 3–2–0 | 250–268 |
+| 536 | Yashwantrao Holkar | Maratha ruler who fought the British and kept his independence | +0.3 | 3–4–0 | 1801–1805 |
+| 537 | Semyon Budyonny | Red cavalry leader and close ally of Stalin | +0.3 | 4–4–0 | 1919–1942 |
+| 538 | Colmar von der Goltz | Prussian field marshal who trained the Ottoman army | +0.3 | 4–1–0 | 1915–1916 |
+| 539 | Francisco de Ribera | Spanish admiral who beat a large Ottoman fleet with six ships | +0.3 | 3–0–0 | 1615–1617 |
+| 540 | Edward IV | King of England who won and won back his crown in the Wars of the Roses | +0.3 | 5–0–0 | 1461–1471 |
+| 541 | Johan Banér | Swedish field marshal who turned the Thirty Years' War around for Sweden | +0.3 | 5–1–0 | 1635–1641 |
+| 542 | Raimondo Montecuccoli | Italian general in Austrian service who beat the Ottomans at Saint Gotthard | +0.3 | 2–1–2 | 1659–1675 |
+| 543 | Luis Fernández de Córdova | Spanish general of the First Carlist War | +0.3 | 2–1–1 | 1834–1836 |
+| 544 | John I Tzimiskes | Byzantine general and emperor who beat the Rus and marched into Syria | +0.3 | 3–2–0 | 956–975 |
+| 545 | David Leslie | Scottish general who beat Montrose and lost to Cromwell | +0.3 | 3–2–0 | 1645–1650 |
+| 546 | Ralph Hopton | Royalist general in the west of England in the Civil War | +0.3 | 3–5–0 | 1642–1646 |
+| 547 | Tom Barry | Guerrilla leader in Ireland's War of Independence | +0.3 | 3–0–0 | 1920–1921 |
+| 548 | Oda Nobutada | Oda Nobunaga's eldest son and heir | +0.3 | 4–0–0 | 1577–1582 |
+| 549 | Kliment Boyadzhiev | Bulgarian general of the Balkan Wars and the First World War | +0.3 | 4–1–0 | 1915–1916 |
+| 550 | Attalus I of Pergamon | First king of Pergamon, who beat the Gauls of Asia Minor | +0.3 | 3–0–0 | 241 BC–201 BC |
+| 551 | Tancred | Norman crusader, one of the leaders of the First Crusade | +0.3 | 3–0–0 | 1100–1108 |
+| 552 | Johann Peter Beaulieu | Austrian commander who lost to the young Napoleon in Italy | +0.3 | 3–4–1 | 1792–1796 |
+| 553 | Manuel Bulnes | Chilean general who beat Peru and Bolivia and became president | +0.3 | 3–1–0 | 1838–1851 |
+| 554 | Ali Sayad Shirazi | Commander of Iran's ground forces in the war against Iraq | +0.3 | 3–0–0 | 1982–1988 |
+| 555 | John Coffee Hays | Captain of the Texas Rangers | +0.3 | 4–0–0 | 1841–1860 |
+| 556 | James FitzGibbon | Irish-British army captain in Upper Canada | +0.3 | 3–0–0 | 1813–1837 |
+| 557 | August von Mackensen | German field marshal who overran Serbia and Romania in the First World War | +0.3 | 5–2–0 | 1915–1916 |
+| 558 | Robert Guiscard | Norman adventurer who conquered southern Italy | +0.3 | 4–0–0 | 1068–1084 |
+| 559 | Afonso de Albuquerque | Conqueror who built Portugal's empire in the Indian Ocean | +0.3 | 4–1–0 | 1507–1513 |
+| 560 | Walter Krueger | German-born American who rose from private to general and led an army for MacArthur | +0.3 | 7–0–0 | 1943–1945 |
+| 561 | Henry Maitland Wilson | British commander in the Middle East, known as Jumbo | +0.3 | 7–1–0 | 1941–1944 |
+| 562 | Chen Cheng | Chiang Kai-shek's general, later a leading politician on Taiwan | +0.3 | 2–2–0 | 1943–1947 |
+| 563 | Ariel Sharon | Israeli general in five wars, later prime minister | +0.3 | 7–1–0 | 1955–1982 |
+| 564 | Constantine I of Greece | Greek king who led the army to victory in the Balkan Wars | +0.3 | 6–1–1 | 1897–1921 |
+| 565 | Élie Forey | French marshal who took Puebla in Mexico | +0.3 | 3–0–0 | 1859–1863 |
+| 566 | Narses | Court eunuch who completed the reconquest of Italy for Justinian | +0.3 | 3–0–0 | 552–554 |
+| 567 | Francesco Sforza | Mercenary captain who made himself Duke of Milan | +0.3 | 4–0–0 | 1431–1453 |
+| 568 | Vicente Barrios | Paraguayan general and brother-in-law of the dictator López | +0.3 | 2–1–0 | 1864–1867 |
+| 569 | Francisco Barreto de Meneses | Portuguese general | +0.3 | 3–0–0 | 1648–1652 |
+| 570 | Andreas Samuel Krebs | Norwegian officer in the wars against Sweden in 1808 and 1814 | +0.3 | 2–0–1 | 1808–1814 |
+| 571 | José María Paz | Argentine general of the independence and civil wars | +0.3 | 2–0–1 | 1829–1843 |
+| 572 | Hurshid Pasha | Kidnapped boy from Georgia who became Ottoman grand vizier | +0.3 | 2–1–0 | 1809–1822 |
+| 573 | Antipater | Macedonian general who ruled at home while Alexander was in Asia | +0.3 | 3–1–0 | 331 BC–322 BC |
+| 574 | Odoacer | Officer who sent the last western emperor home and ruled Italy | +0.3 | 3–4–0 | 476–493 |
+| 575 | Septimius Severus | Roman general who won the throne in a civil war | +0.3 | 3–0–0 | 193–198 |
+| 576 | Majorian | The last strong emperor of the Roman West | +0.3 | 3–0–0 | 457–458 |
+| 577 | Harald Fairhair | Half-legendary king who is said to have united Norway | +0.3 | 4–0–0 | 870–872 |
+| 578 | Wanyan Heda | General of the Jin dynasty who fought the Mongols | +0.3 | 2–1–0 | 1229–1232 |
+| 579 | Sterling Price | Confederate general who fought for Missouri | +0.3 | 7–6–0 | 1847–1864 |
+| 580 | Shuja Beg Arghun | Ruler of Kandahar who conquered Sindh | +0.3 | 3–0–0 | 1520–1522 |
+| 581 | Francisco de Almeida | First Portuguese viceroy of India | +0.3 | 5–1–0 | 1505–1510 |
+| 582 | Duke of Caxias | Brazil's most famous soldier, known as the Iron Duke | +0.3 | 7–1–1 | 1843–1868 |
+| 583 | Cochise | Apache leader who fought the Americans for eleven years | +0.2 | 2–1–0 | 1862–1865 |
+| 584 | Date Masamune | One-eyed samurai lord who founded the city of Sendai | +0.2 | 3–0–1 | 1586–1600 |
+| 585 | Khushal Khattak | Pashtun poet and chief who turned against the Mughals | +0.2 | 3–1–0 | 1674–1680 |
+| 586 | James Hamilton, Duke of Châtellerault | Regent of Scotland | +0.2 | 3–2–1 | 1544–1560 |
+| 587 | Earl Van Dorn | Confederate general who lost at Pea Ridge and Corinth | +0.2 | 3–3–0 | 1862–1863 |
+| 588 | Nathaniel P. Banks | Massachusetts politician who became a Union general and mostly lost | +0.2 | 10–4–1 | 1862–1864 |
+| 589 | Duke of Somerset | Commander of the House of Lancaster in the Wars of the Roses | +0.2 | 2–3–0 | 1460–1464 |
+| 590 | Bayezid I | Ottoman sultan called "the Thunderbolt" who ended as a prisoner of Timur | +0.2 | 4–2–2 | 1390–1402 |
+| 591 | Jalal al-Din | Last shah of Khwarazm, one of the few who beat a Mongol army | +0.2 | 3–4–0 | 1220–1230 |
+| 592 | Nobutake Kondō | Japanese admiral | +0.2 | 3–2–0 | 1939–1942 |
+| 593 | Francis, Duke of Guise | French duke who took Calais from the English | +0.2 | 4–1–0 | 1552–1563 |
+| 594 | Xue Yue | Chinese general who defended Changsha against the Japanese | +0.2 | 3–3–1 | 1938–1950 |
+| 595 | Sultan al-Atrash | Syrian Druze commander | +0.2 | 3–1–0 | 1925 |
+| 596 | George Vasey | Australian general who fought the Japanese in New Guinea | +0.2 | 4–0–0 | 1942–1944 |
+| 597 | Heinrich von Vietinghoff | German general | +0.2 | 2–2–0 | 1939–1945 |
+| 598 | Yaroslav the Wise | Prince who won the throne of Kiev in a war against his half-brother | +0.2 | 3–2–0 | 1016–1036 |
+| 599 | Count d'Estaing | French admiral who came to help the American rebels | +0.2 | 3–3–1 | 1778–1779 |
+| 600 | Alfonso VII of León and Castile | King who called himself Emperor of All Spain | +0.2 | 4–5–0 | 1127–1157 |
+| 601 | Petar Drapšin | Partisan commander in Yugoslavia | +0.2 | 4–0–0 | 1944–1945 |
+| 602 | Bolesław Wrymouth | Duke who united Poland and conquered Pomerania | +0.2 | 5–0–0 | 1101–1124 |
+| 603 | Ludwig Andreas von Khevenhüller | Austrian field marshal who took Munich for Maria Theresa | +0.2 | 2–1–0 | 1737–1743 |
+| 604 | Georgy Zakharov | Soviet general | +0.2 | 3–0–0 | 1944 |
+| 605 | Prokop the Great | 14/15th-century Hussite general | +0.2 | 4–2–0 | 1427–1434 |
+| 606 | Henry Morgan | Welsh privateer who plundered the Spanish in the Caribbean and became lieutenant governor of Jamaica | +0.2 | 4–0–0 | 1668–1670 |
+| 607 | Henry Ware Lawton | American general who fell in the Philippines in 1899 | +0.2 | 4–0–1 | 1898–1899 |
+| 608 | Muhammad Ali of Egypt | Ottoman officer who made himself ruler of Egypt and then fought his own sultan | +0.2 | 4–1–0 | 1813–1836 |
+| 609 | Josip Jelačić | Austrian general and governor of Croatia who fought in the revolutions of 1848 and ended serfdom | +0.2 | 4–4–0 | 1848–1849 |
+| 610 | Jacob De la Gardie | Swedish marshal who led campaigns in Russia and Poland and reformed the army | +0.2 | 3–3–0 | 1601–1626 |
+| 611 | Ashikaga Takauji | Military ruler of Japan | +0.2 | 3–0–0 | 1331–1336 |
+| 612 | Man Chong | Cao Wei general and official | +0.2 | 3–0–0 | 231–234 |
+| 613 | Abu al-Hasan Ali ibn Uthman | Marinid sultan | +0.2 | 3–3–0 | 1333–1342 |
+| 614 | Eumenes | Secretary of Alexander the Great who turned out to be a brilliant general | +0.2 | 2–1–1 | 321 BC–316 BC |
+| 615 | Gebhard Leberecht von Blücher | Prussian “Marshal Forward”, who came to Wellington’s help at Waterloo | +0.2 | 5–7–0 | 1806–1815 |
+| 616 | Louis Henri de Gueydon | French admiral who governed Algeria during the revolt of 1871 | +0.2 | 3–0–0 | 1851–1871 |
+| 617 | Ivan Asen I | Tsar who freed Bulgaria from the Byzantines | +0.2 | 3–0–0 | 1190–1196 |
+| 618 | John McNeil | Union general called the “Butcher of Palmyra” for his part in a massacre | +0.2 | 3–0–0 | 1862–1864 |
+| 619 | Louis VIII of France | French prince who was almost King of England | +0.2 | 3–1–0 | 1214–1226 |
+| 620 | Oliver Otis Howard | Union general who lost an arm and later founded Howard University | +0.2 | 4–1–0 | 1864–1877 |
+| 621 | Marian Langiewicz | Leader of the Polish uprising of 1863 against Russia | +0.2 | 2–0–2 | 1863 |
+| 622 | Edward Canby | U.S. Army general & military governor | +0.2 | 4–1–0 | 1862–1865 |
+| 623 | Augustus | First Roman emperor, who left most of the fighting to others | +0.2 | 4–0–0 | 42 BC–25 BC |
+| 624 | Pedro Allande y Saavedra | Spanish officer who fought the Apache in Arizona | +0.2 | 3–0–0 | 1779–1782 |
+| 625 | Hans Hedemann | Danish commander in the war over Schleswig in 1848 | +0.2 | 3–1–0 | 1848 |
+| 626 | Cristóvão da Gama | Vasco da Gama's son, who went to save Ethiopia with 400 men | +0.2 | 3–1–0 | 1542 |
+| 627 | François Joseph Lefebvre | French marshal who took Danzig in 1807 | +0.2 | 4–2–0 | 1796–1809 |
+| 628 | El Cid | Castilian knight who fought for Christians and Muslims and won Valencia for himself | +0.2 | 3–0–0 | 1082–1094 |
+| 629 | Ben Viljoen | South African general | +0.2 | 3–1–0 | 1899–1900 |
+| 630 | Auguste de Marmont | Napoleon’s friend and marshal who later deserted him | +0.2 | 2–4–0 | 1806–1814 |
+| 631 | Masaharu Homma | Japanese general who conquered the Philippines in 1942 | +0.2 | 2–0–0 | 1942 |
+| 632 | Samuel Jones | United States Army officer | +0.2 | 2–1–0 | 1863–1865 |
+| 633 | Jahan Khan | Durrani commander-in-chief | +0.2 | 3–1–0 | 1754–1763 |
+| 634 | Wilhelm Souchon | German admiral who helped to bring the Ottomans into the First World War | +0.2 | 2–2–0 | 1914–1916 |
+| 635 | Hadj Mustapha | Dey of Algiers who fought Tunis and Morocco | +0.2 | 4–0–1 | 1699–1705 |
+| 636 | Jerónimo Valdés | Spanish general in Peru and in the Carlist War | +0.2 | 2–1–1 | 1823–1835 |
+| 637 | Fazıl Ahmed Pasha | Ottoman grand vizier who took Crete from Venice | +0.2 | 4–2–0 | 1648–1664 |
+| 638 | Charles Mordaunt, Earl of Peterborough | British army officer and politician | +0.2 | 3–0–0 | 1705–1706 |
+| 639 | Fadrique de Toledo, Marquess of Valdueza | Spanish Navy officer and nobleman | +0.2 | 3–0–0 | 1621–1629 |
+| 640 | Shimazu Yoshihiro | Samurai general of the Shimazu clan, who helped to unite the island of Kyushu | +0.2 | 3–0–0 | 1554–1598 |
+| 641 | Chaghri Beg | 11th-century Seljuk co-ruler and governor of Khorasan | +0.2 | 3–0–0 | 1038–1040 |
+| 642 | John Lambert | English army officer and politician | +0.2 | 4–0–0 | 1650–1659 |
+| 643 | Miloš Obrenović | Leader of the Second Serbian uprising and founder of a dynasty | +0.2 | 4–0–0 | 1815 |
+| 644 | Henry Clinton | British commander-in-chief in America from 1778 to 1782 | +0.2 | 3–1–1 | 1776–1780 |
+| 645 | Haji Davud | 18th century Lezgin leader | +0.2 | 4–0–0 | 1720–1721 |
+| 646 | Winfield Scott | American general who took Mexico City | +0.2 | 6–0–0 | 1847 |
+| 647 | Spartacus | Gladiator who led the greatest slave revolt against Rome | +0.2 | 2–1–0 | 73 BC–71 BC |
+| 648 | Wesley Merritt | American politician and general | +0.2 | 3–0–1 | 1864–1898 |
+| 649 | Felix Steiner | German SS commander | +0.2 | 2–1–0 | 1944 |
+| 650 | Frederick Francis II | Grand Duke of Mecklenburg-Schwerin | +0.2 | 6–0–1 | 1870 |
+| 651 | Hugh O'Neill, Earl of Tyrone | Irish earl | +0.2 | 2–1–1 | 1595–1601 |
+| 652 | Francisco Franco | General who won the Spanish Civil War and ruled Spain as a dictator until 1975 | +0.2 | 5–1–0 | 1936–1938 |
+| 653 | Thomas Cochrane, Earl of Dundonald | British naval officer, politician and mercenary | +0.2 | 4–2–1 | 1801–1827 |
+| 654 | Agrippa | Friend and general of Emperor Augustus, winner at Actium | +0.2 | 3–0–0 | 36 BC–31 BC |
+| 655 | Gordon Granger | American military officer | +0.2 | 4–0–0 | 1863–1864 |
+| 656 | Claude Lecourbe | French general famed for his mountain war in Switzerland | +0.2 | 5–5–0 | 1799–1800 |
+| 657 | Sayf al-Dawla | Emir of Aleppo who fought the Byzantines for decades | +0.2 | 7–6–0 | 938–962 |
+| 658 | James Lucas Yeo | Royal Navy officer | +0.2 | 3–1–0 | 1812–1814 |
+| 659 | Leo V the Armenian | Byzantine general who overthrew his emperor and ended a long war with the Bulgarians | +0.2 | 2–1–0 | 811–813 |
+| 660 | Bayezid II | Ottoman sultan who took in the Jews driven out of Spain | +0.2 | 2–0–0 | 1484–1511 |
+| 661 | Józef Dwernicki | Polish cavalry general of the uprising of 1830 | +0.2 | 3–0–0 | 1831 |
+| 662 | Oskar von Hutier | German general who took Riga in 1917 | +0.2 | 2–1–2 | 1916–1918 |
+| 663 | Mokhtar Belmokhtar | Algerian al-Qaeda member | +0.2 | 3–0–0 | 2005–2012 |
+| 664 | Pierre Le Moyne d'Iberville | French military officer, explorer and colonial administrator | +0.2 | 3–0–0 | 1696–1697 |
+| 665 | Jan Henryk Dąbrowski | Polish general who is named in his country's national anthem | +0.2 | 4–1–0 | 1794–1812 |
+| 666 | Matsuji Ijuin | Japanese naval commander in the Solomon Islands | +0.2 | 2–0–0 | 1943 |
+| 667 | Ferdinand I of León | Count of Castile who beat his brother-in-law and took the crown of León | +0.2 | 3–0–0 | 1054–1065 |
+| 668 | Martín Espinosa | Local leader in the Mexican Revolution | +0.2 | 3–0–0 | 1911 |
+| 669 | Facundo Quiroga | Argentine politician and general | +0.2 | 3–0–0 | 1827–1831 |
+| 670 | Dominik von Königsegg-Rothenfels | Austrian imperial Fieldmarshal | +0.2 | 2–1–0 | 1734–1738 |
+| 671 | Barclay de Tolly | Russian field marshal who drew Napoleon deep into Russia in 1812 | +0.2 | 4–2–0 | 1807–1814 |
+| 672 | Ali Hassan al-Majid | Iraqi general under Saddam Hussein, sentenced to death for genocide against the Kurds and hanged in 2010 | +0.2 | 3–1–0 | 1988–2003 |
+| 673 | Solomon I of Imereti | King of Imereti | +0.2 | 3–0–0 | 1757–1779 |
+| 674 | Saud bin Abdulaziz | Ruler of the first Saudi state, who took Mecca and Medina | +0.2 | 2–0–0 | 1811–1814 |
+| 675 | Ashurbanipal | Last great king of Assyria, who boasted of his massacres | +0.2 | 3–0–0 | 663 BC–647 BC |
+| 676 | Red Cloud | Leader of the Oglala Lakota | +0.2 | 1–0–2 | 1865–1867 |
+| 677 | Joseph O. Shelby | Confederate States Army general | +0.2 | 2–2–0 | 1864 |
+| 678 | Guido Starhemberg | Austrian field marshal who fought for the Habsburgs in Italy and Spain | +0.2 | 2–1–0 | 1710 |
+| 679 | Abu Yusuf Yaqub ibn Abd al-Haqq | Marinid Sultan | +0.2 | 3–0–0 | 1260–1278 |
+| 680 | David Fanning | Canadian politician | +0.2 | 2–1–0 | 1781 |
+| 681 | Mezzomorto | Ottoman-Spanish military and political official | +0.2 | 3–1–0 | 1688–1696 |
+| 682 | Baldwin IV, the Leper King | King of Jerusalem who beat Saladin at the age of sixteen | +0.2 | 1–2–1 | 1177–1182 |
+| 683 | Lennart Torstensson | Swedish field marshal of the Thirty Years' War, a master of light, mobile guns | +0.2 | 6–2–0 | 1642–1645 |
+| 684 | Maurice FitzGerald, Lord of Offaly | Anglo-Norman peer, soldier, and Justiciar of Ireland | +0.2 | 3–0–0 | 1234–1257 |
+| 685 | David Soslan | King consort of Georgia | +0.2 | 3–0–0 | 1195–1206 |
+| 686 | Philip II of Macedon | Father of Alexander the Great, who made Macedon the master of Greece | +0.2 | 4–1–0 | 358 BC–338 BC |
+| 687 | Władysław Anders | Polish general who was let out of a Soviet prison to form an army and took Monte Cassino | +0.2 | 5–1–0 | 1939–1945 |
+| 688 | Michael Jones | Irish soldier of the Irish Confederate War and English Civil War | +0.2 | 3–0–0 | 1647–1649 |
+| 689 | Justo José de Urquiza | General and first constitutional president of Argentina | +0.2 | 4–1–0 | 1846–1861 |
+| 690 | Fyodor Radetsky | Russian general | +0.2 | 3–0–0 | 1877–1878 |
+| 691 | Izzat Ibrahim al-Douri | Iraqi politician and military officer | +0.2 | 3–1–0 | 1980–2014 |
+| 692 | Nathan George Evans | Confederate States Army general | +0.2 | 2–1–0 | 1861–1862 |
+| 693 | Stephen Decatur | United States naval officer and commodore | +0.2 | 3–1–0 | 1812–1815 |
+| 694 | William Platt | British Army officer | +0.2 | 3–0–0 | 1941 |
+| 695 | Piali Pasha | Ottoman admiral | +0.2 | 3–1–0 | 1558–1573 |
+| 696 | Mariano Osorio | Spanish general | +0.2 | 2–1–0 | 1814–1818 |
+| 697 | Flavius Aetius | "Last of the Romans", the general who stopped Attila | +0.2 | 3–1–1 | 425–451 |
+| 698 | Fyodor Apraksin | Russian admiral | +0.2 | 4–2–0 | 1708–1719 |
+| 699 | Leonardo Márquez | Mexican general | +0.2 | 5–4–0 | 1859–1867 |
+| 700 | Sitting Bull | Lakota leader whose people beat Custer at the Little Bighorn | +0.2 | 2–3–0 | 1864–1876 |
+| 701 | Cyaxares | King of the Medes who destroyed the Assyrian Empire | +0.2 | 3–0–0 | 614 BC–609 BC |
+| 702 | Owain Gwynedd | King of Gwynedd | +0.2 | 2–0–1 | 1136–1165 |
+| 703 | Noël Édouard, vicomte de Curières de Castelnau | French general | +0.2 | 2–1–2 | 1914–1915 |
+| 704 | Georg Kraut | German officer, second in command to Lettow-Vorbeck in East Africa | +0.2 | 2–1–0 | 1914–1916 |
+| 705 | Francisco das Chagas Santos | Portuguese commander in the conquest of today's Uruguay | +0.2 | 3–1–0 | 1816–1818 |
+| 706 | Eyre Coote | British general whose victory at Wandiwash decided the fight with France for India | +0.2 | 5–0–0 | 1760–1781 |
+| 707 | Chief Kamiakin | Yakama tribal leader | +0.2 | 2–2–0 | 1855–1858 |
+| 708 | Chōsokabe Motochika | Japanese Daimyo | +0.2 | 3–0–0 | 1582–1590 |
+| 709 | Benjamin Church | Commander of the first American rangers | +0.2 | 3–1–0 | 1689–1704 |
+| 710 | Diponegoro | Javanese prince | +0.2 | 3–2–0 | 1825–1829 |
+| 711 | Jesús González Ortega | Mexican general who defended Puebla against the French for two months in 1863 | +0.2 | 4–2–0 | 1860–1863 |
+| 712 | Theodoros Kolokotronis | Leading general of the Greek War of Independence | +0.2 | 5–0–0 | 1821–1822 |
+| 713 | Tokhtamysh | Khan of the Golden Horde who burned Moscow | +0.2 | 2–4–0 | 1381–1395 |
+| 714 | Hernando de Soto | Spanish conquistador, the first European known to have crossed the Mississippi | +0.2 | 3–0–0 | 1533–1534 |
+| 715 | John Leake | British Royal Navy officer and politician | +0.2 | 3–0–0 | 1702–1705 |
+| 716 | Thomas Sumter | The "Gamecock", an American guerrilla leader of the Revolution in the South | +0.2 | 3–2–0 | 1780 |
+| 717 | Živojin Mišić | Serbian field marshal | +0.2 | 3–0–0 | 1916–1918 |
+| 718 | William Iron Arm | Norman adventurer, founder of the fortunes of the Hauteville family | +0.2 | 3–0–0 | 1041 |
+| 719 | Latouche-Tréville | French admiral who joined the navy at 13 | +0.2 | 1–1–2 | 1780–1801 |
+| 720 | García Hurtado de Mendoza, Marquis of Cañete | Royal Governor of Chile | +0.2 | 3–0–0 | 1557–1558 |
+| 721 | As-Salih Ayyub | Ayyubid sultan of Egypt | +0.2 | 4–0–0 | 1239–1247 |
+| 722 | Karl von Müller | German naval officer and politician | +0.2 | 2–1–0 | 1914 |
+| 723 | Krum | Khan called “the Fearsome”, who doubled the size of Bulgaria and killed a Byzantine emperor in battle | +0.2 | 5–2–0 | 809–813 |
+| 724 | Judas Maccabeus | Jewish leader who freed the Temple in Jerusalem | +0.2 | 5–2–0 | 167 BC–160 BC |
+| 725 | Ahmed Pasha | Ottoman commander in the wars against Russia | +0.2 | 2–2–0 | 1828–1877 |
+| 726 | Günther von Kluge | German field marshal who commanded in Russia and Normandy | +0.2 | 2–5–2 | 1939–1944 |
+| 727 | Henry II of Holstein-Rendsburg | Count of Holstein-Rendsburg | +0.2 | 3–0–0 | 1340–1341 |
+| 728 | Simon I of Kartli | King of Kartli | +0.2 | 3–1–0 | 1567–1599 |
+| 729 | Pasquale Paoli | Corsican hero who fought Genoa and France for his island’s freedom | +0.2 | 4–0–0 | 1768–1794 |
+| 730 | Hannibal Mago | Carthaginian shofet and general | +0.2 | 3–0–0 | 409 BC–406 BC |
+| 731 | Vasily Chichagov | Russian admiral who beat the Swedes and sailed into the Arctic to look for a passage to the Pacific | +0.2 | 1–0–2 | 1789–1790 |
+| 732 | Odon Guitar | American politician | +0.2 | 3–0–0 | 1862 |
+| 733 | August Wilhelm, Duke of Brunswick-Wolfenbüttel-Bevern | Duke of Brunswick-Bevern | +0.2 | 2–1–0 | 1757–1762 |
+| 734 | Aleksey Trubetskoy | 17th-century Russian Army officer and voivode | +0.2 | 3–1–0 | 1654–1659 |
+| 735 | Abu Ayyub al-Masri | Egyptian jihadist militant | +0.2 | 1–2–1 | 2006–2008 |
+| 736 | Min Khamaung | King of Arakan | +0.2 | 2–0–2 | 1615–1621 |
+| 737 | Kurt Student | Founder of Germany’s paratroopers, convicted of war crimes after the invasion of Crete | +0.2 | 2–2–0 | 1940–1945 |
+| 738 | Hans Georg von Arnim | German field marshal of the Thirty Years' War who served first the emperor and then his enemies | +0.2 | 3–0–0 | 1629–1634 |
+| 739 | Sarsa Dengel | Emperor of Ethiopia | +0.2 | 2–0–1 | 1576–1589 |
+| 740 | Hari Singh Nalwa | General of the Sikh Empire | +0.2 | 3–0–1 | 1821–1837 |
+| 741 | Abu Hafs Umar al-Iqritishi | Andalusi conqueror of Crete | +0.2 | 3–0–0 | 826–843 |
+| 742 | Giáp Văn Cương | Vietnam People's Navy admiral | +0.2 | 1–2–1 | 1964–1968 |
+| 743 | Murad IV | Ottoman sultan known for restoring order with great brutality | +0.2 | 3–0–0 | 1635–1638 |
+| 744 | Orhan | Second Ottoman sultan, who brought his people to Europe | +0.2 | 3–0–0 | 1328–1337 |
+| 745 | William of Jülich | Churchman who led the Flemish militia against French knights | +0.2 | 2–1–0 | 1302–1304 |
+| 746 | Izet Nanić | Bosnian brigade commander | +0.2 | 2–1–0 | 1993–1995 |
+| 747 | Hector Munro | British army officer and politician | +0.2 | 4–0–0 | 1753–1781 |
+| 748 | Julian Byng | British Army officer & 12th Governor-General of Canada | +0.2 | 3–0–2 | 1916–1918 |
+| 749 | Edwin von Manteuffel | Prussian general in the war against France in 1870 and 1871 | +0.2 | 6–0–2 | 1866–1871 |
+| 750 | Takeo Takagi | Japanese admiral | +0.2 | 3–0–0 | 1942 |
+| 751 | Edward Bulfin | British Army general | +0.2 | 4–0–0 | 1917–1918 |
+| 752 | Süleyman Pasha | Ottoman prince | +0.2 | 2–0–1 | 1352–1355 |
+| 753 | Petar Berislavić | Croatian bishop | +0.2 | 2–1–0 | 1513–1518 |
+| 754 | Hans-Jürgen von Arnim | German general | +0.2 | 1–3–2 | 1943 |
+| 755 | Leo III | Byzantine emperor who saved Constantinople from the Arabs | +0.2 | 2–0–0 | 717–740 |
+| 756 | Uzbek min Tutuh | Mamluk commander | +0.2 | 3–0–0 | 1485–1490 |
+| 757 | Nestor Makhno | Ukrainian anarchist whose insurgent army fought almost everybody in the Russian Civil War | +0.2 | 3–1–0 | 1918–1920 |
+| 758 | Joaquín Barreda | Spanish naval officer in Cuba in 1898 | +0.2 | 2–1–0 | 1898 |
+| 759 | Andrey Yeryomenko | Soviet general who planned the defence of Stalingrad in the summer of 1942 | +0.2 | 4–1–0 | 1941–1945 |
+| 760 | Koos de la Rey | Boer general who fought a fast-moving war against the British in the western Transvaal | +0.2 | 4–6–0 | 1899–1902 |
+| 761 | Mohamed Naguib | Egyptian general who became his country’s first president | +0.2 | 2–0–0 | 1948 |
+| 762 | John Harman | English officer of the Royal Navy | +0.2 | 3–0–0 | 1667 |
+| 763 | Manuel Oribe | President of Uruguay who fought a long civil war | +0.2 | 3–1–1 | 1840–1851 |
+| 764 | Duke of Schomberg | German-born general who served France, Portugal, the Dutch and England | +0.2 | 4–1–0 | 1662–1689 |
+| 765 | Shahrbaraz | Shah of the Sasanian Empire | +0.2 | 3–3–0 | 613–629 |
+| 766 | Kosta Nađ | Yugoslav general | +0.2 | 4–0–0 | 1942–1945 |
+| 767 | Frederick II of Denmark | Danish king who went to war with Sweden in 1563 | +0.2 | 2–0–0 | 1563 |
+| 768 | Francesco Bussone da Carmagnola | Italian condottiero | +0.2 | 2–1–0 | 1422–1431 |
+| 769 | Ma Zhongying | Young Chinese Muslim warlord of the 1930s | +0.2 | 2–1–1 | 1933–1934 |
+| 770 | Hu Zongnan | Republic of China and Taiwanese general | +0.2 | 1–1–1 | 1945–1947 |
+| 771 | Juan del Águila | Spanish general | +0.2 | 2–1–0 | 1585–1594 |
+| 772 | Iosif Gurko | Russian field marshal who crossed the Balkan mountains in 1877 | +0.2 | 4–1–0 | 1877–1878 |
+| 773 | Abbas Mirza | Crown prince of Iran who led its armies against Russia and began to modernise the country | +0.2 | 3–4–0 | 1805–1827 |
+| 774 | Jinichi Kusaka | Japanese admiral at Rabaul in the Second World War | +0.2 | 1–0–1 | 1943 |
+| 775 | Harald Hardrada | Norwegian king who died trying to take England in 1066 | +0.2 | 2–1–0 | 1062–1066 |
+| 776 | Vladimir May-Mayevsky | Russian military leader | +0.2 | 2–1–0 | 1919 |
+| 777 | Fritigern | Gothic leader who destroyed a Roman army at Adrianople in 378 | +0.2 | 3–2–1 | 376–380 |
+| 778 | Lazare Hoche | Stable boy who became one of the best generals of the French Revolution | +0.2 | 4–3–0 | 1793–1797 |
+| 779 | Erik XIV | Swedish king who fought Denmark for control of the Baltic and became mentally ill | +0.2 | 3–1–0 | 1562–1568 |
+| 780 | Gustaf Mauritz Armfelt | Finnish-Swedish courtier, general and diplomat who later served the tsar | +0.2 | 3–1–0 | 1789–1808 |
+| 781 | Minamoto no Yoritomo | First shogun with real power over Japan, whose clan beat the Taira in the Genpei War | +0.2 | 3–1–0 | 1180–1189 |
+| 782 | Matías de Gálvez | Spanish general who fought the British in Central America | +0.2 | 2–2–0 | 1779–1782 |
+| 783 | Anton von Elsnitz | Austrian general in the wars against revolutionary France | +0.2 | 2–2–0 | 1799–1800 |
+| 784 | Leon Trotsky | Russian revolutionary who built the Red Army and led it in the civil war | +0.2 | 2–0–0 | 1919 |
+| 785 | Ronald Reid-Daly | Rhodesian army officer | +0.2 | 4–0–0 | 1976–1977 |
+| 786 | Chūichi Nagumo | Japanese admiral who led the carriers to Pearl Harbor and lost them at Midway | +0.2 | 2–1–0 | 1941–1942 |
+| 787 | Juan de Lángara | Spanish admiral who lost to Rodney at Cape St. Vincent in 1780 | +0.2 | 2–2–0 | 1780–1795 |
+| 788 | Solomon, King of Hungary | King of Hungary who lost his throne in battle and never won it back | +0.2 | 3–1–0 | 1068–1074 |
+| 789 | Owen Roe O'Neill | Irish soldier | +0.2 | 2–2–0 | 1640–1646 |
+| 790 | Robert Ross | British general who burned Washington in 1814 | +0.2 | 2–0–0 | 1814 |
+| 791 | John I of Portugal | King who saved Portugal’s independence in the war against Castile | +0.2 | 4–0–0 | 1384–1415 |
+| 792 | Alexander McDowell McCook | Union Army general | +0.2 | 2–0–1 | 1861–1864 |
+| 793 | Idriz Seferi | Albanian rebel leader | +0.2 | 3–1–0 | 1907–1912 |
+| 794 | Louis XII | French king who conquered Milan and for a short time Naples | +0.2 | 3–1–0 | 1494–1509 |
+| 795 | Mir Jumla II | Grand Vizier of the Mughal Empire | +0.2 | 2–1–0 | 1643–1662 |
+| 796 | Shevket Turgut Pasha | Ottoman army general | +0.2 | 2–2–0 | 1910–1911 |
+| 797 | David McMurtrie Gregg | American Union Army general | +0.2 | 1–0–3 | 1863–1864 |
+| 798 | Benjamin Grierson | 19th-century U.S. Army officer | +0.2 | 3–0–0 | 1863–1864 |
+| 799 | Charles-Marie Denys de Damrémont | French Army officer and colonial administrator | +0.2 | 3–1–0 | 1837 |
+| 800 | Arthur "Tubby" Allen | Australian general in Syria and New Guinea in World War II | +0.2 | 4–0–0 | 1941–1942 |
+| 801 | Lapérouse | French naval officer lost on a voyage around the world | +0.2 | 2–0–0 | 1781–1782 |
+| 802 | Luis Fajardo | Spanish admiral | +0.2 | 3–0–0 | 1606–1614 |
+| 803 | Gustav Vasa | Rebel who freed Sweden from the Danish king and took the crown himself | +0.2 | 3–0–0 | 1521–1525 |
+| 804 | Ahmed Rifai al-Joju | Syrian general in the Yom Kippur War | +0.2 | 2–1–0 | 1973 |
+| 805 | José Tomás Boves | Cruel leader of the plainsmen who beat Bolívar | +0.2 | 2–2–0 | 1814 |
+| 806 | Al-Kamil | Ayyubid sultan of Egypt | +0.2 | 4–1–0 | 1218–1229 |
+| 807 | Nitta Yoshisada | Japanese samurai lord | +0.2 | 4–2–0 | 1333–1338 |
+| 808 | Kirill Meretskov | Soviet marshal who was arrested by Stalin's police and then sent to save Leningrad | +0.2 | 6–4–0 | 1939–1945 |
+| 809 | Abd al-Rahman III | Emir of Córdoba who crushed his rebels and made himself caliph | +0.2 | 3–1–0 | 920–939 |
+| 810 | Ewald von Kleist | German tank commander in France and Russia, sentenced to 25 years for war crimes | +0.2 | 3–2–0 | 1940–1944 |
+| 811 | Idriss Déby | President of Chad for thirty years, killed after a fight at the front | +0.2 | 5–1–0 | 2006–2010 |
+| 812 | Seishirō Itagaki | Japanese general and war minister, one of the men behind the Mukden Incident, executed for war crimes | +0.2 | 2–0–0 | 1937 |
+| 813 | Pratap Singha | Ahom king | +0.2 | 3–0–0 | 1615–1636 |
+| 814 | Herbert Plumer | British general who blew up the Messines Ridge in 1917 | +0.2 | 4–0–1 | 1915–1918 |
+| 815 | Edward Montagu, Earl of Manchester | English army officer and courtier | +0.2 | 4–0–1 | 1643–1644 |
+| 816 | John Joseph of Austria | Spanish general and political figure | +0.2 | 2–2–0 | 1651–1663 |
+| 817 | Alaric | King of the Visigoths who sacked Rome in 410 | +0.2 | 2–3–0 | 402–410 |
+| 818 | Sher Singh Attariwala | Sikh commander who fought the British at Chillianwala | +0.2 | 1–1–1 | 1848–1849 |
+| 819 | A. P. Hill | Confederate general whose “Light Division” was known for its fast marches | +0.2 | 2–4–1 | 1863–1865 |
+| 820 | Abu l-Hasan Ali I | Bey of Tunis who threw the French and Genoese off his coast | +0.2 | 3–0–0 | 1735–1741 |
+| 821 | Michael Seymour | Royal Navy Admiral | +0.2 | 6–0–1 | 1856–1858 |
+| 822 | Giovanni Messe | Italian field marshal and politician | +0.2 | 2–4–1 | 1941–1943 |
+| 823 | François de Créquy | French marshal in the wars of Louis XIV | +0.2 | 4–1–0 | 1667–1684 |
+| 824 | William the Silent | Leader of the Dutch revolt against Spain | +0.2 | 2–2–0 | 1568–1572 |
+| 825 | Ulugh Beg | Sultan in Samarkand who was also a great astronomer | +0.2 | 2–0–0 | 1448 |
+| 826 | Leopold I of Anhalt-Dessau | Prince of Anhalt-Dessau | +0.2 | 3–0–0 | 1710–1745 |
+| 827 | Yoweri Museveni | Rebel leader who took power in Uganda in 1986 and has kept it ever since, widely seen as a dictator | +0.2 | 4–1–1 | 1981–2008 |
+| 828 | Burkhard Christoph von Münnich | Russian field marshal | +0.2 | 3–0–0 | 1736–1739 |
+| 829 | James Somerville | Royal Navy admiral | +0.2 | 7–2–4 | 1940–1944 |
+| 830 | Kamehameha I | Conqueror and first king of Hawaii | +0.2 | 2–0–1 | 1782–1795 |
+| 831 | Antonio Miani | Italian colonel in the Libyan desert before the First World War | +0.2 | 2–1–0 | 1913–1915 |
+| 832 | Muhsinzade Mehmed Pasha | Ottoman grand vizier in the war against Catherine the Great | +0.2 | 2–1–0 | 1771 |
+| 833 | William Tryon | British Army officer and colonial administrator | +0.2 | 3–1–0 | 1771–1779 |
+| 834 | Prince Friedrich Franz Xaver of Hohenzollern-Hechingen | Austrian general | +0.2 | 2–2–0 | 1799–1805 |
+| 835 | Ulrich Friedrich Woldemar von Löwendal | Danish officer and statesman | +0.2 | 3–0–0 | 1745–1747 |
+| 836 | José Antônio Correia da Câmara, Viscount of Pelotas | Brazilian politician | +0.2 | 4–0–0 | 1869–1870 |
+| 837 | Gregorio del Pilar | Filipino general and politician | +0.2 | 1–1–1 | 1897–1899 |
+| 838 | Koca Yusuf Pasha | Ottoman grand vizier in the wars against Austria and Russia | +0.2 | 2–1–0 | 1788–1791 |
+| 839 | Emperor Taizong of Tang | Co-founder of the Tang dynasty, who defeated its most dangerous enemies before he became emperor | +0.2 | 3–1–0 | 618–645 |
+| 840 | Yamagata Aritomo | Builder of Japan’s modern army who twice became prime minister | +0.2 | 5–0–0 | 1868–1894 |
+| 841 | Franz Wenzel, Graf von Kaunitz-Rietberg | Austrian general | +0.2 | 2–1–0 | 1794 |
+| 842 | Francis Forde | Anglo-Irish army officer | +0.2 | 3–0–0 | 1758–1759 |
+| 843 | Charles Coote, Earl of Mountrath | Anglo-Irish politician and soldier | +0.2 | 4–0–0 | 1649–1651 |
+| 844 | Süleyman Çelebi | Ottoman prince, son of Sultan Bayezid I | +0.2 | 2–1–0 | 1400–1410 |
+| 845 | Xiang Yu | Chinese warlord who brought down the Qin dynasty and lost everything | +0.2 | 2–1–0 | 207 BC–203 BC |
+| 846 | Abubakar Shekau | Leader of Boko Haram, an extremist group that terrorised northeastern Nigeria | +0.2 | 2–2–1 | 2013–2015 |
+| 847 | Qalawun | Mamluk Sultan of Egypt and Syria | +0.2 | 3–0–0 | 1281–1289 |
+| 848 | Chikka Devaraja | Maharaja of Mysore | +0.2 | 2–1–0 | 1667–1682 |
+| 849 | George Monck | English general and admiral who brought King Charles II back | +0.2 | 2–1–1 | 1651–1666 |
+| 850 | Ludwig Yorck von Wartenburg | Prussian field marshal who helped to turn Prussia against Napoleon | +0.2 | 2–3–0 | 1812–1814 |
+| 851 | Michael Seymour | British frigate captain in the war against Napoleon | +0.1 | 3–0–0 | 1808–1814 |
+| 852 | Henry Hastings Sibley | Fur trader and first governor of Minnesota, who fought the Dakota in 1862 | +0.1 | 4–0–0 | 1862–1863 |
+| 853 | William Farrar Smith | United States Army officer | +0.1 | 1–0–2 | 1862–1863 |
+| 854 | Agesilaus | King who led Sparta at the height of its power | +0.1 | 2–0–0 | 395 BC–394 BC |
+| 855 | Italo Gariboldi | Italian military office | +0.1 | 2–3–0 | 1941–1943 |
+| 856 | Francis Preston Blair Jr. | American general and politician | +0.1 | 3–0–0 | 1863–1865 |
+| 857 | Niels Juel | Danish admiral who destroyed the Swedish fleet at Køge Bay | +0.1 | 2–0–1 | 1676–1677 |
+| 858 | Amr ibn al-As | Arab commander who conquered Egypt for the caliphs | +0.1 | 8–1–0 | 629–646 |
+| 859 | Henry Rawlinson | British general at the Somme in 1916 and at Amiens in 1918 | +0.1 | 4–1–0 | 1914–1918 |
+| 860 | Gustav Horn | Swedish military officer | +0.1 | 6–3–0 | 1625–1644 |
+| 861 | Cornelis Tromp | Dutch naval officer | +0.1 | 3–0–0 | 1674–1676 |
+| 862 | Nuno Álvares Botelho | Portuguese admiral in the Persian Gulf and at Malacca | +0.1 | 2–0–1 | 1625–1630 |
+| 863 | Theophilos | Byzantine emperor humiliated by the Arabs, who sacked Amorion, the home of his family | +0.1 | 3–3–0 | 831–838 |
+| 864 | Hjalmar Siilasvuo | Finnish general | +0.1 | 3–0–1 | 1940–1944 |
+| 865 | Paul Grenier | French general who led a corps for Napoleon in Italy | +0.1 | 3–2–0 | 1799–1814 |
+| 866 | Hernán Cortés | Spanish conquistador who destroyed the Aztec Empire | +0.1 | 3–2–0 | 1520–1521 |
+| 867 | Alfonso the Battler | King of Aragon who took Zaragoza from the Moors | +0.1 | 6–3–0 | 1110–1134 |
+| 868 | Reşid Mehmed Pasha | Ottoman grand vizier who fought the Greek War of Independence | +0.1 | 3–8–1 | 1822–1832 |
+| 869 | Agha Mohammad Khan Qajar | Former hostage who reunited Iran and founded the Qajar dynasty | +0.1 | 2–0–0 | 1794–1795 |
+| 870 | Georgi Todorov | Bulgarian General | +0.1 | 3–1–0 | 1915–1918 |
+| 871 | Gabriel Dumont | Leader of the Métis fighters in the Canadian rebellion of 1885 | +0.1 | 2–1–0 | 1885 |
+| 872 | Bahadur Shah I | Mughal emperor who beat his brother for the throne at Jajau | +0.1 | 2–0–0 | 1707–1710 |
+| 873 | Grigory Zass | Russian cavalry general, notorious for his genocidal war against the Circassians | +0.1 | 2–1–0 | 1833–1841 |
+| 874 | Dmitry Romanovsky | Russian general in the conquest of Central Asia | +0.1 | 3–0–0 | 1866 |
+| 875 | Vauban | Engineer of Louis XIV and one of the most important fortress builders in European history | +0.1 | 3–1–0 | 1673–1702 |
+| 876 | Ulugh Muhammad | Founder of the Khanate of Kazan | +0.1 | 2–1–0 | 1437–1439 |
+| 877 | Fyodor Ushakov | Russian admiral who won every battle he fought, today a saint of his church | +0.1 | 4–0–0 | 1790–1798 |
+| 878 | Masatane Kanda | Japanese general | +0.1 | 1–1–1 | 1943–1945 |
+| 879 | Paul von Hindenburg | German field marshal, the victor of Tannenberg, later president | +0.1 | 6–6–2 | 1914–1915 |
+| 880 | Prince Amedeo, Duke of Aosta | Duke of Aosta, Commander in Italian East Africa | +0.1 | 2–3–0 | 1940–1941 |
+| 881 | Anne de Montmorency | Constable of France under five kings | +0.1 | 3–0–0 | 1562–1567 |
+| 882 | Karl von Bülow | German field marshal who led the 2nd Army towards Paris in 1914 | +0.1 | 2–1–0 | 1914 |
+| 883 | Marquis of Campoverde | Spanish military officer | +0.1 | 2–1–0 | 1810–1811 |
+| 884 | Andrew Jackson Smith | American military officer | +0.1 | 3–0–0 | 1856–1864 |
+| 885 | Arthur MacArthur Jr. | American general | +0.1 | 4–0–0 | 1899 |
+| 886 | İsmet İnönü | Atatürk’s right-hand man in the War of Independence and his successor as president of Turkey | +0.1 | 1–1–1 | 1917–1921 |
+| 887 | Nikephoros II Phokas | Byzantine emperor who won back Crete, Cyprus and Cilicia | +0.1 | 2–1–0 | 955–962 |
+| 888 | Bhim Chand | Raja of Bilaspur | +0.1 | 2–2–0 | 1682–1700 |
+| 889 | Georg von Kameke | German general | +0.1 | 4–0–0 | 1870–1871 |
+| 890 | Charles I of Anjou | French prince who conquered the Kingdom of Sicily and lost the island in the Sicilian Vespers | +0.1 | 2–1–0 | 1266–1282 |
+| 891 | Carl Ewald von Rönne | German-born Russian cavalry officer | +0.1 | 2–1–1 | 1704–1711 |
+| 892 | Abdul Fatah Younis | Libyan minister who joined the rebels against Gaddafi | +0.1 | 5–2–3 | 2011 |
+| 893 | Raizō Tanaka | Japanese admiral of the Tokyo Express to Guadalcanal | +0.1 | 2–0–0 | 1942 |
+| 894 | Valdemar IV of Denmark | King who put a broken-up Denmark back together | +0.1 | 2–1–0 | 1341–1362 |
+| 895 | The Black Duke of Brunswick | German duke who led his “Black Brunswickers” against Napoleon | +0.1 | 2–0–1 | 1809 |
+| 896 | Andriy Biletsky | Ukrainian politician and military leader | +0.1 | 2–1–0 | 2014–2015 |
+| 897 | John J. Tolson | American general who led the helicopter troops of the 1st Cavalry Division in Vietnam | +0.1 | 5–0–0 | 1967–1968 |
+| 898 | William B. Kean | United States Army general | +0.1 | 4–1–0 | 1950 |
+| 899 | Vlad the Impaler | Prince of Wallachia who had his enemies impaled, also known as Vlad Dracula | +0.1 | 1–2–1 | 1458–1462 |
+| 900 | Prospero Colonna | Italian condottiero | +0.1 | 3–1–0 | 1513–1522 |
+| 901 | Edward Balliol | Claimant to the Scottish throne | +0.1 | 2–1–0 | 1332 |
+| 902 | Luís Lopes de Sequeira | Portuguese military commander | +0.1 | 3–0–0 | 1665–1681 |
+| 903 | Gnaeus Scipio | Roman general in Spain, uncle of Scipio Africanus | +0.1 | 3–0–0 | 218 BC–215 BC |
+| 904 | Thomas Munford | Confederate cavalry officer in Virginia | +0.1 | 1–0–1 | 1862–1863 |
+| 905 | Philips van Almonde | Dutch admiral who beat the French at La Hogue | +0.1 | 3–0–2 | 1676–1705 |
+| 906 | William Phips | Treasure hunter, military officer and colonial administrator | +0.1 | 2–1–0 | 1690 |
+| 907 | Alexander Nevsky | Russian prince who beat Swedes and German crusaders | +0.1 | 2–0–0 | 1240–1242 |
+| 908 | Ratko Mladić | Bosnian Serb commander convicted of genocide | +0.1 | 8–6–0 | 1991–1995 |
+| 909 | Ecgberht of Wessex | King who broke the power of Mercia over England | +0.1 | 2–0–0 | 825–838 |
+| 910 | Frederick III, German Emperor | Prussian crown prince and general who was German emperor for only 99 days | +0.1 | 4–0–0 | 1870–1871 |
+| 911 | Leszek II the Black | High Duke of Poland | +0.1 | 3–0–0 | 1282–1288 |
+| 912 | Amédée Courbet | French admiral | +0.1 | 3–0–1 | 1883–1885 |
+| 913 | Patrice de MacMahon | French marshal who was trapped at Sedan and later became president of France | +0.1 | 2–3–0 | 1855–1871 |
+| 914 | William B. Fulton | American Army lieutenant general | +0.1 | 4–0–0 | 1967–1968 |
+| 915 | Sokollu Mehmed Pasha | Boy taken from a Christian family who rose to grand vizier of the Ottoman Empire | +0.1 | 3–1–0 | 1551–1574 |
+| 916 | Bertrand Clauzel | French soldier | +0.1 | 3–1–0 | 1830–1836 |
+| 917 | Marquis of Brézé | French admiral, killed at 26 in battle against Spain | +0.1 | 3–1–0 | 1640–1646 |
+| 918 | Ra'ad al-Hamdani | Iraqi Republican Guard general | +0.1 | 3–2–0 | 1990–2003 |
+| 919 | Albert VII of Austria | Sovereign of the Netherlands | +0.1 | 3–2–0 | 1596–1601 |
+| 920 | William Brown | Irish-Argentine admiral | +0.1 | 3–5–6 | 1814–1828 |
+| 921 | Robert I of France | Count of Paris who was elected king of West Francia | +0.1 | 2–0–0 | 911–923 |
+| 922 | Mieszko I | Founder of the Polish state and its first Christian ruler, who fought for Pomerania and Silesia | +0.1 | 3–0–0 | 967–979 |
+| 923 | Juan Yagüe | Spanish Nationalist general nicknamed "Butcher of Badajoz" | +0.1 | 3–0–0 | 1936 |
+| 924 | Henry Horne | Military officer in the British Army during the First World War | +0.1 | 4–0–0 | 1918 |
+| 925 | Archduke Ferdinand Karl Joseph of Austria-Este | Austrian general | +0.1 | 2–1–0 | 1805–1809 |
+| 926 | James Scott, Duke of Monmouth | English Army officer and courtier | +0.1 | 2–1–0 | 1679–1685 |
+| 927 | Slavko Lisica | Major general of the Army of Republika Srpska | +0.1 | 3–1–0 | 1993–1994 |
+| 928 | Menelik II | Ethiopian emperor who beat an Italian army at Adwa | +0.1 | 2–0–0 | 1896 |
+| 929 | George Dewey | US Navy admiral | +0.1 | 3–0–0 | 1898–1899 |
+| 930 | Archibald Campbell | British army officer | +0.1 | 3–0–0 | 1824–1825 |
+| 931 | Nils Stiernsköld | Swedish admiral in the wars against Poland | +0.1 | 2–1–0 | 1617–1627 |
+| 932 | Francisco Javier Castaños, Duke of Bailén | Spanish Army officer and politician | +0.1 | 2–1–0 | 1808–1812 |
+| 933 | Vasily Blyukher | Soviet marshal who was arrested in Stalin’s purges and tortured to death | +0.1 | 2–0–1 | 1922–1938 |
+| 934 | Abdul Hamid Khan | Head of the Pakistani army in the war of 1971, accused of complicity in the genocide in Bangladesh | +0.1 | 2–1–0 | 1965–1971 |
+| 935 | Scipio Aemilianus | Roman general who destroyed Carthage | +0.1 | 3–1–0 | 147 BC–134 BC |
+| 936 | Andrea Doria | Genoese admiral, the most feared at sea in the days of Charles V | +0.1 | 4–4–0 | 1519–1552 |
+| 937 | Courtney Hodges | United States Army general | +0.1 | 3–0–0 | 1944–1945 |
+| 938 | Jean Isidore Harispe | French soldier | +0.1 | 2–1–0 | 1812–1814 |
+| 939 | John Doukas of Thessaly | Greek ruler who held out against the Byzantine emperor | +0.1 | 2–0–0 | 1274–1277 |
+| 940 | Henry II of Castile | King who took the crown by defeating his half-brother Peter the Cruel | +0.1 | 3–2–0 | 1359–1369 |
+| 941 | Garnet Wolseley | British Army field marshal | +0.1 | 4–0–0 | 1874–1882 |
+| 942 | Albert I of Belgium | The “Soldier King” who led Belgium in the First World War | +0.1 | 4–1–1 | 1914–1918 |
+| 943 | Leosthenes | Athenian commander | +0.1 | 2–1–0 | 323 BC |
+| 944 | Anne Antoine, Comte d'Aché | Vice Admiral of France | +0.1 | 0–0–3 | 1758–1759 |
+| 945 | Joseph E. Johnston | Confederate general who preferred to retreat rather than risk his army | +0.1 | 5–10–2 | 1862–1865 |
+| 946 | Edgard de Larminat | French general | +0.1 | 3–0–0 | 1944 |
+| 947 | Abd al-Rahman I | Umayyad prince who founded his own state in Spain | +0.1 | 2–0–0 | 756–763 |
+| 948 | Oscar Griswold | United States Army general | +0.1 | 4–0–0 | 1943–1945 |
+| 949 | Guru Hargobind | Sixth Sikh guru | +0.1 | 4–0–0 | 1634–1638 |
+| 950 | Basil Coad | British Army general | +0.1 | 5–1–1 | 1950–1951 |
+| 951 | José de Canterac | Spanish general | +0.1 | 2–1–0 | 1822–1824 |
+| 952 | Cnut the Great | Viking king who ruled England, Denmark and Norway | +0.1 | 2–2–0 | 1016–1026 |
+| 953 | Gelawdewos | Emperor of Ethiopia | +0.1 | 2–2–0 | 1541–1559 |
+| 954 | Pelopidas | 4th century BC Theban statesman and general | +0.1 | 3–1–0 | 385 BC–364 BC |
+| 955 | Józef Poniatowski | Polish prince who fought for Napoleon and drowned during the Battle of Leipzig | +0.1 | 2–1–0 | 1792–1809 |
+| 956 | Theodore | Prefect of Egypt | +0.1 | 1–3–0 | 639–640 |
+| 957 | Wazir Akbar Khan | Afghan prince who wiped out a British army on its way from Kabul in 1842 | +0.1 | 1–2–1 | 1837–1842 |
+| 958 | Robert Rogers | Frontiersman who raised Rogers’ Rangers in the French and Indian War | +0.1 | 3–1–1 | 1757–1776 |
+| 959 | Napoleon III | Napoleon's nephew, emperor of France until Sedan | +0.1 | 2–0–0 | 1859 |
+| 960 | Richard Strachan | Royal Navy Admiral | +0.1 | 3–0–0 | 1791–1805 |
+| 961 | Duke of Berwick | King James II's illegitimate son, who became a marshal of France | +0.1 | 4–2–0 | 1690–1734 |
+| 962 | Samuel Hood | British admiral who took Toulon in 1793 | +0.1 | 4–2–0 | 1781–1794 |
+| 963 | Thomas Green | American politician and military officer | +0.1 | 3–3–0 | 1862–1864 |
+| 964 | Charles VI of France | French king remembered for his madness | +0.1 | 2–0–0 | 1382–1414 |
+| 965 | Johann Maria Philipp Frimont | Austrian general who rose from simple trooper to army commander | +0.1 | 3–0–0 | 1815–1821 |
+| 966 | Petar I Petrović-Njegoš | Prince-Bishop of Montenegro | +0.1 | 3–1–0 | 1796–1813 |
+| 967 | Muhammad I of Córdoba | Emir of Córdoba | +0.1 | 2–1–0 | 852–878 |
+| 968 | John Rodgers | United States Navy officer | +0.1 | 2–1–0 | 1803–1814 |
+| 969 | Matvei Platov | General of the Imperial Russian Army | +0.1 | 2–1–0 | 1812 |
+| 970 | Isaac II Angelos | Byzantine emperor who won the throne in a revolt and then had to face one revolt after another | +0.1 | 2–2–0 | 1187–1191 |
+| 971 | William the Conqueror | Duke of Normandy who won England at Hastings in 1066 | +0.1 | 3–2–0 | 1057–1068 |
+| 972 | Curt von Morgen | German officer | +0.1 | 2–2–0 | 1916 |
+| 973 | Friedrich Kress von Kressenstein | German officer who led the Ottomans against the Suez Canal | +0.1 | 3–4–2 | 1915–1918 |
+| 974 | Gallienus | Roman emperor who held on for fifteen years in the empire’s worst crisis | +0.1 | 2–0–0 | 259–268 |
+| 975 | Boroldai | Mongolian general | +0.1 | 3–0–0 | 1237–1260 |
+| 976 | Raïs Hamidou | Algerian corsair | +0.1 | 2–1–0 | 1802–1815 |
+| 977 | Sulayman ibn al-Hakam | Ruler of Córdoba,1009–1010, 1013–1016 | +0.1 | 4–2–0 | 1009–1016 |
+| 978 | Count of Bucquoy | General from the Low Countries who led the emperor's army in the Thirty Years' War | +0.1 | 2–2–0 | 1618–1621 |
+| 979 | Raymond A. Spruance | American admiral of Midway and the Philippine Sea | +0.1 | 7–0–0 | 1942–1945 |
+| 980 | Leucon I | Archon of the Bosporus | +0.1 | 2–1–0 | 380 BC–360 BC |
+| 981 | Ralph Abercromby | British general who beat the French in Egypt and died of his wounds | +0.1 | 5–1–0 | 1797–1801 |
+| 982 | Vladimir Antonov-Ovseenko | Soviet revolutionary and diplomat | +0.1 | 2–2–0 | 1918–1919 |
+| 983 | Taira no Koremori | Commander of the Taira clan in Japan's Genpei War | +0.1 | 2–2–0 | 1180–1183 |
+| 984 | Mayer | Colonel who fought the Germans in Cameroon | +0.1 | 3–0–0 | 1914–1915 |
+| 985 | Simeon I of Bulgaria | Ruler who made Bulgaria the most powerful state in Eastern Europe | +0.1 | 3–0–0 | 896–917 |
+| 986 | Vercingetorix | Leader of the Gauls against Caesar | +0.1 | 1–2–0 | 52 BC |
+| 987 | Filipe de Brito e Nicote | Portuguese mercenary in southeast Asia | +0.1 | 2–1–0 | 1605–1613 |
+| 988 | Benjamin Forsyth | United States Army officer | +0.1 | 2–1–0 | 1812–1813 |
+| 989 | Muhammad II of Granada | Sultan of Granada | +0.1 | 3–0–0 | 1280–1297 |
+| 990 | Thomas Dagworth | English knight and soldier | +0.1 | 3–0–0 | 1345–1347 |
+| 991 | Alexander Kolchak | Russian admiral and polar explorer who led the Whites in the Russian Civil War | +0.1 | 2–1–0 | 1915–1919 |
+| 992 | Hoàng Minh Thảo | Vietnamese general | +0.1 | 1–1–1 | 1967–1975 |
+| 993 | Jeremi Wiśniowiecki | Polish prince known as the “Hammer on the Cossacks” | +0.1 | 2–1–1 | 1638–1649 |
+| 994 | Perseus of Macedon | Last king of Macedonia, beaten by the Romans at Pydna | +0.1 | 2–1–0 | 171 BC–168 BC |
+| 995 | Count of Boussu | Spain's governor of Holland, who lost to the Dutch rebels at sea and later joined them | +0.1 | 2–1–0 | 1573–1578 |
+| 996 | John Meldrum | Scottish soldier who fought for Parliament in the English Civil War | +0.1 | 4–1–0 | 1643–1645 |
+| 997 | Cadwallon ap Cadfan | King of Gwynedd | +0.1 | 2–1–1 | 630–633 |
+| 998 | Bento Manuel Ribeiro | Brazilian military officer | +0.1 | 3–2–1 | 1818–1843 |
+| 999 | Peter Lacy | Russian military leader | +0.1 | 3–0–0 | 1734–1742 |
+| 1,000 | William Mahone | Railway man who became a Confederate general and then a senator | +0.1 | 1–0–1 | 1864 |
+| 1,001 | Cleitus the White | 4th-century BCE soldier, officer of Alexander the Great | +0.1 | 2–1–0 | 322 BC–317 BC |
+| 1,002 | Moshe Dayan | One-eyed Israeli general who became a symbol of his country | +0.1 | 2–0–0 | 1948–1973 |
+| 1,003 | Nabopolassar | Founder of the new Babylonian Empire, who destroyed Assyria | +0.1 | 2–0–0 | 612 BC–610 BC |
+| 1,004 | John J. Pershing | "Black Jack", who led the American army in France in World War I | +0.1 | 4–0–0 | 1911–1918 |
+| 1,005 | Gordon Bremer | British naval officer in Burma and in the First Opium War | +0.1 | 6–0–0 | 1827–1841 |
+| 1,006 | Laurent-Désiré Kabila | Congolese rebel leader who overthrew Mobutu and became president | +0.1 | 2–1–0 | 1965–1998 |
+| 1,007 | Osman Digna | Best known general of the Mahdi in Sudan | +0.1 | 1–4–0 | 1884–1888 |
+| 1,008 | Roger I of Sicily | Norman nobleman who conquered Sicily | +0.1 | 3–0–0 | 1063–1086 |
+| 1,009 | Joseph François Dupleix | Governor-General of French India | +0.1 | 2–1–0 | 1748–1751 |
+| 1,010 | Camilo García de Polavieja | Spanish general | +0.1 | 2–0–1 | 1896–1897 |
+| 1,011 | Clovis I | First king to unite the Franks | +0.1 | 2–1–0 | 486–507 |
+| 1,012 | Alp Arslan | Seljuk sultan who captured a Byzantine emperor at Manzikert | +0.1 | 2–0–0 | 1064–1071 |
+| 1,013 | Hassan Djamous | Chadian Army Commander in Chief | +0.1 | 3–0–0 | 1987 |
+| 1,014 | Hermann Hoth | German tank general in France and Russia, convicted of war crimes | +0.1 | 1–1–1 | 1939–1943 |
+| 1,015 | Penda of Mercia | Pagan king who was probably the most powerful Anglo-Saxon ruler of his time | +0.1 | 2–1–1 | 628–655 |
+| 1,016 | Mikhail Frunze | Red Army commander who beat Wrangel in the Crimea in the Russian Civil War | +0.1 | 3–0–0 | 1920 |
+| 1,017 | William de Bohun, Earl of Northampton | English nobleman | +0.1 | 3–0–0 | 1342–1347 |
+| 1,018 | Murari Rao | Maratha general | +0.1 | 2–1–0 | 1741–1768 |
+| 1,019 | Alexander of Battenberg | First prince of modern Bulgaria, who beat the Serbs at Slivnitsa and was toppled by his own officers | +0.1 | 2–1–0 | 1885 |
+| 1,020 | Francesco Morosini | Doge of Venice | +0.1 | 3–3–0 | 1648–1688 |
+| 1,021 | Du Yuming | Chinese general | +0.1 | 1–2–0 | 1946–1948 |
+| 1,022 | John Burgoyne | British general and playwright who surrendered at Saratoga | +0.1 | 3–1–0 | 1762–1777 |
+| 1,023 | Sambhaji | Second king of the Marathas, captured and executed by the Mughals | +0.1 | 2–2–0 | 1681–1682 |
+| 1,024 | Titus Quinctius Flamininus | Roman general who beat Macedon and declared the Greeks free | +0.1 | 3–0–0 | 198 BC–195 BC |
+| 1,025 | Hamid Hassy | Libyan colonel | +0.1 | 2–0–1 | 2011 |
+| 1,026 | Grand Duke Michael Nikolaevich of Russia | Russian noble | +0.1 | 3–1–0 | 1864–1877 |
+| 1,027 | Ōyama Iwao | Japanese field marshal who beat the Russians in Manchuria in 1905 | +0.1 | 4–0–2 | 1894–1905 |
+| 1,028 | Toussaint Louverture | Former slave who became the most important leader of the Haitian Revolution | +0.1 | 2–2–0 | 1794–1802 |
+| 1,029 | Robert Kosch | German General of the Infantry | +0.1 | 3–0–0 | 1916–1918 |
+| 1,030 | Walter Raleigh | English explorer, writer and soldier under Elizabeth I | +0.1 | 2–0–0 | 1592–1595 |
+| 1,031 | William I of Württemberg | Prince and later king who led the men of Württemberg against Napoleon in 1814 | +0.1 | 3–1–1 | 1814–1815 |
+| 1,032 | Miklós Horthy | Austro-Hungarian admiral who later ruled Hungary as regent and sided with Hitler | +0.1 | 2–1–0 | 1917–1944 |
+| 1,033 | Gunichi Mikawa | Japanese admiral | +0.1 | 1–2–0 | 1942–1943 |
+| 1,034 | Lebna Dengel | Emperor of Ethiopia | +0.1 | 2–2–0 | 1516–1531 |
+| 1,035 | Abu Ali al-Anbari | IS deputy leader | +0.1 | 1–4–1 | 2014–2015 |
+| 1,036 | Trajan | Roman emperor under whom the empire was at its largest | +0.1 | 3–0–0 | 101–106 |
+| 1,037 | Muhammad III of Morocco | Sultan of Morocco | +0.1 | 2–1–0 | 1765–1774 |
+| 1,038 | Boniface I of Montferrat | 9th Marquis of Montferrat; leader of the Fourth Crusade | +0.1 | 2–1–0 | 1203–1207 |
+| 1,039 | Bagrat III of Imereti | King of Imereti | +0.1 | 2–1–0 | 1535–1545 |
+| 1,040 | Georg Carl von Döbeln | Swedish Military Commander | +0.1 | 2–1–0 | 1808–1809 |
+| 1,041 | James Van Fleet | US Army general | +0.1 | 4–1–0 | 1951–1952 |
+| 1,042 | John Little | British officer who fought beside the Marathas against Mysore | +0.1 | 3–0–0 | 1790–1791 |
+| 1,043 | John Hely-Hutchinson, Earl of Donoughmore | British Army officer and politician | +0.1 | 3–0–0 | 1801 |
+| 1,044 | Alexis of Russia | Second Romanov tsar, who fought wars against Poland and Sweden and a great Cossack revolt | +0.1 | 2–1–0 | 1656 |
+| 1,045 | Samuel Francis Du Pont | United States Navy admiral | +0.1 | 2–1–0 | 1861–1863 |
+| 1,046 | Fabius Maximus | Roman dictator who wore Hannibal down by refusing to fight a big battle | +0.1 | 2–1–0 | 217 BC–209 BC |
+| 1,047 | Fu Zuoyi | Chinese general and politician | +0.1 | 2–3–0 | 1930–1948 |
+| 1,048 | Mohinder Puri | Indian general in the Kargil War of 1999 | +0.1 | 3–0–0 | 1999 |
+| 1,049 | Gheorghe Avramescu | Romanian general | +0.1 | 3–0–1 | 1941–1944 |
+| 1,050 | Horace François Bastien Sébastiani de La Porta | French soldier, diplomat, and politician | +0.1 | 2–1–0 | 1809–1812 |
+| 1,051 | Khaled Mashal | Palestinian politician who headed the political bureau of Hamas from 1996 to 2017 | +0.1 | 2–1–0 | 2006–2009 |
+| 1,052 | Ferdinand III of Castile | King called “the Saint”, who took Córdoba and Seville from their Muslim rulers | +0.1 | 3–2–0 | 1225–1247 |
+| 1,053 | Devlet I Giray | Khan of Crimea whose army burned Moscow in 1571 | +0.1 | 2–2–0 | 1555–1574 |
+| 1,054 | Subutai | Genghis Khan's chief strategist | +0.1 | 5–1–1 | 1209–1241 |
+| 1,055 | Helmuth von Moltke the Elder | Prussian chief of staff in the wars against Austria and France | +0.1 | 4–0–0 | 1866–1870 |
+| 1,056 | Zvonimir Červenko | Croatian general | +0.1 | 3–0–0 | 1992–1995 |
+| 1,057 | Manuel Luís Osório, Marquis of Erval | Brazilian military officer | +0.1 | 4–0–0 | 1866 |
+| 1,058 | Publius Ventidius | 1st century BC Roman general | +0.1 | 3–0–0 | 39 BC–38 BC |
+| 1,059 | Francesc de Tamarit | Catalan leader in the revolt against Spain | +0.1 | 2–1–0 | 1639–1641 |
+| 1,060 | Najib ad-Dawlah | Afghan Rohilla Chief and Mughal serviceman | +0.1 | 1–1–1 | 1757–1770 |
+| 1,061 | Leopoldo O'Donnell | Spanish general and statesman | +0.1 | 3–2–0 | 1837–1860 |
+| 1,062 | Hamilcar Barca | Father of Hannibal and Carthage’s commander in Sicily at the end of the First Punic War | +0.1 | 3–2–0 | 240 BC–228 BC |
+| 1,063 | John Neville | The Kingmaker's younger brother, who fought in the Wars of the Roses | +0.1 | 2–0–0 | 1464 |
+| 1,064 | Gotthard Heinrici | German general | +0.1 | 1–1–1 | 1943–1945 |
+| 1,065 | Teimuraz I | 17th-century King of Kakheti | +0.1 | 2–1–0 | 1615–1626 |
+| 1,066 | Alexander Hamilton | American founding father who stormed a British redoubt at Yorktown | +0.1 | 2–0–0 | 1775–1781 |
+| 1,067 | Mahmud Khalji | Sultan of Malwa | +0.1 | 2–1–0 | 1444–1462 |
+| 1,068 | John Duckworth | British admiral of the wars against Napoleon | +0.1 | 4–1–0 | 1798–1807 |
+| 1,069 | Murakami Yoshikiyo | Samurai who beat Takeda Shingen twice | +0.1 | 1–2–0 | 1548–1553 |
+| 1,070 | Lysander | Spartan admiral who destroyed the Athenian fleet and so ended the Peloponnesian War | +0.1 | 2–1–0 | 406 BC–395 BC |
+| 1,071 | Zhuge Liang | The "Sleeping Dragon", China's most famous strategist | +0.1 | 1–1–3 | 228–234 |
+| 1,072 | Otto the Great | German king who crushed the Magyars at Lechfeld | +0.1 | 2–0–0 | 955 |
+| 1,073 | Ranald S. Mackenzie | Union army general | +0.1 | 3–0–1 | 1871–1876 |
+| 1,074 | Mohammad Hasan Khan Qajar | Qajar chieftain | +0.1 | 2–2–0 | 1752–1759 |
+| 1,075 | Richard Gale | British Army general | +0.1 | 3–0–0 | 1944 |
+| 1,076 | Mid'hat Frashëri | Albanian diplomat and poet | +0.1 | 2–1–0 | 1943–1944 |
+| 1,077 | Ahmad Sanjar | Sultan who held the Seljuk Empire together for decades against enemies on all sides | +0.1 | 2–1–0 | 1117–1141 |
+| 1,078 | Daniel Rantzau | Danish commander in the Northern Seven Years' War against Sweden | +0.1 | 2–1–0 | 1565–1569 |
+| 1,079 | José Miguel Carrera | Chilean military officer; independence leader | +0.1 | 2–1–0 | 1813 |
+| 1,080 | David Beatty | Royal Navy Admiral of the Fleet | +0.1 | 2–1–1 | 1914–1915 |
+| 1,081 | Marquis de Lafayette | French nobleman who fought for American independence | +0.1 | 1–2–0 | 1777–1781 |
+| 1,082 | Pablo Morillo | Spanish military officer and colonial administrator | +0.1 | 2–2–0 | 1809–1819 |
+| 1,083 | Frederick Barbarossa | Holy Roman Emperor who fought one campaign after another in Italy | +0.1 | 3–3–0 | 1155–1190 |
+| 1,084 | James I of Aragon | King called “the Conqueror”, who won the Balearic Islands and Valencia for Aragon | +0.1 | 3–0–0 | 1229–1238 |
+| 1,085 | Philippe Leclerc de Hauteclocque | Free French general in Africa, Normandy and the liberation of Paris, known simply as Leclerc | +0.1 | 4–0–0 | 1940–1944 |
+| 1,086 | Brasidas | 5th-century BC Spartan general | +0.1 | 2–1–0 | 424 BC–422 BC |
+| 1,087 | Hugo of Moncada | Spanish political and military leader | +0.1 | 2–1–0 | 1519–1528 |
+| 1,088 | John Brown | American abolitionist who fought slavery with weapons and raided the armory at Harpers Ferry | +0.1 | 2–1–0 | 1856–1859 |
+| 1,089 | Abu Sufyan | Leader of Mecca against Muhammad at Uhud and at the Trench, who later became a Muslim | +0.1 | 1–3–0 | 625–629 |
+| 1,090 | William Hoste | Royal Navy officer | +0.1 | 3–0–0 | 1811–1814 |
+| 1,091 | Charles II of England | King who lost at Worcester and got his crown back in 1660 | +0.1 | 1–1–0 | 1651 |
+| 1,092 | Ludwig von Erlichshausen | Grand Master of the Teutonic Knights | +0.1 | 2–1–0 | 1454–1463 |
+| 1,093 | Ishak Bey Hranić | Ottoman governor and soldier | +0.1 | 1–2–0 | 1441–1457 |
+| 1,094 | Mikhail Tukhachevsky | The "Red Napoleon", whom Stalin had shot in 1937 | +0.1 | 1–3–1 | 1918–1920 |
+| 1,095 | Alfred Sully | American military officer | +0.1 | 3–0–0 | 1863–1864 |
+| 1,096 | Stefan Toshev | Bulgarian general | +0.1 | 2–1–0 | 1916 |
+| 1,097 | Crazy Horse | Lakota war leader who helped to defeat Custer | +0.1 | 1–1–0 | 1876–1877 |
+| 1,098 | Mahmud Pasha Angelović | Grand Vizier of the Ottoman Empire | +0.1 | 2–1–0 | 1458–1464 |
+| 1,099 | Mohammed al-Shaykh | 3rd Ruler of Saadi Dynasty | +0.1 | 2–3–0 | 1533–1554 |
+| 1,100 | Stanley Maude | British Army general | +0.1 | 4–0–0 | 1917 |
+| 1,101 | Sydnam Poyntz | 17th-century English military officer | +0.1 | 3–0–0 | 1645 |
+| 1,102 | Joaquim Marques Lisboa, Marquis of Tamandaré | Brazilian admiral and noble | +0.1 | 4–1–0 | 1864–1866 |
+| 1,103 | Johann von Geyso | 17th century German nobleman and General | +0.1 | 2–1–0 | 1641–1648 |
+| 1,104 | Valdemar II of Denmark | King called “the Victorious”, who conquered Holstein | +0.1 | 2–1–0 | 1201–1227 |
+| 1,105 | Minamoto no Yoshinaka | Samurai lord of the Genpei War who turned against his own clan | +0.1 | 4–3–0 | 1180–1184 |
+| 1,106 | Numaga | Paiute leader | +0.1 | 1–2–0 | 1860 |
+| 1,107 | Datis | 5th-century BC Median/Persian admiral | +0.1 | 2–1–0 | 494 BC–490 BC |
+| 1,108 | Bertrand-François Mahé de La Bourdonnais | French Navy officer and colonial administrator | +0.1 | 1–1–1 | 1746–1748 |
+| 1,109 | Christoph Bernhard von Galen | German bishop | +0.1 | 2–2–1 | 1672–1673 |
+| 1,110 | Ramesses III | Pharaoh who defeated the Sea Peoples | +0.1 | 2–0–0 | 1178 BC–1175 BC |
+| 1,111 | Gonzalo Fernández de Córdoba | Spanish military leader | +0.1 | 2–0–1 | 1620–1622 |
+| 1,112 | Raymond IV of Toulouse | One of the leaders of the First Crusade, later founder of the County of Tripoli | +0.1 | 2–1–0 | 1098–1102 |
+| 1,113 | Mariano Arista | President of Mexico | +0.1 | 2–3–0 | 1839–1846 |
+| 1,114 | Floris V of Holland | Count of Holland | +0.1 | 3–0–0 | 1272–1280 |
+| 1,115 | Amir Husain Al-Kurdi | Admiral of the Mamluk Sultanate | +0.1 | 2–1–0 | 1508–1517 |
+| 1,116 | Huang Zu | Chinese official and general | +0.1 | 1–1–1 | 191–208 |
+| 1,117 | Godfrey of Bouillon | One of the leaders of the First Crusade and first ruler of Jerusalem | +0.1 | 2–1–0 | 1099 |
+| 1,118 | Peter III of Aragon | King of Aragon who took Sicily and beat back a French invasion | +0.1 | 2–0–0 | 1284–1285 |
+| 1,119 | Mascarenhas de Morais | Brazilian Army officer and commander | +0.1 | 3–0–0 | 1944–1945 |
+| 1,120 | Harry Smith | British Army officer and colonial administrator | +0.1 | 2–0–1 | 1846–1848 |
+| 1,121 | Paul Würtz | German officer and diplomat | +0.1 | 2–2–0 | 1657–1672 |
+| 1,122 | Ludwig von Benedek | Austro-Hungarian general | +0.1 | 1–2–0 | 1846–1866 |
+| 1,123 | Louis d'Aurelle de Paladines | French general | +0.1 | 1–3–0 | 1870 |
+| 1,124 | Marc Mitscher | United States Navy admiral | +0.1 | 3–0–1 | 1943–1945 |
+| 1,125 | Siegfried Haenicke | German general of the Second World War | +0.1 | 2–1–0 | 1939–1944 |
+| 1,126 | Fernando Sánchez de Tovar | Castilian admiral in the wars against Portugal | +0.1 | 1–2–0 | 1381–1384 |
+| 1,127 | Robert Baden-Powell | Defender of Mafeking who founded the Boy Scouts | +0.1 | 1–0–0 | 1899 |
+| 1,128 | Tariq ibn Ziyad | Muslim commander who began the conquest of Spain in 711 | +0.1 | 2–0–0 | 711 |
+| 1,129 | Mohammed el Kebir | 18th-century Maghrebi military leader | +0.1 | 3–0–0 | 1775–1792 |
+| 1,130 | Yitzhak Sadeh | Israeli general | +0.1 | 2–0–1 | 1948 |
+| 1,131 | Teuta | Queen regent of the Ardiaei | +0.1 | 2–1–0 | 230 BC–229 BC |
+| 1,132 | Paul Davidovich | Austrian general | +0.1 | 2–2–0 | 1796 |
+| 1,133 | Faisal al-Duwaish | Arabian tribe sheikh | +0.1 | 2–1–1 | 1920–1928 |
+| 1,134 | Melchior von Hatzfeldt | German professional soldier in the Imperial army | +0.1 | 2–2–0 | 1636–1645 |
+| 1,135 | Edward Śmigły-Rydz | Commander-in-chief of the Polish army at the start of the Second World War | +0.1 | 3–0–0 | 1920 |
+| 1,136 | Venancio Flores | General and twice president of Uruguay | +0.1 | 6–1–0 | 1864–1866 |
+| 1,137 | Adrien Maurice de Noailles | French Royal Army officer | +0.1 | 3–1–0 | 1710–1744 |
+| 1,138 | Hisaichi Terauchi | Imperial Japanese Army field marshal | +0.1 | 2–1–0 | 1937–1945 |
+| 1,139 | Erik Knutsson | King of Sweden | +0.1 | 2–1–0 | 1205–1210 |
+| 1,140 | Ángel Pacheco | Argentine military officer | +0.1 | 2–1–1 | 1841–1851 |
+| 1,141 | Eumelus of Bosporus | Ruler of the Bosporan Kingdom 309–304 BC | +0.1 | 2–1–0 | 310 BC–309 BC |
+| 1,142 | Germanicus | Roman general who fought Arminius in Germany | +0.1 | 2–0–0 | AD 16 |
+| 1,143 | Calixto García | Cuban general | +0.1 | 3–0–0 | 1897–1898 |
+| 1,144 | Philip VI of France | French king at the start of the Hundred Years’ War, beaten by the English at Crécy | +0.1 | 1–2–1 | 1328–1347 |
+| 1,145 | Francisco Manuel Barroso, Baron of Amazonas | Brazilian admiral | +0.1 | 3–0–0 | 1865 |
+| 1,146 | Ashfaq Parvez Kayani | Pakistani general | +0.1 | 4–0–1 | 2009–2013 |
+| 1,147 | Abbas ibn Abogn | 16th century Imam and General of the Adal Sultanate | +0.1 | 2–1–0 | 1532–1544 |
+| 1,148 | Malcolm II of Scotland | King of Scotland for almost thirty years, one of the longest reigns of the age | +0.1 | 2–1–0 | 1005–1010 |
+| 1,149 | Quintus Fulvius Flaccus | Roman consul | +0.1 | 2–1–0 | 212 BC–211 BC |
+| 1,150 | Fath-Ali Shah Qajar | Shah of Iran who lost the Caucasus to Russia in two wars | +0.1 | 1–1–1 | 1804–1812 |
+| 1,151 | Kaúlza de Arriaga | Portuguese general | +0.1 | 3–0–0 | 1970–1972 |
+| 1,152 | M. Jeff Thompson | American politician and Confederate general of the Civil War | +0.1 | 2–2–0 | 1861–1864 |
+| 1,153 | Władysław I Łokietek | Polish king nicknamed Elbow-high, who fought the Teutonic Knights | +0.1 | 2–0–0 | 1326–1331 |
+| 1,154 | Oku Yasukata | Japanese field marshal | +0.1 | 3–0–0 | 1904 |
+| 1,155 | Samvel Babayan | Armenian general | +0.1 | 2–0–1 | 1993 |
+| 1,156 | Lord Keith | British admiral of the wars against Revolutionary France and Napoleon | +0.1 | 4–1–0 | 1782–1805 |
+| 1,157 | Louis VII of France | French king who took part in the failed Second Crusade | +0.1 | 2–1–0 | 1147–1148 |
+| 1,158 | Yemişçi Hasan Pasha | Grand Vizier of the Ottoman Empire | +0.1 | 2–1–0 | 1601–1602 |
+| 1,159 | Jalal Baleedi | Yemeni Islamist leader | +0.1 | 2–2–0 | 2012–2016 |
+| 1,160 | Tolui | Youngest son of Genghis Khan and father of Kublai Khan | +0.1 | 2–0–0 | 1221–1232 |
+| 1,161 | William H. Rupertus | United States Marine Corps general | +0.1 | 3–0–0 | 1943–1944 |
+| 1,162 | George Henry Thomas | Union general known as the “Rock of Chickamauga” | +0.1 | 3–1–0 | 1862–1864 |
+| 1,163 | Juan Buendía | Peruvian general | +0.1 | 2–2–0 | 1842–1879 |
+| 1,164 | Kakuji Kakuta | Japanese admiral of the naval air force | +0.1 | 1–0–0 | 1942 |
+| 1,165 | Itagaki Taisuke | Japanese politician | +0.1 | 3–0–0 | 1868 |
+| 1,166 | Harry Crerar | Canadian general | +0.1 | 4–0–0 | 1944–1945 |
+| 1,167 | Louis XI | French king nicknamed “the Universal Spider” for his plots and his diplomacy | +0.1 | 2–0–1 | 1442–1465 |
+| 1,168 | Richmond K. Turner | American admiral who landed the Marines on one Pacific island after another | +0.1 | 7–1–0 | 1942–1945 |
+| 1,169 | Massoud Rajavi | Iranian political activist | +0.1 | 2–1–0 | 1988–1991 |
+| 1,170 | Murat Reis the Elder | Ottoman admiral | +0.1 | 2–1–0 | 1553–1595 |
+| 1,171 | Pedro de Valdivia | Spanish conquistador who conquered Chile | +0.1 | 3–1–0 | 1546–1553 |
+| 1,172 | William Maxwell | Brigadier general in the Continental Army | +0.1 | 1–1–1 | 1777–1780 |
+| 1,173 | Rolf Carls | German admiral | +0.1 | 1–2–0 | 1941–1942 |
+| 1,174 | Ferdinand III, Holy Roman Emperor | Victor of Nördlingen and emperor at the end of the Thirty Years’ War | +0.1 | 1–0–0 | 1634 |
+| 1,175 | Epaminondas | Theban general who broke the power of Sparta | +0.1 | 2–0–0 | 371 BC–362 BC |
+| 1,176 | Božidar Delić | Serbian politician | +0.1 | 3–0–0 | 1998 |
+| 1,177 | Aleksei Brusilov | Russian general whose offensive of 1916 was the last great success of the tsar’s army | +0.1 | 2–1–0 | 1914–1917 |
+| 1,178 | Sima Yi | Chinese general who held off Zhuge Liang | +0.1 | 1–0–2 | 231–241 |
+| 1,179 | Richard H. Anderson | Confederate general in Lee's army | +0.1 | 0–1–4 | 1861–1864 |
+| 1,180 | John Whitelocke | British Army officer and colonial administrator | +0.1 | 3–0–0 | 1794–1807 |
+| 1,181 | Petar Bojović | Serbian field marshal | +0.1 | 3–0–0 | 1912–1916 |
+| 1,182 | Mehmed III | Ottoman sultan who had his brothers killed and won at Keresztes | +0.1 | 2–0–0 | 1596 |
+| 1,183 | Smedley Butler | United States Marine Corps officer, author, and lecturer | +0.1 | 3–0–0 | 1912–1915 |
+| 1,184 | Lucius Mummius Achaicus | Roman praetor and consul | +0.1 | 2–1–0 | 153 BC–146 BC |
+| 1,185 | Regulus | Roman consul who landed in Africa and was captured by the Carthaginians | +0.1 | 3–1–0 | 256 BC–255 BC |
+| 1,186 | Agathocles of Syracuse | Mercenary leader who became tyrant of Syracuse and fought a long war against Carthage | +0.1 | 2–1–0 | 311 BC–310 BC |
+| 1,187 | Li Hongzhang | Chinese statesman who built a modern army and fleet, called the “Oriental Bismarck” | +0.1 | 3–2–0 | 1861–1895 |
+| 1,188 | José Félix Ribas | Venezuelan revolutionary | +0.1 | 3–2–0 | 1813–1814 |
+| 1,189 | Henry II, Holy Roman Emperor | Last emperor of the Ottonian line, later made a saint | +0.1 | 2–4–1 | 1005–1018 |
+| 1,190 | Tecumseh | Shawnee chief who united many tribes against the United States | +0.1 | 1–0–0 | 1812 |
+| 1,191 | Mikhail Sharokhin | Soviet-russian colonel general and hero of the Soviet Union | +0.1 | 3–0–0 | 1944–1945 |
+| 1,192 | Frank Jack Fletcher | US Navy admiral, Medal of Honor recipient | +0.1 | 2–0–1 | 1942 |
+| 1,193 | Fateh Khan Barakzai | Afghan Wazir of the Durrani Empire | +0.1 | 1–1–1 | 1813–1818 |
+| 1,194 | John of Austria | Half-brother of the Spanish king and admiral of the fleet that beat the Ottomans at Lepanto | +0.1 | 2–2–0 | 1571–1578 |
+| 1,195 | Necho II | Egyptian pharaoh who fought for Syria until the Babylonians drove him out | +0.1 | 2–2–0 | 609 BC–601 BC |
+| 1,196 | Stefan Dąb-Biernacki | Polish general who led the reserve army in 1939 | +0.1 | 2–2–0 | 1920–1939 |
+| 1,197 | Ibn al-Khattab | Saudi jihadist | +0.1 | 2–1–0 | 1999–2000 |
+| 1,198 | Lazzaro Mocenigo | Venetian admiral in the long war over Crete | +0.1 | 2–1–0 | 1655–1657 |
+| 1,199 | Ogbugo Kalu | Biafran commander in the Nigerian Civil War | +0.1 | 1–0–0 | 1968 |
+| 1,200 | Agustín de Iturbide | Royalist officer who became the first emperor of Mexico | +0.1 | 1–0–0 | 1814 |
+| 1,201 | Titus | Roman general who took Jerusalem, later emperor | +0.1 | 2–0–0 | AD 67–AD 70 |
+| 1,202 | Abu Ubayda ibn al-Jarrah | Companion of Muhammad and one of the commanders who conquered Syria | +0.1 | 3–0–0 | 636–638 |
+| 1,203 | Marques Geraldes | Portuguese officer in what is now Guinea-Bissau | +0.1 | 3–0–0 | 1886 |
+| 1,204 | Oliver P. Smith | United States Marine Corps general | +0.1 | 2–1–0 | 1950–1951 |
+| 1,205 | Manuel Macías | Spanish governor of Puerto Rico in the war of 1898 | +0.1 | 1–0–0 | 1898 |
+| 1,206 | Henry VII | First Tudor king, who won his crown at Bosworth | +0.1 | 2–0–0 | 1485–1487 |
+| 1,207 | Antonio Duvergé | Dominican soldier and general | +0.1 | 3–0–0 | 1844–1845 |
+| 1,208 | Charles de Gaulle | Leader of the Free French in the Second World War, later president of France | +0.1 | 3–1–0 | 1940–1944 |
+| 1,209 | Abdullah I of Jordan | Leader of guerrilla raids in the Arab Revolt, later king of Jordan, murdered in 1951 | +0.1 | 2–1–0 | 1916–1924 |
+| 1,210 | Ahmad Ismail Ali | Egyptian military commander | +0.1 | 1–2–0 | 1969–1973 |
+| 1,211 | Hammad ibn Buluggin | Emir | +0.1 | 3–1–0 | 1015–1016 |
+| 1,212 | François-Marie Le Marchand de Lignery | French colonial military leader | +0.1 | 1–2–0 | 1758–1759 |
+| 1,213 | Aidemir Bardykhanov | Senior Prince of Chechnya | +0.1 | 2–1–0 | 1721–1735 |
+| 1,214 | Frederick C. Weyand | United States Army general | +0.1 | 5–0–1 | 1967–1972 |
+| 1,215 | Jai Singh Kanhaiya | Sikh leader | +0.1 | 2–1–0 | 1748–1785 |
+| 1,216 | León de Febres Cordero | Venezuelan Conservative general | +0.1 | 2–1–0 | 1820–1860 |
+| 1,217 | Wilfrid Malleson | British Army general | +0.1 | 2–1–0 | 1916–1918 |
+| 1,218 | Humayun | Mughal emperor who lost his whole empire and won it back 15 years later | +0.1 | 2–2–0 | 1539–1555 |
+| 1,219 | Reinhard Scheer | German admiral | +0.1 | 1–1–2 | 1916–1917 |
+| 1,220 | Bernard of Saxe-Weimar | German general of 30 Years War, serving Sweden and France | +0.1 | 4–1–0 | 1634–1638 |
+| 1,221 | Æthelfrith | Bernician king | +0.1 | 2–1–0 | 603–616 |
+| 1,222 | Antonio de Oquendo | Spanish Navy officer | +0.1 | 2–1–1 | 1604–1639 |
+| 1,223 | Isabella of France | English queen who overthrew her husband Edward II | +0.1 | 1–0–0 | 1326 |
+| 1,224 | Daniel Morgan | American frontiersman who beat the British at Cowpens | +0.1 | 1–0–0 | 1781 |
+| 1,225 | John Pascoe Grenfell | Navy officer and diplomat of the Empire of Brazil | +0.1 | 3–0–0 | 1851 |
+| 1,226 | Henry I of England | William the Conqueror’s son, who took England and Normandy | +0.1 | 2–0–0 | 1106–1119 |
+| 1,227 | Harbaksh Singh | Recipient of Vir Chakra | +0.1 | 2–0–1 | 1965 |
+| 1,228 | John, Duke of Bedford | English prince who ruled in France for his young nephew Henry VI | +0.1 | 2–1–0 | 1416–1429 |
+| 1,229 | Henri de Sourdis | French naval commander and Archbishop | +0.1 | 2–1–0 | 1638–1641 |
+| 1,230 | James Butler, Duke of Ormond | Anglo-Irish viceroy | +0.1 | 2–2–0 | 1642–1649 |
+| 1,231 | Antonio José de Sucre | Bolívar’s chief lieutenant, who won the decisive Battle of Ayacucho and became president of Bolivia | +0.1 | 4–2–0 | 1821–1829 |
+| 1,232 | Philippe Pétain | Hero of Verdun in the First World War, later head of Vichy France, which collaborated with Nazi Germany | +0.1 | 2–0–1 | 1916–1925 |
+| 1,233 | Raynald of Châtillon | Crusader who raided caravans and was killed by Saladin himself | +0.1 | 1–1–0 | 1161–1183 |
+| 1,234 | Henrik Klasson Horn | Swedish military officer | +0.1 | 2–1–0 | 1567–1577 |
+| 1,235 | Robert II of Artois | Count of Artois | +0.1 | 2–1–0 | 1297–1302 |
+| 1,236 | Philip V of Macedon | King of Macedon who fought two wars against Rome | +0.1 | 3–3–0 | 209 BC–197 BC |
+| 1,237 | George Goring, Lord Goring | English army officer | +0.1 | 1–3–0 | 1642–1645 |
+| 1,238 | Robert II of Scotland | First Scottish king of the House of Stuart | +0.1 | 1–0–0 | 1339 |
+| 1,239 | He Yingqin | Chiang Kai-shek's minister of war | +0.1 | 1–0–0 | 1945 |
+| 1,240 | Karl Friedrich von Steinmetz | Prussian field marshal, the "Lion of Nachod" | +0.1 | 4–0–1 | 1866–1870 |
+| 1,241 | Sengge Rinchen | Jasagh & Prince Bodlogotoi of the Horqin Left Rear Banner | +0.1 | 1–2–0 | 1859–1860 |
+| 1,242 | Archelaus | Favourite general of King Mithridates, beaten by Sulla in Greece | +0.1 | 2–3–0 | 89 BC–86 BC |
+| 1,243 | François Achille Bazaine | French marshal who surrendered a whole army at Metz | +0.1 | 1–5–1 | 1863–1870 |
+| 1,244 | Hadi al-Amiri | Iraqi politician | +0.1 | 3–0–0 | 2007–2014 |
+| 1,245 | Maslama ibn Abd al-Malik | 8th century Umayyad prince and military leader | +0.1 | 2–1–0 | 707–731 |
+| 1,246 | Cleomenes III | 3rd-century BCE king of Sparta, Agiad dynasty | +0.1 | 2–1–0 | 227 BC–222 BC |
+| 1,247 | Frederic Thesiger, Baron Chelmsford | British Army officer | +0.1 | 3–1–0 | 1879 |
+| 1,248 | Ahmed Urabi | Egyptian officer from a peasant family whose revolt ended with the British invasion of 1882 | +0.1 | 1–3–0 | 1882 |
+| 1,249 | Sun Lianzhong | Chinese general who held Taierzhuang against the Japanese | +0.1 | 1–0–0 | 1943 |
+| 1,250 | Earl of Salisbury | Yorkist lord of the Wars of the Roses, father of Warwick the Kingmaker | +0.1 | 2–0–0 | 1459–1460 |
+| 1,251 | Raoul Magrin-Vernerey | French general | +0.1 | 3–0–0 | 1950–1951 |
+| 1,252 | Andrew Hull Foote | Union Navy admiral and United States Navy admiral | +0.1 | 2–0–1 | 1856–1862 |
+| 1,253 | John Butler | Loyalist in the American Revolution whose Rangers took part in the Cherry Valley massacre | +0.1 | 2–1–0 | 1778–1779 |
+| 1,254 | William I of Bavaria | Duke of Bavaria | +0.1 | 2–1–0 | 1351 |
+| 1,255 | Timothy Onwuatuegwu | Biafran officer in the Nigerian Civil War | +0.1 | 1–0–0 | 1968 |
+| 1,256 | Pavlos Kountouriotis | Greek admiral and head of state | +0.1 | 4–0–0 | 1912–1913 |
+| 1,257 | Maurice | General who became Eastern Roman emperor and won the war with Persia | +0.1 | 2–0–0 | 578–581 |
+| 1,258 | Ludwig von Wallmoden-Gimborn | Austrian general | +0.1 | 2–1–0 | 1809–1813 |
+| 1,259 | Wakisaka Yasuharu | 16/17th-century Japanese warlord (daimyō) of Awaji Island | +0.1 | 1–2–0 | 1592 |
+| 1,260 | John H. Hay | United States Army general | +0.1 | 3–0–0 | 1967–1968 |
+| 1,261 | Peter Rich | Rhodesian officer in the Bush War | +0.1 | 3–0–0 | 1968–1971 |
+| 1,262 | Gabre Heard | Ethiopian general in Somalia, called the “Butcher of Mogadishu” by his critics | +0.1 | 3–0–0 | 2006–2007 |
+| 1,263 | Troy H. Middleton | US Army general | +0.1 | 3–0–1 | 1944 |
+| 1,264 | Ibrahim Adil Shah I | Sultan of Bijapur | +0.1 | 1–2–0 | 1549–1557 |
+| 1,265 | Mohsen Rezaei | Commander of Iran's Revolutionary Guards in the war against Iraq | +0.1 | 3–2–0 | 1982–1988 |
+| 1,266 | Trần Quý Hai | Lieutenant general in the People's Army of Vietnam | +0.1 | 0–2–2 | 1953–1972 |
+| 1,267 | David Musuguri | Tanzanian military officer | +0.1 | 4–0–0 | 1979 |
+| 1,268 | Reza Shah | Officer of the Cossack Brigade who became shah of Iran | +0.1 | 1–1–0 | 1919–1921 |
+| 1,269 | Constand Viljoen | South African Army officer and politician | +0.1 | 2–1–0 | 1975–1978 |
+| 1,270 | Paavo Talvela | Finnish general | +0.1 | 2–0–1 | 1939–1941 |
+| 1,271 | Bilal Ag Acherif | Tuareg military leader | +0.1 | 2–1–0 | 2012–2013 |
+| 1,272 | Constantin Prezan | Romanian general during World War I | +0.1 | 4–2–0 | 1916–1918 |
+| 1,273 | Amalric of Jerusalem | Crusader king who tried again and again to conquer Egypt | +0.1 | 1–2–1 | 1163–1169 |
+| 1,274 | Douglas H. Cooper | Confederate general who led Native American troops | +0.1 | 4–4–0 | 1861–1864 |
+| 1,275 | Pope Julius II | The “Warrior Pope”, who led campaigns himself | +0.1 | 1–0–0 | 1511 |
+| 1,276 | Marcin Borelowski | Polish leader in the January Uprising against Russia | +0.1 | 2–1–0 | 1863 |
+| 1,277 | Peter Tordenskjold | Norwegian naval hero who destroyed a Swedish fleet at Dynekilen | +0.1 | 2–2–0 | 1716–1719 |
+| 1,278 | Edmund Kirby Smith | Confederate States Army general | +0.1 | 1–2–0 | 1862–1864 |
+| 1,279 | Miguel Miramón | Mexican president at 27, shot together with Emperor Maximilian | +0.1 | 4–4–0 | 1858–1860 |
+| 1,280 | Ptolemy IV | King of Egypt who won the huge battle of Raphia | +0.1 | 1–0–0 | 217 BC |
+| 1,281 | Plutarco Elías Calles | Mexican general who beat Pancho Villa at Agua Prieta, later president | +0.1 | 1–0–0 | 1915 |
+| 1,282 | Shōji Nishimura | Japanese admiral who went down with his ships in Surigao Strait | +0.1 | 1–1–0 | 1942–1944 |
+| 1,283 | Abd Allah ibn al-Zubayr | Caliph in Mecca who fought the Umayyads until his death | +0.1 | 1–1–0 | 683–692 |
+| 1,284 | Constans II | Byzantine emperor who lost a great sea battle to the Arabs | +0.1 | 1–1–0 | 654–655 |
+| 1,285 | Vladimir Stoychev | Bulgarian Army officer | +0.1 | 5–1–0 | 1944–1945 |
+| 1,286 | Alonso Fernández de Lugo | Andalusian military man and administrator | +0.1 | 2–1–0 | 1494 |
+| 1,287 | Akechi Mitsuhide | 16th-century samurai; assassin of Oda Nobunaga | +0.1 | 1–2–0 | 1582 |
+| 1,288 | Count of Tessé | French marshal and diplomat of Louis XIV | +0.1 | 2–3–0 | 1701–1707 |
+| 1,289 | Yuan Shikai | Chinese general who became president and then made himself emperor | +0.1 | 1–0–0 | 1911 |
+| 1,290 | Michael II | Byzantine soldier who took the throne after a murder plot | +0.1 | 1–0–0 | 825 |
+| 1,291 | Kuroki Tamemoto | Japanese general | +0.1 | 3–0–0 | 1904 |
+| 1,292 | Ishida Mitsunari | Politician in Sengoku Period | +0.1 | 2–1–0 | 1590–1600 |
+| 1,293 | Andrei Rosenberg | Russian general of the infantry | +0.1 | 2–1–0 | 1799 |
+| 1,294 | Estanislao del Canto | Chilean military officer | +0.1 | 2–1–0 | 1882–1891 |
+| 1,295 | Odo the Great | 8th-century Duke of Aquitaine | +0.1 | 2–1–0 | 721–732 |
+| 1,296 | Emperor Charles V | Ruler of the first empire on which the sun never set | +0.1 | 3–3–0 | 1535–1554 |
+| 1,297 | Josias von Heeringen | Prussian minister of war and army commander of 1914 | 0.0 | 1–0–0 | 1914 |
+| 1,298 | Đỗ Cao Trí | South Vietnamese commander | 0.0 | 3–0–1 | 1964–1971 |
+| 1,299 | György Kmety | Hungarian soldier | 0.0 | 2–1–0 | 1849 |
+| 1,300 | Williams Rebolledo | Chilean admiral | 0.0 | 1–1–1 | 1865–1879 |
+| 1,301 | Hasdrubal Gisco | Carthaginian general who lost to Scipio in Spain and Africa | 0.0 | 1–3–0 | 206 BC–203 BC |
+| 1,302 | Abdul-Amir Yarallah | Chief of the General Staff of the Armed Forces of Iraq | 0.0 | 3–0–0 | 2016–2017 |
+| 1,303 | Ferdinand Foch | French marshal who led all the Allied armies to victory in 1918 | 0.0 | 1–0–3 | 1914–1918 |
+| 1,304 | Samuel de Champlain | French explorer and soldier who founded Quebec in 1608 and drew the first accurate maps of the region | 0.0 | 2–1–0 | 1609–1628 |
+| 1,305 | Jassa Singh Ahluwalia | Sikh leader who founded the state of Kapurthala | 0.0 | 4–1–2 | 1757–1770 |
+| 1,306 | Jean Guiton | Mayor and admiral of the Huguenots of La Rochelle | 0.0 | 0–1–2 | 1621–1627 |
+| 1,307 | Louis the Pious | Charlemagne’s son, who took Barcelona | 0.0 | 1–0–0 | 800 |
+| 1,308 | Jeffery Amherst | British Army general | 0.0 | 3–0–0 | 1758–1760 |
+| 1,309 | Abu Bakr | Closest friend of Muhammad and first caliph after his death | 0.0 | 3–0–0 | 632 |
+| 1,310 | Diego de Almagro | Conquistador who took Peru with Pizarro and then fought him | 0.0 | 1–1–0 | 1536–1537 |
+| 1,311 | Sviatoslav I | Warrior prince of Kiev who brought down the empires of the Khazars and the Bulgarians | 0.0 | 1–1–1 | 967–971 |
+| 1,312 | Radomir Putnik | Serbian field marshal who threw back the Austrians in 1914 | 0.0 | 4–2–0 | 1912–1915 |
+| 1,313 | Jean Degoutte | French general | 0.0 | 4–0–0 | 1918 |
+| 1,314 | Ali | Fourth caliph and first imam of the Shia, a cousin of Muhammad | 0.0 | 2–0–1 | 656–658 |
+| 1,315 | Władysław II Jagiełło | Last pagan ruler of Lithuania, who became king of Poland and beat the Teutonic Knights at Grunwald | 0.0 | 2–1–0 | 1410 |
+| 1,316 | Hassan Dahir Aweys | Somali militant | 0.0 | 1–2–1 | 2006–2010 |
+| 1,317 | Iskandar Muda | Sultan who made Aceh the strongest state in its region | 0.0 | 1–1–0 | 1606–1615 |
+| 1,318 | Tovmas Nazarbekian | Armenian military commander | 0.0 | 2–1–0 | 1915–1918 |
+| 1,319 | Yohannes IV | Emperor of Ethiopia who beat an Egyptian invasion and fell against the Mahdists | 0.0 | 3–1–0 | 1871–1889 |
+| 1,320 | Julian Ewell | United States Army officer | 0.0 | 4–0–0 | 1968–1969 |
+| 1,321 | Friedrich Sixt von Armin | German general who held Flanders in 1917 | 0.0 | 1–0–0 | 1914 |
+| 1,322 | Manuel Piar | Venezuelan general | 0.0 | 2–1–0 | 1813–1817 |
+| 1,323 | Mykhailo Omelianovych-Pavlenko | Supreme Commander of the Ukrainian Galician Army | 0.0 | 2–1–0 | 1919–1920 |
+| 1,324 | John B. Floyd | Confederate general who fled from Fort Donelson | 0.0 | 1–1–0 | 1861 |
+| 1,325 | François Gaston de Lévis | Montcalm's second in command, who fought on for French Canada | 0.0 | 1–1–0 | 1760 |
+| 1,326 | John O'Neill | Officer in the American Civil War & member of the Fenian Brotherhood | 0.0 | 2–2–0 | 1866–1870 |
+| 1,327 | Liu Bei | Chinese warlord, founder of one of the Three Kingdoms | 0.0 | 2–2–0 | 202–222 |
+| 1,328 | William Wallace | Scottish knight who beat the English at Stirling Bridge and became a legend | 0.0 | 3–2–0 | 1297–1304 |
+| 1,329 | Carlos Frederico Lecor, Viscount of Laguna | Portuguese-born Brazilian general and politician | 0.0 | 2–0–1 | 1814–1823 |
+| 1,330 | John S. Bowen | Confederate general who died just after the fall of Vicksburg | 0.0 | 1–1–0 | 1863 |
+| 1,331 | Friedrich Paulus | German field marshal who lost his army at Stalingrad | 0.0 | 1–1–0 | 1942 |
+| 1,332 | Jacob van Wassenaer Obdam | Dutch nobleman and naval officer | 0.0 | 1–1–1 | 1658–1665 |
+| 1,333 | Jacques Massu | French general of the Battle of Algiers, who first supported the use of torture and later condemned it | 0.0 | 2–2–0 | 1956–1958 |
+| 1,334 | Guy of Lusignan | King of Jerusalem who lost his army and his kingdom to Saladin | 0.0 | 0–1–1 | 1183–1187 |
+| 1,335 | John VI Kantakouzenos | Byzantine general who became emperor and ended as a monk | 0.0 | 1–0–0 | 1345 |
+| 1,336 | Philip IV of France | French king known as Philip the Fair, who won at Mons-en-Pévèle | 0.0 | 1–0–0 | 1304 |
+| 1,337 | Henry of Grosmont, Duke of Lancaster | English soldier and diplomat | 0.0 | 2–1–0 | 1345–1356 |
+| 1,338 | Orozimbo Barbosa | Chilean politician and military figure | 0.0 | 2–1–0 | 1880–1891 |
+| 1,339 | Valens | Roman emperor who was killed by the Goths at Adrianople | 0.0 | 2–1–0 | 366–378 |
+| 1,340 | Lord Kitchener | British general who conquered Sudan and later raised a huge army of volunteers | 0.0 | 4–0–0 | 1896–1898 |
+| 1,341 | Constantius III | Roman general who won back much of Gaul, then briefly emperor | 0.0 | 1–0–0 | 411 |
+| 1,342 | Lord Raglan | British commander in the Crimea, whose unclear order doomed the Light Brigade | 0.0 | 3–0–1 | 1854 |
+| 1,343 | George Collier | Royal Navy officer and politician | 0.0 | 2–1–0 | 1777–1781 |
+| 1,344 | Edmund Ironside | King of the English for seven months in 1016, who fought Cnut for his crown | 0.0 | 2–1–0 | 1016 |
+| 1,345 | Lin Biao | Communist marshal who led Mao’s army into Beijing in the Chinese Civil War | 0.0 | 5–2–0 | 1937–1948 |
+| 1,346 | Daulat Rao Sindhia | Maharaja of Gwalior | 0.0 | 1–2–0 | 1801–1803 |
+| 1,347 | William J. Hardee | Confederate general who wrote the army's textbook on tactics | 0.0 | 0–0–2 | 1864–1865 |
+| 1,348 | Charles VIII of France | French king who marched through Italy with his new artillery | 0.0 | 1–0–0 | 1495 |
+| 1,349 | Isaac I Komnenos | Byzantine general who took the throne by force in 1057 | 0.0 | 1–0–0 | 1057 |
+| 1,350 | Marcus Petreius | Pompey's old general who fought Caesar in Spain and Africa | 0.0 | 1–0–0 | 62 BC |
+| 1,351 | Sō Yoshitoshi | Japanese lord of the island of Tsushima who fought in Korea | 0.0 | 1–0–0 | 1592 |
+| 1,352 | Eduard von Böhm-Ermolli | Austrian field marshal on the Galician front | 0.0 | 2–0–0 | 1917–1918 |
+| 1,353 | Cato the Elder | Roman soldier, senator and historian who opposed the spread of Greek ways | 0.0 | 3–0–0 | 195 BC |
+| 1,354 | Hope Grant | British Army officer | 0.0 | 3–0–0 | 1860 |
+| 1,355 | Władysław Sikorski | Polish general and prime minister in exile during the Second World War | 0.0 | 3–1–0 | 1919–1920 |
+| 1,356 | Christian II of Denmark | Danish king who took Stockholm and had Sweden’s leaders killed | 0.0 | 1–1–0 | 1518–1520 |
+| 1,357 | Guglielmo Pepe | Italian general | 0.0 | 1–2–0 | 1815–1848 |
+| 1,358 | Pande Petrovski | Macedonian general who planned the operations against the uprising of 2001 | 0.0 | 1–3–2 | 2001 |
+| 1,359 | Diviš Bořek of Miletínek | Captain of the Hussites | 0.0 | 1–2–0 | 1423–1434 |
+| 1,360 | Henrik Bielke | Norwegian-Danish military officer | 0.0 | 0–1–3 | 1645–1659 |
+| 1,361 | Pelagius of Asturias | Visigothic nobleman who began the Christian reconquest of Spain | 0.0 | 1–0–0 | 722 |
+| 1,362 | Vasili III of Russia | Grand prince of Moscow who took Smolensk | 0.0 | 1–0–0 | 1514 |
+| 1,363 | Prince Kitashirakawa Yoshihisa | Japanese politician | 0.0 | 3–0–0 | 1895 |
+| 1,364 | Constantius Chlorus | Roman emperor and father of Constantine the Great | 0.0 | 2–0–0 | 298 |
+| 1,365 | Aslan Maskhadov | Chechen commander who took Grozny in 1996, later president | 0.0 | 1–1–0 | 1996–1999 |
+| 1,366 | Angelo Iachino | Italian admiral | 0.0 | 1–3–1 | 1941–1942 |
+| 1,367 | Miltiades | Athenian general who beat the Persians at Marathon | 0.0 | 1–0–0 | 490 BC |
+| 1,368 | Mohammad Daoud Khan | Afghan officer who ended the monarchy and became president | 0.0 | 1–0–0 | 1945 |
+| 1,369 | Nicolaus Copernicus | Astronomer who also held Allenstein against the Teutonic Knights | 0.0 | 1–0–0 | 1521 |
+| 1,370 | Vlastimir Đorđević | Serbian police general, convicted of war crimes against Albanians in the Kosovo War | 0.0 | 3–0–0 | 1997–1998 |
+| 1,371 | Charles Cousin-Montauban, Comte de Palikao | French general and statesman | 0.0 | 3–0–0 | 1860 |
+| 1,372 | Lazare Carnot | Mathematician who organized the armies of the French Revolution | 0.0 | 0–0–1 | 1814 |
+| 1,373 | Nikolai Baratov | Russian general | 0.0 | 2–1–0 | 1915–1916 |
+| 1,374 | Iyad Ag Ghali | Malian Tuareg militant | 0.0 | 2–1–0 | 1990–2013 |
+| 1,375 | Constantius II | Son of Constantine the Great, at war with Persia and with rival emperors | 0.0 | 3–2–1 | 337–360 |
+| 1,376 | Carl A. Youngdale | United States Marine Corps general | 0.0 | 3–0–0 | 1968 |
+| 1,377 | Pedro I of Brazil | First emperor of Brazil, who later fought in Portugal | 0.0 | 1–0–0 | 1832 |
+| 1,378 | Al-Ma'mun | Caliph who made Baghdad a centre of science | 0.0 | 1–0–0 | 832 |
+| 1,379 | Henry IV of England | King who took the crown from his cousin Richard II and had to fight one rebellion after another | 0.0 | 2–1–0 | 1387–1403 |
+| 1,380 | Francis I of France | French king who won at Marignano and was captured at Pavia | 0.0 | 1–1–0 | 1515–1525 |
+| 1,381 | Maximilian Ulysses Browne | Austrian field marshal | 0.0 | 1–2–0 | 1745–1756 |
+| 1,382 | Thomas Howard, Duke of Norfolk | English nobleman who destroyed the Scottish army at Flodden | 0.0 | 1–0–0 | 1513 |
+| 1,383 | James A. Garfield | Union general who won at Middle Creek, later U.S. president | 0.0 | 1–0–0 | 1862 |
+| 1,384 | Dmitry Senyavin | Imperial Russian Navy officer | 0.0 | 2–1–0 | 1806–1807 |
+| 1,385 | Carlo Doria | Italian general | 0.0 | 2–1–0 | 1621–1630 |
+| 1,386 | Tōdō Takatora | Samurai lord and builder of castles who changed his master seven times | 0.0 | 2–2–0 | 1592–1615 |
+| 1,387 | Trần Văn Trà | North Vietnamese commander | 0.0 | 1–2–2 | 1965–1972 |
+| 1,388 | Allen H. Turnage | United States Marine Corps general | 0.0 | 3–0–0 | 1943 |
+| 1,389 | Shaka | Zulu king who turned his army into a formidable force | 0.0 | 1–0–0 | 1818 |
+| 1,390 | Mikhail Artemyevich Muravyov | Russian general | 0.0 | 2–1–0 | 1918 |
+| 1,391 | Markian Popov | Soviet general | 0.0 | 1–1–1 | 1941 |
+| 1,392 | Pulakeshin II | Chalukya Emperor | 0.0 | 2–2–0 | 618–642 |
+| 1,393 | Francisco Castillo Fajardo, Marquis of Villadarias | Spanish army officer | 0.0 | 1–2–0 | 1702–1710 |
+| 1,394 | Aaron Merrill | American admiral who fought by radar in the Solomon Islands | 0.0 | 2–0–0 | 1943 |
+| 1,395 | Maeda Toshiie | Oda Nobunaga's general, famous for his spear | 0.0 | 1–0–0 | 1590 |
+| 1,396 | Mwita Marwa | Tanzanian officer in the war against Idi Amin | 0.0 | 4–0–0 | 1979 |
+| 1,397 | Hernando Pizarro | Spanish conquistador, one of the Pizarro brothers who conquered Peru | 0.0 | 2–1–0 | 1536–1538 |
+| 1,398 | Ramón de Cardona | Spanish politician and general | 0.0 | 2–1–0 | 1505–1513 |
+| 1,399 | Nguyễn Văn Minh | 'Minh Đờn' | 0.0 | 2–1–0 | 1965–1972 |
+| 1,400 | Henri Winkelman | Dutch military officer | 0.0 | 1–2–0 | 1940 |
+| 1,401 | Donn J. Robertson | U.S. Marine Corps general | 0.0 | 3–0–0 | 1968 |
+| 1,402 | Harun al-Rashid | Caliph in Baghdad at the start of Islam’s golden age | 0.0 | 1–0–0 | 804 |
+| 1,403 | Ras Makonnen | Ethiopian general and father of Emperor Haile Selassie | 0.0 | 1–0–0 | 1895 |
+| 1,404 | Piri Reis | Ottoman admiral famous for his map of the world | 0.0 | 1–0–0 | 1552 |
+| 1,405 | Oliver Hazard Perry | American naval hero of Lake Erie | 0.0 | 1–0–0 | 1813 |
+| 1,406 | Oreste Baratieri | Italian military officer and colonial administrator | 0.0 | 2–1–0 | 1894–1896 |
+| 1,407 | Abu Sa'id Mirza | Sultan of the Timurid Empire | 0.0 | 2–2–0 | 1458–1469 |
+| 1,408 | Michelangelo Colli | General of Piedmont against Bonaparte in 1796 | 0.0 | 2–4–0 | 1793–1797 |
+| 1,409 | Charles the Fat | Last ruler of a united Frankish empire | 0.0 | 1–0–0 | 882 |
+| 1,410 | Habis Majali | Jordanian general | 0.0 | 1–1–1 | 1948–1970 |
+| 1,411 | Michael the Brave | Prince who was the first to rule all Romanian lands | 0.0 | 4–2–0 | 1595–1601 |
+| 1,412 | Ptolemy VI | King of Egypt who died of wounds after his greatest victory | 0.0 | 1–0–0 | 145 BC |
+| 1,413 | Li Yuan (Emperor Gaozu of Tang) | Governor who rebelled and founded China’s Tang dynasty | 0.0 | 1–0–0 | 617 |
+| 1,414 | Malik-Shah I | Sultan at the height of Seljuk power | 0.0 | 1–0–0 | 1073 |
+| 1,415 | Cambyses II | Persian king who conquered Egypt | 0.0 | 1–0–0 | 525 BC |
+| 1,416 | Abd al-Malik | Umayyad caliph who reunited the Caliphate after a civil war | 0.0 | 1–0–0 | 691 |
+| 1,417 | Hyde Parker | Royal Navy officer | 0.0 | 2–0–1 | 1762–1781 |
+| 1,418 | Dzhokhar Dudayev | Soviet air force officer who led Chechnya’s fight for independence | 0.0 | 1–1–0 | 1994–1996 |
+| 1,419 | Bernard Szumborski | Mercenary captain of the Teutonic Order in the Thirteen Years' War | 0.0 | 2–1–0 | 1454–1460 |
+| 1,420 | Hayreddin Barbarossa | Corsair who made the Ottomans masters of the Mediterranean | 0.0 | 6–3–0 | 1519–1544 |
+| 1,421 | George II of Great Britain | Last British king who led an army in battle, at Dettingen | 0.0 | 1–0–0 | 1743 |
+| 1,422 | Pavel Nakhimov | Russian admiral who won at Sinop and died defending Sevastopol | 0.0 | 1–0–0 | 1853 |
+| 1,423 | Eberhard von Vegesack | German-born Swedish general of the wars against Russia and Norway | 0.0 | 2–1–1 | 1808–1814 |
+| 1,424 | Johann Georg Christian, Prince of Lobkowicz | Austrian field marshal | 0.0 | 1–2–0 | 1742–1744 |
+| 1,425 | Anders Bille | Danish general | 0.0 | 1–2–0 | 1644–1657 |
+| 1,426 | Pavlo Skoropadsky | Ukrainian general who ruled his country as hetman in 1918 | 0.0 | 1–0–0 | 1917 |
+| 1,427 | Charles Green | Australian infantry battalion commander | 0.0 | 3–0–0 | 1950 |
+| 1,428 | Mariano Matamoros | Mexican priest | 0.0 | 2–1–0 | 1812–1814 |
+| 1,429 | José Trinidad Cabañas | Honduran military general and politician | 0.0 | 2–1–0 | 1845–1863 |
+| 1,430 | Constantine VI | Byzantine emperor who struggled with his mother Irene for power | 0.0 | 1–1–0 | 792–795 |
+| 1,431 | Hamilcar | Carthaginian general in the First Punic War | 0.0 | 1–2–0 | 259 BC–256 BC |
+| 1,432 | Malik ibn Awf | Companion of Muhammad | 0.0 | 0–2–1 | 630 |
+| 1,433 | Tadeusz Kościuszko | Hero of both Poland and the American Revolution | 0.0 | 2–3–1 | 1782–1794 |
+| 1,434 | Min Aung Hlaing | Burmese general who seized power in 2021, blamed by United Nations investigators for the genocide of the Rohingya | 0.0 | 1–0–0 | 2015 |
+| 1,435 | Marwan I | Umayyad caliph for less than a year, who won at Marj Rahit | 0.0 | 1–0–0 | 684 |
+| 1,436 | Zheng He | Chinese admiral who led seven great voyages across the Indian Ocean | 0.0 | 1–0–0 | 1407 |
+| 1,437 | Al-Mansur | Caliph who founded Baghdad | 0.0 | 1–0–0 | 749 |
+| 1,438 | Qasem Soleimani | Commander of Iran’s Quds Force, killed by the United States in January 2020 | 0.0 | 4–0–0 | 2012–2017 |
+| 1,439 | Miles Dempsey | British Army general | 0.0 | 3–0–1 | 1944–1945 |
+| 1,440 | Ismail I of Granada | Sultan of Granada | 0.0 | 2–1–0 | 1316–1325 |
+| 1,441 | Trunajaya | 17th-century Javanese prince and warlord | 0.0 | 2–1–0 | 1676–1677 |
+| 1,442 | Theepan | Sri Lankan Tamil militant | 0.0 | 1–1–1 | 1993–2006 |
+| 1,443 | Mutassim Gaddafi | Libyan military officer and National Security Advisor of Libya | 0.0 | 0–1–2 | 2011 |
+| 1,444 | Childebert I | Frankish king of Paris, one of the four sons of Clovis | 0.0 | 1–0–0 | 532 |
+| 1,445 | Sam Houston | Texan general who beat Mexico at San Jacinto | 0.0 | 1–0–0 | 1836 |
+| 1,446 | Duke of Argyll | Scottish general who stopped the Jacobites at Sheriffmuir | 0.0 | 2–0–1 | 1706–1715 |
+| 1,447 | Ramesses II | Pharaoh who fought the Hittites at Kadesh | 0.0 | 1–0–1 | 1274 BC–1269 BC |
+| 1,448 | Federico Gravina | Spanish Navy officer | 0.0 | 1–1–1 | 1805 |
+| 1,449 | Pedro III Fajardo, Marquis of Los Vélez | Spanish soldier and noble | 0.0 | 2–1–0 | 1640–1641 |
+| 1,450 | Oscar de Négrier | 19th-century French general | 0.0 | 2–1–0 | 1885 |
+| 1,451 | George Murray | Scottish army officer | 0.0 | 1–1–1 | 1745–1746 |
+| 1,452 | Nikolay Kamensky | Young Russian general who beat the Swedes in Finland and then fought the Turks | 0.0 | 4–4–0 | 1807–1810 |
+| 1,453 | Odo of France | Count who held Paris against the Vikings and became king | 0.0 | 1–0–0 | 885 |
+| 1,454 | António Luís de Sousa, Marquis of Minas | Portuguese general and noble | 0.0 | 3–0–0 | 1706 |
+| 1,455 | Saif al-Islam Gaddafi | Son of Libya’s leader Muammar Gaddafi, accused of crimes against humanity | 0.0 | 0–0–1 | 2011 |
+| 1,456 | Constantine IV | Byzantine emperor who held Constantinople against the Arabs | 0.0 | 1–1–0 | 674–680 |
+| 1,457 | Gordian III | Roman emperor who came to the throne at the age of thirteen | 0.0 | 1–1–0 | 243–244 |
+| 1,458 | Simko Shikak | Kurdish leader | 0.0 | 3–2–0 | 1918–1921 |
+| 1,459 | Norman Schwarzkopf | American general who drove Iraq out of Kuwait in 1991 | 0.0 | 1–0–0 | 1991 |
+| 1,460 | Gediminas | Grand duke who made Lithuania a great power | 0.0 | 1–0–0 | 1320 |
+| 1,461 | Zhu Yuanzhang (Hongwu Emperor) | Orphan and monk who founded China’s Ming dynasty | 0.0 | 1–0–0 | 1363 |
+| 1,462 | Christopher Columbus | Explorer who opened the way to the Americas and fought their people | 0.0 | 1–0–0 | 1495 |
+| 1,463 | Holland "Howlin' Mad" Smith | US Marine general, a father of modern landings from the sea | 0.0 | 5–0–0 | 1916–1945 |
+| 1,464 | Henry the Fowler | Founder of the medieval German kingdom, who beat the Slavs and the Magyars | 0.0 | 2–1–0 | 919–933 |
+| 1,465 | Antalas | Chieftain of the Frexenses | 0.0 | 2–1–0 | 529–546 |
+| 1,466 | Saint Louis | King of France who was captured on crusade and later made a saint | 0.0 | 2–2–0 | 1242–1250 |
+| 1,467 | Ōtomo Sōrin | Japanese feudal lord | 0.0 | 1–2–0 | 1561–1578 |
+| 1,468 | Lautaro | 16th-century leader of the Mapuche people | 0.0 | 1–2–0 | 1554–1557 |
+| 1,469 | Simon Bolivar Buckner | Confederate Army general and American politician | 0.0 | 1–2–0 | 1862–1863 |
+| 1,470 | Philip Chetwode | British cavalry general in France and Palestine | 0.0 | 2–0–0 | 1917–1918 |
+| 1,471 | Mohammed Shuwa | Nigerian general who fought against Biafra | 0.0 | 1–0–0 | 1969 |
+| 1,472 | Herod the Great | King of Judea under Rome, known for his huge buildings | 0.0 | 1–0–0 | 37 BC |
+| 1,473 | Liu Bocheng | Marshal of communist China, known as a master of strategy | 0.0 | 2–0–0 | 1948–1950 |
+| 1,474 | Nguyễn Văn Toàn | South Vietnamese general | 0.0 | 2–1–1 | 1967–1975 |
+| 1,475 | James Stanhope | British general in Spain and later head of the government | 0.0 | 1–1–0 | 1708–1710 |
+| 1,476 | Pierre Dupont de l'Étang | French army officer and politician | 0.0 | 1–1–1 | 1805–1808 |
+| 1,477 | Shimazu Yoshihisa | Japanese feudal lord of Satsuma Province | 0.0 | 3–2–0 | 1576–1587 |
+| 1,478 | Mihail Savov | Bulgarian general | 0.0 | 1–1–1 | 1913 |
+| 1,479 | Petru Rareș | Voivode of Moldavia | 0.0 | 2–2–0 | 1529–1538 |
+| 1,480 | Enrique Peñaranda | Bolivian commander in the Chaco War and later president | 0.0 | 4–10–3 | 1933–1935 |
+| 1,481 | Pyotr Wrangel | The “Black Baron”, last commander-in-chief of the Whites in southern Russia | 0.0 | 2–2–0 | 1918–1920 |
+| 1,482 | Ugo Cavallero | Italian general | 0.0 | 1–3–0 | 1940–1941 |
+| 1,483 | Asparuh | Bulgar khan who founded the First Bulgarian Empire | 0.0 | 1–0–0 | 680 |
+| 1,484 | John the Fearless | Duke of Burgundy who had a rival murdered and was later assassinated | 0.0 | 1–0–0 | 1408 |
+| 1,485 | James I of Scotland | Scottish king captured by English pirates as a boy | 0.0 | 1–0–0 | 1429 |
+| 1,486 | John Parke | Union general and Burnside's chief of staff | 0.0 | 1–0–0 | 1865 |
+| 1,487 | Cambyses I | King of Anshan and father of Cyrus the Great | 0.0 | 1–0–0 | 551 BC |
+| 1,488 | Ragnar Lodbrok | Legendary Viking hero said to have raided Paris | 0.0 | 1–0–0 | 845 |
+| 1,489 | António França | Angolan footballer and politician | 0.0 | 1–0–2 | 1975–1988 |
+| 1,490 | Vladimir Monomakh | Grand prince of Kiev, feared by the Polovtsians of the steppe | 0.0 | 1–0–0 | 1111 |
+| 1,491 | James II of Scotland | Scottish king killed by an exploding cannon at Roxburgh | 0.0 | 1–0–0 | 1460 |
+| 1,492 | François Certain de Canrobert | Marshal of France | 0.0 | 2–0–1 | 1854 |
+| 1,493 | Nikolai Linevich | Russian military leader | 0.0 | 3–1–0 | 1900 |
+| 1,494 | Simon de Montfort | English nobleman who beat his king and ruled England for a year | 0.0 | 1–2–0 | 1264–1265 |
+| 1,495 | Francis Grenfell | British Army officer | 0.0 | 3–0–0 | 1885–1889 |
+| 1,496 | Thutmose III | Egypt’s greatest warrior pharaoh, who won at Megiddo | 0.0 | 1–0–0 | 1457 BC |
+| 1,497 | Merneptah | Pharaoh who beat a Libyan army at Perire | 0.0 | 1–0–0 | 1208 BC |
+| 1,498 | Mykhailo Doroshenko | Ukrainian Hetman | 0.0 | 2–1–0 | 1624–1628 |
+| 1,499 | James Oglethorpe | British army officer, politician and colonial administrator | 0.0 | 2–1–0 | 1740–1742 |
+| 1,500 | Tigranes the Great | King who made Armenia a great power until the Romans beat him at his own capital | 0.0 | 1–2–0 | 69 BC–66 BC |
+| 1,501 | Rama Raya | Regent of Vijayanagara | 0.0 | 5–2–1 | 1543–1565 |
+| 1,502 | Nicias | Athenian general who lost everything at Syracuse | 0.0 | 1–0–0 | 426 BC |
+| 1,503 | John the Blind | Blind king of Bohemia who died fighting at Crécy | 0.0 | 1–0–0 | 1315 |
+| 1,504 | William Slim | British Army field marshal, Governor-General of Australia, and author | 0.0 | 2–1–0 | 1940–1945 |
+| 1,505 | François de Charette | French military officer and politician | 0.0 | 2–1–0 | 1793 |
+| 1,506 | Michael Collins | Irish revolutionary killed in the civil war | 0.0 | 1–1–0 | 1922 |
+| 1,507 | Henry VIII | English king with six wives and expensive wars in France | 0.0 | 2–0–0 | 1513–1544 |
+| 1,508 | Sancho I of Portugal | Portuguese king who took Silves and lost it again | 0.0 | 2–0–0 | 1178–1189 |
+| 1,509 | Louis IV, Holy Roman Emperor | Bavarian duke who beat his Habsburg cousin for the German crown and quarrelled with the pope | 0.0 | 2–1–0 | 1313–1326 |
+| 1,510 | Albert I of Germany | One-eyed Habsburg who won the German crown | 0.0 | 1–1–0 | 1298–1307 |
+| 1,511 | Vologases IV | King of Kings of the Parthian Empire | 0.0 | 1–2–0 | 163–165 |
+| 1,512 | Pedro Caro Sureda, Marquis of La Romana | Spanish army officer and noble | 0.0 | 1–2–0 | 1808–1809 |
+| 1,513 | Casimir the Great | Polish king who preferred treaties to war | 0.0 | 1–0–0 | 1341 |
+| 1,514 | Drusus the Elder | Roman general who led the first big campaigns across the Rhine | 0.0 | 1–0–0 | 11 BC |
+| 1,515 | Olusegun Obasanjo | Nigerian general who was later elected president | 0.0 | 1–0–0 | 1970 |
+| 1,516 | Ion Antonescu | Romanian dictator in the Second World War, executed for war crimes | 0.0 | 2–0–0 | 1941 |
+| 1,517 | Hezekiah | King of Judah who held Jerusalem against the Assyrians | 0.0 | 0–0–1 | 701 BC |
+| 1,518 | Sten Sture the Elder | Regent of Sweden | 0.0 | 3–1–0 | 1470–1497 |
+| 1,519 | Enzo of Sardinia | King of Sardinia | 0.0 | 1–1–1 | 1241–1249 |
+| 1,520 | Thrasybulus | Athenian general who brought back democracy | 0.0 | 3–3–0 | 411 BC–394 BC |
+| 1,521 | Oldřich II of Rosenberg | Bohemian nobleman | 0.0 | 1–2–0 | 1420–1435 |
+| 1,522 | Nikephoros I | Byzantine emperor who was killed while invading Bulgaria | 0.0 | 1–2–0 | 804–811 |
+| 1,523 | Abdul Kerim Pasha | Ottoman commander | 0.0 | 1–3–0 | 1915–1916 |
+| 1,524 | Jason Amerine | U.S. Special Forces officer in Afghanistan | 0.0 | 3–0–0 | 2001 |
+| 1,525 | Slobodan Praljak | Bosnian Croat general convicted of war crimes | 0.0 | 1–0–0 | 1994 |
+| 1,526 | James Dutton | Royal Marines officer and former Governor of Gibraltar | 0.0 | 3–0–0 | 2003–2004 |
+| 1,527 | Stefan Lazarević | Serbian prince and poet who first fought for the Ottomans and then broke away from them | 0.0 | 1–0–2 | 1394–1402 |
+| 1,528 | Bon-Adrien Jeannot de Moncey | French marshal | 0.0 | 2–1–0 | 1794–1808 |
+| 1,529 | False Dmitry I | Impostor who said he was the son of Ivan the Terrible and became tsar | 0.0 | 1–1–0 | 1604–1605 |
+| 1,530 | Anatoly Stessel | Russian general who gave up Port Arthur | 0.0 | 1–1–0 | 1900–1904 |
+| 1,531 | James IV of Scotland | Scottish king killed at Flodden | 0.0 | 1–1–0 | 1488–1513 |
+| 1,532 | William Walker | American physician, lawyer, journalist, and mercenary | 0.0 | 1–2–1 | 1855–1856 |
+| 1,533 | Kâzım Karabekir | Turkish general who won the war in the east for the new Turkey | 0.0 | 3–3–0 | 1917–1921 |
+| 1,534 | Hoàng Văn Thái | Vietnamese Army General and a communist political figure | 0.0 | 1–2–0 | 1970–1972 |
+| 1,535 | Alfred the Great | King of Wessex who stopped the Vikings | 0.0 | 2–1–0 | 878–885 |
+| 1,536 | Alexandre Maître, Marquis de Bay | French military officer | 0.0 | 2–2–0 | 1707–1712 |
+| 1,537 | Stefan Dušan | Serbian ruler who conquered a large part of the Balkans | 0.0 | 1–0–0 | 1345 |
+| 1,538 | Emilio Mola | Spanish military commander | 0.0 | 2–1–0 | 1936 |
+| 1,539 | Carl Gustav Rehnskiöld | Teacher and right hand of Charles XII of Sweden | 0.0 | 1–1–0 | 1706–1709 |
+| 1,540 | Hassan ibn al-Nu'man | Umayyad general | 0.0 | 2–1–0 | 698–703 |
+| 1,541 | Alexey Kaledin | Russian general | 0.0 | 1–1–1 | 1916–1918 |
+| 1,542 | Joseph Nikolaus de Vins | Austrian general | 0.0 | 2–1–0 | 1790–1795 |
+| 1,543 | Nureddin Pasha | Turkish general of the First World War and the War of Independence, who ordered murders and massacres | 0.0 | 1–2–0 | 1915–1919 |
+| 1,544 | Che Guevara | Argentine guerrilla leader who took Santa Clara in the Cuban Revolution | 0.0 | 1–0–0 | 1958 |
+| 1,545 | Robert Eichelberger | American general who fought under MacArthur in New Guinea and the Philippines | 0.0 | 2–0–0 | 1945 |
+| 1,546 | Philip Vian | Royal Navy Admiral of the Fleet | 0.0 | 3–1–0 | 1940–1944 |
+| 1,547 | James Kenan | American politician | 0.0 | 2–1–0 | 1781 |
+| 1,548 | Anton Sztáray | Austrian general | 0.0 | 1–3–0 | 1796–1800 |
+| 1,549 | Winfield Scott Hancock | United States Army officer | 0.0 | 2–1–0 | 1864 |
+| 1,550 | Ivan Zolotarenko | Ukrainian Cossack leader | 0.0 | 2–1–0 | 1654 |
+| 1,551 | Swein Forkbeard | Danish king who conquered England in 1013 | 0.0 | 1–1–0 | 1000–1004 |
+| 1,552 | Diego Vicente Cañas Portocarrero, Duke del Parque | Spanish army officer | 0.0 | 2–2–0 | 1809 |
+| 1,553 | Syed Ahmad Barelvi | Indian Islamic revivalist and Sufi scholar | 0.0 | 1–2–0 | 1827–1831 |
+| 1,554 | Ferdinand von Wintzingerode | German nobleman and officer | 0.0 | 1–2–0 | 1813–1814 |
+| 1,555 | Vasco da Gama | Portuguese explorer who found the sea route to India | 0.0 | 1–0–0 | 1503 |
+| 1,556 | Claudius Gothicus | Roman emperor named after his victory over the Goths | 0.0 | 1–0–0 | 268 |
+| 1,557 | Ziaur Rahman | Bangladeshi officer in the war of independence, later president | 0.0 | 1–0–0 | 1971 |
+| 1,558 | Miguel Primo de Rivera | Spanish dictator who won the landing at Alhucemas | 0.0 | 1–0–0 | 1925 |
+| 1,559 | Hamid Karzai | Afghan leader who fought the Taliban in 2001 and became president | 0.0 | 2–0–0 | 2001 |
+| 1,560 | Saqr Geroushi | Libyan military officer | 0.0 | 2–1–0 | 2014 |
+| 1,561 | Ibrahim Quli Qutb Shah Wali | Sultan of Golconda | 0.0 | 1–2–0 | 1557–1579 |
+| 1,562 | Sigismund III Vasa | King of Poland at the height of its size, who also claimed the crown of Sweden | 0.0 | 2–2–0 | 1598–1626 |
+| 1,563 | Comte de Guichen | French admiral in the American War of Independence | 0.0 | 0–1–1 | 1780–1781 |
+| 1,564 | Arnulf of Carinthia | East Frankish king who beat the Vikings at Leuven | 0.0 | 1–0–0 | 891 |
+| 1,565 | Malcolm III of Scotland | Scottish king who beat Macbeth and kept invading England | 0.0 | 1–1–0 | 1057–1093 |
+| 1,566 | Juan José Latorre | Chilean Vice Admiral and politician | 0.0 | 1–1–1 | 1879–1880 |
+| 1,567 | Hu Lien | Chinese general and diplomat | 0.0 | 1–2–0 | 1948–1950 |
+| 1,568 | Vespasian | Roman general who came out on top in the Year of the Four Emperors | 0.0 | 1–0–0 | AD 67 |
+| 1,569 | Isaias Afwerki | Rebel leader who has ruled Eritrea since independence | 0.0 | 1–0–0 | 1976 |
+| 1,570 | Afonso III of Portugal | King who finished the reconquest of Portugal | 0.0 | 1–0–0 | 1249 |
+| 1,571 | Tiberius | One of Rome’s best generals and its second emperor | 0.0 | 1–0–0 | 15 BC |
+| 1,572 | Dwight D. Eisenhower | Supreme commander of the Allies in Western Europe, later American president | 0.0 | 2–0–0 | 1944 |
+| 1,573 | T. E. Lawrence | British officer in the Arab Revolt, known as Lawrence of Arabia | 0.0 | 2–0–0 | 1917–1918 |
+| 1,574 | Wanis Abu Khamada | Libyan special forces commander in Benghazi | 0.0 | 2–1–0 | 2014 |
+| 1,575 | Æthelstan | First king of all England, who won at Brunanburh | 0.0 | 1–0–0 | 937 |
+| 1,576 | Abbas II of Persia | Persian shah who took Kandahar | 0.0 | 1–0–0 | 1648 |
+| 1,577 | Vytenis | Grand Duke of Lithuania | 0.0 | 2–1–0 | 1294–1311 |
+| 1,578 | Johann Katzianer | Hungarian noble | 0.0 | 2–1–0 | 1528–1537 |
+| 1,579 | Emiliano Zapata | Leader of the people’s revolution in the Mexican state of Morelos | 0.0 | 1–1–0 | 1911–1912 |
+| 1,580 | Franz Conrad von Hötzendorf | Austria-Hungary’s chief of staff in the First World War | 0.0 | 2–3–1 | 1914–1916 |
+| 1,581 | Piet Cronjé | Boer general who surrendered to the British at Paardeberg | 0.0 | 3–4–0 | 1895–1900 |
+| 1,582 | Duke of Angoulême | French prince who won the Battle of Trocadero in Spain | 0.0 | 1–0–0 | 1823 |
+| 1,583 | Joseph I, Holy Roman Emperor | Habsburg emperor in the War of the Spanish Succession | 0.0 | 1–0–0 | 1704 |
+| 1,584 | Jochi | Son of Genghis Khan and forefather of the Golden Horde’s rulers | 0.0 | 1–0–0 | 1209 |
+| 1,585 | Frederick I of Prussia | Elector of Brandenburg who made himself the first king in Prussia | 0.0 | 1–0–0 | 1689 |
+| 1,586 | Hugh Maguire | Irish nobleman and soldier | 0.0 | 2–1–0 | 1593–1594 |
+| 1,587 | Dmitry Donskoy | First prince of Moscow to challenge the Mongols openly, winner of the Battle of Kulikovo | 0.0 | 2–1–0 | 1378–1382 |
+| 1,588 | Omar Saidou Tall | West African scholar and military leader | 0.0 | 2–1–0 | 1857–1862 |
+| 1,589 | Eduard Shevardnadze | Soviet foreign minister who later ruled independent Georgia | 0.0 | 2–1–0 | 1993 |
+| 1,590 | John III Doukas Vatatzes | Emperor of Nicaea who fought the crusaders around Constantinople | 0.0 | 1–1–0 | 1223–1235 |
+| 1,591 | Victorio | Apache leader | 0.0 | 1–2–0 | 1880 |
+| 1,592 | Hubert de Brienne | French Navy officer | 0.0 | 1–2–0 | 1744–1759 |
+| 1,593 | Valentinian I | Roman emperor who won wars on the Rhine and Danube | 0.0 | 1–0–0 | 368 |
+| 1,594 | John de Vere, Earl of Oxford | Lancastrian who led Henry VII's army at Bosworth | 0.0 | 1–0–0 | 1485 |
+| 1,595 | Frederick William I of Prussia | The “Soldier King”, who doubled the Prussian army | 0.0 | 1–0–0 | 1711 |
+| 1,596 | Chung Il-kwon | South Korean general | 0.0 | 3–0–0 | 1950 |
+| 1,597 | Frederick IV of Denmark | Danish king in the Great Northern War | 0.0 | 1–0–0 | 1711 |
+| 1,598 | John Borlase Warren | British admiral, politician and diplomat | 0.0 | 3–1–0 | 1794–1806 |
+| 1,599 | Józef Haller | General of the Polish Army | 0.0 | 3–1–0 | 1918–1919 |
+| 1,600 | Alexandros Mavrokordatos | Greek politician | 0.0 | 2–1–0 | 1822 |
+| 1,601 | Ubayd Allah ibn Ziyad | Umayyad general and governor | 0.0 | 2–1–0 | 680–686 |
+| 1,602 | Charles George Gordon | British general who became famous in China and died at Khartoum | 0.0 | 2–1–0 | 1863–1884 |
+| 1,603 | Tahmasp I | Shah who came to the throne of Iran as a child and fought a long war against the Ottomans | 0.0 | 1–2–0 | 1528–1548 |
+| 1,604 | Francisco de Melo | 16th/17th-century Portugues nobleman, general of the Spanish Empire | 0.0 | 1–2–0 | 1642–1644 |
+| 1,605 | Wilhelm von Neipperg | Austrian field marshal who lost to Frederick the Great at Mollwitz | 0.0 | 0–1–0 | 1741 |
+| 1,606 | Mao Zedong | Communist leader who won the Chinese Civil War and ruled China | 0.0 | 1–0–0 | 1935 |
+| 1,607 | Ivan the Great | Grand prince of Moscow who ended Tatar rule over Russia | 0.0 | 1–0–0 | 1480 |
+| 1,608 | Jacob L. Devers | US Army general | 0.0 | 3–0–0 | 1944–1945 |
+| 1,609 | Jigme Singye Wangchuck | King of Bhutan from 1972 to 2006 | 0.0 | 1–0–0 | 2003 |
+| 1,610 | Quintus Fabius Maximus Rullianus | 4th-century BC Roman statesman and general | 0.0 | 2–1–0 | 315 BC–297 BC |
+| 1,611 | James Fagan | Confederate general in Arkansas | 0.0 | 1–1–0 | 1864 |
+| 1,612 | Offa of Mercia | King of Mercia, for many historians the most powerful Anglo-Saxon king before Alfred the Great | 0.0 | 1–1–1 | 760–779 |
+| 1,613 | Juan Modesto | Spanish military officer | 0.0 | 1–2–0 | 1936–1938 |
+| 1,614 | Tang Enbo | Chinese general who fought the Japanese for Chiang Kai-shek | 0.0 | 1–1–0 | 1937–1949 |
+| 1,615 | Aymer de Valence, Earl of Pembroke | Anglo-French nobleman | 0.0 | 1–2–0 | 1306–1307 |
+| 1,616 | Manuel Pineda | Mexican officer who fought the Americans in Baja California | 0.0 | 1–3–0 | 1847–1848 |
+| 1,617 | Uesugi Norimasa | Lord in eastern Japan and adoptive father of Uesugi Kenshin | 0.0 | 0–1–0 | 1547 |
+| 1,618 | Thomas | Byzantine commander against the Arabs | 0.0 | 0–3–0 | 634–635 |
+| 1,619 | Harry Schmidt | American marine general who took Iwo Jima | 0.0 | 2–0–0 | 1944–1945 |
+| 1,620 | Chagatai Khan | Son of Genghis Khan and master of Mongol law | 0.0 | 1–0–0 | 1219 |
+| 1,621 | Al-Adil | Saladin's brother and later sultan, known to the crusaders as Saphadin | 0.0 | 1–0–0 | 1197 |
+| 1,622 | Lopo Soares de Albergaria | Third Governor of Portuguese India | 0.0 | 2–1–0 | 1504–1517 |
+| 1,623 | Frederick M. Franks Jr. | US Army general | 0.0 | 4–2–0 | 1991 |
+| 1,624 | Rüdiger von der Goltz | German military personnel | 0.0 | 2–1–0 | 1918–1919 |
+| 1,625 | Gordon Drummond | British Army officer and colonial administrator | 0.0 | 2–2–0 | 1813–1814 |
+| 1,626 | Nicolas Joseph Maison | French military officer | 0.0 | 2–2–0 | 1813–1828 |
+| 1,627 | Christian VIII of Denmark | Danish prince who was king of Norway in 1814 | 0.0 | 0–1–1 | 1814 |
+| 1,628 | Kanichiro Tashiro | Japanese general at the start of the war against China | 0.0 | 1–0–0 | 1937 |
+| 1,629 | Enver Hoxha | Communist ruler of Albania from 1944 to 1985, who had Muslims and Christians persecuted | 0.0 | 2–1–0 | 1943–1944 |
+| 1,630 | Rohan Daluwatte | Sri Lankan army officer | 0.0 | 2–1–0 | 1995–1998 |
+| 1,631 | Khosrow II | Last great king of ancient Persia | 0.0 | 1–1–0 | 604–624 |
+| 1,632 | Xerxes | Persian king who invaded Greece and destroyed Athens | 0.0 | 1–1–0 | 480 BC |
+| 1,633 | George Milne | Senior British Army officer | 0.0 | 3–1–0 | 1916–1920 |
+| 1,634 | Ivan Andreyevich Khovansky | Russian boyar | 0.0 | 3–4–0 | 1657–1661 |
+| 1,635 | Friedrich von Gerok | German general of the First World War | 0.0 | 1–2–0 | 1914–1917 |
+| 1,636 | Porus | Indian king who fought Alexander the Great at the Hydaspes | 0.0 | 0–1–0 | 326 BC |
+| 1,637 | Ioannis Metaxas | Greek general and dictator who said no to Mussolini’s Italy | 0.0 | 1–0–0 | 1916 |
+| 1,638 | William Boyle, Earl of Cork | Royal Navy Admiral of the Fleet and peer | 0.0 | 2–1–0 | 1917–1940 |
+| 1,639 | Chester W. Nimitz | American admiral who commanded the Pacific Fleet against Japan | 0.0 | 1–0–0 | 1942 |
+| 1,640 | Pedro Santana | President of the Dominican Republic | 0.0 | 2–1–0 | 1844–1863 |
+| 1,641 | Tusun Pasha | Young son of Egypt's ruler Muhammad Ali, sent against the Saudis | 0.0 | 2–1–0 | 1811–1812 |
+| 1,642 | Looking Glass | Nez Perce war leader on the long retreat of 1877 | 0.0 | 0–0–1 | 1877 |
+| 1,643 | Murad I | Ottoman sultan who conquered most of the Balkans and was killed at the Battle of Kosovo | 0.0 | 1–1–1 | 1385–1389 |
+| 1,644 | Yermak | Cossack leader who began Russia’s conquest of Siberia | 0.0 | 1–1–0 | 1582–1585 |
+| 1,645 | Johann von Hiller | Austrian general who helped to beat Napoleon at Aspern-Essling | 0.0 | 1–3–0 | 1809 |
+| 1,646 | Song Qing | Chinese general | 0.0 | 0–2–1 | 1894–1900 |
+| 1,647 | Hōjō Ujitsuna | Japanese samurai lord | 0.0 | 3–2–0 | 1524–1538 |
+| 1,648 | Charles Emmanuel III of Sardinia | King of Sardinia who defended Piedmont against France and Spain | 0.0 | 2–2–0 | 1734–1745 |
+| 1,649 | Alfonso the Magnanimous | King of Aragon who conquered Naples | 0.0 | 1–1–0 | 1432–1435 |
+| 1,650 | Charles I of Hungary | King who broke the power of Hungary’s great lords | 0.0 | 1–1–0 | 1312–1330 |
+| 1,651 | Zhang He | General of Cao Cao who later stopped Zhuge Liang | 0.0 | 1–1–0 | 216–228 |
+| 1,652 | Mehmed IV | Ottoman sultan called “the Hunter”, overthrown by his own soldiers in 1687 | 0.0 | 1–1–0 | 1672–1674 |
+| 1,653 | John Zápolya | King of Hungary who fought Archduke Ferdinand for the crown and sided with the Ottomans | 0.0 | 1–2–0 | 1522–1528 |
+| 1,654 | Henry VI of England | King who lost England’s lands in France and then his throne in the Wars of the Roses | 0.0 | 1–2–0 | 1455–1460 |
+| 1,655 | Pedro de Ampudia | Mexican general who lost Monterrey to the Americans | 0.0 | 0–1–0 | 1846 |
+| 1,656 | Balian of Ibelin | Crusader who defended Jerusalem against Saladin | 0.0 | 0–1–0 | 1187 |
+| 1,657 | Charles III, Duke of Bourbon | French general and nobleman | 0.0 | 2–1–0 | 1524–1527 |
+| 1,658 | John Palaiologos | Byzantine general and brother of Emperor Michael VIII | 0.0 | 1–1–0 | 1259–1274 |
+| 1,659 | Lord Stirling | American general who held off the British at Long Island | 0.0 | 0–1–0 | 1777 |
+| 1,660 | David Oyite-Ojok | Ugandan military commander | 0.0 | 3–0–0 | 1979 |
+| 1,661 | Thomas Kinkaid | American admiral of the carrier battles of 1942 and of Leyte Gulf | 0.0 | 1–0–0 | 1944 |
+| 1,662 | Deng Xiaoping | Political officer of the Red Army who later ruled China | 0.0 | 1–0–0 | 1948 |
+| 1,663 | David I of Scotland | Scottish king who lost the Battle of the Standard | 0.0 | 1–1–0 | 1138 |
+| 1,664 | Faisal I | Leader in the Arab Revolt against the Ottomans, later king of Iraq | 0.0 | 3–2–1 | 1916–1927 |
+| 1,665 | Ahmed Mohamed Islam | Somali politician | 0.0 | 2–1–0 | 2009–2011 |
+| 1,666 | John of Brienne | French nobleman who became king of Jerusalem and later emperor of Constantinople | 0.0 | 1–2–0 | 1217–1235 |
+| 1,667 | Takeo Kurita | Japanese admiral who turned back at Leyte Gulf | 0.0 | 0–1–0 | 1944 |
+| 1,668 | Alexander I of Russia | The tsar who fought Napoleon | 0.0 | 0–1–0 | 1805 |
+| 1,669 | Louis II of Hungary | Hungarian king who died at Mohács against the Ottomans | 0.0 | 0–1–0 | 1526 |
+| 1,670 | Cardinal Richelieu | Chief minister of France under Louis XIII | 0.0 | 1–0–0 | 1636 |
+| 1,671 | Tōgō Heihachirō | Japanese admiral who destroyed the Russian fleet at Tsushima | 0.0 | 2–0–1 | 1904–1905 |
+| 1,672 | Pedro II of Brazil | Second and last emperor of Brazil | 0.0 | 1–0–0 | 1865 |
+| 1,673 | Gonzalo Pizarro | Francisco Pizarro's half-brother, who rebelled against the King of Spain | 0.0 | 1–1–0 | 1546–1548 |
+| 1,674 | Wilhelm Ritter von Leeb | German field marshal who led the advance on Leningrad, convicted of war crimes | 0.0 | 1–2–0 | 1941 |
+| 1,675 | Gottfried Heinrich zu Pappenheim | Cavalry general of the Thirty Years' War, killed at Lützen | 0.0 | 0–1–0 | 1632 |
+| 1,676 | Kuki Yoshitaka | Japan's "pirate daimyo", admiral of Nobunaga and Hideyoshi | 0.0 | 0–1–0 | 1592 |
+| 1,677 | Grigory Potemkin | Favourite of Catherine the Great who took Ochakov | 0.0 | 1–0–0 | 1788 |
+| 1,678 | John Rodgers | American admiral | 0.0 | 2–1–0 | 1862–1871 |
+| 1,679 | Henry I of France | French king who helped William of Normandy and later fought him | 0.0 | 1–1–0 | 1047–1057 |
+| 1,680 | Henry the Lion | Duke of Saxony and Bavaria, one of Germany’s most powerful princes | 0.0 | 0–1–0 | 1147 |
+| 1,681 | Stanisław Leszczyński | Twice king of Poland, beaten at Danzig | 0.0 | 0–1–0 | 1734 |
+| 1,682 | Jasper Tudor | Uncle of Henry VII, who helped him to the English throne | 0.0 | 0–1–0 | 1461 |
+| 1,683 | Suwa Yorishige | Japanese lord who was defeated by Takeda Shingen | 0.0 | 0–2–0 | 1542 |
+| 1,684 | Dmitri Osten-Sacken | Russian general | 0.0 | 1–2–0 | 1831–1854 |
+| 1,685 | Laz Aziz Ahmed Pasha | Grand Vizier of the Ottoman Empire | 0.0 | 1–2–0 | 1811 |
+| 1,686 | Miguel Hidalgo y Costilla | Catholic priest who led the first phase of the Mexican War of Independence | 0.0 | 2–1–0 | 1810–1811 |
+| 1,687 | José E. Díaz | Paraguayan general | 0.0 | 1–4–0 | 1866 |
+| 1,688 | Zhu De | Warlord who became the head of the Chinese Red Army | 0.0 | 0–1–0 | 1937 |
+| 1,689 | Hasan Tahsin Pasha | Senior Ottoman military officer | 0.0 | 0–3–0 | 1912 |
+| 1,690 | Robert Stockton | American commodore who took California from Mexico | 0.0 | 1–0–0 | 1847 |
+| 1,691 | Alasdair Mac Colla | Highland warrior who won battle after battle beside Montrose | 0.0 | 1–1–0 | 1646–1647 |
+| 1,692 | Francisco I. Madero | Mexican politician who started the revolution against Porfirio Díaz | 0.0 | 1–1–0 | 1911 |
+| 1,693 | Ludvík Svoboda | Czech general in both World Wars, later president | 0.0 | 0–0–1 | 1944 |
+| 1,694 | Louis II de la Trémoille | French general | 0.0 | 1–2–0 | 1488–1513 |
+| 1,695 | Leopold III of Belgium | Belgian king who surrendered to Germany in 1940 | 0.0 | 0–1–0 | 1940 |
+| 1,696 | Darius III | Last king of the Persian Empire that Alexander destroyed | 0.0 | 0–2–0 | 333 BC–331 BC |
+| 1,697 | David Porter | American naval officer and diplomat | 0.0 | 2–2–0 | 1803–1814 |
+| 1,698 | Jisaburō Ozawa | Japanese admiral | 0.0 | 1–2–0 | 1942–1944 |
+| 1,699 | Juan Cortina | Mexican ranchero, caudillo, and governor of Tamaulipas | 0.0 | 1–3–0 | 1859–1861 |
+| 1,700 | Nikola Ivanov | Bulgarian general who took Adrianople in 1913 | 0.0 | 1–1–0 | 1912–1913 |
+| 1,701 | Yi Il | Korean commander who was beaten in the first days of the Japanese invasion | 0.0 | 0–1–0 | 1592 |
+| 1,702 | Charles III of Spain | Spanish prince who led an army to Naples at eighteen, later king of Spain | 0.0 | 1–0–0 | 1734 |
+| 1,703 | Mustapha Bouchelaghem | Bey of the Western Beylik | 0.0 | 2–1–0 | 1707–1732 |
+| 1,704 | Jérôme Bonaparte | Napoleon’s youngest brother, king of Westphalia | 0.0 | 0–1–0 | 1809 |
+| 1,705 | Teutobod | King of the Teutons, who invaded Rome's empire and lost to Marius | 0.0 | 0–1–0 | 102 BC |
+| 1,706 | Tachibana Muneshige | Samurai lord of Kyushu who fought in Korea | 0.0 | 0–1–0 | 1600 |
+| 1,707 | Charlemagne | King of the Franks who united most of Western Europe | 0.0 | 1–1–0 | 773–778 |
+| 1,708 | Pierre-Charles Villeneuve | French admiral who lost to Nelson at Trafalgar | 0.0 | 1–2–1 | 1798–1805 |
+| 1,709 | Joseph Kony | Ugandan warlord who founded the Lord’s Resistance Army | 0.0 | 0–0–1 | 2008 |
+| 1,710 | Abu Ibrahim al-Hashimi al-Qurashi | Iraqi Islamic State leader | 0.0 | 1–4–0 | 2005–2017 |
+| 1,711 | Valerian | First Roman emperor to be captured in battle | 0.0 | 0–1–0 | 260 |
+| 1,712 | Ptolemy XIII | Young king of Egypt who fought his sister Cleopatra for the throne | 0.0 | 0–2–0 | 48 BC–47 BC |
+| 1,713 | Sa'd ibn Abi Waqqas | Muslim commander who broke the Persian army at al-Qadisiyyah | 0.0 | 2–0–0 | 636–637 |
+| 1,714 | Maha Singh | Sardar of Sukerchakia Misl | 0.0 | 2–1–0 | 1778–1790 |
+| 1,715 | Alexandru Averescu | Romanian marshal and populist politician | 0.0 | 4–3–0 | 1916–1917 |
+| 1,716 | Alan Cunningham | British Army general | 0.0 | 2–1–0 | 1940–1941 |
+| 1,717 | John Sullivan | American general of the Revolution who destroyed 40 villages of the Iroquois | 0.0 | 1–1–1 | 1777–1779 |
+| 1,718 | Alcibiades | Athenian general who changed sides again and again | 0.0 | 1–1–0 | 415 BC–410 BC |
+| 1,719 | Marquis of Pescara | General of Charles V who captured the King of France at Pavia | 0.0 | 1–1–0 | 1524–1525 |
+| 1,720 | Leontius | Byzantine general who seized the throne in 695 | 0.0 | 0–1–0 | 692 |
+| 1,721 | Robert Curthose | William the Conqueror's eldest son, a leader of the First Crusade | 0.0 | 0–1–0 | 1106 |
+| 1,722 | Louis François, Prince of Conti | Prince of Conti | 0.0 | 3–1–0 | 1743–1746 |
+| 1,723 | Edward Boscawen | Royal Navy officer and politician | 0.0 | 2–1–0 | 1748–1759 |
+| 1,724 | Hugh Roe O'Donnell | Irish clan chief and military leader | 0.0 | 1–2–0 | 1599–1601 |
+| 1,725 | Momčilo Đujić | Serbian priest who led Chetnik fighters in the Second World War, convicted of war crimes in his absence | 0.0 | 1–2–0 | 1944–1945 |
+| 1,726 | Prince Karl Theodor of Bavaria | Bavarian prince | 0.0 | 0–2–1 | 1866 |
+| 1,727 | Friedrich Kleist von Nollendorf | Prussian general who played the decisive part against the French at Kulm | 0.0 | 0–1–0 | 1814 |
+| 1,728 | Blackbeard | English pirate beaten at Ocracoke in 1718 | 0.0 | 0–1–0 | 1718 |
+| 1,729 | Josephus | Jewish commander against Rome who became a famous historian | 0.0 | 0–1–0 | AD 67 |
+| 1,730 | Gerard of Ridefort | Grand Master of the Templars who urged the crusaders on to Hattin | 0.0 | 0–1–0 | 1187 |
+| 1,731 | Robert G. Ingersoll | American lawyer and orator known as the Great Agnostic | 0.0 | 0–1–0 | 1862 |
+| 1,732 | Alexander Vandegrift | USMC Medal of Honor recipient | 0.0 | 6–1–0 | 1942 |
+| 1,733 | Murrough O'Brien, Earl of Inchiquin | Irish soldier and lord | 0.0 | 3–2–0 | 1642–1649 |
+| 1,734 | Mircea the Elder | Despot of Dobruja | 0.0 | 0–1–2 | 1394–1396 |
+| 1,735 | Louis of Nassau | Brother of William of Orange, who fell in the Dutch Revolt | 0.0 | 1–2–0 | 1568–1574 |
+| 1,736 | Jehoiakim | King of Judah when Nebuchadnezzar besieged Jerusalem | 0.0 | 0–1–0 | 597 BC |
+| 1,737 | Henry II of France | French king who went on with his father’s wars against the Habsburgs | 0.0 | 0–1–0 | 1542 |
+| 1,738 | Maxentius | Roman emperor who lost to Constantine at the Milvian Bridge | 0.0 | 0–1–0 | 312 |
+| 1,739 | José María Flores | Mexican captain who defended California against the Americans | 0.0 | 0–2–0 | 1847 |
+| 1,740 | François Christophe de Kellermann | French Army officer | 0.0 | 2–1–0 | 1792–1795 |
+| 1,741 | Suluk | Turkic ruler who held up the Arabs in Central Asia | 0.0 | 2–3–1 | 724–737 |
+| 1,742 | Frederick I of Sweden | King who took over the Swedish crown from his wife, the sister of Charles XII, and had little power | 0.0 | 1–2–0 | 1703–1719 |
+| 1,743 | Ludwig von Wohlgemuth | Austrian general in Italy and Hungary in 1848 and 1849 | 0.0 | 1–2–0 | 1848–1849 |
+| 1,744 | Boudica | British queen who led a revolt against the Romans | 0.0 | 0–1–0 | AD 60 |
+| 1,745 | Tommy Franks | American general who led the attacks on Afghanistan in 2001 and Iraq in 2003 | 0.0 | 6–1–1 | 2001–2003 |
+| 1,746 | Ahmadu Tall | Khalifa, Faama, Amir al-Mu'minin | 0.0 | 1–2–0 | 1872–1893 |
+| 1,747 | Andrew II of Hungary | Hungarian king who joined the Fifth Crusade | 0.0 | 0–1–0 | 1233 |
+| 1,748 | Harpagus | Median general who put Cyrus the Great on the throne | 0.0 | 0–1–0 | 552 BC |
+| 1,749 | Tarquin the Proud | Legendary last king of Rome, driven out by an uprising | 0.0 | 0–1–0 | 509 BC |
+| 1,750 | Louis VI of France | French king who spent much of his reign at war with robber barons | 0.0 | 0–1–0 | 1119 |
+| 1,751 | Aisha | Wife of the prophet Muhammad, on the losing side at the Battle of the Camel | 0.0 | 0–1–0 | 656 |
+| 1,752 | Mago Barca | Hannibal's younger brother, who fought the Romans in Spain and Italy | 0.0 | 0–1–0 | 203 BC |
+| 1,753 | Henry V, Holy Roman Emperor | German emperor who forced his own father from the throne | 0.0 | 0–2–0 | 1109 |
+| 1,754 | Creighton Abrams | United States Army general | 0.0 | 2–1–0 | 1968–1971 |
+| 1,755 | Hoàng Xuân Lãm | South Vietnamese Army general | 0.0 | 4–1–1 | 1966–1971 |
+| 1,756 | Estêvão da Gama | Portuguese Navigator | 0.0 | 3–2–0 | 1535–1541 |
+| 1,757 | Al-Jarrah ibn Abdallah | Arab nobleman and general of Hakami | 0.0 | 2–1–0 | 722–730 |
+| 1,758 | Harold Godwinson | Last Anglo-Saxon king of England, killed at Hastings | 0.0 | 1–1–0 | 1066 |
+| 1,759 | François Nicolas Fagel | Dutch States Army officer | 0.0 | 2–1–0 | 1705–1711 |
+| 1,760 | Juan Manuel de Rosas | Landowner with a private army who ruled Buenos Aires | 0.0 | 1–1–0 | 1829–1852 |
+| 1,761 | Kintpuash | Modoc leader, also called Captain Jack, who resisted the forced removal of his people | 0.0 | 1–3–0 | 1872–1873 |
+| 1,762 | Casimir IV Jagiellon | King of Poland who beat the Teutonic Knights in the Thirteen Years’ War | 0.0 | 1–2–0 | 1454–1490 |
+| 1,763 | Nguyễn Tri Phương | Vietnamese politician | 0.0 | 1–3–0 | 1847–1873 |
+| 1,764 | Mehmet Esat Bülkat | Ottoman Army officer | 0.0 | 1–5–0 | 1912–1915 |
+| 1,765 | Sreten Lukić | Head of the Serbian police in the Kosovo War, convicted of war crimes | 0.0 | 3–0–1 | 1998 |
+| 1,766 | Ras Alula | Ethiopian general and politician | 0.0 | 2–1–0 | 1885–1887 |
+| 1,767 | Alfonso II of Asturias | King of Asturias | 0.0 | 2–3–0 | 794–798 |
+| 1,768 | Cassius | Roman general and one of the murderers of Caesar | 0.0 | 1–1–0 | 51 BC–42 BC |
+| 1,769 | John I Albert | King of Poland who beat the Crimean Tatars as a prince and tried in vain to win Hungary | 0.0 | 1–2–0 | 1487–1497 |
+| 1,770 | Brutus | Roman senator who helped to murder Julius Caesar | 0.0 | 0–1–0 | 42 BC |
+| 1,771 | Geronimo | Apache leader who fought Mexico and the United States for decades | 0.0 | 0–1–0 | 1885 |
+| 1,772 | Salih Muslim | Syrian Kurdish leader | 0.0 | 2–0–1 | 2014–2015 |
+| 1,773 | Giuseppe Garibaldi | Italian hero who conquered Sicily and Naples with a thousand volunteers | 0.0 | 6–4–2 | 1839–1870 |
+| 1,774 | Bernardo O'Higgins | Son of an Irish-born viceroy who led Chile to independence | 0.0 | 2–2–0 | 1814 |
+| 1,775 | Nicolas Oudinot | French marshal who was wounded 34 times | 0.0 | 3–4–1 | 1799–1814 |
+| 1,776 | Hasdrubal Barca | Hannibal's brother, who tried to bring him a second army | 0.0 | 1–3–0 | 215 BC–207 BC |
+| 1,777 | Francis Vere | English general who helped the Dutch against Spain | 0.0 | 0–2–0 | 1586–1601 |
+| 1,778 | Alexios III Angelos | Byzantine emperor who fled from the Fourth Crusade | 0.0 | 0–1–0 | 1203 |
+| 1,779 | John Stewart, Earl of Buchan | Scot who beat the English at Baugé and was killed at Verneuil | 0.0 | 0–1–0 | 1423 |
+| 1,780 | Tozawa Yorichika | Japanese lord who lost to Takeda Shingen | 0.0 | 0–2–0 | 1542–1544 |
+| 1,781 | Ivan Gudovich | Russian noble | 0.0 | 2–1–0 | 1791–1808 |
+| 1,782 | George Clifford, Earl of Cumberland | English noble | 0.0 | 2–1–0 | 1591–1598 |
+| 1,783 | John Moore | British Army officer and politician | 0.0 | 2–2–0 | 1780–1809 |
+| 1,784 | Raghuji I | Raja of Nagpur | 0.0 | 1–2–0 | 1745 |
+| 1,785 | Peter Walls | Rhodesian general | 0.0 | 2–1–0 | 1977–1979 |
+| 1,786 | Cığalazade Yusuf Sinan Pasha | Grand Vizier of the Ottoman Empire | 0.0 | 1–2–0 | 1574–1605 |
+| 1,787 | Kliment Voroshilov | One of the first five Soviet marshals and a friend of Stalin | 0.0 | 0–1–0 | 1918 |
+| 1,788 | Franz Joseph I | Austrian emperor who lost at Solferino | 0.0 | 0–1–0 | 1859 |
+| 1,789 | Tadeusz Kutrzeba | Polish general who counterattacked on the Bzura in 1939 | 0.0 | 0–1–0 | 1939 |
+| 1,790 | Hasdrubal the Boetharch | Carthaginian leader in the Third Punic War | 0.0 | 1–2–0 | 151 BC–146 BC |
+| 1,791 | Heinrich von Plötzke | Officer of the Teutonic Knights | 0.0 | 1–2–0 | 1311–1320 |
+| 1,792 | Michael I Rangabe | Byzantine emperor who lost to the Bulgarians at Versinikia | 0.0 | 0–1–0 | 813 |
+| 1,793 | Edmund Taczanowski | Polish general of the January Uprising against Russia | 0.0 | 2–2–0 | 1863 |
+| 1,794 | Jacob van Deventer | South African general who fought the Germans in Africa | 0.0 | 1–1–1 | 1916–1917 |
+| 1,795 | Minoru Sasaki | Japanese general in the Solomon Islands in World War II | 0.0 | 2–8–1 | 1943 |
+| 1,796 | Romanos IV Diogenes | Byzantine emperor captured by the Seljuks at Manzikert | 0.0 | 0–1–0 | 1071 |
+| 1,797 | Philip III of France | French king whose crusade against Aragon failed | 0.0 | 0–1–0 | 1285 |
+| 1,798 | Constantine XI | Last Byzantine emperor, killed when Constantinople fell | 0.0 | 0–2–0 | 1446–1453 |
+| 1,799 | Joseph Bonaparte | Napoleon’s older brother, whom he made king of Naples and then of Spain | 0.0 | 0–3–0 | 1809–1813 |
+| 1,800 | Philippe de La Mothe-Houdancourt | French marshal who fought in Catalonia and was jailed for treason | 0.0 | 2–2–0 | 1642–1651 |
+| 1,801 | Bruce Ferguson | Australian Army officer | 0.0 | 1–1–1 | 1951 |
+| 1,802 | Conrad II | First German emperor of the Salian dynasty | 0.0 | 0–1–0 | 1029 |
+| 1,803 | John B. Gordon | One of Lee's most trusted generals at the end of the war | 0.0 | 0–1–0 | 1865 |
+| 1,804 | Witte de With | Dutch admiral, feared by his own crews, who was killed in the Sound | 0.0 | 0–1–0 | 1652 |
+| 1,805 | Themistocles | Athenian who built a fleet and beat the Persians at Salamis | 0.0 | 1–1–0 | 480 BC |
+| 1,806 | Niels Ebbesen | Danish folk hero | 0.0 | 1–2–0 | 1340 |
+| 1,807 | Don Carlos Buell | Union general at Shiloh and Perryville | 0.0 | 0–0–1 | 1862 |
+| 1,808 | Azai Nagamasa | Japanese daimyō of the Sengoku period | 0.0 | 1–2–0 | 1560–1573 |
+| 1,809 | Wissam Ben Hamid | Islamist commander in the battle for Benghazi | 0.0 | 1–2–0 | 2014 |
+| 1,810 | Justinian II | Byzantine emperor who lost his throne and won it back with Bulgarian help | 0.0 | 0–1–0 | 708 |
+| 1,811 | Astyages | Last king of the Medes, overthrown by Cyrus the Great | 0.0 | 0–1–0 | 551 BC |
+| 1,812 | John de la Pole, Earl of Lincoln | Yorkist leader who was killed at Stoke Field in 1487 | 0.0 | 0–1–0 | 1487 |
+| 1,813 | David II of Scotland | Robert the Bruce’s son, held prisoner in England for eleven years | 0.0 | 0–1–0 | 1346 |
+| 1,814 | George Clinton | Governor of New York who lost two forts to the British, later vice president | 0.0 | 0–1–0 | 1777 |
+| 1,815 | Michael Barkai | Commander of Israel's missile boats in 1973 | 0.0 | 2–1–0 | 1973 |
+| 1,816 | Boris Gromov | Russian politician and ex-military officer | 0.0 | 2–1–0 | 1987–1989 |
+| 1,817 | Antonio de Quintanilla | Spanish brigadier and Governor of Chiloé | 0.0 | 1–2–0 | 1820–1826 |
+| 1,818 | Richard III of England | Last English king to be killed in battle | 0.0 | 0–1–0 | 1485 |
+| 1,819 | Husayn ibn Ali | Grandson of the prophet Muhammad, killed at Karbala | 0.0 | 0–1–0 | 680 |
+| 1,820 | Alfred Terry | United States Army general | 0.0 | 1–0–2 | 1863–1865 |
+| 1,821 | Jean-Jacques Dessalines | Leader of the Haitian Revolution and first ruler of free Haiti | 0.0 | 2–2–0 | 1802–1805 |
+| 1,822 | Gökböri | Emir of Erbil and one of Saladin's generals | 0.0 | 1–1–0 | 1175–1187 |
+| 1,823 | Đurađ Branković | One of the last rulers of medieval Serbia | 0.0 | 2–3–0 | 1402–1454 |
+| 1,824 | Meñli I Giray | Khan of Crimea 1466, 1469–1475, 1478–1515 | 0.0 | 1–2–0 | 1502–1512 |
+| 1,825 | Willem de Zoete | Dutch admiral | 0.0 | 1–2–0 | 1605–1621 |
+| 1,826 | Mustafa Hilmi Pasha | Ottoman general | 0.0 | 1–2–0 | 1916–1920 |
+| 1,827 | Maximilian I of Mexico | Austrian archduke who became emperor of Mexico and was executed | 0.0 | 0–1–0 | 1867 |
+| 1,828 | Petar Stipetić | Croatian general and chief of the general staff | 0.0 | 0–1–0 | 1992 |
+| 1,829 | Alexios V Doukas | Byzantine emperor when the crusaders sacked Constantinople | 0.0 | 0–1–0 | 1204 |
+| 1,830 | Yazdegerd III | Last Persian king before the Arab conquest | 0.0 | 0–3–0 | 637–651 |
+| 1,831 | Túpac Amaru II | Leader of a great rebellion against Spanish rule in the Andes | 0.0 | 2–2–1 | 1780–1781 |
+| 1,832 | Decius | Roman emperor who fell in battle against the Goths | 0.0 | 2–2–0 | 249–251 |
+| 1,833 | Marquis de Châteaurenault | French admiral of Louis XIV | 0.0 | 1–1–0 | 1689–1702 |
+| 1,834 | Romanos III Argyros | Byzantine emperor whose attack on Aleppo ended in disaster | 0.0 | 0–1–0 | 1030 |
+| 1,835 | Lysimachus | Bodyguard of Alexander the Great who became king of Thrace | 0.0 | 0–1–0 | 281 BC |
+| 1,836 | Azum Asoya | Biafran commander in the Nigerian Civil War | 0.0 | 0–1–0 | 1969 |
+| 1,837 | Jacques de La Palice | French marshal of the Italian Wars who was killed at Pavia | 0.0 | 0–2–0 | 1503–1513 |
+| 1,838 | Nebojša Pavković | Yugoslav army commander in the Kosovo War, sentenced to 22 years for war crimes | 0.0 | 4–1–0 | 1998–1999 |
+| 1,839 | Dominique Vandamme | Brutal and insubordinate general whom Napoleon never made a marshal | 0.0 | 2–2–0 | 1809–1815 |
+| 1,840 | Henry Dearborn | American general of the War of 1812 | 0.0 | 1–1–0 | 1812–1813 |
+| 1,841 | Mohamed al-Zahawi | Islamist leader in the battle for Benghazi | 0.0 | 1–2–0 | 2014 |
+| 1,842 | Louis Antoine de Bougainville | French officer who sailed around the world | 0.0 | 0–1–0 | 1760 |
+| 1,843 | Cesare Borgia | Pope’s son who carved out his own state in Italy | 0.0 | 0–1–0 | 1507 |
+| 1,844 | Anthemius | One of the last Roman emperors in the West | 0.0 | 0–1–0 | 472 |
+| 1,845 | Osman II | Young Ottoman sultan who was murdered a year after he failed at Khotyn | 0.0 | 0–1–0 | 1621 |
+| 1,846 | Leopold Joseph von Daun | Austrian field marshal who gave Frederick the Great his first defeat | 0.0 | 3–3–0 | 1757–1762 |
+| 1,847 | Walter von Reichenau | German field marshal whose orders encouraged soldiers to murder Jewish civilians | 0.0 | 1–1–1 | 1939–1941 |
+| 1,848 | Maximinus Thrax | Soldier from Thrace whom the army made Roman emperor | 0.0 | 1–1–0 | 235–238 |
+| 1,849 | Stenka Razin | Don Cossack who led a great uprising in southern Russia | 0.0 | 1–1–0 | 1663–1670 |
+| 1,850 | Fazlullah Hayat | Pakistani Taliban leader | 0.0 | 0–3–0 | 2007–2014 |
+| 1,851 | Hubert Gough | The youngest of Haig's army commanders in the First World War, and a disputed one | 0.0 | 0–1–0 | 1901 |
+| 1,852 | Rollo | Viking leader who became the first ruler of Normandy | 0.0 | 0–1–0 | 911 |
+| 1,853 | Diego Felípez de Guzmán, Marquis of Leganés | Spanish politician | 0.0 | 2–3–1 | 1636–1646 |
+| 1,854 | Thomas Rosser | Confederate cavalry general from Texas | 0.0 | 0–1–1 | 1864–1865 |
+| 1,855 | Jonas Savimbi | Angolan rebel leader who founded UNITA | 0.0 | 0–1–0 | 1999 |
+| 1,856 | Michael III | Byzantine emperor whom hostile historians called the Drunkard | 0.0 | 0–1–0 | 860 |
+| 1,857 | Federico Savelli | Italian military commander | 0.0 | 0–3–0 | 1630–1638 |
+| 1,858 | Augustus Keppel | Royal Navy officer and politician | 0.0 | 1–0–2 | 1758–1778 |
+| 1,859 | Robert Nivelle | French general who did well at Verdun and then failed with a costly offensive in 1917 | 0.0 | 1–0–2 | 1916–1917 |
+| 1,860 | Jukums Vācietis | Soviet military leader | 0.0 | 1–2–0 | 1918–1919 |
+| 1,861 | Johann von Klenau | Austrian General of Cavalry in Napoleonic Wars | 0.0 | 2–3–0 | 1799–1813 |
+| 1,862 | Omar al-Mukhtar | The “Lion of the Desert”, a teacher who led Libya’s resistance against Italy | 0.0 | 1–2–0 | 1927–1931 |
+| 1,863 | Maurice of the Palatinate | Royalist of the English Civil War | 0.0 | 1–2–0 | 1642–1644 |
+| 1,864 | Jean-Étienne Championnet | French Army officer | 0.0 | 1–2–0 | 1798–1799 |
+| 1,865 | Josiah | King of Judah who lost to the Egyptians at Megiddo | 0.0 | 0–1–0 | 609 BC |
+| 1,866 | Stephen W. Kearny | United States general | 0.0 | 2–0–1 | 1846–1847 |
+| 1,867 | Ignacio López Rayón | Mexican revolutionary | 0.0 | 3–2–0 | 1811–1812 |
+| 1,868 | Andrés Guazurary | Argentine general | 0.0 | 1–2–0 | 1816–1818 |
+| 1,869 | Văn Tiến Dũng | Vietnamese general | 0.0 | 1–2–1 | 1953–1975 |
+| 1,870 | Barre Adan Shire Hiiraale | Somali politician | 0.0 | 2–1–0 | 2006–2008 |
+| 1,871 | Guan Yu | Chinese general and folk hero from the end of the Han dynasty | 0.0 | 0–1–0 | 219 |
+| 1,872 | Ferdinand Magellan | Explorer killed in a battle in the Philippines | 0.0 | 0–1–0 | 1521 |
+| 1,873 | Eugene Asa Carr | American Union Army general | 0.0 | 2–1–0 | 1869–1881 |
+| 1,874 | Khosrow I | King of Persia who sacked Antioch and made the emperor pay | 0.0 | 4–4–0 | 540–576 |
+| 1,875 | Tughril | Turkoman chief who founded the Seljuk Empire | 0.0 | 1–1–0 | 1046–1054 |
+| 1,876 | Maher Abdul Rashid | Iraqi general | 0.0 | 1–2–0 | 1982–1986 |
+| 1,877 | Mikhail Bakhirev | Russian admiral | 0.0 | 1–2–0 | 1915–1917 |
+| 1,878 | Gabriele D'Annunzio | Italian poet who made himself ruler of the city of Fiume | 0.0 | 0–1–0 | 1920 |
+| 1,879 | Ernst von Mansfeld | Mercenary general, a Catholic who fought for the Protestants in the Thirty Years' War | 0.0 | 2–2–0 | 1618–1626 |
+| 1,880 | Stepan Shaumian | Armenian Bolshevik revolutionary | 0.0 | 1–2–0 | 1918 |
+| 1,881 | Sama' al-Mulk Husayn | Son of the Fatimid vizier and quasi-sultan, al-Afdal Shahanshah | 0.0 | 1–2–0 | 1102–1105 |
+| 1,882 | Cao Pi | Son of Cao Cao and first emperor of Cao Wei | 0.0 | 0–1–1 | 223–224 |
+| 1,883 | Emilio Jacinto | Filipino revolutionary | 0.0 | 0–2–1 | 1896 |
+| 1,884 | Fevzi Çakmak | Turkish field marshal in the War of Independence | 0.0 | 0–3–0 | 1917–1918 |
+| 1,885 | Gusztáv Jány | Hungarian military officer | 0.0 | 0–3–0 | 1942–1943 |
+| 1,886 | Hakimullah Mehsud | Second emir of Tehrik-i-Taliban Pakistan | 0.0 | 0–3–0 | 2009–2013 |
+| 1,887 | Louis the Great of Hungary | King of Hungary and Poland | 0.0 | 0–1–0 | 1345 |
+| 1,888 | Critias | Leader of the Thirty Tyrants in Athens, once a student of Socrates | 0.0 | 0–1–0 | 404 BC |
+| 1,889 | Harsha | Emperor who ruled much of northern India in the 7th century | 0.0 | 0–1–0 | 618 |
+| 1,890 | Hasan Pasha | Beylerbey of the Regency of Algiers | 0.0 | 2–1–1 | 1547–1563 |
+| 1,891 | John McCausland | Confederate general during the American Civil War | 0.0 | 1–2–2 | 1864 |
+| 1,892 | Angus Du Mackay, 7th of Strathnaver | Scottish clan chief | 0.0 | 1–1–1 | 1406–1426 |
+| 1,893 | Paul von Plehwe | Russian army commander who saved Łódź in 1914 | 0.0 | 1–1–0 | 1914 |
+| 1,894 | Luís do Rego, Viscount of Geraz do Lima | Portuguese General | 0.0 | 1–0–2 | 1811–1812 |
+| 1,895 | Asakura Yoshikage | Japanese lord whom Oda Nobunaga destroyed | 0.0 | 0–2–0 | 1573 |
+| 1,896 | Charles the Simple | King of West Francia who lost his throne in 922 | 0.0 | 0–1–0 | 923 |
+| 1,897 | Won Gyun | Korean admiral who replaced Yi Sun-sin and lost the fleet | 0.0 | 0–1–0 | 1597 |
+| 1,898 | Prince William of Baden | Prussian general and politician | 0.0 | 1–2–1 | 1866–1870 |
+| 1,899 | Hermann Göring | Head of the German air force, once the second most powerful man in Nazi Germany | 0.0 | 0–2–1 | 1940–1945 |
+| 1,900 | Gustav IV Adolf | Swedish king who lost Finland and then his throne | 0.0 | 0–1–0 | 1807 |
+| 1,901 | Kara Mustafa Pasha | Ottoman grand vizier who failed to take Vienna in 1683 | 0.0 | 1–4–1 | 1655–1684 |
+| 1,902 | Ahmad Shah Massoud | Afghan commander who fought the Soviets and later the Taliban | 0.0 | 1–1–0 | 1988–1989 |
+| 1,903 | Dagobert I | Last Merovingian king of the Franks with real power | 0.0 | 0–1–0 | 631 |
+| 1,904 | Abdullah Pasha | Ottoman general who lost to the Bulgarians in 1912 | 0.0 | 0–2–0 | 1912 |
+| 1,905 | Zachary Taylor | American general of the Mexican–American War, later president | 0.0 | 4–2–1 | 1812–1847 |
+| 1,906 | Abdal-Latif Mirza | Amir of the Timurid Empire | 0.0 | 1–1–1 | 1447 |
+| 1,907 | Ferdinand II of Aragon | King who with Isabella of Castile took Granada, the last Muslim state in Western Europe | 0.0 | 1–2–1 | 1476–1507 |
+| 1,908 | Thomas Preston, Viscount Tara | Irish soldier | 0.0 | 1–3–0 | 1643–1651 |
+| 1,909 | Yasser Arafat | Palestinian leader who helped to found Fatah and headed the Palestine Liberation Organization | 0.0 | 0–2–2 | 1968–1983 |
+| 1,910 | Dong Fuxiang | Chinese general | 0.0 | 1–2–0 | 1900 |
+| 1,911 | Sufi Muhammad | Pakistani cleric and leader of the Islamist TNSM | 0.0 | 0–3–0 | 2001–2009 |
+| 1,912 | Al-Afdal Shahanshah | Ruler of Egypt who lost Jerusalem to the First Crusade | 0.0 | 0–1–0 | 1099 |
+| 1,913 | Helmuth von Moltke the Younger | German commander in chief who lost the Battle of the Marne in 1914 | 0.0 | 0–1–0 | 1914 |
+| 1,914 | Harry Chauvel | Australian who led the Desert Mounted Corps in Palestine | 0.0 | 3–1–1 | 1916–1917 |
+| 1,915 | Muhammad of Ghor | Afghan sultan who laid the foundation of Muslim rule in India | 0.0 | 6–4–0 | 1178–1206 |
+| 1,916 | Xhezair Shaqiri | Macedonian politician | 0.0 | 3–1–0 | 2001 |
+| 1,917 | David Petraeus | American general who commanded the troops in Iraq and Afghanistan and later headed the CIA | 0.0 | 2–0–1 | 2003–2008 |
+| 1,918 | Count Baillet de Latour | Austrian general who fought the French on the Rhine | 0.0 | 2–4–0 | 1794–1796 |
+| 1,919 | Philip of Hohenlohe-Neuenstein | Dutch count and army commander | 0.0 | 1–2–0 | 1582–1586 |
+| 1,920 | Henry Bagenal | 16th-century English military officer | 0.0 | 1–2–0 | 1593–1598 |
+| 1,921 | Georg von Stackelberg | General of the Imperial Russian Army during the late 19th and early 20th century | 0.0 | 1–2–0 | 1900–1904 |
+| 1,922 | Chlodomer | Frankish king, one of the four sons of Clovis | 0.0 | 0–1–0 | 524 |
+| 1,923 | Joseph Joffre | French commander who stopped the Germans at the Marne in 1914 | 0.0 | 1–1–4 | 1914–1915 |
+| 1,924 | Melvin Zais | United States Army general | 0.0 | 2–0–1 | 1968–1969 |
+| 1,925 | Enrique O'Donnell, Conde de La Bisbal | Spanish general of Irish descent | 0.0 | 2–2–0 | 1810–1813 |
+| 1,926 | Michael von Kienmayer | Austrian cavalry general of the wars against France | 0.0 | 1–3–0 | 1800–1809 |
+| 1,927 | Stapleton Cotton, Viscount Combermere | British Army officer, politician and colonial administrator | 0.0 | 2–1–0 | 1812–1825 |
+| 1,928 | Shibata Katsuie | Japanese samurai and military commander | 0.0 | 2–2–0 | 1570–1583 |
+| 1,929 | Victor Emmanuel II | First king of united Italy | 0.0 | 1–1–0 | 1859–1866 |
+| 1,930 | Alfonso VIII of Castile | King who broke the power of the Almohads in Spain | 0.0 | 1–1–0 | 1195–1212 |
+| 1,931 | Karl Heinrich von Nassau-Siegen | French-born fortune-seeker and adventurer | 0.0 | 1–2–0 | 1789–1790 |
+| 1,932 | Władysław III of Poland | Young king of Poland and Hungary who was killed at Varna fighting the Ottomans | 0.0 | 1–2–0 | 1443–1444 |
+| 1,933 | Andrew Humphreys | Engineer and Union general in the American Civil War | 0.0 | 0–1–0 | 1865 |
+| 1,934 | Alvan Cullem Gillem | Union Army general | 0.0 | 2–1–0 | 1864–1873 |
+| 1,935 | Władysław IV Vasa | King of Poland who beat off the Russians and claimed the thrones of Sweden and Russia | 0.0 | 2–2–0 | 1618–1634 |
+| 1,936 | Samora Machel | Revolutionary leader and first president of independent Mozambique, killed in a plane crash in 1986 | 0.0 | 2–3–0 | 1970–1980 |
+| 1,937 | Rani of Jhansi | Queen who fought the British in the Indian Rebellion of 1857 | 0.0 | 0–1–0 | 1858 |
+| 1,938 | Arminius | German chieftain who destroyed three Roman legions in the Teutoburg Forest | 0.0 | 1–3–0 | AD 9–AD 16 |
+| 1,939 | George of Hesse-Darmstadt | Austrian army field marshal | 0.0 | 2–2–0 | 1697–1705 |
+| 1,940 | Cao Ren | Cao Cao's cousin and one of his best generals | 0.0 | 0–2–0 | 208 |
+| 1,941 | Philip I of France | French king who reigned for nearly 48 years | 0.0 | 0–1–0 | 1071 |
+| 1,942 | Basiliscus | Roman commander whose attack on the Vandals failed, later emperor | 0.0 | 0–1–0 | 468 |
+| 1,943 | Catiline | Roman politician who plotted to seize the state | 0.0 | 0–1–0 | 62 BC |
+| 1,944 | Selwyn Porter | Australian Army officer and Chief Commissioner of Victoria Police | 0.0 | 2–1–0 | 1942–1945 |
+| 1,945 | Charles Elliot | British Royal Navy officer | 0.0 | 2–0–1 | 1839–1841 |
+| 1,946 | Archibald Murray | 19/20th-century British Army officer | 0.0 | 1–2–0 | 1916–1917 |
+| 1,947 | Abu Musab al-Zarqawi | Terrorist from Jordan who founded al-Qaeda in Iraq, the forerunner of the Islamic State | 0.0 | 1–4–0 | 2003–2006 |
+| 1,948 | Clodius Albinus | Roman commander in Britain who fought for the throne and lost | 0.0 | 0–1–0 | 197 |
+| 1,949 | Kushanz Ali | Ottoman commander in the wars against Russia | 0.0 | 1–2–0 | 1810 |
+| 1,950 | Kusunoki Masashige | Japanese samurai | 0.0 | 1–2–0 | 1331–1336 |
+| 1,951 | David Fraser | Canadian Forces officer | 0.0 | 1–2–0 | 2006 |
+| 1,952 | Rodrigo Orgóñez | Almagro's captain in the conquistadors' civil war | 0.0 | 0–1–0 | 1538 |
+| 1,953 | Leonidas | Spartan king who made the last stand at Thermopylae | 0.0 | 0–1–0 | 480 BC |
+| 1,954 | Michael IX Palaiologos | Brave Byzantine co-emperor who still lost battle after battle | 0.0 | 1–2–0 | 1304–1312 |
+| 1,955 | Arthur Herbert, Earl of Torrington | English naval officer and politician | 0.0 | 1–2–0 | 1674–1690 |
+| 1,956 | Melchor Aymerich | Spanish general and colonial administrator | 0.0 | 1–2–0 | 1821–1822 |
+| 1,957 | Petrus Johannes Liebenberg | Boer war general | 0.0 | 1–2–0 | 1899–1902 |
+| 1,958 | Alaric II | King of the Visigoths who lost to the Franks at Vouillé | 0.0 | 0–1–0 | 507 |
+| 1,959 | Louis Desaix | French general | 0.0 | 2–2–0 | 1796–1798 |
+| 1,960 | Anastasios Papoulas | Greek general | 0.0 | 1–1–2 | 1921 |
+| 1,961 | Pedro Antonio Olañeta | One of the last Spanish generals to hold out in South America | 0.0 | 1–2–0 | 1813–1825 |
+| 1,962 | Guillaume de Lamboy, Baron of Cortesheim | 17th-century Habsburg commander | 0.0 | 1–2–0 | 1641–1648 |
+| 1,963 | James III of Scotland | Unpopular Scottish king who died fighting rebels at Sauchieburn | 0.0 | 0–1–0 | 1488 |
+| 1,964 | Marcus Aurelius | Roman emperor and philosopher who fought the Marcomanni | 0.0 | 0–1–0 | 170 |
+| 1,965 | Ögedei Khan | Son of Genghis Khan and second ruler of the Mongol Empire | 0.0 | 2–1–0 | 1220–1233 |
+| 1,966 | Ludwig Berger | German general of the First World War | 0.0 | 0–3–0 | 1916 |
+| 1,967 | Abolhassan Banisadr | First president of Iran after the revolution | 0.0 | 0–1–0 | 1981 |
+| 1,968 | Toghtekin | Turkish ruler of Damascus who fought the first crusader states | 0.0 | 0–1–0 | 1126 |
+| 1,969 | Damat Halil Pasha | Grand Vizier of the Ottoman Empire | 0.0 | 2–2–0 | 1609–1624 |
+| 1,970 | Ptolemy | Friend of Alexander the Great who made himself pharaoh of Egypt | 0.0 | 1–2–0 | 314 BC–306 BC |
+| 1,971 | Benjamin Adekunle | Nigerian commander in the war against Biafra | 0.0 | 1–1–0 | 1967–1968 |
+| 1,972 | Galerius | Roman emperor who beat the Persians at Satala | 0.0 | 1–1–0 | 297–298 |
+| 1,973 | Rensuke Isogai | Japanese general in China and governor of Hong Kong | 0.0 | 0–1–0 | 1938 |
+| 1,974 | George Cockburn | Royal Navy Admiral of the Fleet and politician | 0.0 | 2–2–1 | 1813–1814 |
+| 1,975 | Aleksander Korwin Gosiewski | Polish noble and diplomat | 0.0 | 2–2–0 | 1621–1626 |
+| 1,976 | Husayn Kharrazi | Iranian military commander | 0.0 | 2–2–0 | 1981–1986 |
+| 1,977 | Leopold I of Belgium | First king of the Belgians, beaten by the Dutch in 1831 | 0.0 | 0–2–0 | 1831 |
+| 1,978 | Magnus Maximus | Roman officer in Britain who made himself emperor in the West | 0.0 | 0–1–0 | 388 |
+| 1,979 | Ludovico Sforza | Duke of Milan who lost his duchy to the French | 0.0 | 0–1–0 | 1500 |
+| 1,980 | Craterus | One of Alexander the Great's closest generals | 0.0 | 0–1–0 | 321 BC |
+| 1,981 | Mikhail Kirponos | Soviet general who was killed in the great encirclement of Kiev in 1941 | −0.1 | 0–1–0 | 1941 |
+| 1,982 | Mark W. Clark | American general who took Rome in 1944 | −0.1 | 6–1–0 | 1943–1945 |
+| 1,983 | Andrés de Santa Cruz | President of Bolivia who tried to unite it with Peru | −0.1 | 2–2–1 | 1822–1839 |
+| 1,984 | Peter of Castile | King called “the Cruel”, who lost his crown to his half-brother Henry | −0.1 | 1–2–0 | 1359–1369 |
+| 1,985 | Bai Chongxi | Chinese general | −0.1 | 1–2–0 | 1929–1944 |
+| 1,986 | Antiochus Hierax | Separatist leader of Seleucid Asia-Minor | −0.1 | 1–2–0 | 239 BC–229 BC |
+| 1,987 | Charles Macpherson Dobell | Canadian soldier | −0.1 | 1–2–0 | 1914–1917 |
+| 1,988 | Philip the Arab | Roman emperor from Syria who ruled for five years | −0.1 | 0–1–0 | 249 |
+| 1,989 | Martín Perfecto de Cos | Mexican general in the war against the Texans | −0.1 | 0–2–0 | 1835–1847 |
+| 1,990 | John Jellicoe | Royal Navy Admiral of the Fleet | −0.1 | 1–1–2 | 1916–1918 |
+| 1,991 | Georg Lindemann | German general | −0.1 | 1–2–0 | 1943–1944 |
+| 1,992 | Zenobia | Queen of Palmyra who took Egypt and much of the Roman East | −0.1 | 0–2–0 | 272 |
+| 1,993 | Julián Romero | Spanish foot soldier who rose to lead a tercio in Flanders | −0.1 | 0–1–0 | 1574 |
+| 1,994 | Barthélemy Schérer | French general who led the Army of Italy before Bonaparte took over | −0.1 | 3–4–1 | 1794–1799 |
+| 1,995 | Constantinianus | 6th-century Byzantine general in the Gothic War | −0.1 | 1–2–0 | 537–542 |
+| 1,996 | Ballaban Badera | 15th-century Ottoman military officer | −0.1 | 0–3–0 | 1465–1466 |
+| 1,997 | Leptines | Brother and admiral of the tyrant of Syracuse | −0.1 | 0–1–0 | 397 BC |
+| 1,998 | Henry the Navigator | Portuguese prince who sent out the first voyages of discovery | −0.1 | 0–1–0 | 1437 |
+| 1,999 | Rowland Hill | British Army officer and politician | −0.1 | 3–1–0 | 1811–1814 |
+| 2,000 | William T. Sampson | American admiral whose ships destroyed the Spanish fleet off Santiago in 1898 | −0.1 | 1–1–0 | 1898 |
+| 2,001 | Robert Mugabe | Revolutionary who led Zimbabwe from 1980 to 2017, for his critics a dictator | −0.1 | 1–2–0 | 1977–1980 |
+| 2,002 | E. A. Etuk | Nigerian commander in the war against Biafra | −0.1 | 0–1–0 | 1968 |
+| 2,003 | Sebastian of Portugal | King who vanished in a battle in Morocco | −0.1 | 0–1–0 | 1578 |
+| 2,004 | Mathew Caldwell | Texas settler | −0.1 | 1–1–1 | 1840–1842 |
+| 2,005 | Michael VIII Palaiologos | Emperor who won Constantinople back from the crusaders’ Latin Empire | −0.1 | 0–1–0 | 1260 |
+| 2,006 | James Saumarez | Royal Navy officer | −0.1 | 2–1–0 | 1793–1801 |
+| 2,007 | Neil Ritchie | British Army officer | −0.1 | 2–1–0 | 1942–1945 |
+| 2,008 | Henri Rivière | 19th-century French naval officer | −0.1 | 2–1–0 | 1882–1883 |
+| 2,009 | Nicholas I of Montenegro | Last ruler of Montenegro and its only king | −0.1 | 2–2–0 | 1862–1912 |
+| 2,010 | José Riquelme y López Bago | Spanish soldier | −0.1 | 1–3–0 | 1936 |
+| 2,011 | Horatio Wright | Engineer who led a Union corps and finished the Washington Monument | −0.1 | 0–1–0 | 1864 |
+| 2,012 | William Brereton | English religious Independent, author, MP and landowner | −0.1 | 2–1–0 | 1643–1646 |
+| 2,013 | Crassus | The richest man in Rome, who beat Spartacus | −0.1 | 2–1–0 | 71 BC–53 BC |
+| 2,014 | Franz Xaver Saint-Julien | Austrian general in the wars against France | −0.1 | 1–2–0 | 1799–1800 |
+| 2,015 | Volkwin | Master (Herrmeister) of the Livonian Brothers of the Sword | −0.1 | 2–2–0 | 1215–1236 |
+| 2,016 | Uesugi Kagekatsu | Japanese samurai daimyō during the Sengoku and Edo periods | −0.1 | 1–2–1 | 1578–1614 |
+| 2,017 | Maximilian III of Austria | Grand Master of the Teutonic Order | −0.1 | 0–3–0 | 1587–1596 |
+| 2,018 | Frederick II, Holy Roman Emperor | Emperor of the Middle Ages who fought the popes | −0.1 | 3–3–2 | 1237–1247 |
+| 2,019 | Levin August von Bennigsen | German general in Russian service who fought Napoleon to a draw at Eylau | −0.1 | 2–5–1 | 1794–1813 |
+| 2,020 | Daniel d'Auger de Subercase | Governor of Plaisance and Governor of Acadia | −0.1 | 1–2–0 | 1705–1710 |
+| 2,021 | Paul Hausser | SS general who helped to build the Waffen-SS and whitewashed its history after the war | −0.1 | 1–4–0 | 1940–1945 |
+| 2,022 | Lewis Heath | British general of Indian troops in East Africa and Malaya | −0.1 | 0–1–0 | 1941 |
+| 2,023 | Henry VI, Holy Roman Emperor | Son of Barbarossa who became king of Sicily | −0.1 | 0–1–0 | 1191 |
+| 2,024 | Gaspard II de Coligny | Admiral of France and leader of the Huguenots, murdered in the St Bartholomew’s Day massacre | −0.1 | 1–2–0 | 1569 |
+| 2,025 | Paul Marin | French officer who raided the British colonies in America | −0.1 | 1–2–0 | 1745 |
+| 2,026 | Vladimir Kappel | White Russian general | −0.1 | 1–3–0 | 1918 |
+| 2,027 | Brian Horrocks | British Army general | −0.1 | 3–1–0 | 1942–1945 |
+| 2,028 | Richard T. Knowles | United States Army general | −0.1 | 1–0–2 | 1965–1967 |
+| 2,029 | Iona Yakir | Soviet military commander | −0.1 | 1–2–0 | 1919–1920 |
+| 2,030 | Andrei Eberhardt | Russian admiral | −0.1 | 2–1–1 | 1914–1916 |
+| 2,031 | Yuan Shao | Han dynasty warlord | −0.1 | 2–4–0 | 191–200 |
+| 2,032 | Yasushi Sakai | Japanese general of the Second World War | −0.1 | 0–3–0 | 1943–1944 |
+| 2,033 | Friedrich August Freiherr von der Heydte | German military officer, academic and politician | −0.1 | 0–3–0 | 1944 |
+| 2,034 | Maximinus Daza | Roman emperor beaten by his rival Licinius | −0.1 | 0–1–0 | 313 |
+| 2,035 | Möngke Khan | Great khan of the Mongols who failed to take Diaoyucheng in China | −0.1 | 0–1–0 | 1259 |
+| 2,036 | James Wilkinson | American army officer and politician | −0.1 | 2–1–0 | 1791–1814 |
+| 2,037 | José Gervasio Artigas | National hero of Uruguay, who beat the Spanish at Las Piedras | −0.1 | 1–2–0 | 1811–1817 |
+| 2,038 | Anton Zhdanovych | Cossack colonel in the uprising against Poland | −0.1 | 1–3–0 | 1651–1657 |
+| 2,039 | Guy de Nesle | French marshal in the early Hundred Years' War | −0.1 | 1–2–0 | 1351–1352 |
+| 2,040 | Rikichi Tsukada | Imperial Japanese Army lieutenant general | −0.1 | 0–3–0 | 1944–1945 |
+| 2,041 | Janko Bobetko | Croatian general in the War of Independence, charged with war crimes but never tried | −0.1 | 4–4–0 | 1992–1995 |
+| 2,042 | Stephen D. Lee | Confederate general and later head of a college in Mississippi | −0.1 | 0–2–0 | 1863–1864 |
+| 2,043 | Pons of Tripoli | Count of Tripoli | −0.1 | 0–3–0 | 1133–1137 |
+| 2,044 | Murtala Muhammed | Nigerian general of the civil war and later head of state | −0.1 | 0–1–0 | 1968 |
+| 2,045 | Artaxerxes II | Persian king who fought his own brother for the throne | −0.1 | 0–1–1 | 401 BC–373 BC |
+| 2,046 | Lothair I | Emperor who fought his own brothers over the Frankish empire | −0.1 | 0–1–0 | 841 |
+| 2,047 | Tawakkul Khan | Kazakh khan who invaded the land of the Uzbeks | −0.1 | 2–1–0 | 1582–1598 |
+| 2,048 | Mussa Moloh | Last king of the Fuladu kingdom | −0.1 | 0–3–0 | 1886 |
+| 2,049 | Horace Vere | English general in Dutch service who defended the Palatinate | −0.1 | 0–1–0 | 1622 |
+| 2,050 | Badis ibn al-Mansur | Zirid ruler | −0.1 | 1–3–0 | 1015–1016 |
+| 2,051 | Carl Gustaf Emil Mannerheim | Finnish marshal who led the defence against the Soviet Union in the Winter War | −0.1 | 2–1–1 | 1918–1944 |
+| 2,052 | Henry IV, Holy Roman Emperor | Emperor who fought Pope Gregory VII and a long line of rebels | −0.1 | 1–2–0 | 1075–1086 |
+| 2,053 | Albert, King of Sweden | King of Sweden | −0.1 | 1–2–0 | 1368–1389 |
+| 2,054 | Nabonidus | Last king of Babylon, beaten by Cyrus the Great | −0.1 | 0–2–0 | 540 BC–539 BC |
+| 2,055 | Saigō Takamori | Samurai who helped to bring down the shogun and died in a rebellion against the new government | −0.1 | 0–3–0 | 1877 |
+| 2,056 | Karl Philipp von Wrede | Bavarian Field Marshal | −0.1 | 0–3–0 | 1805–1814 |
+| 2,057 | Charles I of Austria | Last emperor of Austria-Hungary | −0.1 | 0–2–0 | 1916–1921 |
+| 2,058 | Ferdinand II, Holy Roman Emperor | Habsburg emperor from 1619 to 1637, raised as a strict Catholic | −0.1 | 0–1–0 | 1601 |
+| 2,059 | Louis Henri Loison | French general | −0.1 | 2–2–0 | 1799–1809 |
+| 2,060 | Duke of Aosta | Italian prince who led the Third Army in the First World War | −0.1 | 0–1–0 | 1917 |
+| 2,061 | François de Coigny | French marshal of the wars of the Polish and Austrian successions | −0.1 | 3–1–0 | 1734–1744 |
+| 2,062 | Ordoño I of Asturias | King of Asturias | −0.1 | 1–2–0 | 852–865 |
+| 2,063 | Andronikos III Palaiologos | Byzantine emperor who failed to hold back the Ottomans | −0.1 | 0–2–0 | 1329–1332 |
+| 2,064 | Stepa Stepanović | Serbian field marshal who won at Cer in 1914 | −0.1 | 2–2–1 | 1912–1915 |
+| 2,065 | Theodoric I | King of the Visigoths who helped to stop Attila the Hun and died in the battle | −0.1 | 1–3–0 | 425–439 |
+| 2,066 | Ramush Haradinaj | Commander in the Kosovo Liberation Army and later prime minister, tried for war crimes and acquitted twice | −0.1 | 0–3–0 | 1998 |
+| 2,067 | Saad el-Shazly | Egyptian general | −0.1 | 0–3–0 | 1969–1973 |
+| 2,068 | Lavr Kornilov | Russian general who failed in a coup in 1917 and then led the Whites | −0.1 | 0–2–0 | 1917–1918 |
+| 2,069 | Ivan Petrov | Soviet general | −0.1 | 1–1–1 | 1941–1945 |
+| 2,070 | Pavel Tsitsianov | Russian general | −0.1 | 1–1–1 | 1803–1804 |
+| 2,071 | Croesus | Last king of Lydia, famous for his wealth, who lost everything to Cyrus the Great | −0.1 | 0–2–1 | 547 BC |
+| 2,072 | Phoumi Nosavan | Laotian military leader | −0.1 | 1–2–0 | 1960–1963 |
+| 2,073 | Selim I Giray | Khan of Crimea sporadically | −0.1 | 1–4–0 | 1672–1677 |
+| 2,074 | Lal Singh | Sikh commander suspected of working for the British | −0.1 | 0–2–0 | 1845 |
+| 2,075 | Mahmud Shah of Malacca | 8th Sultan of Malacca | −0.1 | 1–2–0 | 1511–1526 |
+| 2,076 | Theodoric II | King of the Visigoths who began as an ally of Rome and then went his own way | −0.1 | 1–2–0 | 456–458 |
+| 2,077 | Crown Prince Wilhelm | The Kaiser's son, whose army attacked Verdun | −0.1 | 0–2–0 | 1916–1918 |
+| 2,078 | Ferhad Pasha Sokolović | Ottoman general and statesman from Bosnia | −0.1 | 2–1–0 | 1575–1584 |
+| 2,079 | Fitzhugh Lee | Confederate cavalry general and nephew of Robert E. Lee | −0.1 | 0–2–3 | 1863–1865 |
+| 2,080 | Maher al-Assad | Brother of Bashar al-Assad and commander of an elite Syrian division, convicted of war crimes in his absence | −0.1 | 2–1–0 | 2011–2016 |
+| 2,081 | Shuysky | Russian noble family of Boyars | −0.1 | 1–2–0 | 1501–1581 |
+| 2,082 | Hugh Halkett | British army officer | −0.1 | 1–2–0 | 1848 |
+| 2,083 | Cevat Çobanlı | Ottoman commander who stopped the Allied fleet at the Dardanelles | −0.1 | 0–2–0 | 1917–1918 |
+| 2,084 | Michał Serwacy Wiśniowiecki | Lithuanian prince and commander, the last man of his family | −0.1 | 2–3–0 | 1700–1706 |
+| 2,085 | Hobart R. Gay | United States Army general | −0.1 | 3–1–0 | 1950 |
+| 2,086 | Francisco Javier Venegas | Spanish general | −0.1 | 0–2–1 | 1809–1812 |
+| 2,087 | Walton Walker | United States Army general | −0.1 | 3–1–0 | 1950 |
+| 2,088 | Jean-Louis Pierrot | President of Haiti | −0.1 | 0–3–0 | 1844–1845 |
+| 2,089 | Matthew C. Perry | American naval officer whose expedition ended Japan’s isolation | −0.1 | 4–1–0 | 1846–1847 |
+| 2,090 | Jonathan O. Seaman | United States Army general | −0.1 | 1–0–2 | 1966 |
+| 2,091 | Sverker the Younger | King of Sweden | −0.1 | 1–2–0 | 1205–1210 |
+| 2,092 | August von Werder | Prussian general | −0.1 | 5–1–2 | 1870–1871 |
+| 2,093 | William Birdwood | British army officer | −0.1 | 1–1–1 | 1915 |
+| 2,094 | Gonzalo Queipo de Llano | Spanish general | −0.1 | 2–1–0 | 1937–1939 |
+| 2,095 | Hannibal Gisco | Carthaginian admiral who was executed after a defeat | −0.1 | 0–2–0 | 260 BC–258 BC |
+| 2,096 | Macbeth, King of Scotland | The real king behind Shakespeare’s play, whose troops killed King Duncan in battle | −0.1 | 1–2–0 | 1040–1057 |
+| 2,097 | Shahin Vahmanzadegan | Sasanian general | −0.1 | 0–2–1 | 611–626 |
+| 2,098 | Harry Hotspur | English knight who fought the Scots and then rebelled against his king | −0.1 | 0–2–0 | 1388–1403 |
+| 2,099 | Vương Thừa Vũ | WWII Vietnamese lieutenant-general | −0.1 | 0–3–0 | 1946–1969 |
+| 2,100 | Jeon Bong-jun | Korean peasant revolutionary | −0.1 | 2–2–1 | 1894 |
+| 2,101 | Djemal Pasha | One of the three men who ruled the Ottoman Empire in World War I | −0.1 | 2–4–1 | 1915–1918 |
+| 2,102 | Henry Percy, Earl of Northumberland | English noble | −0.1 | 1–2–0 | 1372–1408 |
+| 2,103 | Archduke Eugen of Austria | Archduke of Austria and a Prince of Hungary and Bohemia | −0.1 | 0–2–1 | 1916–1917 |
+| 2,104 | Mangal Bagh | Pakistani leader of Lashkar-e-Islam | −0.1 | 0–3–0 | 2008–2014 |
+| 2,105 | Jean-Andoche Junot | French general | −0.1 | 0–3–0 | 1808–1810 |
+| 2,106 | Vasily Sheremetev | Russian general and governor of Kiev who fought the Poles | −0.1 | 2–3–1 | 1655–1660 |
+| 2,107 | Traugott Herr | German general | −0.1 | 0–3–0 | 1943–1944 |
+| 2,108 | Moulay Ismail | Sultan of Morocco for 55 years | −0.1 | 3–7–0 | 1679–1707 |
+| 2,109 | Jacques Cathelineau | Insurrection leader during the French Revolution | −0.1 | 2–1–0 | 1793 |
+| 2,110 | Édouard Mortier, Duke of Treviso | French military officer and diplomat | −0.1 | 2–4–0 | 1805–1814 |
+| 2,111 | George Pickett | Confederate States Army general | −0.1 | 0–2–1 | 1864–1865 |
+| 2,112 | José Rondeau | Argentine general and statesman | −0.1 | 2–2–1 | 1811–1820 |
+| 2,113 | Joseph Vinoy | French general | −0.1 | 2–2–0 | 1870–1871 |
+| 2,114 | Fitz John Porter | Union general who fought for 25 years to clear his name | −0.1 | 1–1–0 | 1862 |
+| 2,115 | Otto IV, Holy Roman Emperor | German emperor beaten by the French at Bouvines | −0.1 | 0–2–0 | 1206–1214 |
+| 2,116 | John C. Breckinridge | U.S. vice president who became a Confederate general | −0.1 | 2–5–1 | 1862–1864 |
+| 2,117 | José Solchaga | Spanish general | −0.1 | 2–1–0 | 1937–1938 |
+| 2,118 | Charles Rigault de Genouilly | French Navy officer | −0.1 | 3–1–0 | 1857–1859 |
+| 2,119 | Manuel Buceta | Spanish politician | −0.1 | 1–2–0 | 1860–1863 |
+| 2,120 | Khusrau Khan | Sultan of Delhi | −0.1 | 1–2–0 | 1318–1320 |
+| 2,121 | Baron of Triunfo | Brazilian cavalry general in the war against Paraguay | −0.1 | 2–1–0 | 1867–1868 |
+| 2,122 | Bartolomeo d'Alviano | Venetian mercenary commander | −0.1 | 1–2–0 | 1508–1513 |
+| 2,123 | Hussein, King of Hejaz | Sharif of Mecca who started the Arab Revolt against the Ottomans | −0.1 | 1–2–0 | 1916–1925 |
+| 2,124 | Ibrahim Pasha | Ottoman admiral in the wars against Venice and Russia | −0.1 | 0–2–1 | 1717–1736 |
+| 2,125 | Andrés Bonifacio | The “Father of the Philippine Revolution” against Spain, later executed by his own side | −0.1 | 0–3–1 | 1896 |
+| 2,126 | Jaya Prakash Malla | 18th-century King of Kantipur | −0.1 | 0–3–0 | 1744–1768 |
+| 2,127 | Ala al-Dawla Bozkurt | Beg of Dulkadir | −0.1 | 0–3–0 | 1485–1515 |
+| 2,128 | Eustache Charles d'Aoust | French general executed during French Revolution | −0.1 | 1–2–0 | 1793 |
+| 2,129 | Johann von Thielmann | Saxon general who fought for Napoleon and then against him | −0.1 | 1–3–0 | 1809–1815 |
+| 2,130 | Andries Pretorius | South African politician | −0.1 | 1–3–0 | 1838–1852 |
+| 2,131 | Conrad III of Germany | German king of the Hohenstaufen family, beaten on the Second Crusade | −0.1 | 1–2–0 | 1140–1147 |
+| 2,132 | Muzaffar bin Nasrullah | Emir of Bukhara | −0.1 | 0–3–0 | 1866–1868 |
+| 2,133 | Joaquín Rea | Mexican general | −0.1 | 0–3–0 | 1847 |
+| 2,134 | Kurt Meyer | German SS commander in Normandy, convicted for the murder of Canadian prisoners | −0.1 | 0–3–0 | 1944 |
+| 2,135 | Count Linois | French admiral who won the first battle of Algeciras and lost the second | −0.1 | 1–4–1 | 1794–1806 |
+| 2,136 | Oskar Kummetz | German admiral | −0.1 | 1–2–0 | 1940–1942 |
+| 2,137 | Avraham Adan | Israeli tank general who crossed the Suez Canal in 1973 | −0.1 | 1–1–0 | 1973 |
+| 2,138 | Thomas C. Hindman | Confederate States Army general | −0.1 | 0–2–1 | 1862–1863 |
+| 2,139 | Frederick William II of Prussia | Prussian king who played the cello and fought revolutionary France | −0.1 | 1–1–0 | 1792–1794 |
+| 2,140 | Stephen of England | English king who fought his cousin Matilda in a long civil war | −0.1 | 0–2–0 | 1141–1143 |
+| 2,141 | Herman Willem Daendels | Dutch general in French service, later governor of Java | −0.1 | 0–2–0 | 1799–1813 |
+| 2,142 | Viktor Dankl | Austrian general who won the first battle against Russia in 1914 | −0.1 | 0–2–0 | 1914 |
+| 2,143 | Ottokar II of Bohemia | The “Iron and Golden King”, who made Bohemia a great power and hoped in vain to become emperor | −0.1 | 2–2–1 | 1254–1278 |
+| 2,144 | Pyotr Rumyantsev | Russian military leader | −0.1 | 2–2–0 | 1761–1773 |
+| 2,145 | Prince Menshikov | Russian commander who lost the first battles of the Crimean War | −0.1 | 2–3–0 | 1828–1854 |
+| 2,146 | Kobayakawa Takakage | Samurai lord of the Mōri family, one of Hideyoshi's five elders | −0.1 | 2–2–0 | 1578–1593 |
+| 2,147 | Gregorio Aráoz de Lamadrid | Argentine military officer | −0.1 | 2–3–0 | 1813–1841 |
+| 2,148 | Yakub I of Germiyan | Bey of Germiyan | −0.1 | 0–1–2 | 1304–1322 |
+| 2,149 | August Kork | Estonian Soviet general | −0.1 | 0–3–0 | 1920 |
+| 2,150 | Joseph Wheeler | Confederate cavalry general called “Fighting Joe” | −0.1 | 5–7–1 | 1863–1898 |
+| 2,151 | Stanisław Rewera Potocki | Polish commander who fought the Swedes and Russians beside Czarniecki | −0.1 | 2–2–0 | 1629–1660 |
+| 2,152 | Andrea Gritti | Doge of Venice | −0.1 | 1–3–0 | 1509–1522 |
+| 2,153 | Béla IV of Hungary | King of Hungary when the Mongols came | −0.1 | 1–3–0 | 1241–1260 |
+| 2,154 | Radu the Handsome | Ruler of Wallachia and Vlad the Impaler's brother | −0.1 | 0–3–0 | 1471–1473 |
+| 2,155 | Chilperic II | Frankish king who fought Charles Martel and lost | −0.1 | 1–3–0 | 716–718 |
+| 2,156 | Roy Geiger | US Marine Corps general | −0.1 | 2–1–0 | 1943 |
+| 2,157 | Pippo Spano | Italian magnate, general, strategist and confidant of King Sigismund of Hungary | −0.1 | 0–3–0 | 1412–1422 |
+| 2,158 | John G. Foster | Union general and engineer who fought in the Carolinas | −0.1 | 2–1–2 | 1862–1864 |
+| 2,159 | Sentot Prawirodirdjo | Javanese Muslim military commander | −0.1 | 1–2–0 | 1826–1828 |
+| 2,160 | John Byron | English politician and army officer | −0.1 | 1–4–0 | 1643–1644 |
+| 2,161 | Abdullah Öcalan | Founder of the Kurdish PKK, who started its war against Turkey in 1984 | −0.1 | 0–3–0 | 1992–1997 |
+| 2,162 | Karel Doorman | Royal Netherlands Navy officer | −0.1 | 0–3–0 | 1942 |
+| 2,163 | Thomas Graham | Scottish landowner who became a soldier at past forty and a general of Wellington | −0.1 | 3–1–1 | 1810–1814 |
+| 2,164 | Decebalus | Last king of Dacia, who fought three wars against Rome | −0.1 | 0–3–0 | 101–106 |
+| 2,165 | Patrick Ferguson | British Army officer | −0.1 | 1–1–1 | 1778–1780 |
+| 2,166 | Mile Novaković | Croatian Serb general in the Croatian War of Independence, convicted of war crimes in his absence | −0.1 | 1–2–0 | 1992–1993 |
+| 2,167 | Zeki Pasha | Field marshal (Müşir) of the Ottoman Army | −0.1 | 0–3–0 | 1912 |
+| 2,168 | Atahualpa | Last Inca emperor, captured and executed by the Spanish | −0.1 | 1–2–0 | 1529–1532 |
+| 2,169 | Maarten Schenck van Nydeggen | Dutch military commander | −0.1 | 0–3–1 | 1585–1589 |
+| 2,170 | Otto Wöhler | German general of the Second World War, convicted of war crimes and crimes against humanity | −0.1 | 1–4–0 | 1944–1945 |
+| 2,171 | François Marie de Broglie | French marshal of the War of the Polish Succession | −0.1 | 2–1–0 | 1734–1742 |
+| 2,172 | Robert Dudley, Earl of Leicester | English statesman and royal favourite | −0.1 | 0–3–0 | 1586–1587 |
+| 2,173 | Claude Auchinleck | British commander in the Middle East, relieved of his post after setbacks in North Africa | −0.1 | 1–1–1 | 1941–1942 |
+| 2,174 | John Bagot Glubb | British military officer and author | −0.1 | 1–2–1 | 1941–1948 |
+| 2,175 | Fyodor Denisov | Russian Cossack general who fought Kościuszko | −0.1 | 1–2–0 | 1790–1794 |
+| 2,176 | Carol I of Romania | Romania’s first king, who fought the Ottomans at Plevna | −0.1 | 1–1–0 | 1877 |
+| 2,177 | Blue Jacket | Shawnee war chief who destroyed an American army in 1791 | −0.1 | 0–2–0 | 1791–1794 |
+| 2,178 | Filipp Golikov | Soviet marshal | −0.1 | 2–2–0 | 1939–1943 |
+| 2,179 | Iyad Futayyih | Iraqi general and Saddam loyalist | −0.1 | 1–3–0 | 1991 |
+| 2,180 | Symon Petliura | Journalist who became commander-in-chief of the Ukrainian army in the War of Independence | −0.1 | 1–2–0 | 1919–1920 |
+| 2,181 | Jan Zygmunt Skrzynecki | Polish general | −0.1 | 1–2–0 | 1831 |
+| 2,182 | Ruslan Gelayev | Chechen military commander | −0.1 | 1–2–0 | 1996–2002 |
+| 2,183 | Jean Reynier | Swiss-born general of Napoleon, from Egypt to Germany | −0.1 | 2–3–0 | 1806–1813 |
+| 2,184 | Andrei Zayonchkovski | Russian and Soviet general | −0.1 | 1–2–0 | 1916 |
+| 2,185 | Louis, Duke of Burgundy | Shy grandson and heir of Louis XIV, who died before he could become king | −0.1 | 0–2–1 | 1702–1708 |
+| 2,186 | Radovan Grubač | Bosnian Serb general of the 1990s | −0.1 | 1–2–0 | 1992–1994 |
+| 2,187 | Masutaro Nakai | Imperial Japanese Army lieutenant general | −0.1 | 0–3–0 | 1943–1944 |
+| 2,188 | Charles Townshend | First World War soldier | −0.1 | 3–1–1 | 1915 |
+| 2,189 | Karl von Urban | Austrian field marshal-lieutenant | −0.1 | 1–2–0 | 1859 |
+| 2,190 | Milan I of Serbia | Prince under whom Serbia became independent, later its king | −0.1 | 1–2–0 | 1885 |
+| 2,191 | William Fermor | Russian general | −0.1 | 2–1–1 | 1757–1761 |
+| 2,192 | Vasily Sokolovsky | Soviet marshal who led the Western Front in the war and later ran the Soviet zone of Germany | −0.1 | 1–2–0 | 1943–1948 |
+| 2,193 | Prataparudra | Maharaja of the Kakatiya Kingdom | −0.1 | 0–3–0 | 1310–1323 |
+| 2,194 | Karol Świerczewski | Polish and Soviet army general | −0.1 | 0–3–0 | 1936–1945 |
+| 2,195 | Ilghazi | Artukid ruler of Mardin | −0.1 | 1–2–0 | 1119–1121 |
+| 2,196 | Edward Almond | United States Army general | −0.1 | 2–2–0 | 1945–1951 |
+| 2,197 | Markos Vafeiadis | Greek communist guerrilla during World War II and Greek Civil War | −0.1 | 0–4–0 | 1947–1949 |
+| 2,198 | Thomas Arthur, comte de Lally | French army officer | −0.1 | 0–3–0 | 1758–1760 |
+| 2,199 | Rathvon M. Tompkins | US Marine general who commanded the division that held Khe Sanh in Vietnam | −0.1 | 4–0–3 | 1967–1968 |
+| 2,200 | Comte de Tourville | Louis XIV's admiral, who beat the English and Dutch at Beachy Head | −0.1 | 3–2–1 | 1690–1693 |
+| 2,201 | Tiberius Sempronius Longus | Ancient Roman politician and general | −0.1 | 1–2–1 | 218 BC–217 BC |
+| 2,202 | Stephen Báthory | Prince of Transylvania who became king of Poland and drove back a Russian invasion | −0.1 | 2–1–0 | 1579–1581 |
+| 2,203 | Jean Rapp | French general | −0.1 | 0–2–1 | 1813–1815 |
+| 2,204 | Guy Simonds | Canadian general | −0.1 | 3–1–1 | 1943–1944 |
+| 2,205 | "Mad" Anthony Wayne | American general of the Revolution with a fiery temper | −0.1 | 2–2–0 | 1777–1794 |
+| 2,206 | Robert E. Cushman Jr. | US Marine Corps general and CIA Deputy Director | −0.1 | 1–0–2 | 1967 |
+| 2,207 | Muhammad II of Córdoba | Caliph of Córdoba | −0.1 | 1–3–0 | 1009–1010 |
+| 2,208 | James II of England | Admiral who became king and lost his throne in 1688 | −0.1 | 1–3–0 | 1665–1690 |
+| 2,209 | Ivan Mikhelson | Russian general | −0.1 | 2–2–0 | 1774–1807 |
+| 2,210 | Paul von Rennenkampf | Imperial Russian general | −0.1 | 1–2–0 | 1914 |
+| 2,211 | Franjo Jelačić | Croatian nobleman | −0.1 | 1–4–0 | 1799–1809 |
+| 2,212 | Simon Fraser, Lord Lovat | Scottish Jacobite and clan head | −0.1 | 1–2–0 | 1715–1745 |
+| 2,213 | Philip V of Spain | First Bourbon king of Spain, whose claim to the throne set off a war of 13 years | −0.1 | 0–3–1 | 1702–1707 |
+| 2,214 | Khan Temir | Steppe warlord and raider | −0.1 | 0–3–0 | 1606–1628 |
+| 2,215 | Wilhelm von Knyphausen | Commander of the Hessians who fought for Britain in America | −0.1 | 0–1–1 | 1780 |
+| 2,216 | Herluf Trolle | Danish naval hero | −0.1 | 1–2–0 | 1564–1565 |
+| 2,217 | Afonso V of Portugal | King called “the African” for his campaigns in Morocco, who tried in vain to win Castile | −0.1 | 1–1–1 | 1449–1476 |
+| 2,218 | Eulogio Cantillo | Cuban Army major general | −0.1 | 1–2–0 | 1957–1958 |
+| 2,219 | Surat Huseynov | Azerbaijani colonel and politician | −0.1 | 0–2–1 | 1992–1993 |
+| 2,220 | Franz Xaver von Auffenberg | Austrian general | −0.1 | 1–4–0 | 1799–1805 |
+| 2,221 | Ashraf Hotak | Afghan ruler who sat on the throne of Iran for four years | −0.1 | 0–5–0 | 1729–1730 |
+| 2,222 | William Baillie | Scottish general whom Montrose beat again and again | −0.1 | 0–2–0 | 1645 |
+| 2,223 | Alexander Leslie | British general at Harlem Heights in 1776 | −0.1 | 0–2–0 | 1775–1776 |
+| 2,224 | Henry Percy, 2nd Earl of Northumberland | Hotspur's son, killed at St Albans in the Wars of the Roses | −0.1 | 0–2–0 | 1435–1448 |
+| 2,225 | Adam Heinrich von Steinau | Saxon noble and soldier | −0.1 | 0–3–0 | 1701–1703 |
+| 2,226 | Cutzinas | Chieftain of the Mastraciani (?) | −0.1 | 1–2–0 | 534–535 |
+| 2,227 | Big Bear | 19th-century Cree chief | −0.1 | 1–2–0 | 1870–1885 |
+| 2,228 | Jacques-François Menou | French Army officer and politician | −0.1 | 0–3–0 | 1793–1801 |
+| 2,229 | Vytautas the Great | Grand duke of Lithuania, today a national hero | −0.1 | 0–2–0 | 1399–1410 |
+| 2,230 | Ulrik Frederik Gyldenløve | Governor-general of Norway | −0.1 | 2–2–0 | 1676–1678 |
+| 2,231 | André Furtado de Mendonça | Governor of Portuguese-occupied India | −0.1 | 2–3–0 | 1592–1606 |
+| 2,232 | Prince of Waldeck | German prince who commanded the Dutch army and lost to Luxembourg at Fleurus | −0.1 | 2–3–0 | 1656–1691 |
+| 2,233 | Antoine Chanzy | French general | −0.1 | 0–4–1 | 1870–1871 |
+| 2,234 | George Pocock | Royal Navy officer | −0.1 | 0–0–3 | 1758–1759 |
+| 2,235 | Ghazi Muhammad | Imam of Dagestan | −0.1 | 1–3–0 | 1830–1832 |
+| 2,236 | Count of Clerfayt | Austrian field marshal who fought revolutionary France | −0.1 | 4–6–0 | 1793–1795 |
+| 2,237 | Daniel Harvey Hill | Confederate Army general | −0.1 | 0–2–1 | 1863 |
+| 2,238 | Odet de Foix, Viscount of Lautrec | French military leader | −0.1 | 1–3–0 | 1521–1528 |
+| 2,239 | Richard S. Ewell | Confederate general who took over Stonewall Jackson’s corps | −0.1 | 2–4–1 | 1862–1865 |
+| 2,240 | John Pope | Union general who was beaten by Lee at Second Bull Run | −0.1 | 2–2–0 | 1861–1862 |
+| 2,241 | Wazir Khan of Sirhind | Mughal governor who fought the Sikhs of Guru Gobind Singh | −0.1 | 2–4–0 | 1702–1710 |
+| 2,242 | Jalal Talabani | Kurdish leader who later became president of Iraq | −0.1 | 3–4–0 | 1986–2003 |
+| 2,243 | Wilhelm Mauritz Klingspor | Swedish army officer | −0.1 | 1–2–0 | 1808 |
+| 2,244 | Lucio Norberto Mansilla | Argentine soldier and politician | −0.1 | 1–3–0 | 1827–1851 |
+| 2,245 | Joaquín Ibáñez, Baron de Eroles | Spanish nobleman and soldier | −0.1 | 1–3–0 | 1811–1813 |
+| 2,246 | Otto II, Holy Roman Emperor | Emperor who put down a revolt of his own relatives and then met disaster in southern Italy | −0.1 | 0–3–0 | 976–982 |
+| 2,247 | Waichirō Sonobe | Imperial Japanese Army lieutenant general | −0.1 | 1–1–2 | 1940–1941 |
+| 2,248 | Ala al-Dawla Mirza | Timurid prince | −0.1 | 1–2–1 | 1447–1459 |
+| 2,249 | Christian the Younger of Brunswick | German Protestant military leader during the Thirty Years' War | −0.1 | 0–2–1 | 1622–1623 |
+| 2,250 | Oskar Potiorek | Austro-Hungarian general and official | −0.1 | 0–2–1 | 1914 |
+| 2,251 | Isamu Yokoyama | Japanese general in China, sentenced to death over vivisections of captured Allied airmen | −0.1 | 2–2–0 | 1943–1944 |
+| 2,252 | Shimon Avidan | Israeli soldier | −0.1 | 1–2–0 | 1948 |
+| 2,253 | Gregorio Luperón | 28th President of the Dominican Republic | −0.1 | 1–2–0 | 1863–1864 |
+| 2,254 | Gustav-Adolf von Zangen | German general | −0.1 | 0–4–0 | 1944–1945 |
+| 2,255 | Valentine Baker | British soldier | −0.1 | 1–2–0 | 1877–1884 |
+| 2,256 | Khamis Gaddafi | Son of the Libyan dictator and commander of his best brigade | −0.1 | 1–3–1 | 2011 |
+| 2,257 | Ecgfrith of Northumbria | King of Deira, King of Northumbria | −0.1 | 1–2–0 | 671–685 |
+| 2,258 | Sarı Süleyman Pasha | Grand Vizier of the Ottoman Empire | −0.1 | 0–3–0 | 1686–1687 |
+| 2,259 | George II Rákóczi | Prince of Transylvania | −0.1 | 1–4–0 | 1657–1660 |
+| 2,260 | Max von Gallwitz | German general who fought on both fronts in World War I | −0.1 | 1–3–0 | 1915–1918 |
+| 2,261 | Henry III of France | French king in the Wars of Religion, murdered in 1589 | −0.1 | 1–1–1 | 1569–1572 |
+| 2,262 | Ogasawara Nagatoki | Samurai lord who lost his province to Takeda Shingen | −0.1 | 0–4–0 | 1542–1550 |
+| 2,263 | Mushezib-Marduk | Babylonian king | −0.1 | 0–3–0 | 693 BC–689 BC |
+| 2,264 | Inkpaduta | Dakota war chief of the Spirit Lake Massacre of 1857, who later fought the U.S. Army | −0.1 | 0–4–0 | 1863 |
+| 2,265 | Christian I of Denmark | First Danish king of the House of Oldenburg, who could not hold on to Sweden | −0.1 | 0–3–0 | 1464–1471 |
+| 2,266 | Francisco de Mendoza | Spanish nobleman and diplomat | −0.1 | 0–3–0 | 1599–1600 |
+| 2,267 | Henry III of England | King of England from the age of nine, often at war with his own barons | −0.1 | 2–2–0 | 1242–1266 |
+| 2,268 | Johannes Blaskowitz | German general in Poland, France and the Netherlands in World War II | −0.1 | 1–5–0 | 1939–1945 |
+| 2,269 | Mustafa Çelebi | Ottoman prince | −0.1 | 0–4–0 | 1416–1422 |
+| 2,270 | Qaplan I Giray | Khan of the Crimean Khanate | −0.1 | 0–3–0 | 1698–1735 |
+| 2,271 | François Joseph Westermann | French Army officer | −0.1 | 1–2–0 | 1793 |
+| 2,272 | Wincenty Korwin Gosiewski | Polish nobleman and general | −0.1 | 1–2–0 | 1656–1658 |
+| 2,273 | Ádám Forgách | Hungarian soldier and magnate | −0.1 | 1–2–0 | 1652–1663 |
+| 2,274 | Claude-Henri Belgrand de Vaubois | French Army officer | −0.1 | 0–3–0 | 1796–1798 |
+| 2,275 | Fidel Castro | Guerrilla leader who overthrew the dictator Batista and led Cuba from 1959 to 2011 | −0.1 | 3–4–0 | 1953–1961 |
+| 2,276 | Davit Kezerashvili | Georgian investor, entrepreneur, and statesman | −0.1 | 1–2–0 | 2008 |
+| 2,277 | Wei Lihuang | Chinese general | −0.1 | 2–4–0 | 1938–1948 |
+| 2,278 | Marshal Victor | One of Napoleon's marshals, usually known just as Victor | −0.2 | 5–4–1 | 1797–1812 |
+| 2,279 | Helmuth Weidling | Last German commander of Berlin in the Second World War, who surrendered the city | −0.2 | 0–3–0 | 1944–1945 |
+| 2,280 | Duke Ferdinand of Württemberg | German duke who led Austrian troops against revolutionary France | −0.2 | 1–3–0 | 1792–1796 |
+| 2,281 | Gazi Husrev Bey | Ottoman-Bosnian sanjak-bey | −0.2 | 1–2–0 | 1518–1528 |
+| 2,282 | John III of Sweden | Swedish king who overthrew his half-brother Erik XIV | −0.2 | 0–2–0 | 1562–1563 |
+| 2,283 | John Talbot, Earl of Shrewsbury | 15th-century English nobleman and military officer | −0.2 | 1–4–0 | 1429–1453 |
+| 2,284 | David Elazar | Israeli chief of staff in the Yom Kippur War | −0.2 | 0–1–1 | 1973 |
+| 2,285 | Yemelyan Pugachev | Cossack who led a huge revolt against Catherine the Great | −0.2 | 0–2–0 | 1774 |
+| 2,286 | José Enrique Varela | Spanish military officer | −0.2 | 2–1–2 | 1936–1937 |
+| 2,287 | Raoul Salan | French general, founder of OAS | −0.2 | 1–3–0 | 1952–1962 |
+| 2,288 | Patrick Sarsfield, Earl of Lucan | Irish army officer | −0.2 | 0–2–1 | 1688–1691 |
+| 2,289 | Murad Bey | Egyptian ruler | −0.2 | 0–3–0 | 1798 |
+| 2,290 | Donatien de Rochambeau | Last French commander in Haiti, son of the Rochambeau who helped Washington | −0.2 | 1–3–0 | 1794–1803 |
+| 2,291 | Alfonso d'Avalos | 16th-century Italian condottiero | −0.2 | 2–2–0 | 1528–1544 |
+| 2,292 | Henry III, Holy Roman Emperor | Emperor called “the Pious”, who ended a split in the papacy | −0.2 | 1–3–0 | 1040–1052 |
+| 2,293 | Uesugi Tomooki | Lord of Edo Castle and enemy of the Hōjō clan | −0.2 | 0–3–0 | 1524–1537 |
+| 2,294 | Draža Mihailović | Leader of the royalist Chetniks in Yugoslavia, shot in 1946 for treason and war crimes | −0.2 | 1–4–1 | 1941–1945 |
+| 2,295 | Wilhelm Richter | WW2 German general | −0.2 | 0–4–0 | 1944 |
+| 2,296 | Duke Eugen of Württemberg | German prince and a General of Infantry in the Imperial Russian Army | −0.2 | 0–3–0 | 1813–1828 |
+| 2,297 | Aleksey Kuropatkin | Russian Imperial Minister of War | −0.2 | 0–3–1 | 1904–1916 |
+| 2,298 | John, King of England | King who lost Normandy to the French and had to accept Magna Carta | −0.2 | 1–2–0 | 1202–1214 |
+| 2,299 | Archduke Leopold Wilhelm of Austria | Austrian archduke and military commander | −0.2 | 0–4–0 | 1641–1653 |
+| 2,300 | Ma Chao | Chinese military general and warlord | −0.2 | 1–3–0 | 211–214 |
+| 2,301 | Sefer Halilović | Commander of the Bosnian Army in the Bosnian War, acquitted of war crimes in 2005 | −0.2 | 1–3–0 | 1992–1993 |
+| 2,302 | Afonso Dhlakama | Mozambican politician | −0.2 | 0–3–0 | 1980–1981 |
+| 2,303 | Jayapala | Maharaja of the Hindu Shahis | −0.2 | 0–3–0 | 988–1001 |
+| 2,304 | Al-Husayn I ibn Ali | Founder of the Tunisian Husainid dynasty | −0.2 | 0–2–1 | 1705–1735 |
+| 2,305 | Leonid Govorov | Soviet marshal and gunner who led the defence of Leningrad from 1942 | −0.2 | 5–5–0 | 1944 |
+| 2,306 | Hermann von Staabs | German general of the First World War | −0.2 | 0–5–0 | 1916 |
+| 2,307 | Walden Ainsworth | American admiral in the night battles of the Solomon Islands | −0.2 | 0–1–1 | 1943 |
+| 2,308 | Dragut | Ottoman corsair, the "Drawn Sword of Islam" | −0.2 | 4–4–0 | 1540–1563 |
+| 2,309 | Wolmar Anton von Schlippenbach | Swedish general who defended the Baltic lands against the Russians | −0.2 | 1–3–0 | 1701–1704 |
+| 2,310 | Heinrich von Bellegarde | Austrian field marshal who fought Napoleon's armies in Italy | −0.2 | 1–3–0 | 1799–1814 |
+| 2,311 | Hari Pant | Maratha general who fought Tipu Sultan of Mysore | −0.2 | 0–3–0 | 1786–1787 |
+| 2,312 | Mahamat Nouri | Chadian rebel leader, arrested in France in 2019 on suspicion of crimes against humanity | −0.2 | 0–3–1 | 1987–2008 |
+| 2,313 | Józef Zajączek | Polish general and politician | −0.2 | 0–3–0 | 1794–1809 |
+| 2,314 | Joseph Hooker | American Union Army general | −0.2 | 2–2–0 | 1863 |
+| 2,315 | Henri Dentz | French general who defended Syria for the Vichy government | −0.2 | 0–6–0 | 1941 |
+| 2,316 | George Colley | British Army general | −0.2 | 0–3–0 | 1881 |
+| 2,317 | Khalifa Haftar | Libyan field marshal who has ruled the east of the country since the civil war, accused of war crimes | −0.2 | 4–3–0 | 2011–2017 |
+| 2,318 | Louis-François de Boufflers | French soldier | −0.2 | 1–3–0 | 1694–1708 |
+| 2,319 | Josip Broz Tito | Leader of the Yugoslav partisans, later ruler of Yugoslavia | −0.2 | 5–3–2 | 1942–1945 |
+| 2,320 | Mu'awiya I | Governor of Syria who fought Ali and founded the Umayyad Caliphate | −0.2 | 1–2–1 | 654–674 |
+| 2,321 | Victor Amadeus II | Duke of Savoy who broke away from France and became the first king of his family | −0.2 | 1–3–0 | 1690–1707 |
+| 2,322 | Opothleyahola | Muscogee Creek chief | −0.2 | 0–3–0 | 1861 |
+| 2,323 | Attius Varus | Roman governor of Africa who fought against Caesar | −0.2 | 0–2–0 | 49 BC–46 BC |
+| 2,324 | John Hunt Morgan | Confederate cavalryman whose raid went further north than any other | −0.2 | 4–7–1 | 1862–1864 |
+| 2,325 | Little Crow | Dakota chief who led a five-week war against the United States in 1862 | −0.2 | 1–4–0 | 1862 |
+| 2,326 | Barjik | Khagan of Khazaria | −0.2 | 1–3–0 | 722–731 |
+| 2,327 | Eric II of Denmark | King of Denmark | −0.2 | 1–3–0 | 1131–1133 |
+| 2,328 | Foday Sankoh | Sierra Leonean warlord | −0.2 | 0–3–0 | 1995–1997 |
+| 2,329 | Lord Fairfax | Parliament's commander in the north of England, father of Thomas Fairfax | −0.2 | 2–2–0 | 1642–1644 |
+| 2,330 | Michael Kilroy | Irish republican and politician | −0.2 | 1–2–0 | 1921–1922 |
+| 2,331 | Ali Pasha | Ottoman commander in the war over Hungary and Transylvania | −0.2 | 1–2–0 | 1660–1664 |
+| 2,332 | Inigo Campioni | Italian admiral | −0.2 | 1–4–2 | 1940–1943 |
+| 2,333 | Amir Drori | Founder of the Israel Antiquities Authority | −0.2 | 1–2–0 | 1973 |
+| 2,334 | Juliusz Rómmel | Polish general who defended Warsaw in 1939 | −0.2 | 0–2–0 | 1920–1939 |
+| 2,335 | Jakob Bagge | Swedish nobleman | −0.2 | 1–2–1 | 1555–1564 |
+| 2,336 | John Sedgwick | American teacher, military officer, and Union Army general | −0.2 | 1–2–0 | 1863 |
+| 2,337 | Bernt Pessart | 17th-century Danish governor and president of Danish India | −0.2 | 1–3–0 | 1642–1645 |
+| 2,338 | Roger II of Sicily | Ruler who rose from count of Sicily to king of Sicily and Africa | −0.2 | 0–3–0 | 1132–1143 |
+| 2,339 | Maximilien Sébastien Foy | French military leader | −0.2 | 0–3–0 | 1812–1813 |
+| 2,340 | Mustafa Bey | Ottoman commander in the Greek War of Independence | −0.2 | 0–3–0 | 1805–1826 |
+| 2,341 | Charles, comte de la Mothe Houdancourt | French Lieutenant-General | −0.2 | 0–3–0 | 1706–1708 |
+| 2,342 | Lala Shahin Pasha | Ottoman military commander and first Beylerbey of Rumelia | −0.2 | 2–3–1 | 1371–1388 |
+| 2,343 | George de Lalaing, Count of Rennenberg | Stadtholder of Philip II of Spain, 1577–1581 | −0.2 | 1–2–0 | 1578–1581 |
+| 2,344 | Sudirman | First commander-in-chief of the Indonesian armed forces | −0.2 | 1–2–0 | 1945–1948 |
+| 2,345 | Dmitry Shcherbachev | Russian General of the Infantry | −0.2 | 1–2–0 | 1915–1917 |
+| 2,346 | Vitiges | 6th-century king of the Italian Ostrogoths | −0.2 | 0–3–0 | 538–540 |
+| 2,347 | Mikhail Loris-Melikov | Russian statesman | −0.2 | 1–2–0 | 1877 |
+| 2,348 | Edward II | English king whom Robert the Bruce crushed at Bannockburn and whom his own wife helped to depose | −0.2 | 1–3–0 | 1314–1322 |
+| 2,349 | Ye Mingchen | Chinese official | −0.2 | 0–5–1 | 1856–1857 |
+| 2,350 | Imagawa Yoshimoto | Japanese samurai and daimyo | −0.2 | 0–3–0 | 1542–1560 |
+| 2,351 | Petre Dumitrescu | Romanian general | −0.2 | 0–5–0 | 1942–1944 |
+| 2,352 | Prince of Soubise | French courtier and general whom Frederick the Great routed at Rossbach | −0.2 | 0–4–0 | 1757–1762 |
+| 2,353 | Cornelis Matelief de Jonge | Dutch admiral | −0.2 | 0–3–0 | 1606 |
+| 2,354 | Koca Hüsrev Mehmed Pasha | Grand Vizier of the Ottoman Empire | −0.2 | 0–4–0 | 1809–1825 |
+| 2,355 | El Hadj Ag Gamou | Malian army officer and governor | −0.2 | 2–3–1 | 2009–2017 |
+| 2,356 | Muhammad IX of Granada | Emir of Grenada | −0.2 | 1–2–0 | 1431–1452 |
+| 2,357 | Igor Girkin | Former Russian agent who set off the war in the Donbas, convicted over the downing of Flight 17 | −0.2 | 1–3–0 | 1993–2014 |
+| 2,358 | Hanns von Wulfestorff | Austrian captain in the war against Matthias Corvinus | −0.2 | 0–3–0 | 1484–1486 |
+| 2,359 | Macrinus | Roman emperor for about a year, after he had Caracalla murdered | −0.2 | 0–2–0 | 217–218 |
+| 2,360 | Liu Bang (Emperor Gaozu of Han) | Peasant’s son who founded China’s Han dynasty | −0.2 | 0–2–0 | 205 BC–200 BC |
+| 2,361 | Takeda Katsuyori | Son of Takeda Shingen, beaten by Oda Nobunaga's guns at Nagashino | −0.2 | 3–4–0 | 1569–1582 |
+| 2,362 | Thomas Francis, Prince of Carignano | Prince of Carignano | −0.2 | 0–3–0 | 1635–1640 |
+| 2,363 | Willard Pearson | United States Army general | −0.2 | 3–0–3 | 1966 |
+| 2,364 | Giovanni Serbelloni | General of Spain in the Alps during the Thirty Years' War | −0.2 | 1–3–0 | 1635–1638 |
+| 2,365 | Edward Vernon | Royal Navy officer | −0.2 | 1–2–0 | 1739–1741 |
+| 2,366 | Bernard Freyberg | New Zealand soldier and viceroy | −0.2 | 1–2–0 | 1941–1945 |
+| 2,367 | Stephen G. Burbridge | Union Army officer in the American Civil War | −0.2 | 1–2–0 | 1863–1864 |
+| 2,368 | Omar Bradley | American general of the Second World War who led 1.3 million men, more Americans than any other field commander | −0.2 | 6–2–0 | 1943–1945 |
+| 2,369 | Józef Bem | Polish statesman | −0.2 | 2–4–0 | 1849 |
+| 2,370 | Paik Sun-yup | South Korean military officer | −0.2 | 5–4–0 | 1950–1951 |
+| 2,371 | Srilal Weerasooriya | Sri Lankan senior army general | −0.2 | 1–2–0 | 1997–1999 |
+| 2,372 | Felim O'Neill of Kinard | Irish politician and soldier | −0.2 | 0–3–0 | 1641–1650 |
+| 2,373 | Liu Yongfu | Late Qing Dynasty Chinese warlord; Black Flag Army commander | −0.2 | 1–5–1 | 1883–1895 |
+| 2,374 | Quizquiz | Inca general | −0.2 | 0–3–0 | 1533–1534 |
+| 2,375 | Casimir Pulaski | Polish nobleman and American Revolutionary War general | −0.2 | 0–3–1 | 1769–1778 |
+| 2,376 | Matthias, Holy Roman Emperor | Habsburg who failed twice to take Buda, later emperor | −0.2 | 0–2–0 | 1598–1602 |
+| 2,377 | François de Neufville, Duke of Villeroy | French Royal Army officer and nobleman | −0.2 | 1–3–0 | 1695–1706 |
+| 2,378 | Nikolai Ivanov | Russian general | −0.2 | 2–2–1 | 1914–1915 |
+| 2,379 | Yusuf ibn Abd al-Rahman al-Fihri | Arab governor of al-Andalus | −0.2 | 0–4–0 | 737–756 |
+| 2,380 | Warwick the Kingmaker | English earl who put two kings on the throne | −0.2 | 2–2–1 | 1460–1471 |
+| 2,381 | Pavel Kurochkin | Soviet general | −0.2 | 1–2–0 | 1942–1944 |
+| 2,382 | King Vukašin of Serbia | Serbian king killed by the Ottomans at Maritsa in 1371 | −0.2 | 0–3–0 | 1364–1371 |
+| 2,383 | Juan Hernández Saravia | Spanish military officer | −0.2 | 0–4–0 | 1937–1938 |
+| 2,384 | Georg Andreas von Rosen | Baltic German army general | −0.2 | 0–3–0 | 1831 |
+| 2,385 | Eduard Clam-Gallas | Austrian general | −0.2 | 0–4–0 | 1859–1866 |
+| 2,386 | Augusto César Sandino | Rebel leader who fought a guerrilla war against the American occupation of Nicaragua | −0.2 | 0–3–0 | 1927–1932 |
+| 2,387 | Franz Sigel | German revolutionary who became a Union general | −0.2 | 0–2–0 | 1861–1864 |
+| 2,388 | Henry Procter | British Army major-general | −0.2 | 1–3–0 | 1813 |
+| 2,389 | Miguel de la Torre | Spanish army officer and governor of Puerto Rico | −0.2 | 0–3–0 | 1817–1821 |
+| 2,390 | Song Zheyuan | Chinese general | −0.2 | 0–3–0 | 1937 |
+| 2,391 | Alonso de Guzmán y Sotomayor, Duke of Medina Sidonia | Spanish aristocrat | −0.2 | 0–3–0 | 1587–1596 |
+| 2,392 | Publius Cornelius Scipio the Elder | Father of Scipio Africanus, who fought Hannibal's family in Spain | −0.2 | 0–2–0 | 218 BC–211 BC |
+| 2,393 | Kuroda Nagamasa | Samurai lord who fought for Tokugawa Ieyasu at Sekigahara | −0.2 | 0–2–0 | 1592–1597 |
+| 2,394 | George Rooke | English admiral who took part in the capture of Gibraltar | −0.2 | 2–3–1 | 1693–1704 |
+| 2,395 | William R. Peers | American general who led the inquiry into the Mỹ Lai massacre | −0.2 | 1–0–3 | 1967–1968 |
+| 2,396 | Fikret Abdić | Bosnian businessman who set up his own small province against the government, convicted of war crimes | −0.2 | 1–3–0 | 1993–1995 |
+| 2,397 | Lembitu | Estonian elder | −0.2 | 0–3–0 | 1211–1217 |
+| 2,398 | Zhang Xueliang | Chinese general and warlord | −0.2 | 0–3–0 | 1931–1933 |
+| 2,399 | Marcin Kalinowski | Polish nobleman | −0.2 | 2–3–0 | 1651–1652 |
+| 2,400 | Carl Gustaf Armfeldt | Swedish officer | −0.2 | 1–3–0 | 1708–1715 |
+| 2,401 | James Murray | British army officer and colonial administrator | −0.2 | 1–2–0 | 1760–1781 |
+| 2,402 | Hermann Ritter | German officer who defended what is now Namibia in 1915 | −0.2 | 0–3–0 | 1915 |
+| 2,403 | John Kemény | Hungarian aristocrat | −0.2 | 0–3–0 | 1653–1662 |
+| 2,404 | Nur al-Din | Ruler of Aleppo and Damascus who fought the crusaders before Saladin | −0.2 | 5–3–0 | 1146–1164 |
+| 2,405 | Lew Wallace | Union general who later wrote the bestselling novel Ben-Hur | −0.2 | 1–2–0 | 1862–1864 |
+| 2,406 | Jonathan M. Wainwright | American WWII army general captured by Japanese | −0.2 | 0–3–0 | 1941–1942 |
+| 2,407 | James H. Wilson | United States Army officer | −0.2 | 3–4–1 | 1864–1865 |
+| 2,408 | John French | First commander of the British army in France in the First World War | −0.2 | 1–2–5 | 1899–1915 |
+| 2,409 | Mieszko II Lambert | King of Poland who raided Saxony twice and was driven out by Yaroslav the Wise | −0.2 | 1–2–0 | 1015–1029 |
+| 2,410 | Fadrique Álvarez de Toledo, Duke of Alba | Spanish military personnel | −0.2 | 1–2–0 | 1572–1573 |
+| 2,411 | Chanda Sahib | Indian nobility | −0.2 | 0–4–0 | 1741–1751 |
+| 2,412 | Manuel Belgrano | Lawyer turned general, a founding father of Argentina who designed its flag | −0.2 | 3–4–0 | 1810–1813 |
+| 2,413 | John II of France | French king whom the English captured and gave back only for land and an enormous ransom | −0.2 | 1–3–0 | 1346–1356 |
+| 2,414 | Salah Aboud Mahmoud | Iraqi Army general | −0.2 | 0–3–0 | 1991 |
+| 2,415 | Sîn-šar-iškun | Assyrian king | −0.2 | 0–3–0 | 614 BC–612 BC |
+| 2,416 | Manuel I Komnenos | Last Byzantine emperor who tried to win back lands in the western Mediterranean | −0.2 | 3–4–0 | 1146–1179 |
+| 2,417 | John A. Poindexter | Confederate officer in Missouri | −0.2 | 0–3–0 | 1862 |
+| 2,418 | Koca Sinan Pasha | Grand Vizier of the Ottoman Empire | −0.2 | 1–2–0 | 1574–1595 |
+| 2,419 | Ngô Quang Trưởng | South Vietnamese general who won back Huế and stopped the offensive of 1972 | −0.2 | 7–3–0 | 1966–1974 |
+| 2,420 | Miklós Zrínyi | Croatian-Hungarian military commander | −0.2 | 3–3–0 | 1663–1664 |
+| 2,421 | Count de Gages | Spanish general who fought the Austrians in Italy in the 1740s | −0.2 | 3–2–1 | 1743–1746 |
+| 2,422 | Spendius | Anti-Carthaginian rebel general active 241–238 BC | −0.2 | 1–3–0 | 240 BC–238 BC |
+| 2,423 | Mikhail Dmitrievich Gorchakov | Russian general | −0.2 | 1–3–0 | 1854–1855 |
+| 2,424 | Robert H. Milroy | American lawyer | −0.2 | 0–2–1 | 1861–1863 |
+| 2,425 | Richard Heidrich | German general | −0.2 | 0–4–0 | 1943–1945 |
+| 2,426 | Abdullah Qutb Shah | Sultan of Golconda | −0.2 | 0–3–0 | 1644–1649 |
+| 2,427 | Rasim Delić | Chief of staff of the Bosnian Army, convicted for not preventing war crimes by a unit under him | −0.2 | 1–3–0 | 1993–1995 |
+| 2,428 | Ukita Hideie | Japanese warlord who commanded in Korea and lost at Sekigahara | −0.2 | 1–2–0 | 1592–1597 |
+| 2,429 | Dai Anlan | Republic of China general | −0.2 | 0–3–0 | 1942 |
+| 2,430 | Prince William, Duke of Cumberland | British prince | −0.2 | 2–3–1 | 1745–1757 |
+| 2,431 | Franz von Hipper | German admiral | −0.2 | 1–3–1 | 1914–1915 |
+| 2,432 | Quintus Caecilius Metellus Numidicus | Ancient Roman statesman and general | −0.2 | 1–3–0 | 109 BC–108 BC |
+| 2,433 | Vijaya Raghava Nayak | Nayak of Thanjavur | −0.2 | 0–3–0 | 1655–1673 |
+| 2,434 | Benny Peled | Israeli Air Force general | −0.2 | 1–2–0 | 1973 |
+| 2,435 | Jean-Baptiste Perrée | French admiral of the Revolutionary Wars | −0.2 | 0–3–1 | 1793–1800 |
+| 2,436 | Imam Shamil | The “Caucasian Eagle”, who led the resistance of the Caucasus against Russia | −0.2 | 1–5–0 | 1839–1859 |
+| 2,437 | Peter Frederik Steinmann | Danish Officer and War Minister | −0.2 | 0–3–0 | 1864 |
+| 2,438 | Gregorio García de la Cuesta | Spanish army officer | −0.2 | 1–3–0 | 1793–1809 |
+| 2,439 | Kurt Feldt | Nazi General | −0.2 | 0–2–1 | 1939–1940 |
+| 2,440 | Ali Adil Shah I | Sultan of Bijapur | −0.2 | 1–5–0 | 1567–1576 |
+| 2,441 | Antonio Luna | Filipino general | −0.2 | 0–5–0 | 1899 |
+| 2,442 | John Wynn Davidson | Union general who had helped to lead the Bloody Island massacre of Pomo people in 1850 | −0.3 | 1–2–0 | 1854–1863 |
+| 2,443 | Bardas Phokas the Elder | Byzantine general | −0.3 | 1–3–0 | 949–954 |
+| 2,444 | François Xavier de Schwarz | French general | −0.3 | 0–3–0 | 1808–1810 |
+| 2,445 | William B. Franklin | Union Army general | −0.3 | 0–1–3 | 1862–1863 |
+| 2,446 | Martín Alonso Fernández de Córdoba Montemayor y Velasco | Spanish nobleman | −0.3 | 2–4–0 | 1535–1558 |
+| 2,447 | Licinius | Roman emperor, first Constantine's partner and then his last rival | −0.3 | 1–4–0 | 313–324 |
+| 2,448 | Mario Roatta | Italian general | −0.3 | 2–2–1 | 1937–1943 |
+| 2,449 | Henry Ruthven Moore | Royal Navy Admiral | −0.3 | 1–2–0 | 1944 |
+| 2,450 | Alexei Grigoryevich Orlov | Russian military officer and statesman | −0.3 | 1–2–0 | 1770–1771 |
+| 2,451 | William Westmoreland | Commander of the American troops in the Vietnam War from 1964 to 1968 | −0.3 | 1–3–0 | 1965–1968 |
+| 2,452 | Henry II of England | English king who also ruled much of France and put down a great revolt of his own sons | −0.3 | 0–2–1 | 1157–1188 |
+| 2,453 | Issam Zahreddine | Major General of the Syrian Republican Guard | −0.3 | 1–2–0 | 2015–2017 |
+| 2,454 | Peter Karl Ott von Bátorkéz | Military officer in Habsburg military | −0.3 | 0–3–0 | 1800 |
+| 2,455 | Charles Knowles | British admiral who fought Spain in the Caribbean | −0.3 | 2–3–0 | 1743–1748 |
+| 2,456 | Samuel D. Sturgis | Union general whom Forrest humiliated at Brice’s Cross Roads | −0.3 | 2–3–0 | 1863–1877 |
+| 2,457 | Carlo I Malatesta | Italian mercenary captain | −0.3 | 1–3–0 | 1412–1427 |
+| 2,458 | Sriranga Deva Raya | Emperor of Vijayanagara | −0.3 | 2–2–0 | 1573–1579 |
+| 2,459 | Joseph J. Reynolds | American engineer, educator and military officer | −0.3 | 1–2–1 | 1861–1876 |
+| 2,460 | Henry Heth | Confederate States Army general | −0.3 | 0–4–0 | 1862–1865 |
+| 2,461 | Francis Drake | English privateer who sailed round the world and fought the Spanish Armada | −0.3 | 6–4–0 | 1585–1596 |
+| 2,462 | Hanno | Carthaginian general from the First Punic War | −0.3 | 0–4–0 | 262 BC–206 BC |
+| 2,463 | Carl Heinrich Zimmermann | German military officer | −0.3 | 0–3–0 | 1914–1915 |
+| 2,464 | Richard, Duke of York | English duke whose claim to the throne helped to cause the Wars of the Roses | −0.3 | 1–2–0 | 1455–1460 |
+| 2,465 | Pang Ho-san | North Korean general purged | −0.3 | 1–6–0 | 1950–1951 |
+| 2,466 | Étienne Macdonald | Marshal of Napoleon, the son of a Scottish exile | −0.3 | 4–6–0 | 1794–1814 |
+| 2,467 | Abdullah bin Saud Al Saud | Last ruler of the Emirate of Diriyah | −0.3 | 0–6–0 | 1814–1818 |
+| 2,468 | Francisco Solano López | President who led Paraguay in the Paraguayan War and was killed in it | −0.3 | 1–6–0 | 1864–1870 |
+| 2,469 | Gnaeus Pompeius Magnus | Roman senator and general | −0.3 | 0–3–0 | 46 BC–45 BC |
+| 2,470 | Heitarō Kimura | Japanese general of the Second World War, sentenced to death for war crimes | −0.3 | 0–4–0 | 1945 |
+| 2,471 | Maximilian I, Holy Roman Emperor | Emperor known as “the last knight”, who made the Habsburgs powerful by war and marriage | −0.3 | 1–3–0 | 1479–1516 |
+| 2,472 | Ivan Konev | Soviet marshal who raced Zhukov to Berlin in 1945 | −0.3 | 9–5–2 | 1941–1945 |
+| 2,473 | Zamorin | Hereditary king of kingdom of Calicut | −0.3 | 1–4–0 | 1501–1763 |
+| 2,474 | Samuel of Bulgaria | Tsar who fought the Byzantine emperor Basil II for most of his life | −0.3 | 3–4–1 | 986–1014 |
+| 2,475 | Yasuji Okamura | Last commander of the Japanese army in China, acquitted of war crimes | −0.3 | 3–3–0 | 1938–1945 |
+| 2,476 | Otto von Fieandt | Swedish army officer | −0.3 | 0–3–0 | 1808 |
+| 2,477 | Johannes von Eben | German general of the First World War | −0.3 | 0–3–0 | 1917–1918 |
+| 2,478 | Kaykhusraw I | Sultan of Rûm | −0.3 | 1–3–0 | 1190–1211 |
+| 2,479 | Mangas Coloradas | Apache tribal chief (1793–1863 | −0.3 | 0–4–1 | 1851–1862 |
+| 2,480 | Lothar Rendulic | Austrian general in the German army, convicted of killing hostages in Yugoslavia | −0.3 | 0–3–0 | 1944 |
+| 2,481 | Benjamin Lincoln | American general who accepted the British surrender at Yorktown | −0.3 | 0–4–0 | 1777–1780 |
+| 2,482 | Redvers Buller | British Army general | −0.3 | 2–3–0 | 1899–1900 |
+| 2,483 | Ferdinand I, Holy Roman Emperor | Habsburg ruler who had to face the great Ottoman advance into Central Europe | −0.3 | 1–3–0 | 1527–1530 |
+| 2,484 | Alexander Löhr | Austrian commander in the Luftwaffe, executed in 1947 for the bombing of Belgrade and for reprisals | −0.3 | 1–5–2 | 1943–1945 |
+| 2,485 | Hyder Ali | Soldier who made himself ruler of Mysore and fought the British | −0.3 | 2–7–0 | 1767–1781 |
+| 2,486 | Henri de Massue, Earl of Galway | British Army general | −0.3 | 3–3–0 | 1705–1709 |
+| 2,487 | Friedrich Wilhelm, Fürst zu Hohenlohe-Kirchberg | Austrian military officer | −0.3 | 0–3–0 | 1792–1799 |
+| 2,488 | Count Claude Florimond de Mercy | Austrian field marshal | −0.3 | 0–4–0 | 1709–1734 |
+| 2,489 | Archibald Wavell | British commander in the Middle East who beat the Italians in Africa and then lost to Rommel | −0.3 | 2–2–1 | 1940–1941 |
+| 2,490 | Friedrich von Scholtz | Prussian general | −0.3 | 0–3–0 | 1914–1918 |
+| 2,491 | Korechika Anami | Imperial Japanese Army general | −0.3 | 0–2–1 | 1941 |
+| 2,492 | Ras Mengesha Yohannes | Ethiopian governor | −0.3 | 0–3–0 | 1895 |
+| 2,493 | Refik Lendo | Bosnian army commander of the 1990s | −0.3 | 0–3–1 | 1993–1995 |
+| 2,494 | Nur Ahmadjan Bughra | Uyghur emir | −0.3 | 0–4–0 | 1933–1934 |
+| 2,495 | Abraham Duquesne | French admiral, a Protestant who fought the Dutch in the Mediterranean | −0.3 | 0–1–5 | 1676–1684 |
+| 2,496 | William T. Martin | American lawyer, politician and Confederate general of the Civil War | −0.3 | 0–3–0 | 1863–1864 |
+| 2,497 | Banda Singh Bahadur | Holy man who became a great Sikh war leader | −0.3 | 6–5–0 | 1709–1715 |
+| 2,498 | Bento Gonçalves da Silva | First President of the Riograndense Republic | −0.3 | 2–3–2 | 1835–1843 |
+| 2,499 | Christiaan de Wet | Boer general, the most feared leader of the guerrilla war against the British | −0.3 | 2–5–0 | 1899–1914 |
+| 2,500 | Æthelred I of Wessex | King who fought the Vikings together with his younger brother Alfred the Great | −0.3 | 1–3–0 | 871 |
+| 2,501 | Louis Thomas Villaret de Joyeuse | French Navy officer and politician | −0.3 | 0–4–0 | 1783–1795 |
+| 2,502 | Douglas Haig | British commander on the Western Front, praised and hated to this day | −0.3 | 2–2–4 | 1915–1918 |
+| 2,503 | Nathanael Greene | American general who wore down the British in the South | −0.3 | 1–3–1 | 1780–1781 |
+| 2,504 | Mermeroes | Persian general | −0.3 | 0–3–0 | 530–553 |
+| 2,505 | Charles Lefebvre-Desnouettes | French military officer | −0.3 | 0–3–0 | 1808–1813 |
+| 2,506 | Albert Kesselring | German field marshal who defended Italy, convicted for massacres of Italian civilians | −0.3 | 0–7–1 | 1942–1945 |
+| 2,507 | Count d'Estrées | French admiral of Louis XIV against the Dutch | −0.3 | 0–4–0 | 1672–1688 |
+| 2,508 | Christian V of Denmark | King of Denmark who tried to win back lost lands from Sweden | −0.3 | 1–3–0 | 1676–1677 |
+| 2,509 | Edward Hughes | British admiral who fought Suffren five times off India | −0.3 | 1–1–4 | 1782–1783 |
+| 2,510 | Arthur Arz von Straußenburg | Austro-Hungarian general | −0.3 | 2–9–0 | 1916–1918 |
+| 2,511 | Halil Kut | Ottoman general against the Russians and the British, responsible for massacres in the Armenian genocide | −0.3 | 2–8–1 | 1915–1919 |
+| 2,512 | Francisco Verdugo | Spanish commander in the north of the Netherlands | −0.3 | 1–5–0 | 1581–1594 |
+| 2,513 | Fructuoso Rivera | 1st President of Uruguay | −0.3 | 1–4–0 | 1816–1842 |
+| 2,514 | Auguste-Alexandre Ducrot | French general | −0.3 | 0–5–0 | 1870 |
+| 2,515 | Konstanty Ostrogski | Lithuanian military leader | −0.3 | 1–3–0 | 1500–1519 |
+| 2,516 | Charles XIII | Swedish prince who led the fleet against Russia and later became king of Sweden and Norway | −0.3 | 1–2–2 | 1788–1814 |
+| 2,517 | Ivan the Terrible | First tsar of Russia, who conquered Kazan and terrorised his own people | −0.4 | 2–4–0 | 1552–1581 |
+| 2,518 | Magnus Gabriel De la Gardie | Swedish statesman | −0.4 | 0–3–0 | 1656–1677 |
+| 2,519 | Demetrius the Besieger | Macedonian king who won and lost whole kingdoms after Alexander's death | −0.4 | 3–4–0 | 312 BC–287 BC |
+| 2,520 | Prince of Hohenlohe-Ingelfingen | Prussian general whom Napoleon crushed at Jena | −0.4 | 2–4–0 | 1793–1806 |
+| 2,521 | Musa Çelebi | Ottoman prince, claimant to the throne | −0.4 | 1–4–0 | 1410–1413 |
+| 2,522 | Minamoto no Yukiie | One of the commanders of the Minamoto forces in the Genpei War | −0.4 | 0–3–0 | 1181–1183 |
+| 2,523 | Gaspard III de Coligny | French Huguenot | −0.4 | 2–3–0 | 1635–1641 |
+| 2,524 | Amakusa Shirō | Japanese rebel and martyr | −0.4 | 0–3–0 | 1637–1638 |
+| 2,525 | Mindarus | 5th-century BC Spartan admiral | −0.4 | 0–3–0 | 411 BC–410 BC |
+| 2,526 | Hitoshi Imamura | Japanese general of the South Pacific who later locked himself up | −0.4 | 1–6–0 | 1942–1944 |
+| 2,527 | Fernando Primo de Rivera | Spanish general and politician | −0.4 | 3–3–1 | 1897–1898 |
+| 2,528 | Irvin McDowell | American army officer | −0.4 | 0–3–2 | 1861 |
+| 2,529 | Louis I, Prince of Condé | First leader of the Huguenots in the French Wars of Religion | −0.4 | 0–5–0 | 1562–1569 |
+| 2,530 | Juan Lavalle | Argentine military officer and politician | −0.4 | 0–4–1 | 1827–1841 |
+| 2,531 | Svetozar Boroević | Austro-Hungarian field marshal, the "Lion of Isonzo", who held the Italian front | −0.4 | 5–7–4 | 1915–1918 |
+| 2,532 | Augustus II the Strong | King of Poland and elector of Saxony, so strong that he broke horseshoes with his bare hands | −0.4 | 0–4–0 | 1696–1706 |
+| 2,533 | George Armstrong Custer | American cavalry officer killed with his men at the Little Bighorn | −0.4 | 3–2–3 | 1863–1876 |
+| 2,534 | Carl Pontus Gahn | Swedish military officer | −0.4 | 0–3–0 | 1808–1814 |
+| 2,535 | Abdulaziz bin Mutaib Al Rashid | Emir of Jabal Shammar | −0.4 | 0–5–0 | 1903–1906 |
+| 2,536 | Maximilian von Weichs | German field marshal in Russia and the Balkans, accused of war crimes but never judged | −0.4 | 1–7–0 | 1943–1944 |
+| 2,537 | Arthur Percival | British Army officer | −0.4 | 0–3–0 | 1921–1942 |
+| 2,538 | John Tovey | Royal Navy Admiral of the Fleet | −0.4 | 1–2–1 | 1941–1942 |
+| 2,539 | Alfonso VI of León and Castile | King who conquered Toledo in 1085 and whose armies then lost three great battles | −0.4 | 1–4–0 | 1068–1097 |
+| 2,540 | Charles the Bold | Last great duke of Burgundy, beaten by the Swiss | −0.4 | 1–4–1 | 1465–1477 |
+| 2,541 | Charles I of England | King who lost the English Civil War and his head | −0.4 | 2–7–2 | 1627–1645 |
+| 2,542 | Earl of Essex | First commander of Parliament's army in the English Civil War | −0.4 | 3–2–2 | 1642–1644 |
+| 2,543 | Friedrich von Hotze | Swiss-born general of Austria, killed near Zurich in 1799 | −0.4 | 2–5–0 | 1793–1799 |
+| 2,544 | Gerard Lake | British general who took Delhi in 1803 | −0.4 | 6–3–0 | 1798–1805 |
+| 2,545 | Charles Alexander of Lorraine | Austrian field marshal who lost again and again to Frederick the Great | −0.5 | 2–6–0 | 1742–1757 |
+| 2,546 | Pyotr Bagration | Georgian prince who died for Russia at Borodino | −0.5 | 6–8–1 | 1799–1812 |
+| 2,547 | Sun Quan | Founder of Wu, one of the Three Kingdoms of China, who helped to stop Cao Cao | −0.5 | 2–4–2 | 208–234 |
+| 2,548 | Horace Smith-Dorrien | British Army General | −0.5 | 1–3–2 | 1900–1915 |
+| 2,549 | Charles William Ferdinand, Duke of Brunswick | Prussian commander who fell at Auerstedt in 1806 | −0.5 | 6–8–0 | 1759–1806 |
+| 2,550 | Yusuf Karamanli | Pasha of Ottoman Tripolitania | −0.5 | 2–4–0 | 1797–1828 |
+| 2,551 | Süleyman Pasha | Ottoman field marshal in the war of 1877–78 against Russia | −0.5 | 1–5–0 | 1877–1878 |
+| 2,552 | Ernst Busch | German field marshal whose Army Group Centre collapsed under the Soviet offensive of June 1944 | −0.5 | 0–5–0 | 1942–1944 |
+| 2,553 | Quincy Adams Gillmore | American general | −0.5 | 1–4–1 | 1863–1864 |
+| 2,554 | Francis II Rákóczi | Hungarian nobleman who led the war of independence against the Habsburgs from 1703 to 1711 | −0.5 | 0–3–1 | 1704–1710 |
+| 2,555 | Mark Antony | Caesar’s general, who lost the Roman world together with Cleopatra | −0.5 | 1–4–0 | 43 BC–30 BC |
+| 2,556 | Jean-Baptiste Jourdan | French marshal who won at Fleurus in 1794 and lost at Vitoria in 1813 | −0.5 | 5–8–0 | 1793–1799 |
+| 2,557 | Hugh Judson Kilpatrick | Reckless Union cavalry general nicknamed “Kill-Cavalry” | −0.5 | 4–5–3 | 1863–1865 |
+| 2,558 | Charles Albert of Sardinia | King who tried to drive the Austrians out of Italy | −0.5 | 1–4–0 | 1848–1849 |
+| 2,559 | Fawzi al-Qawuqji | Arab Liberation Army commander | −0.5 | 0–6–0 | 1936–1948 |
+| 2,560 | Guillaume Philibert Duhesme | French Army officer | −0.5 | 1–3–0 | 1808–1810 |
+| 2,561 | Charles the Bald | King of West Francia, the later France | −0.5 | 1–5–0 | 841–876 |
+| 2,562 | Salakamraju Tirumala | Usurper in the civil war of Vijayanagara | −0.5 | 0–5–0 | 1542–1543 |
+| 2,563 | William "Bull" Halsey | American admiral of Guadalcanal and Leyte Gulf | −0.5 | 5–3–1 | 1942–1945 |
+| 2,564 | Emperor Sigismund | King of Hungary who led a crusade to disaster at Nicopolis | −0.5 | 0–8–1 | 1395–1430 |
+| 2,565 | Choe Yong-gon | North Korean politician | −0.5 | 0–7–0 | 1950–1951 |
+| 2,566 | Lucjan Żeligowski | Polish general who seized Vilnius in a staged mutiny | −0.5 | 0–3–1 | 1915–1920 |
+| 2,567 | Mikhail Alekseyev | The last tsar's chief of staff and a founder of the White army | −0.5 | 0–4–0 | 1915 |
+| 2,568 | Maurice d'Elbée | Second commander of the royalist rebels in the Vendée | −0.5 | 3–4–0 | 1793–1794 |
+| 2,569 | Semyon Timoshenko | Soviet marshal who faced the German invasion in 1941 | −0.5 | 1–4–2 | 1939–1942 |
+| 2,570 | Braxton Bragg | Confederate general whom almost nobody could stand | −0.5 | 1–6–1 | 1861–1865 |
+| 2,571 | Chiang Kai-shek | Leader of Nationalist China who lost the civil war to Mao | −0.6 | 0–5–0 | 1928–1938 |
+| 2,572 | Jalaluddin Haqqani | Afghan guerrilla leader who fought the Soviets and later the Americans | −0.6 | 2–5–0 | 1980–1996 |
+| 2,573 | Fenton Aylmer | British general who failed to relieve Kut in 1916 | −0.6 | 1–3–0 | 1916 |
+| 2,574 | Joaquín Blake | Spanish general who faced Napoleon’s marshals and mostly lost | −0.6 | 2–8–0 | 1808–1811 |
+| 2,575 | John Bell Hood | Brave Confederate general who wrecked his own army | −0.6 | 3–8–2 | 1857–1864 |
+| 2,576 | Frederick, Duke of York | King George III’s son, who led the British army in Flanders | −0.6 | 5–4–0 | 1793–1799 |
+| 2,577 | Georg-Hans Reinhardt | German tank general on the Eastern Front, later convicted of war crimes | −0.7 | 1–6–1 | 1939–1945 |
+| 2,578 | Count of la Unión | Spanish general who fell fighting revolutionary France | −0.7 | 0–5–0 | 1794 |
+| 2,579 | Ahmed al-Sharaa | Syrian rebel leader who brought down Assad and became president | −0.7 | 1–6–1 | 2012–2017 |
+| 2,580 | Christian IV of Denmark | King of Denmark and Norway for almost sixty years, with little luck in war | −0.7 | 3–6–1 | 1611–1644 |
+| 2,581 | Aylmer Hunter-Weston | British general of the First World War with terrible losses at Gallipoli and on the Somme | −0.7 | 1–4–0 | 1915 |
+| 2,582 | Karl Wilhelm von Willisen | Prussian general who led the army of Schleswig-Holstein against the Danes | −0.7 | 0–4–0 | 1850 |
+| 2,583 | Shivaji | Founder of the Maratha Kingdom and master of guerrilla war | −0.7 | 3–7–0 | 1657–1679 |
+| 2,584 | Horatio Nelson | British admiral who won at the Nile and at Trafalgar | −0.7 | 6–4–2 | 1783–1805 |
+| 2,585 | Hatazō Adachi | Japanese general and war criminal who fought the Allies in New Guinea | −0.7 | 0–10–0 | 1943–1944 |
+| 2,586 | John II Casimir Vasa | King of Poland when Swedes, Russians and Cossacks attacked at once | −0.7 | 2–5–2 | 1649–1666 |
+| 2,587 | Maurice Sarrail | French general who commanded the Allies at Salonika | −0.7 | 1–6–0 | 1914–1925 |
+| 2,588 | John S. Marmaduke | Confederate cavalry general west of the Mississippi, later governor of Missouri | −0.7 | 3–10–1 | 1861–1864 |
+| 2,589 | Eugène de Beauharnais | Napoleon’s stepson and viceroy of Italy | −0.7 | 5–6–0 | 1809–1814 |
+| 2,590 | William Tecumseh Sherman | Union general known for his destructive March to the Sea | −0.8 | 12–7–2 | 1863–1865 |
+| 2,591 | Benjamin Butler | Massachusetts politician who became a Union general | −0.8 | 1–5–2 | 1861–1864 |
+| 2,592 | Otto von Below | German general who broke the Italian front at Caporetto in 1917 | −0.8 | 2–8–0 | 1916–1918 |
+| 2,593 | Sriranga III | Last ruler of the Vijayanagara Empire in southern India | −0.8 | 6–5–1 | 1643–1667 |
+| 2,594 | Georg von der Marwitz | German cavalry general of the First World War | −0.8 | 0–6–1 | 1914–1918 |
+| 2,595 | Charles of Blois | Duke of Brittany and later a blessed of the Church, who lost his war for the duchy | −0.8 | 0–7–1 | 1342–1364 |
+| 2,596 | David Dixon Porter | Union admiral who helped Grant to take Vicksburg | −0.9 | 2–5–0 | 1863–1865 |
+| 2,597 | Harukichi Hyakutake | Japanese general who lost Guadalcanal | −0.9 | 1–11–0 | 1942–1944 |
+| 2,598 | Santos Degollado | Cathedral clerk who became a general of the Mexican liberals | −0.9 | 0–5–0 | 1858–1859 |
+| 2,599 | Emilio Aguinaldo | First president of the Philippines, who fought Spain and then the United States | −1.0 | 3–9–2 | 1896–1899 |
+| 2,600 | Richard Taylor | Confederate general and planter who defended Louisiana | −1.0 | 1–8–1 | 1863–1865 |
+| 2,601 | Hans Kundt | German officer who led Bolivia's army into disaster | −1.0 | 1–9–0 | 1933 |
+| 2,602 | William Waller | Parliament’s general in the south of England in the Civil War | −1.1 | 7–5–1 | 1642–1644 |
+| 2,603 | William III of Orange | Dutch prince who became King of England and spent his life fighting Louis XIV | −1.3 | 5–9–0 | 1672–1695 |
+| 2,604 | Velupillai Prabhakaran | Leader of the Tamil Tigers in Sri Lanka | −1.3 | 8–17–0 | 1983–2009 |
+| 2,605 | Ferdinand Schörner | Last commander-in-chief of Hitler's army, later convicted as a war criminal | −1.4 | 3–10–0 | 1939–1945 |
+| 2,606 | Erich Ludendorff | German general who ran the war with Hindenburg in 1917 and 1918 | −1.5 | 0–7–5 | 1917–1918 |
+| 2,607 | Luigi Cadorna | Italian commander who attacked eleven times on the Isonzo | −1.5 | 5–5–5 | 1915–1917 |

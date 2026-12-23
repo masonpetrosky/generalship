@@ -1,0 +1,39 @@
+{
+ "kind": "world-sources",
+ "version": 1,
+ "sources": [
+  {
+   "id": "wikipedia-battle-tables-2026-12-22",
+   "title": "Summary tables of articles about battles",
+   "path": "data/raw/wikipedia-2026-12-22/battle-tables.jsonl.gz",
+   "records": 18789,
+   "contents": "One line per article: title, revision number and its time, Wikidata item, short description and the wikitext of the summary table (infobox), unchanged. The address of a revision is https://en.wikipedia.org/w/index.php?oldid= followed by its number.",
+   "author": "Contributors to the English Wikipedia; each article lists its own in its history",
+   "publisher": "https://en.wikipedia.org/",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "retrieved_at": "2026-12-22",
+   "source_kind": "collaborative_encyclopedia",
+   "independence_group": "wikipedia-en",
+   "sha256": "33a9362b284806d790db83e643af7870de306c473b3945ce672c82438725c1b5",
+   "bytes": 10091441
+  },
+  {
+   "id": "wikipedia-introductions-2026-12-22",
+   "title": "Texts of articles about generals",
+   "path": "data/raw/wikipedia-2026-12-22/introductions.jsonl.gz",
+   "records": 2553,
+   "contents": "One line per article: title, Wikidata item and short description; for 1,706 articles behind a description written here the introduction, with 323 passages from further down; for 838 others the names and dates before the verb of the first sentence; for 9 only the short description.",
+   "author": "Contributors to the English Wikipedia; each article lists its own in its history",
+   "publisher": "https://en.wikipedia.org/",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "retrieved_at": "2026-12-22",
+   "source_kind": "collaborative_encyclopedia",
+   "independence_group": "wikipedia-en",
+   "sha256": "d5891fa041b4a90a4006f788f1f3b1cf2a60f2f5526bb7534888dd942db37c81",
+   "bytes": 1037477
+  }
+ ],
+ "limitations": "Anyone can edit these articles, and many cite few sources. Some wars have an article for every small siege, others for none of theirs. Articles often draw on the same older books, and may draw on Bodart, so agreement with his lexicon is not independent proof."
+}

@@ -44,7 +44,16 @@ your task touches, not the whole log.
   rule out a battle or a source in new work: guess it and mark it as a guess.
 - Owner direction, 2026-12-22: a full ranking list of generals is the whole point of the project.
   `artifacts/ranking.md` is that list. Keep it first in the README and on the website, and
-  update it with every new version of the ratings.
+  update it whenever its battles or its model change (`docs/world-ranking-v1.md`).
+- Owner direction, 2026-12-22: the audience is people on the internet who like generals, not
+  academics, and the project may become a long YouTube video. The public pages (home, ranking,
+  generals, how it works) use plain words and stay uncluttered: no comparison of versions such as
+  v7 and v8, no networks, draws or log loss. Those belong in the research notes.
+- Owner direction, 2026-12-22: the list covers all of history and has the heavy hitters. Everyone in
+  Arsht's data with at least three battles should be in it; use his names for that check only,
+  never his battles, code or scores. Wikipedia's battle articles are a source for this list.
+- Owner direction, 2026-12-22: every general in the list has a description of who that was, in our own
+  words where possible, checked against a saved source like any other claim.
 - If a dossier first pass is explicitly needed, prioritize comparable coverage across
   its frozen cohort, grouped by complete source campaigns. Read `docs/roadmap.md`;
   an unresolved question in an old packet is not automatically the next task.

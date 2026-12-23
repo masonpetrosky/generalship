@@ -75,12 +75,35 @@ Online Distributed Proofreading Team from Internet Archive images. The book is i
 United States. The file keeps its Project Gutenberg License, under which it is passed on here. The readings in
 `data/harbottle/v1/` and the check built on them are Generalship's work and are not endorsed by Project Gutenberg.
 
+## Wikipedia
+
+`data/raw/wikipedia-2026-12-22/` holds text from the English [Wikipedia](https://en.wikipedia.org/), read on
+2026-12-22 and used under the
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) licence.
+The authors are the contributors to each article. Every record names its article, so the authors are in the
+article's history (`https://en.wikipedia.org/w/index.php?title=TITLE&action=history`).
+
+- `battle-tables.jsonl.gz`: the summary table, the short description and the revision number of 18,789 articles on
+  battles, sieges and wars. The rest of each article was left out.
+- `introductions.jsonl.gz`: the introductions of 1,706 articles on generals and battles, and single sentences from
+  some of them. The descriptions of the generals were checked against these. Of 847 other articles on generals it
+  has only the start of the first sentence or the short description, for the years of life.
+
+`data/world/battles-v1.csv` was made from these tables and from Bodart's lexicon: Generalship picked the commander in
+charge on each side, read the winner and the army sizes, merged spellings and corrected what it found to be wrong. In
+`data/world/people-v1.json` the descriptions of 1,744 people were written for this project. The others are Wikipedia's
+short descriptions, slightly shortened. These two files, the ranking made from them (`artifacts/world-ranking-v1.json`,
+`artifacts/ranking.md` and `artifacts/ranking.csv`) and the public pages of the website may be used under the same
+licence, CC BY-SA 4.0. Neither Wikipedia's authors nor the Wikimedia Foundation endorse them.
+
 ## Inspiration
 
 Ethan Arsht's [military_rankings](https://github.com/ethanarsht/military_rankings)
 inspired the battle residual approach. His notebook was inspected for methodology;
 no code, notebook, or dataset from that repository is distributed here. Generalship
-does not reproduce his published rankings or imply his endorsement.
+does not reproduce his published rankings or imply his endorsement. For the ranking of 2026-12-22 the
+names of the 708 people with at least three battles in his data were used once, to see who was still missing
+here (`asked_for` in `data/world/people-v1.json`). His scores, battles and code were not used.
 
 ## Historical Shiloh sources
 
