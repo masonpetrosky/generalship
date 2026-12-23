@@ -539,7 +539,7 @@ class WorldPages:
             return f'{same} Judging by all the other battles of the time, the score is still slightly {"above" if g.score > 0 else "below"} average.'
         text = same if g.score > 0 else same.replace('battles.', 'battles. That is more than were won here.', 1) if g.expected > g.won + g.drawn / 2 else same
         if g.score > more + .05 and g.score > 0:
-            return f'{text} Judging by all the other battles of the time, the record is worth slightly more than it looks: the score is {wr.signed(g.score)}.'
+            return f'{text} Judging by all the other battles of the time, the record is worth more than it looks: the score is {wr.signed(g.score)}.'
         return f'{text} After taking off a share for {"luck" if g.score > 0 else "bad luck"}{", which is larger with so few battles," if g.battles < 12 else ""} the score is {wr.signed(g.score)}.'
 
     @staticmethod
@@ -599,7 +599,7 @@ class WorldPages:
             f'<li><b>The country.</b> Some countries had better armies than others, whoever led them. The model works that out from all their battles, also for each stretch of {wr.SPAN} years.</li>'
             '<li><b>The opponent.</b> Beating a great general counts for more than beating a poor one.</li></ul>'
             '<p>What is left goes to the general. The model is careful with short records: three wins in three battles can be luck, so they do not lift anyone to the top. '
-            'And an army counts as good only if it also did well under others. So nobody loses credit for making an army great, and winning with one that others won with too counts for less.</p>'
+            'And an army counts as good only if it did well under others before the general took over, or in the same years. So nobody loses credit for making an army great or for what the heirs did with it. Winning with an army that was already winning counts for less.</p>'
             f'<h2>Do generals matter at all?</h2><p>A little. We hid every fifth battle and let the model guess the winner from all the others. Knowing only the armies and the countries, it got {world.test["all"]["without_names"]["right"]:.0%} right. '
             f'Knowing the generals too, it got {world.test["all"]["with_names"]["right"]:.0%} right. Where both generals had at least five battles, names raised it from {world.test["experienced"]["without_names"]["right"]:.0%} to {world.test["experienced"]["with_names"]["right"]:.0%}. '
             'The rest is luck and everything the model does not know.</p>'

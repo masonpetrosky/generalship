@@ -12,6 +12,16 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## What heirs did with an army later no longer counts, 2026-12-23
+
+The owner asked why Saladin had fallen to 1,895 in battle, agreed to the correction and asked about Philip II of Macedon too.
+
+- **The mistake:** in the version below, 22 of the 24 battles that others led with Saladin's army were fought after his death. They made the army look good and took credit from the man who built it.
+- **The correction:** an army is judged only by what others did with it up to the general's last battle ([method](world-ranking-v1.md)). It was agreed before the results were known. Chances, weights and hidden battles are as before.
+- **Ranking by battles:** Saladin 1,895 to 52; Philip II of Macedon 797 to 251; Alexander the Great 38 to 38; Genghis Khan 265 to 151; Scipio Africanus 240 to 250; Hannibal 6 to 7; Robert E. Lee 8 to 9; Fedor von Bock 32 to 1,196. Bock and Guderian fall because Germany's later defeats no longer make their army look weaker than it was in their time.
+- **The greatest generals:** Saladin 212 to 39; Philip II of Macedon 105 to 63; Alexander the Great 7 to 8; Genghis Khan 41 to 28; Scipio Africanus 54 to 50; Hannibal 304 to 316; Robert E. Lee 303 to 315; Fedor von Bock 231 to 430. 14 people who are new in the first 200 by battles were graded, so 483 are in the list. No old grade changed.
+- **Philip has only five battles.** Methone, Byzantium and his defeats by Onomarchus are told inside longer articles and have no table of their own.
+
 ## An army is judged by how it did under others, 2026-12-23
 
 The owner agreed to the other way to score that the entry below on Alexander, Scipio and Genghis Khan calls "tried but not adopted".

@@ -23,16 +23,16 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Current state (2026-12-23)
 
-- **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 469 generals by battles (40%), wars (35%) and what changed (25%). First on the website
+- **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 483 generals by battles (40%), wars (35%) and what changed (25%). First on the website
   since 2026-12-23.
 - **The ranking by battles (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
   admirals from `14,792` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.
-  - Napoleon leads with `+38.3`, far ahead of Mehmed the Conqueror (`+12.2`) and Timur (Tamerlane) (`+9.6`). Most others are close
-    together: `2,463` are within one win of average.
+  - Napoleon leads with `+38.4`, far ahead of Mehmed the Conqueror (`+10.8`) and Nader Shah (`+9.9`). Most others are close
+    together: `2,447` are within one win of average.
   - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). Every
     side has an army size since 2026-12-23. For 40% of the battles at least one is our own estimate, and 301 old numbers were made smaller.
-  - Since 2026-12-23 an army is judged only by how it did under other generals, so nobody shares the credit with an army that won only under them.
+  - Since 2026-12-23 an army is judged only by what other generals did with it up to somebody's last battle. So nobody shares the credit with an army that won only under them, or loses it because the heirs won too.
   - Large battles count for more, up to double, compared with others of their time. The public pages show no ranges (owner, 2026-12-23); they are in the CSV.
   - The leaders of `742` battles and the results of `22` were corrected on 2026-12-23. Only questionable cases were read, so more
     mistakes will turn up.

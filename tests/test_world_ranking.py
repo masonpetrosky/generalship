@@ -160,6 +160,16 @@ class Armies(unittest.TestCase):
     def test_winning_with_an_army_that_others_lost_with_counts_for_more(self):
         self.assertGreater(self.wars(.2)['Chief']['score'], self.wars(.9)['Chief']['score'] + 2)
 
+    def test_what_heirs_do_with_an_army_later_says_nothing_about_its_founder(self):
+        def founder(when, others):  # what an average general would have won with this army, which others led to that many wins in 20
+            fights = [battle(n, 'Founder', f'E{n}', 'a', year=1700, nations=('Realm', '')) for n in range(12)]
+            fights += [battle(100 + n, f'O{n % 30}', f'H{n}', 'a' if n % 20 < others else 'b', year=when, nations=('Realm', '')) for n in range(60)]
+            return sum(wr.estimate(fights, chains=2, sweeps=600, drop=60, workers=1)['people']['Founder']['expected'].values()) / 12
+        for wins in (2, 18):
+            self.assertAlmostEqual(founder(1705, wins), .5, delta=.1)  # later
+        self.assertGreater(founder(1700, 18), founder(1700, 2) + .4)  # at the same time
+        self.assertGreater(founder(1690, 18), founder(1690, 2) + .03)  # before, in another quarter century
+
     def test_the_two_sides_of_a_civil_war_have_no_army_to_judge(self):
         model = wr.Model([battle(1, 'A', 'B', 'a', nations=('Rome', 'Rome')), battle(2, 'A', 'C', 'a', nations=('Rome', 'Gaul'))])
         led = {model.names[i]: [side and side[2] for *_, side in own] for i, own in model.led.items()}
@@ -201,7 +211,7 @@ class Sentences(unittest.TestCase):
         for text in (clear, open_, bad, plain):
             self.assertNotRegex(text, 'anywhere|true value|unlikely')
         self.assertIn('That is more than were won here.', bad)
-        self.assertIn('the record is worth slightly more than it looks: the score is +2.4.', self.say(17, 14, 17.9, 2.4, -1, 5, 5))
+        self.assertIn('the record is worth more than it looks: the score is +2.4.', self.say(17, 14, 17.9, 2.4, -1, 5, 5))
         self.assertIn('That makes this record an average one.', plain)
 
     def test_large_and_small_battles_are_explained(self):

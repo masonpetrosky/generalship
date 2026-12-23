@@ -10,21 +10,21 @@ battles with carefully checked numbers, see the [ratings from Bodart's lexicon](
 
 | Place | General | Won–lost–undecided | Average general | Score | 90% range | Likely place | Rating |
 | ---: | --- | :---: | ---: | ---: | :---: | :---: | ---: |
-| 1 | Napoleon | 71–11–3 | 44.6 | +38.3 | +27.2 to +49.1 | 1 | +1.60 |
-| 2 | Mehmed the Conqueror | 26–3–1 | 15.7 | +12.2 | +4.5 to +19.5 | 2–30 | +1.21 |
-| 3 | Timur (Tamerlane) | 20–1–0 | 11.5 | +9.6 | +2.8 to +16.8 | 2–74 | +1.07 |
-| 4 | Nader Shah | 21–3–1 | 13.8 | +9.5 | +1.0 to +18.4 | 2–308 | +0.82 |
-| 5 | Skanderbeg | 17–2–0 | 8.9 | +7.8 | +1.2 to +14.5 | 2–269 | +0.86 |
-| 6 | Hannibal | 15–9–3 | 6.9 | +7.4 | +2.6 to +11.6 | 3–84 | +0.99 |
-| 7 | Maurice of Nassau | 32–4–0 | 20.3 | +7.2 | +3.4 to +10.9 | 4–50 | +1.30 |
-| 8 | Robert E. Lee | 10–12–8 | 8.7 | +6.9 | 0.0 to +14.0 | 2–1,347 | +0.61 |
-| 9 | Ahmad Shah Durrani | 17–3–1 | 10.7 | +6.9 | +1.4 to +12.4 | 3–207 | +0.90 |
-| 10 | Ibrahim Pasha of Egypt | 17–3–0 | 10.4 | +6.7 | +0.8 to +12.3 | 3–378 | +0.85 |
-| 11 | Stephen the Great of Moldavia | 15–1–1 | 8.4 | +6.5 | +1.4 to +11.7 | 3–203 | +0.93 |
-| 12 | Prince Eugene of Savoy | 15–3–2 | 8.9 | +6.0 | +1.5 to +10.5 | 4–186 | +1.03 |
-| 13 | Duke of Wellington | 33–5–4 | 29.8 | +6.0 | +0.1 to +11.6 | 3–1,167 | +0.69 |
-| 14 | Frederick the Great | 17–5–1 | 12.8 | +5.6 | −0.7 to +11.6 | 4–2,388 | +0.62 |
-| 15 | Alexander Suvorov | 21–1–0 | 12.8 | +5.4 | +2.3 to +8.1 | 8–95 | +1.26 |
+| 1 | Napoleon | 71–11–3 | 44.5 | +38.4 | +27.3 to +49.2 | 1 | +1.60 |
+| 2 | Mehmed the Conqueror | 26–3–1 | 16.6 | +10.8 | +2.8 to +18.4 | 2–71 | +1.21 |
+| 3 | Nader Shah | 21–3–1 | 13.5 | +9.9 | +1.1 to +19.0 | 2–291 | +0.82 |
+| 4 | Timur (Tamerlane) | 20–1–0 | 11.6 | +9.5 | +2.1 to +17.3 | 2–114 | +1.07 |
+| 5 | Skanderbeg | 17–2–0 | 8.9 | +7.8 | +1.2 to +14.5 | 2–278 | +0.86 |
+| 6 | Maurice of Nassau | 32–4–0 | 19.9 | +7.6 | +3.6 to +11.5 | 3–48 | +1.30 |
+| 7 | Hannibal | 15–9–3 | 6.9 | +7.4 | +2.6 to +11.6 | 3–86 | +0.99 |
+| 8 | Frederick the Great | 17–5–1 | 11.9 | +7.2 | +0.6 to +13.5 | 3–584 | +0.62 |
+| 9 | Robert E. Lee | 10–12–8 | 8.7 | +6.9 | 0.0 to +14.0 | 3–1,373 | +0.61 |
+| 10 | Ahmad Shah Durrani | 17–3–1 | 10.7 | +6.9 | +1.0 to +12.6 | 3–305 | +0.90 |
+| 11 | Stephen the Great of Moldavia | 15–1–1 | 8.4 | +6.6 | +0.9 to +12.3 | 3–339 | +0.93 |
+| 12 | Prince Eugene of Savoy | 15–3–2 | 8.8 | +6.2 | +1.7 to +10.7 | 4–160 | +1.03 |
+| 13 | Duke of Wellington | 33–5–4 | 29.6 | +6.2 | +0.3 to +11.9 | 3–808 | +0.69 |
+| 14 | Ibrahim Pasha of Egypt | 17–3–0 | 10.8 | +6.1 | −0.2 to +12.1 | 3–1,932 | +0.85 |
+| 15 | Yi Sun-sin | 11–0–0 | 4.3 | +5.5 | +1.5 to +9.1 | 6–192 | +1.15 |
 
 The rating is the general's own part of the log odds in one battle. The score adds up what it was worth in all of them.
 The [full table](../artifacts/ranking.csv) has these columns for everybody.
@@ -138,18 +138,25 @@ The parts of nations and generals are drawn from normal distributions around zer
 uses 8 series of 3,000 random draws each (Gibbs sampling with Pólya-Gamma variables, as in `v8`).
 
 **The score.** For each battle: the chance with this general minus the chance with an average one (part 4 set to
-zero). For the average one, the army is also judged only by how it did under others (next paragraph). The difference is multiplied by how much the battle counts, and the score is the sum. It is not wins above replacement, because nobody knows what a
+zero). For the average one, the army is also judged only by what others did with it until then (next paragraph). The difference is multiplied by how much the battle counts, and the score is the sum. It is not wins above replacement, because nobody knows what a
 replacement general would have done. The website and the table also give the score for field battles, sieges and sea battles alone. It is the
 same sum over part of the battles, for everybody with at least three of that kind.
 
-**The army is judged by how it did under others.** Until 2026-12-23 everything except the general stayed the same. The strength of a nation was then partly learned from the general's own
-victories, and took a share of the credit for them. Macedon looked strong because Alexander won. Now both parts of the nation are estimated again for each general, in every fifth random draw, without the
-battles this general led. An army that nobody else led comes out as average. This works both ways: whoever did no better than others did with the same army loses. The chances, the weights and the predictions of hidden battles do not change,
-so no test can say that this is better. It is a choice about who gets the credit. It was tried once before the owner agreed to it, with these places in sight.
+**The army is judged by what others did with it, up to the general's last battle.** Until 2026-12-23 everything except the general stayed the same. The strength of a nation was then partly learned
+from the general's own victories, and took a share of the credit for them. Macedon looked strong because Alexander won. Now both parts of the nation are estimated again for each general, in every fifth
+random draw, without two groups of battles:
 
-- Alexander the Great goes from 72 to 38, Timur from 10 to 3, Skanderbeg from 26 to 5, Genghis Khan from 366 to 265.
-- Robert E. Lee falls from 3 to 8, Scipio from 219 to 240, and Saladin from 192 to 1,895: his relatives and officers won about as often with the same army.
-- The strength of the enemy is still learned from all battles, also those that this general won. So a little of the credit still goes missing there.
+- **The battles this general led.** An army that nobody else had led by then comes out as average. This works both ways: whoever did no better than others did with the same army loses.
+- **All battles after the general's last one.** What heirs do with an army later does not say how good it was when its founder got it. At first these counted, and Saladin fell from 192 to 1,895, mostly
+  because the Ayyubids went on winning for decades after his death: 22 of the 24 battles without him are later. The owner asked about him, and that is how the mistake was found.
+
+The chances, the weights and the predictions of hidden battles do not change, so no test can say that this is better. It is a choice about who gets the credit. Both steps were agreed with the owner, the
+first with some of the resulting places in sight and the second before anybody had seen them.
+
+- Up since the change: Saladin 192 to 52, Alexander the Great 72 to 38, Timur 10 to 4, Skanderbeg 26 to 5, Genghis Khan 366 to 151, Philip II of Macedon 850 to 251.
+- Down: Robert E. Lee 3 to 9, Fedor von Bock 27 to 1,196. The German army won under others too while he served, and its defeats came after his dismissal.
+- The strength of the enemy is still learned from all battles, also those that this general won and later ones. So a little of the credit still goes missing there.
+- A short record says little about an army as well. Philip has only five battles in our table, because Methone, Byzantium and his defeats by Onomarchus have no article of their own. So Alexander loses next to nothing for the army he inherited.
 
 **How much a battle counts.** The battles of one period are ordered by the size of both armies together, ships apart from men. The largest counts
 almost 2, one in the middle 1, the smallest almost 0. The periods end in 500, 1500, 1650, 1789, 1816, 1870, 1914, 1939 and 1946. So
@@ -222,8 +229,8 @@ a battle before the age of 13 or after death.
 
 ## How far to trust it
 
-- **First place:** Napoleon, clearly. For 32 generals the whole 90% range lies above average, for nobody below.
-- **Most of the list is close together.** 2,463 of 2,652 are within one win of average.
+- **First place:** Napoleon, clearly. For 34 generals the whole 90% range lies above average, for one (Kurt Feldt) below.
+- **Most of the list is close together.** 2,447 of 2,652 are within one win of average.
 - **Many sizes are guesses.** They decide how much a battle counts, so a general with several wrong ones can move by many places.
 - **It is not a measure of greatness.** The score knows nothing of conquests, planning or supply.
 - **Wars with many articles help.** 34 of the 36 battles of Maurice of Nassau and 16 of the 30 of Mehmed the Conqueror are sieges, many of them small ones

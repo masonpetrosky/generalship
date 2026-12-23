@@ -4,8 +4,8 @@ The battles come from data/world/battles-v1.csv, who the generals were from data
 each side depends on the size of the armies, on who besieged whom, on the nation (always, and in that quarter century) and on
 who was in charge.
 How much each of these counts is worked out from the battles themselves.
-For the score of a general, the army is judged only by how it did under others. So nobody loses credit to an army for its
-victories under that same general.
+For the score of a general, the army is judged only by how it did under others up to the general's last battle. So nobody
+loses credit to an army for its victories under that same general, or for what heirs did with it later.
 A large battle adds more to the score than a small one: up to twice as much, compared with the other battles of its time.
 Everybody in charge at least three times gets a place. So does everybody the owner asked for and everybody famous, if they
 were in charge at all. Famous means an article in at least FAMOUS language editions of Wikipedia.
@@ -170,7 +170,16 @@ class Model:
         for i, part in enumerate(self.part):
             if part == 'time' and 'nation' in parts:
                 self.periods[self.index['nation', self.names[i][0]]].append(i)
+        self.order = defaultdict(list)  # for each nation and quarter century: its battles by date
+        for b in sorted(range(len(battles)), key=lambda b: battles[b].year):
+            for _, period, _ in side[b]:
+                self.order[period].append(b)
         self.led = {i: [(b, v, next((s for s in side[b] if s[2] * v > 0), None)) for b, v in self.touch[i]] for i, part in enumerate(self.part) if part == 'person'}
+        dates = {period: [battles[b].year for b in fights] for period, fights in self.order.items()}
+        self.until = {}  # for each general: how many of these battles were over by the end of the general's career
+        for i, led in self.led.items():
+            last = max((battles[b].year for b, *_ in led), default=0)
+            self.until[i] = {period: bisect.bisect_right(dates[period], last) for nation in {s[0] for *_, s in led if s} for period in self.periods[nation] if period in dates}
         self.people, self.weights = ([i for i, part in enumerate(self.part) if part in k] for k in (('person',), FIXED))
 
     def row(self, battle, parts):
@@ -192,40 +201,44 @@ class Model:
 
 
 def armies_under_others(model, x, eta, weight, prior, kappa, rng):
-    """For every general and every battle: how strong the army would look without the battles this general led.
+    """For every general and every battle: how much stronger the army would look, judged only by what others did with it before
+    and during the general's career.
 
     One random draw of the two parts of the nation, everything else staying as it is in this draw. An army that nobody else
-    led comes out as an average one, give or take how much armies differ.
+    had led by then comes out as an average one, give or take how much armies differ.
     """
-    precision, total = defaultdict(float), defaultdict(float)
     told = []  # what each battle says about each of its two armies
     for b, sides in enumerate(model.sides):
-        own = {}
+        own, w = {}, weight[b]
         for nation, period, v in sides:
-            w = weight[b]
-            own[period] = p, h = w * v * v, v * (kappa[b] - w * (eta[b] - v * (x[nation] + x[period])))
-            precision[period] += p
-            total[period] += h
+            own[period] = w * v * v, v * (kappa[b] - w * (eta[b] - v * (x[nation] + x[period])))
         told.append(own)
+    so_far = {}  # the same, added up battle after battle
+    for period, fights in model.order.items():
+        p = h = 0.0
+        so_far[period] = sums = [(p, h)]
+        for b in fights:
+            p, h = p + told[b][period][0], h + told[b][period][1]
+            sums.append((p, h))
     wide, narrow, out = prior['nation'], prior['time'], {}
     for i, led in model.led.items():
-        without = {}
+        known = {period: so_far[period][n] for period, n in model.until[i].items()}
         for b, _, side in led:
             if side:
-                p, h = without.get(side[1], (precision[side[1]], total[side[1]]))
-                without[side[1]] = max(p - told[b][side[1]][0], 0.0), h - told[b][side[1]][1]
-        strength = {}
+                (p, h), (own_p, own_h) = known[side[1]], told[b][side[1]]
+                known[side[1]] = max(p - own_p, 0.0), h - own_h
+        strength, needed = {}, dict.fromkeys(side[1] for *_, side in led if side)
         for nation in dict.fromkeys(side[0] for *_, side in led if side):
             all_p, all_h = wide, 0.0
             for period in model.periods[nation]:
-                p, h = without.get(period) or (precision[period], total[period])
+                p, h = known.get(period, (0.0, 0.0))
                 share = narrow / (p + narrow)
                 all_p += p * share
                 all_h += h * share
             always = all_h / all_p + rng.gauss(0, 1) / math.sqrt(all_p)
             for period in model.periods[nation]:
-                if period in without:
-                    p, h = without[period]
+                if period in needed:
+                    p, h = known[period]
                     strength[period] = always + (h - p * always) / (p + narrow) + rng.gauss(0, 1) / math.sqrt(p + narrow)
         for b, _, side in led:
             out[i, b] = side[2] * (strength[side[1]] - x[side[0]] - x[side[1]]) if side else 0.0
@@ -513,7 +526,7 @@ def short_record(key, name, who, own, below, score):
 # ---------- what is saved ----------
 
 def settings():
-    return {'needed': NEEDED, 'famous': FAMOUS, 'old': army_sizes.OLD, 'times': list(TIMES), 'span': SPAN, 'judge': JUDGE, 'army': 'as it did under others', 'widest': WIDEST, 'chains': CHAINS, 'sweeps': SWEEPS, 'drop': DROP}
+    return {'needed': NEEDED, 'famous': FAMOUS, 'old': army_sizes.OLD, 'times': list(TIMES), 'span': SPAN, 'judge': JUDGE, 'army': 'as it did under others until the last battle of the general', 'widest': WIDEST, 'chains': CHAINS, 'sweeps': SWEEPS, 'drop': DROP}
 
 
 def run(root):
