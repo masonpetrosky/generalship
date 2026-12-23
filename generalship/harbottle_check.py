@@ -373,7 +373,7 @@ The comparison takes all battles before 1789 that are in the ratings and for whi
 
 {comparison}
 
-The ratio is the size of one army divided by that of the other. If one book gives 2 to 1 and the other 1.5 to 1, they differ 1.33 times. "Typical" is the middle value. All this shows how far the books differ, not which one is right. Some differences come from counting different things: one day or one wing in one book, the whole army in the other (Preston 1648, Nive 1813).
+The ratio is the size of one army divided by that of the other. If one book gives 2 to 1 and the other 1.5 to 1, they differ 1.33 times. "Typical" is the middle value. All this shows how far the books differ, not which one is right. What it means for the ratings is shown by a [later test](bodart-army-sizes-v1.md): they hardly depend on it. Some differences come from counting different things: one day or one wing in one book, the whole army in the other (Preston 1648, Nive 1813).
 
 **Years.** Of the {a['dated']} matched entries with a year, {a['dated'] - len(a['other_year'])} have the same year as Bodart and {len(a['other_year'])} another one. Those are, with Bodart's year in brackets: {years}. Three years of battles that Bodart lacks do not fit the book's own other entries: Morat (printed 1746, taken as {fixed[11066]}), Palermo (printed 1848, taken as {fixed[12423]}) and Kossova (printed 1747, counted as before 1618).
 

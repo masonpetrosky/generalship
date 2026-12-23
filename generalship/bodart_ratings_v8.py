@@ -448,6 +448,11 @@ LATER_LOOK = 'Part of this gain comes from a hint found later.'  # in the openin
 LATER_LOOK_AT = 'bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests'
 LATER_TEST = 'A test without this hint, which predicts every battle from earlier years only, confirms that commander names help.'  # after LATER_LOOK; the tests of bodart_forward_test compare it with the result
 LATER_TEST_AT = 'bodart-forward-test-v1.md'
+LATER_SIZES = 'A later test shows that the ratings hardly depend on exact army sizes.'  # in the explorer; the tests of bodart_army_sizes compare both texts with the result
+LATER_SIZES_AT = 'bodart-army-sizes-v1.md'
+LATER_SIZES_WHY = (
+    f"**Army sizes, tested later.** The model takes Bodart's troop numbers as exact. A [later test]({LATER_SIZES_AT}) gave all battles other sizes, which differ from his as much as another book's do. "
+    "The ratings hardly change, and the order changes less than with v7's assumptions. But troop numbers then count for much less.")
 LATER_LOOK_WHY = (  # both texts were written after the fit; the tests of bodart_wins_above_average compare them with its numbers
     '**A hint found later.** A commander who loses a battle is often not given another, so one who fought again in a later year had probably won. Models that know the commanders profit from this when they '
     'predict other years and decades. In the battles without this hint the gain from commander names is smaller, and its interval includes zero. In the final test the gain is as large without it '
@@ -673,6 +678,8 @@ def render_report(run):
         'Agreement is the rank correlation with the main order in the largest network; 1 means the same order.',
         '',
         *sensitivity_lines(run),
+        '',
+        LATER_SIZES_WHY,
         '',
         '## How decisive the victories were',
         '',

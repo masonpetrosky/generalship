@@ -237,6 +237,8 @@ Agreement is the rank correlation with the main order in the largest network; 1 
 | Without the battles in which several commanders shared a side | 957 | 77 | `0.982` |
 | Without Napoleon's battles | 929 | 83 | `0.994` |
 
+**Army sizes, tested later.** The model takes Bodart's troop numbers as exact. A [later test](bodart-army-sizes-v1.md) gave all battles other sizes, which differ from his as much as another book's do. The ratings hardly change, and the order changes less than with v7's assumptions. But troop numbers then count for much less.
+
 ## How decisive the victories were
 
 In 900 battles each side had one commander and Bodart gives both sides' losses. A second model grades these results by the losses as well as the winner, from -1 for a crushing defeat to +1 for a crushing victory. It keeps v5's method: troop numbers and commander, without nations. Predicting other years, its typical error (RMSE) is `0.6623`, against `0.7241` from troop numbers alone. The table and explorer show its ranks beside the main ones.

@@ -350,6 +350,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<a href="../results/artifacts-bodart-forward-test-v1.html">A test without this hint</a>, which predicts every battle from earlier years only,', (self.out / 'bodart/explorer.html').read_text())
         self.assertIn('id="a-closer-look"', page)
 
+    def test_bodart_army_sizes_report_and_downloads(self):
+        page = (self.out / 'results/artifacts-bodart-army-sizes-v1.html').read_text()
+        for text in ('How much do the ratings depend on exact army sizes?', 'the whole difference', 'Who depends most on exact sizes', 'The real sizes of other books', 'Napoleon', 'What the test could show'):
+            self.assertIn(text, page)
+        for source, name in (('artifacts/bodart-army-sizes-v1.csv', 'bodart-army-sizes-v1.csv'), ('artifacts/bodart-army-sizes-v1.json', 'bodart-army-sizes-v1.json'),
+                             ('data/bodart/army-sizes-v1/simulation.json', 'bodart-army-sizes-v1-simulation.json')):
+            self.assertIn('../downloads/' + name, page)
+            self.assertEqual((self.out / 'downloads' / name).read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('artifacts-bodart-army-sizes-v1.html', (self.out / 'index.html').read_text())
+        self.assertIn('id="the-real-sizes-of-other-books"', page)
+        self.assertIn('<a href="../results/artifacts-bodart-army-sizes-v1.html">A later test</a> shows that the ratings hardly depend on exact army sizes.', (self.out / 'bodart/explorer.html').read_text())
+
     def test_harbottle_check_report_downloads_and_source(self):
         page = (self.out / 'results/artifacts-harbottle-check-v1.html').read_text()
         for text in ('enough to judge commanders before 1789?', 'New and usable', 'Battles that would count', 'How far the two books agree', 'Werben', 'Primary-verified'):

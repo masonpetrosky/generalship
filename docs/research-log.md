@@ -12,6 +12,36 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## How much do the ratings depend on exact army sizes? (`bodart-army-sizes-v1`), 2026-12-22
+
+The check of Harbottle's book had shown how far two books differ on army sizes, while `v8` takes Bodart's as exact. The owner agreed to a test of how much this matters ([design](bodart-army-sizes-v1.md), [report](../artifacts/bodart-army-sizes-v1.md), [table](../artifacts/bodart-army-sizes-v1.csv)). The design, code, tests and a trial on invented winners were pushed first (`121c357`), then the result of the single run (`2252598`). `v8`'s model was fitted again to 40 lists in which all 995 battles have other army sizes. The invented errors follow the differences between Harbottle and Bodart in 97 battles, large ones and one-sided ones included. No new source was used.
+
+**Primary-verified results.** The ratings hardly depend on exact army sizes. What troop numbers count for does.
+
+| Army sizes differ from Bodart's by | A typical rating moves by | Agreement with `v8`'s order | Napoleon first | Slope for troop numbers |
+| --- | ---: | ---: | ---: | ---: |
+| a third of the difference between the books | 0.06 points | `0.992` | 40 of 40 | 1.56 |
+| 0.7 of it (both books equally wrong) | 0.10 points | `0.978` | 40 of 40 | 1.00 |
+| **the whole difference** | 0.13 points | `0.966` | 40 of 40 | 0.65 |
+
+A rating's own uncertainty, which comes from the small number of battles, is typically 1.1 points. `v8`'s slope is 1.97.
+
+- **By the rules fixed in the design,** the ratings move by 0.19 of their uncertainty (up to a third counts as "hardly"), the order changes less than with `v7`'s assumptions (`0.940`), and 33% of the slope is left (less than two thirds counts as "strongly").
+- **This is what `v8` itself would lead to expect.** In the 22 invented worlds the middle move was 0.16 of the uncertainty (0.08 to 0.27), the agreement 0.97 (0.94 to 0.98), and 36% of the slope was left (1% to 68%).
+- **The real sizes of other books,** known for 125 battles, move the ratings by 0.07 of their uncertainty. Invented errors in the same battles move them by 0.06 (0.01 to 0.11). So the invented errors are about as large as they should be. William T. Sherman changes most (`+0.18` to `+0.60`).
+- **Napoleon.** If his armies had been 1.5 times as large as Bodart says in all his battles, he would come third. Even with twice as many men his interval would exclude zero (+0.26 to +2.69).
+- **The lean against the winners** causes a part of the drop in the slope: without it, about 1.18 would be left instead of 0.65. How strong this lean is, is itself uncertain (0.09 ± 0.05).
+
+**Worked out after the run: who moves.** If troop numbers count for less, a commander with the larger army gets more credit for a victory and less blame for a defeat. So the ratings of the 28 commanders of the largest network whose armies were typically more than 1.25 times the enemy's rise by 0.24 on average (correlation of the change with the size of the armies: 0.76). Schwarzenberg moves most: he would rise from rank 16 to 7, while Bianchi would fall from 3 to 6 and Wittgenstein from 5 to 10. For the same reason the intervals of Eugene of Savoy, Suvorov and Wellington would just exclude zero.
+
+**What it means for `v8`.** `v8` did not change. Its order can be read as before. Its statement that an army twice as large wins 80% of otherwise even battles depends on Bodart's numbers: with sizes from a book that differs as much as Harbottle's it would be 61%. The test does not say which is right. It adds errors and cannot take Bodart's own away. The wins above average also rest on this slope. How they would change was not tested.
+
+**How it was done.** Each list gets one chain of 400 steps. At every step a rating counts with the middle of its distribution instead of a random draw, which makes so short a chain steady: fitted again to the same list, a rating varies by 0.05 of its uncertainty, and this noise is taken out of all moves. The trial took 121 chains in 7 minutes, the run 184 in 10. The strengths in the Napoleonic dossiers could have been a third comparison for 189 battles. They are written as text, often for one side or a part of an army, so they were not used.
+
+**Checks.** The default action recomputes every summary from the saved chains and repeats the start of 12 of them. A recount with separate code found no wrong number. A second method with separate code and other mathematics (expectation propagation, spreads fixed at `v8`'s middle values) rated 11 of the lists again. On the unchanged list its ratings differ from `v8`'s by 0.03 of their uncertainty. On the first 8 lists with the whole difference it moves the ratings by 0.18 of their uncertainty, the run by 0.20. The 40 invented lists have the measured spread (0.52). In 18% of their battles the other army becomes the larger one, and in the real comparison in 22 of 97.
+
+**Mistakes, found and corrected.** Before the design was fixed, the invented errors were too large in the middle (typically 0.31 instead of 0.24, as a logarithm); now they follow the measured ones. The design does not say that in 6 of the 34 Civil War battles our own estimate also uses Bodart's number, which makes the two look a little more alike; the report says it. The report first called its ranges "nine of ten lists", but they hold 38 of the 40: a rounding error in the computer left out one list at each end instead of two. The words were corrected, the numbers are the same.
+
 ## Check of Harbottle's *Dictionary of Battles* (`harbottle-check-v1`), 2026-12-22
 
 The forward test left open whether commander names help before 1789, because Bodart has too few battles of the same men. The owner approved the download of one possible second source, T. B. Harbottle's *Dictionary of Battles* (1904), and asked how many of its battles are usable ([report](../artifacts/harbottle-check-v1.md), [table](../artifacts/harbottle-check-v1.csv), [readings](../data/harbottle/v1/battles.json), [source](source-additions.md#harbottles-dictionary-of-battles-2026-12-22)). Usable means that the book gives what `v8` needs: a year, a winner and, for both sides, a named commander and the size of the army. No model was fitted and no rating changed.

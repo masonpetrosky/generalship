@@ -123,6 +123,7 @@ JS = """
 """
 
 LATER_LOOK_LINK = f'<a href="../results/artifacts-{v8.LATER_LOOK_AT.replace(".md", ".html")}">a hint</a>'
+LATER_SIZES_LINK = f'<a href="../results/artifacts-{v8.LATER_SIZES_AT.replace(".md", ".html")}">A later test</a>'
 LATER_TEST_LINK = f'<a href="../results/artifacts-{v8.LATER_TEST_AT.replace(".md", ".html")}">A test without this hint</a>'
 
 VIEWS = {
@@ -261,7 +262,7 @@ class BodartExplorer:
             '<p class="bx-caution">The v8 rating is in log-odds of winning. Zero is an average commander, '
             f'given his nation and time; +1 turns an even battle into a {bc.sigmoid(1):.0%} chance of winning, +2 into {bc.sigmoid(2):.0%}. <strong>Nearby ranks mean little:</strong> '
             f'{esc(v6.interval_note(run))}. Commanders in different networks are not linked by any battle and cannot be compared. This is prediction from one source, not a causal '
-            'effect or wins above replacement.</p>'
+            f'effect or wins above replacement. {esc(v8.LATER_SIZES).replace("A later test", LATER_SIZES_LINK)}</p>'
             '<div class="bx-stats">'
             f'<span>Log loss on {test["battles"]} battles the model had never seen: <strong>{test["models"]["new"]["battle_log_loss"]:.4f}</strong> '
             f'(troop numbers only {test["models"]["troops"]["battle_log_loss"]:.4f}; equal odds 0.6931)</span>'

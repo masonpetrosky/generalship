@@ -21,7 +21,10 @@ stay visible, and estimates do not establish causal wins above replacement.
   open. If every decade counts the same, that gain is not clear, and part of it comes from
   [a hint](artifacts/bodart-wins-above-average-v1.md#the-same-hint-in-v8s-tests) found later. A test without the
   hint (next item) confirms that names help. Only Napoleon's 95% interval excludes zero, so nearby ranks mean
-  little: Bianchi's third place rests on three battles.
+  little: Bianchi's third place rests on three battles. The ratings
+  [hardly depend on exact army sizes](artifacts/bodart-army-sizes-v1.md): with sizes that differ from Bodart's as
+  much as another book's do, a typical rating moves by 0.13 points, its own uncertainty being 1.1, and Napoleon
+  stays first.
 - **[Do a commander's earlier battles predict his next ones? (`bodart-forward-test-v1`)](https://masonpetrosky.github.io/generalship/results/artifacts-bodart-forward-test-v1.html)**
   ([report](artifacts/bodart-forward-test-v1.md), [CSV](artifacts/bodart-forward-test-v1.csv),
   [design](docs/bodart-forward-test-v1.md)): **Yes.** The model went through 169 years in order and predicted every
@@ -63,6 +66,7 @@ stay visible, and estimates do not establish causal wins above replacement.
 | --- | --- | --- | --- |
 | **Ratings `v8`** | 995 rows (all checked), 44 nations, 29 decades | `0.5910` battle / `0.5937` decade (nations without commanders: `0.6109` / `0.5972`; troop numbers only: `0.6667` / `0.6929`) | [Report](artifacts/bodart-ratings-v8.md), [CSV](artifacts/bodart-ratings-v8.csv) |
 | **Forward in time `v1`** | 995 rows in 169 years, each predicted from earlier years only | On the 299 with a commander of 3 or more earlier battles `0.5185` (nations without commanders `0.5666`, troop numbers only `0.6551`), on all `0.5911` (`0.6137`, `0.6690`). Names pass, with and without Napoleon's battles | [Report](artifacts/bodart-forward-test-v1.md), [CSV](artifacts/bodart-forward-test-v1.csv) |
+| **Exact army sizes `v1`** | 995 rows, 40 lists with other army sizes | No held-out test. The order agrees with `v8`'s to `0.966` (rank correlation), but what troop numbers count for falls to 33% | [Report](artifacts/bodart-army-sizes-v1.md), [CSV](artifacts/bodart-army-sizes-v1.csv) |
 | **Wins above average `v1`** | The 186 ranked commanders of `v8` | For each win above average promised from other years, 0.86 (0.52 to 1.43) came; without Napoleon's battles 0.76 (0.27 to 1.55) | [Report](artifacts/bodart-wins-above-average-v1.md), [CSV](artifacts/bodart-wins-above-average-v1.csv) |
 | Ratings `v7` (replaced by v8) | 888 rows (875 checked), 43 nations, 29 decades | `0.6006` battle / `0.6230` decade (troop numbers only: `0.6693` / `0.6917`); ties with `v6` on the 673 shared battles | [Report](artifacts/bodart-ratings-v7.md), [CSV](artifacts/bodart-ratings-v7.csv) |
 | **One test on unseen battles `v1`** | 107 battles, models fitted to 888 others | New model `0.5086`, `v7`'s `0.5658`, nations without commanders `0.5989`, troop numbers only `0.6481`. All three questions fixed in advance: yes | [Report](artifacts/bodart-final-test-v1.md), [CSV](artifacts/bodart-final-test-v1.csv) |

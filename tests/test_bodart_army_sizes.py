@@ -503,6 +503,49 @@ class PublishedRunTests(unittest.TestCase):
         self.assertLess(math.sqrt(statistics.fmean(((m - e['theta']) / sd) ** 2 for m, e, sd in zip(mean, self.people, self.sd))), 0.04)
         self.assertGreater(statistics.correlation(self.ranks([mean[n] for n in big]), self.ranks([self.people[n]['theta'] for n in big])), 0.998)
 
+    def test_what_the_report_says_in_words(self):
+        whole, by_unit = self.run_file['commanders']['whole'], {e['unit']: e for e in self.people}
+        big = sorted((e for e in self.people if e['network'] == 1), key=lambda e: -whole[e['unit']]['theta'])
+        self.assertIn(', '.join(e['name'] for e in big[:9]) + ' and ' + big[9]['name'], self.report)
+        self.assertEqual([(e['name'], e['rank'], n) for n, e in enumerate(big, 1) if (n <= 10) != (e['rank'] <= 10)], [('Schwarzenberg', 16, 7), ('Abercromby', 10, 11)])
+        self.assertIn('Schwarzenberg rises from rank 16 to 7. Abercromby falls from 10 to 11.', self.report)
+        clear = {u for u, own in whole.items() if own['interval_95'][0] > 0 or own['interval_95'][1] < 0}
+        self.assertEqual({u for u in clear if by_unit[u]['interval_95'][0] > 0}, {v7.NAPOLEON})
+        self.assertIn('the intervals of Eugene of Savoy, Napoleon, Suvorov and Wellington exclude zero, in v8 only that of Napoleon.', self.report)
+        self.assertEqual({u.split(',')[0] for u in clear}, {'Eugen', 'Napoleon I.', 'Suworow', 'Wellington'})
+        own = az.large_armies(self.run_file)
+        self.assertGreater(own['correlation'], 0.7)
+        self.assertGreater(own['large'][1], 0.2)
+        self.assertLess(own['small'][1], 0)
+        napoleon = self.run_file['napoleon']
+        self.assertEqual([own['place'] for own in napoleon.values()], [1, 3, 5])
+        self.assertTrue(all(own['interval_95'][0] > 0 for own in napoleon.values()))
+        self.assertIn('So he would no longer be first if they were 1.5 times as large, but his interval would exclude zero even at 2 times.', self.report)
+
+    def test_the_result_is_what_the_trial_led_to_expect(self):
+        level, ahead = self.run_file['levels']['whole'], self.run_file['outlook']['whole']
+        for name, value in (('moved', level['moved']), ('agreement', level['agreement'][1]), ('slope', level['slope'][1] / self.run_file['v8']['slope'][1])):
+            self.assertTrue(ahead[name][0] < value < ahead[name][2], name)
+
+    def test_what_other_reports_say_about_this_test(self):
+        opening, ratings = self.report.split('\n\n'), (ROOT / v8.REPORT).read_text(encoding='utf-8')
+        self.assertTrue(opening[1].startswith(az.MOVES['hardly']) and az.ORDER['less'] in opening[1] and opening[2].startswith(az.WORTH['strongly']))
+        self.assertIn(v8.LATER_SIZES_WHY, ratings[ratings.index('## Does the order depend on our choices?'):ratings.index('## How decisive the victories were')])
+        self.assertEqual(v8.LATER_SIZES_AT, Path(az.REPORT).name)
+        self.assertIn('by a [later test](bodart-army-sizes-v1.md): they hardly depend on it.', (ROOT / 'artifacts/harbottle-check-v1.md').read_text(encoding='utf-8'))
+
+    def test_the_numbers_in_the_readme_and_the_roadmap(self):
+        level, books = self.run_file['levels']['whole'], self.run_file['levels']['other_books']
+        readme, roadmap = (' '.join((ROOT / path).read_text(encoding='utf-8').split()) for path in ('README.md', 'docs/roadmap.md'))
+        moves = f"a typical rating moves by {az.typical_move(self.run_file, 'whole'):.2f} points, "
+        self.assertIn(moves + f'its own uncertainty being {az.typical_uncertainty(self.run_file):.1f}, and Napoleon stays first.', readme)
+        self.assertIn(f"`{level['agreement'][1]:.3f}` (rank correlation), but what troop numbers count for falls to {level['slope'][1] / self.run_file['v8']['slope'][1]:.0%} |", readme)
+        self.assertIn(moves.replace('a typical', 'A typical') + f'while its own uncertainty is {az.typical_uncertainty(self.run_file):.1f}.', roadmap)
+        self.assertIn(f"falls from {self.run_file['v8']['slope'][1]:.2f} to {level['slope'][1]:.2f}, and to about {level['slope_without_lean']:.2f} if", roadmap)
+        low, _, high = self.run_file['levels']['same_battles']['moves']
+        self.assertTrue(low < books['moved'] < high)  # 'about as much as invented ones there'
+        self.assertEqual(round(level['first_ten']), 9)
+
 
 if __name__ == '__main__':
     unittest.main()

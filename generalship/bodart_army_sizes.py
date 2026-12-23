@@ -722,9 +722,63 @@ def opening(run):
 NOT_INDEPENDENT = "In 6 of the 34 Civil War battles our estimate also uses Bodart's own number, so there it differs a little less than another book would."  # a test counts them
 
 
+def width_line(run):
+    wider = run['levels']['whole']['wider']
+    return f"An interval that also allows for the whole difference would typically be {'just as wide as' if abs(wider - 1) < 0.01 else f'{wider:.2f} times as wide as'} v8's."
+
+
+def clear_line(run):
+    """Who has an interval that excludes zero, with the whole difference and in v8."""
+    clear, old = run['levels']['whole']['clear'], [e['unit'] for e in run['ratings'] if e['interval_95'][0] > 0 or e['interval_95'][1] < 0]
+    names = {e['unit']: e['name'] for e in run['ratings']}
+    line = f"With the whole difference, the {'interval of ' if len(clear) == 1 else 'intervals of '}{waa._listed([names[u] for u in clear])} {'exclude' if len(clear) != 1 else 'excludes'} zero, in v8 only that of {waa._listed([names[u] for u in old])}."
+    new = [u for u in clear if u not in old]
+    if new:
+        ends = [min(map(abs, run['commanders']['whole'][u]['interval_95'])) for u in new]
+        line += f' The new ones only just do: they end {min(ends):.2f} to {max(ends):.2f} from zero. The reason is that less of a victory is then credited to troop numbers.'
+    return line
+
+
+def first_ten_line(run):
+    """v8's first ten against the first ten by the average over the lists."""
+    whole, own = run['commanders']['whole'], ranking(run)
+    now = sorted(own, key=lambda e: whole[e['unit']]['place'])[:TEN]
+    came, went = [e for e in now if e['rank'] > TEN], [e for e in own[:TEN] if e not in now]
+    line = f"By the average over the {run['levels']['whole']['lists']} lists, the first ten are {waa._listed([e['name'] for e in now])}."
+    if came:
+        line += ' ' + ' '.join(f"{e['name']} rises from rank {e['rank']} to {whole[e['unit']]['place']}." for e in came) + ' ' + ' '.join(f"{e['name']} falls from {e['rank']} to {whole[e['unit']]['place']}." for e in went)
+    return line
+
+
+LARGE, SMALL = 1.25, 0.8  # armies clearly larger or smaller than the enemy's
+
+
+def large_armies(run):
+    """How the ratings of the largest network change with the whole difference, by the size of a commander's armies. Worked out after the run."""
+    whole, own = run['commanders']['whole'], ranking(run)
+    change = {e['unit']: whole[e['unit']]['theta'] - e['theta'] for e in own}
+    groups = [[change[e['unit']] for e in own if keep(e['army_ratio'])] for keep in (lambda x: x > LARGE, lambda x: x < SMALL)]
+    return {'correlation': statistics.correlation([math.log(e['army_ratio']) for e in own], list(change.values())),
+            **{name: [len(group), statistics.fmean(group or [0.0])] for name, group in zip(('large', 'small'), groups)}}
+
+
+def large_armies_line(run):
+    own = large_armies(run)
+    return (f"**Worked out after the run:** if troop numbers count for less, a commander with the larger army gets more credit for a victory and less blame for a defeat. In the largest network the ratings of the {own['large'][0]} commanders "
+            f"whose armies were typically more than {LARGE} times the enemy's change by {own['large'][1]:+.2f} on average, and those of the {own['small'][0]} with less than {SMALL} times by {own['small'][1]:+.2f} "
+            f"(correlation of the change with the size of the armies: {own['correlation']:.2f}).")
+
+
+def napoleon_line(run):
+    """At which size of his armies Napoleon stops being first, and clearly above average."""
+    second, unclear = (next((f for f, own in run['napoleon'].items() if test(own)), None) for test in (lambda own: own['place'] > 1, lambda own: own['interval_95'][0] <= 0))
+    most = list(run['napoleon'])[-1]
+    return (f"So he would {f'no longer be first if they were {second} times as large' if second else f'stay first even if they were {most} times as large'}, "
+            + ('and' if bool(second) == bool(unclear) else 'but') + (f' his interval would include zero at {unclear} times.' if unclear else f' his interval would exclude zero even at {most} times.'))
+
+
 def render_report(run):
-    whole, names, ahead = run['levels']['whole'], {e['unit']: e['name'] for e in run['ratings']}, run['outlook']
-    clear = [names[u] for u in whole['clear']]
+    whole, ahead = run['levels']['whole'], run['outlook']
     lines = [
         '# How much do the ratings depend on exact army sizes?',
         '',
@@ -740,13 +794,15 @@ def render_report(run):
         '',
         "A move is the distance from v8's rating, as a root mean square over the lists. The first number is that of the middle commander. The second takes all commanders together and counts in units of each rating's own "
         f"uncertainty. Agreement is the rank correlation among the {len(ranking(run))} ranked commanders of the largest network; v8's other choices give between `{min(run['v8']['agreement'].values()):.3f}` and "
-        f"`{max(run['v8']['agreement'].values()):.3f}`. An interval that also allows for the whole difference would typically be {whole['wider']:.2f} times as wide as v8's.",
+        f"`{max(run['v8']['agreement'].values()):.3f}`. " + width_line(run),
         '',
-        f"With the whole difference, {'only ' if len(clear) == 1 else ''}{waa._listed(clear)} {'have' if len(clear) > 1 else 'has'} an interval that excludes zero.",
+        clear_line(run),
         '',
         '## The first commanders of v8',
         '',
         *top_lines(run),
+        '',
+        first_ten_line(run),
         '',
         f'The lists are the {whole["lists"]} with the whole difference. The last column uses the [real sizes of other books](#the-real-sizes-of-other-books). All {len(run["ratings"])} ranked commanders are in the '
         f'[table](../{CSV_OUT}).',
@@ -754,6 +810,8 @@ def render_report(run):
         '## Who depends most on exact sizes',
         '',
         *most_lines(run),
+        '',
+        large_armies_line(run),
         '',
         '## The real sizes of other books',
         '',
@@ -769,9 +827,13 @@ def render_report(run):
         '',
         *napoleon_lines(run),
         '',
+        napoleon_line(run),
+        '',
         '## What troop numbers count for',
         '',
-        f"The whole difference lowers their slope from {run['v8']['slope'][1]:.2f} to {whole['slope'][1]:.2f}. Without the lean towards outnumbered winners it would be about {whole['slope_without_lean']:.2f}.",
+        f"The whole difference lowers their slope from {run['v8']['slope'][1]:.2f} to {whole['slope'][1]:.2f}. Part of this comes from the lean against the winners, which is itself uncertain. Without it the slope would be about {whole['slope_without_lean']:.2f}.",
+        '',
+        "Bodart's own numbers have errors too, and this test does not take them out. Random ones hide a part of what troop numbers count for, so it could be more than v8 says. If his numbers make the winners look stronger than they were, it could be less.",
         '',
         '## How far other sources differ from Bodart',
         '',
@@ -791,6 +853,7 @@ def render_report(run):
         '- Errors that all books share do not show, and nobody knows which book is right.',
         f"- Harbottle's {run['compared']['harbottle']['battles']} battles are a selection, probably of better known ones. Sizes in the others may be less certain.",
         '- Only the ratio of the armies changes. Whether the men counted were present, available or engaged is a question of its own.',
+        '- [Wins above average](bodart-wins-above-average-v1.md) also rest on what troop numbers count for. How they would change was not tested.',
         "- The [limits of v8](bodart-ratings-v8.md#limits) remain.",
         '',
         '## Provenance',

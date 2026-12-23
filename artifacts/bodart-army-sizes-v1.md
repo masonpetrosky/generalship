@@ -15,9 +15,9 @@
 | 0.7 of it: both books equally wrong | 0.10 | 0.14 | `0.978` | 8.9 | 40 of 40 | 1.00 (0.47 to 1.69) |
 | **the whole difference** | 0.13 | 0.19 | `0.966` | 8.8 | 40 of 40 | 0.65 (0.01 to 1.35) |
 
-A move is the distance from v8's rating, as a root mean square over the lists. The first number is that of the middle commander. The second takes all commanders together and counts in units of each rating's own uncertainty. Agreement is the rank correlation among the 90 ranked commanders of the largest network; v8's other choices give between `0.903` and `0.994`. An interval that also allows for the whole difference would typically be 1.00 times as wide as v8's.
+A move is the distance from v8's rating, as a root mean square over the lists. The first number is that of the middle commander. The second takes all commanders together and counts in units of each rating's own uncertainty. Agreement is the rank correlation among the 90 ranked commanders of the largest network; v8's other choices give between `0.903` and `0.994`. An interval that also allows for the whole difference would typically be just as wide as v8's.
 
-With the whole difference, Eugene of Savoy, Napoleon, Suvorov and Wellington have an interval that excludes zero.
+With the whole difference, the intervals of Eugene of Savoy, Napoleon, Suvorov and Wellington exclude zero, in v8 only that of Napoleon. The new ones only just do: they end 0.02 to 0.12 from zero. The reason is that less of a victory is then credited to troop numbers.
 
 ## The first commanders of v8
 
@@ -39,6 +39,8 @@ With the whole difference, Eugene of Savoy, Napoleon, Suvorov and Wellington hav
 | 14 | Richepanse | `+1.10` | +1.05 to +1.53 | 11–19 | 1 of 40 | +1.10, rank 16 (none of his battles) |
 | 15 | Davout | `+1.10` | +1.01 to +1.54 | 11–18 | 1 of 40 | +1.10, rank 15 (none of his battles) |
 
+By the average over the 40 lists, the first ten are Napoleon, Wellington, Suvorov, Melas, Alvinczy, Bianchi, Schwarzenberg, Frederick the Great, Gouvion Saint-Cyr and Wittgenstein. Schwarzenberg rises from rank 16 to 7. Abercromby falls from 10 to 11.
+
 The lists are the 40 with the whole difference. The last column uses the [real sizes of other books](#the-real-sizes-of-other-books). All 186 ranked commanders are in the [table](../artifacts/bodart-army-sizes-v1.csv).
 
 ## Who depends most on exact sizes
@@ -55,6 +57,8 @@ The lists are the 40 with the whole difference. The last column uses the [real s
 | Hohenlohe (Prussian) | 1 | 4 | 1.91 | `-0.45` | `-0.10` | 0.37 |
 | De la Rey | 24 | 3 | 0.20 | `-0.78` | `-1.13` | 0.37 |
 | Bennigsen | 1 | 5 | 1.48 | `-0.15` | `+0.20` | 0.37 |
+
+**Worked out after the run:** if troop numbers count for less, a commander with the larger army gets more credit for a victory and less blame for a defeat. In the largest network the ratings of the 28 commanders whose armies were typically more than 1.25 times the enemy's change by +0.24 on average, and those of the 19 with less than 0.8 times by -0.09 (correlation of the change with the size of the armies: 0.76).
 
 ## The real sizes of other books
 
@@ -81,9 +85,13 @@ Napoleon's is the only rating in v8 whose interval excludes zero. Here his armie
 | 1.5 times as large | `+1.95` (+0.70 to +3.20) | 3 |
 | 2 times as large | `+1.47` (+0.26 to +2.69) | 5 |
 
+So he would no longer be first if they were 1.5 times as large, but his interval would exclude zero even at 2 times.
+
 ## What troop numbers count for
 
-The whole difference lowers their slope from 1.97 to 0.65. Without the lean towards outnumbered winners it would be about 1.18.
+The whole difference lowers their slope from 1.97 to 0.65. Part of this comes from the lean against the winners, which is itself uncertain. Without it the slope would be about 1.18.
+
+Bodart's own numbers have errors too, and this test does not take them out. Random ones hide a part of what troop numbers count for, so it could be more than v8 says. If his numbers make the winners look stronger than they were, it could be less.
 
 ## How far other sources differ from Bodart
 
@@ -117,6 +125,7 @@ The test was tried on 22 lists of winners invented by v8's rules before the desi
 - Errors that all books share do not show, and nobody knows which book is right.
 - Harbottle's 97 battles are a selection, probably of better known ones. Sizes in the others may be less certain.
 - Only the ratio of the armies changes. Whether the men counted were present, available or engaged is a question of its own.
+- [Wins above average](bodart-wins-above-average-v1.md) also rest on what troop numbers count for. How they would change was not tested.
 - The [limits of v8](bodart-ratings-v8.md#limits) remain.
 
 ## Provenance

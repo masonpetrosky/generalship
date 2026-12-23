@@ -43,6 +43,18 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   - Worked out after the run: `+13.5` of the `+14.3` comes from battles since 1789. The 78 earlier ones are too few to
     tell. Ratings below average again show nothing: they are rare (72 of 389 cases), because men with a poor record
     rarely got another battle, and these men did no worse than average ones.
+- **The ratings hardly depend on exact army sizes (`bodart-army-sizes-v1`):**
+  [report](../artifacts/bodart-army-sizes-v1.md), [design](bodart-army-sizes-v1.md). `v8` takes Bodart's troop numbers as
+  exact. Its model was fitted again to 40 lists in which the sizes of all `995` battles differ from his as much as
+  Harbottle's do, one-sided differences included.
+  - A typical rating moves by 0.13 points, while its own uncertainty is 1.1. The order agrees with `v8`'s to `0.966`
+    (with `v7`'s assumptions `0.940`). Napoleon stays first in all 40 lists, and nine of `v8`'s first ten stay among them on
+    average. Commanders with large armies rise, most of all Schwarzenberg (from rank 16 to 7).
+  - The real sizes of other books, known for 125 battles, change the ratings about as much as invented ones there.
+  - Napoleon's interval would exclude zero even if his armies had been twice as large as Bodart says in all his battles.
+    He would no longer be first if they had been 1.5 times as large.
+  - What troop numbers count for does depend on exact sizes: their slope falls from 1.97 to 0.65, and to about 1.18 if the
+    other sizes do not lean against the winners.
 - **A second book is not enough for the time before 1789 (`harbottle-check-v1`):**
   [report](../artifacts/harbottle-check-v1.md). T. B. Harbottle's *Dictionary of Battles* (1904) has `31` usable
   battles from 1618 to 1788 that Bodart lacks, but only `2` have a commander with at least 3 earlier ones. That makes
@@ -144,15 +156,10 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **How much do the ratings depend on exact army sizes?** `v8` takes Bodart's troop numbers as exact. In 97 battles
-   compared with Harbottle, the ratio of the armies typically differs 1.28 times
-   ([comparison](../artifacts/harbottle-check-v1.md#how-far-the-two-books-agree)). A study could fit `v8` again with
-   troop numbers that vary as much as the two books do, and show which ratings hold. It should also allow for sizes that
-   lean to one side: Harbottle makes the winner look outnumbered more often than Bodart. It needs no new data.
-2. **Commanders before 1789 need a much larger source.** About 300 battles would have to count, and there are 78, or 80
+1. **Commanders before 1789 need a much larger source.** About 300 battles would have to count, and there are 78, or 80
    with Harbottle. Bodart's sieges have not been tried. His machine-read table has 228 of them before 1789 (unchecked),
    but in about 85% the fortress fell, so each says little about its commanders.
-3. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
+2. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
    are new to `v8`, with troop numbers for both sides and a commander whom `v8` knows. If the model is right, names
    would show a clear gain on them in only 19% of cases, and Harbottle's new battles hardly change that.
 
@@ -170,7 +177,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
 | 2. Baseline audit and expanded coverage | ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
-| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
+| 3. Enriched prediction and command inference | Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, army-size, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
 | 4. Inspectable research interface | Static site, `v8` interactive explorer (ratings, wins above average, with and without nations, with `v7`'s assumptions, graded by losses), and Napoleonic pilot views live. Wider disputes views remain |
 
 ### Milestone acceptance criteria (summary)
