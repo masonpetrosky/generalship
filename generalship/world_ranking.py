@@ -323,7 +323,7 @@ def load(root):
         generals.append(SimpleNamespace(
             key=key, slug=short, name=name, who=person.get('who', ''), story=person.get('story', ''), life=person.get('life', ''), linked=not key.startswith('~'),
             place=place, score=result['score'], low=result['low'], high=result['high'], rating=result['rating'], battles=len(fights), won=count['won'], lost=count['lost'], drawn=count['undecided'],
-            expected=sum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, wars=wars, fights=fights, below=below.get(key, [])))
+            expected=math.fsum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, wars=wars, fights=fights, below=below.get(key, [])))
     away = {*read_json(root / DECISIONS)['not_in_charge']}  # rulers and ministers who gave orders from home
     short = {*(p for p in saved['others'] if not p.startswith('~')), *(p for p in asked if p not in saved['people'] and (p in below or p in away))}
     others = [short_record(key, named([key])[0][1], people.get(key, {}).get('who', ''), own.get(key, []), below.get(key, []), saved['others'].get(key, 0.0)) for key in short]

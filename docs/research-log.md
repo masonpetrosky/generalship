@@ -12,6 +12,36 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Who really led: commanders and winners corrected, 2026-12-23
+
+The first list credited most battles to the commander named first in Wikipedia's table. That was wrong in some famous ones. At San Sebastián in 1813 the table starts with Wellington, but Thomas Graham led the siege. So the cases that looked questionable were read, and the ranking was worked out again.
+
+**Result.** [One list](../artifacts/ranking.md) of 2,652 generals and admirals from 14,792 battles ([method](world-ranking-v1.md)). Since the first version other leaders count in 742 battles, 22 battles have another result, 14 left the table and 3 are new.
+
+| Place | General | Won–lost–undecided | Wins above average |
+| ---: | --- | :---: | ---: |
+| 1 | Napoleon | 71–11–3 | +25.9 |
+| 2 | Maurice of Nassau | 32–4–0 | +7.8 |
+| 3 | Mehmed the Conqueror | 26–3–1 | +7.6 |
+| 4 | Hannibal | 15–9–3 | +6.0 |
+| 5 | Nathan Bedford Forrest | 15–2–0 | +5.1 |
+| 6 | Alexander Suvorov | 21–1–0 | +4.6 |
+| 7 | Timur (Tamerlane) | 20–1–0 | +4.5 |
+| 8 | Nader Shah | 21–3–1 | +4.4 |
+| 9 | Duke of Wellington | 33–5–4 | +4.4 |
+| 10 | Julius Caesar | 21–3–0 | +4.3 |
+
+- **Leaders.** If the introduction of an article says that somebody else in the table led, that person counts. If it names several as leading together, they share. If it says nothing, but the article about a commander in the table says that this person led or won the battle, this commander shares it. The introductions behind these decisions are saved now, and a test looks up every name that was set by hand, there or in the table.
+- **Winners.** The governor Ramón Blanco stood in the list with nine victories and no defeat, because "Filipino victory" had also fitted the Spanish colony of the Philippines. Reading everything that looked similar found 17 battles with the wrong winner, among them Imus (1896) and Great Bridge (1775). Tables with three sides were read by hand, because the program sees only two.
+- **Not real battles.** One had been fought in a computer game (B-R5RB), and three may be legends.
+- **Names.** Some links led to a family, a rank or a namesake. Sides called "Rebels" or "Coalition" had been treated as one nation across the centuries. About 180 battles got a proper name instead.
+- **Who they were.** 1,931 descriptions are written for this list now, 700 of them with a short story.
+- **Names from Arsht's data.** 668 of the 708 are ranked now, 34 fought only under somebody else.
+
+**It did not make the predictions better.** With the same three ways to hide battles, the old leaders gave 66.9% right and the corrected ones 66.8% (log loss 0.606 and 0.607). In the saved test the model names 67.0% of the winners with names and 65.3% without (log loss 0.6070 and 0.6235, 13,969 battles). Where both generals have at least five battles it is 71.7% and 69.0%. The leaders were corrected because they were wrong, not because it helps the model.
+
+**Limits.** Only what looked questionable was read: 625 sides whose first commander did not fit the introduction, 371 battles named in the generals' own articles, 461 sides whose introduction names several leaders, and about a thousand results. In the other battles the first name may still be the wrong one. Battles from Bodart's lexicon keep its commander, unless the table and the introduction of the article both name somebody else.
+
 ## A ranking of all history, for everybody, 2026-12-22
 
 The owner found the explorer cluttered and too academic. The pages should be for people on the internet who like generals, without comparisons of versions. They also asked for the heavy hitters, at least everybody from the list that started this project, and for a description of who each general was. So Wikipedia, until then an open decision, became a source. Army sizes may be guessed.

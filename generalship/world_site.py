@@ -497,6 +497,7 @@ class WorldPages:
             'The rest is luck and everything the model does not know.</p>'
             + self.surprises() + '<h2>What it cannot tell you</h2><ul>'
             '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
+            '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts only where something looked odd, so now and then the wrong one gets the credit.</li>'
             '<li>It counts battles. Planning, supply, politics and the art of avoiding a battle do not show up.</li>'
             f'<li>For {s["size_unknown_share"]:.0%} of the battles nobody seems to know one of the army sizes. There we count both sides as equally strong.</li>'
             '<li>An average general counts as equally good in every age. Whether that is true, nobody knows.</li>'

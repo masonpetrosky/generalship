@@ -3,11 +3,13 @@
 import csv
 import gzip
 import json
+import re
 import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
 
+from generalship import wikitext as wt
 from generalship import world_battles as wb
 from generalship.sources import read_json
 
@@ -120,6 +122,12 @@ class Rules(unittest.TestCase):
         rows, _ = self.derive([page], [lexicon(a='Ludwig XIV.')], commanders={'Battle of Rocroi': {'a': ['Louis, Grand Condé']}}, bodart_people={'Melo': 'Francisco de Melo'}, bodart_battles={'B1': 'Battle of Rocroi'})
         self.assertEqual(rows['Battle of Rocroi']['commander_a'], 'Louis, Grand Condé')
 
+    def test_a_nation_given_by_hand_wins_over_both_sources(self):
+        page = article('Battle of Rocroi', 1643, '[[Louis, Grand Condé]]', '[[Francisco de Melo]]', b='The allies')
+        same = {'bodart_people': {'Enghien': 'Louis, Grand Condé', 'Melo': 'Francisco de Melo'}, 'bodart_battles': {'B1': 'Battle of Rocroi'}}
+        nations = [self.derive([page], [lexicon(nation_b='Austria')], nations=given, **same)[0]['Battle of Rocroi']['nation_b'] for given in ({}, {'Battle of Rocroi': {'b': 'Spain'}})]
+        self.assertEqual(nations, ['Austria', 'Spain'])
+
 
 @unittest.skipUnless((ROOT / wb.TABLE).is_file(), 'no table yet')
 class SavedTable(unittest.TestCase):
@@ -162,6 +170,32 @@ class SavedTable(unittest.TestCase):
             self.assertEqual((int(r['year']), r['result'] != 'draw'), (year, True), page)
             self.assertIn(winner, r['commander_' + won].split(' | '), page)
             self.assertIn(loser, r['commander_' + lost].split(' | '), page)
+
+    def test_the_leaders_set_by_hand_are_named_in_the_saved_sources(self):
+        decided = read_json(ROOT / wb.DECISIONS)
+        tables = {a['title']: a['box'] for a in wb.articles(ROOT)}
+        with gzip.open(ROOT / 'data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
+            texts = {a['title']: a for a in map(json.loads, f)}
+        self.assertEqual((set(decided['commanders']) | set(decided['winners'])) - set(texts), {'Battle of Oum Souigh'})  # this article has only a table
+
+        def words(text):
+            return set(re.findall(r'[^\W\d_]{2,}', wt.fold(text)))
+
+        titles, unnamed = words('the of von van der den del de du la le bin ibn al duke count earl prince king lord sir pasha bey khan general baron marquess first second third ii iii iv st nd rd th'), []
+        for page, sides in decided['commanders'].items():
+            text = texts[page]
+            linked = {decided['links'].get(t.strip(), t.strip()) for t in re.findall(r'\[\[([^\]|#]+)', tables[page])}
+            there = words(' '.join((text['introduction'], tables[page], *(p['text'] for p in text.get('passages', ())))))
+            for person in (p for side in sides.values() for p in side if p != wb.UNKNOWN and p not in linked):
+                name = words(re.sub(r'\([^)]*\)', '', person))
+                if not (name - titles or name) & there:
+                    unnamed.append((page, person))
+        self.assertEqual(unnamed, [])
+
+    def test_results_that_also_fit_the_other_side_have_the_right_winner(self):
+        for page, winner in (('Battle of Imus', 'Emilio Aguinaldo'), ('Battle of Great Bridge', 'William Woodford'), ('Siege of Syracuse (343 BC)', 'Timoleon'), ('Siege of San Sebastián', 'Thomas Graham, 1st Baron Lynedoch')):
+            r = self.by_page[page]
+            self.assertIn(winner, r['commander_' + r['result']].split(' | '), page)
 
 
 if __name__ == '__main__':

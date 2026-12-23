@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PEOPLE, TEXTS, BATTLES = 'data/world/people-v1.json', 'data/raw/wikipedia-2026-12-22/introductions.jsonl.gz', 'data/world/battles-v1.csv'
 BEGAN_BEFORE = {'Fazıl Ahmed Pasha'}  # he was a boy when the siege of Candia began and took it over later
-WORKED_OUT = {('Tokugawa Ieyasu', '250'), ('Jan Karol Chodkiewicz', '11000')}  # from 1603 to 1868; 'almost 11,000' for 10,868
+WORKED_OUT = {('Tokugawa Ieyasu', '250'), ('Jan Karol Chodkiewicz', '11000'), ('Almanzor', '56')}  # from 1603 to 1868; 'almost 11,000' for 10,868; 'about fifty-six campaigns'
 
 
 def years(life):

@@ -1,12 +1,15 @@
 """The ranking of all generals (generalship/world_ranking.py): the model on made-up battles, then the saved list."""
 
 import csv
+import functools
 import math
+import operator
 import random
 import re
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from generalship import world_ranking as wr
 from generalship import world_site as ws
@@ -188,6 +191,13 @@ class SavedList(unittest.TestCase):
         self.assertEqual(len(re.findall(r'^\| [\d,]+ \|', report, re.M)), len(self.world.generals))
         with (ROOT / wr.TABLE).open(encoding='utf-8', newline='') as f:
             self.assertEqual([r['general'] for r in csv.DictReader(f)], [g.name for g in self.world.generals])
+
+    def test_the_lists_are_the_same_in_every_version_of_python(self):
+        """Only since Python 3.12 does sum() correct rounding errors, so a half could go up in one version and down in another."""
+        with mock.patch('builtins.sum', lambda items, start=0: functools.reduce(operator.add, items, start)):
+            world = wr.load(ROOT)
+            self.assertEqual((ROOT / wr.REPORT).read_text(encoding='utf-8'), wr.render_report(world))
+            self.assertEqual((ROOT / wr.TABLE).read_text(encoding='utf-8'), wr.render_table(world))
 
 
 if __name__ == '__main__':

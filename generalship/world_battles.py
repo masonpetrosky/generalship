@@ -124,10 +124,12 @@ def read_article(article, decided, group):
         listed = wt.entries(box.get('commander' + k, ''))
         given = decided['commanders'].get(title, {}).get(side)
         first = [links.get(p, p) or '~' + p for p in given] if given is not None else in_charge(listed, links, decided['not_in_charge'])
-        row['commander_' + side] = [p for p in first if not set(decided['under'].get(p, ())) & set(first)]  # led the troops of an ally, but under the other's command
+        row['commander_' + side] = first if given is not None else [p for p in first if not set(decided['under'].get(p, ())) & set(first)]  # led the troops of an ally, but under the other's command
         row['named_' + side] = list(dict.fromkeys(t for e in listed for t in linked(e, links)[:1]))
         row['given_' + side] = given is not None
-        row['nation_' + side] = group(decided['nations'].get(title, {}).get(side) or nation(wt.entries(wt.unfolded(box.get('combatant' + k, '')))))
+        own = decided['nations'].get(title, {}).get(side)
+        row['nation_' + side] = group(own or nation(wt.entries(wt.unfolded(box.get('combatant' + k, '')))))
+        row['nation_given_' + side] = own is not None
         size = wt.read_size(box.get('strength' + k, ''), year, where == 'sea')
         if side in decided['sizes'].get(title, {}):
             number = decided['sizes'][title][side]
@@ -148,6 +150,7 @@ def nation_groups(root):
 
     @functools.cache
     def group(name):
+        name = re.sub(r'\s+', ' ', name)
         text = re.sub(r'^the ', '', wt.fold(name).strip())
         return next((g for g, pattern in patterns if pattern.search(text)), re.sub(r'\s*\([^)]*\)$', '', name).strip())
     return group
@@ -232,6 +235,8 @@ def from_bodart(b, page, name, decided, group):
                 row['named_' + side] = page['named_' + there]
                 if page['given_' + there]:  # decided by hand, so better than the lexicon's one name
                     row['commander_' + side] = page['commander_' + there]
+                if page['nation_given_' + there]:
+                    row['nation_' + side] = page['nation_' + there]
     return row
 
 

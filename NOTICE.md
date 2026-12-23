@@ -85,13 +85,15 @@ article's history (`https://en.wikipedia.org/w/index.php?title=TITLE&action=hist
 
 - `battle-tables.jsonl.gz`: the summary table, the short description and the revision number of 18,789 articles on
   battles, sieges and wars. The rest of each article was left out.
-- `introductions.jsonl.gz`: the introductions of 1,706 articles on generals and battles, and single sentences from
-  some of them. The descriptions of the generals were checked against these. Of 847 other articles on generals it
+- `introductions.jsonl.gz`: the introductions of 1,960 articles on generals and battles, and single sentences from
+  some of them. The descriptions of the generals were checked against these. Of 661 other articles on generals it
   has only the start of the first sentence or the short description, for the years of life.
+- `battle-introductions.jsonl.gz`: the introductions of the 1,580 articles on battles whose commander or winner was
+  decided by hand, with single sentences from the articles about their commanders.
 
 `data/world/battles-v1.csv` was made from these tables and from Bodart's lexicon: Generalship picked the commander in
 charge on each side, read the winner and the army sizes, merged spellings and corrected what it found to be wrong. In
-`data/world/people-v1.json` the descriptions of 1,744 people were written for this project. The others are Wikipedia's
+`data/world/people-v1.json` the descriptions of 1,982 people were written for this project. The others are Wikipedia's
 short descriptions, slightly shortened. These two files, the ranking made from them (`artifacts/world-ranking-v1.json`,
 `artifacts/ranking.md` and `artifacts/ranking.csv`) and the public pages of the website may be used under the same
 licence, CC BY-SA 4.0. Neither Wikipedia's authors nor the Wikimedia Foundation endorse them.

@@ -5,6 +5,17 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Introductions behind the decisions made by hand, 2026-12-23
+
+Two more sets of texts from the English Wikipedia, read on 2026-12-22 and 2026-12-23, in the same folder and under the same licence as below:
+
+- `battle-introductions.jsonl.gz` (562,315 bytes): the introductions of 1,580 articles about battles whose commander or winner was decided
+  by hand, each with the revision number of its article. Where the introduction does not name the commander, there are sentences from further down or
+  from the article about this person.
+- `introductions.jsonl.gz` grew to 2,621 articles (1,106,336 bytes), because more descriptions were written here.
+
+Hashes are in `data/world/sources.json`.
+
 ## Wikipedia's articles on battles and generals, 2026-12-22
 
 Texts from the English [Wikipedia](https://en.wikipedia.org/), read on 2026-12-22 one request at a time, in

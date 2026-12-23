@@ -246,7 +246,6 @@
   "B414c": "Battle of Ocaña",
   "B415a": "Battle of Alba de Tormes",
   "B416a": "Battle of Vic",
-  "B416c": "Siege of Lérida",
   "B419b": "Battle of Batin",
   "B420a": "Battle of La Bisbal",
   "B420c": "Battle of Bussaco",
@@ -883,6 +882,7 @@
   "B412a": "Third Battle of Bergisel",
   "B413a": "Battle of La Bisbal (1809)",
   "B414b": "Battle of Poti",
+  "B416c": "Battle of Margalef",
   "B418a": "Assault on Shumen (1810)",
   "B418c": "Second battle outside Shumen (1810)",
   "B424b": "Battle of Figueras (1811)",
@@ -1276,7 +1276,7 @@
   "Erlau, Pascha v., türk. Gen.": "~the Pasha of Eger",
   "Eroles, span. Gen.": "Joaquín Ibáñez, 3rd Baron de Eroles",
   "Escalona, span. Gen.": "Juan Manuel Fernández Pacheco, 8th Duke of Escalona",
-  "Essen, russ. Gen.": "~Reinhold Essen",
+  "Essen, russ. Gen.": "~Reinhold-Wilhelm Ivanovich von Essen",
   "Essen, russ. Gen. (2)": "Magnus Gustav von Essen",
   "Essex, engl. Gen.": "Robert Devereux, 3rd Earl of Essex",
   "Estrées, franz Gen.": "Louis Charles César Le Tellier, Duke of Estrées",
@@ -1512,7 +1512,7 @@
   "Köprili, Achmed, türk. Gen.": "Köprülüzade Fazıl Ahmed Pasha",
   "Köprili, Mustapha, türk. Gen.": "Köprülüzade Fazıl Mustafa Pasha",
   "Körner, chilen. Oberst": "Emil Körner",
-  "La Motterouge, franz. Gen.": "~Joseph Édouard de La Motte Rouge",
+  "La Motterouge, franz. Gen.": "Joseph Édouard de la Motte-Rouge",
   "La Noue, franz. Gen.": "~La Noue (French general)",
   "La Peña, span. Gen": "Manuel Lapeña",
   "La Rochejacquelin, Vendéerchef": "Henri de la Rochejaquelein",
@@ -1729,7 +1729,7 @@
   "Price, amer. Gen. (Konf.)": "Sterling Price",
   "Prondczynski, poln. Gen.": "Ignacy Prądzyński",
   "Provera, österr. Gen.": "Giovanni Marchese di Provera",
-  "Puchner, österr. Gen.": "~Anton von Puchner",
+  "Puchner, österr. Gen.": "~Anton Puchner",
   "Puisaye, franz. Royalistenführer": "Joseph-Geneviève de Puisaye",
   "Pulteney, engl. Gen.": "James Pulteney",
   "Putnam, amer. Gen.": "Israel Putnam",
@@ -1792,7 +1792,7 @@
   "Saint-Julien, österr. Gen.": "Franz Xaver Saint-Julien",
   "Saint-Priest, russ. Gen.": "Guillaume Emmanuel Guignard, vicomte de Saint-Priest",
   "Saint-Ruth, franz. Gen.": "~Saint-Ruth (French general)",
-  "San-Germano, span. Gen.": "~Francisco de Tutavilla y del Rufo",
+  "San-Germano, span. Gen.": "Francisco de Tutavilla y del Rufo, Duque de San Germán",
   "San-Juan, span. Gen.": "Benito de San Juan",
   "Santa-Ana, mexik. Gen.": "Antonio López de Santa Anna",
   "Santerre, franz. Gen.": "Antoine Joseph Santerre",
@@ -1996,6 +1996,74 @@
   "Zoller, bayr. Gen. (2)": "Oskar von Zoller"
  },
  "commanders": {
+  "1480 Sarai raid": {
+   "b": []
+  },
+  "1605 Syriam battles": {
+   "b": [
+    "Min Khamaung"
+   ]
+  },
+  "2004 Nazran raid": {
+   "b": [
+    "Shamil Basayev",
+    "Dokka Umarov"
+   ]
+  },
+  "Action of 12 March 1672": {
+   "b": [
+    "~Adriaan de Haaze",
+    "Cornelis Evertsen the Youngest"
+   ]
+  },
+  "Action of 21 July 1781": {
+   "a": [
+    "Jean-François de Galaup, comte de Lapérouse",
+    "Louis-René Levassor de Latouche Tréville"
+   ]
+  },
+  "Action of 30 October 1762": {
+   "a": [
+    "Sir Hyde Parker, 5th Baronet",
+    "Sir Richard King, 1st Baronet"
+   ]
+  },
+  "Action off Bougainville": {
+   "b": [
+    "Eiji Gotō"
+   ]
+  },
+  "Actions along the Matanikau": {
+   "b": [
+    "Kiyotake Kawaguchi"
+   ]
+  },
+  "Actions near Alexandria": {
+   "a": [
+    "Nathaniel P. Banks",
+    "David Dixon Porter"
+   ]
+  },
+  "Alhucemas landing": {
+   "a": [
+    "Miguel Primo de Rivera",
+    "Philippe Pétain",
+    "José Sanjurjo"
+   ]
+  },
+  "Apulia expedition (1537)": {
+   "a": [
+    "Hayreddin Barbarossa"
+   ]
+  },
+  "Assault on Järpsäter sconce": {
+   "a": []
+  },
+  "Assault on Nijmegen (1702)": {
+   "a": [
+    "Louis-François de Boufflers"
+   ]
+  },
   "Attack of the Dead Men": {
    "a": [
     "Rudolf von Freudenberg"
@@ -2025,6 +2093,17 @@
     "Johann Ludwig Wilhelm von Hanxleden"
    ]
   },
+  "Battle for Argun": {
+   "b": [
+    "Ramzan Akhmadov",
+    "Ibn al-Khattab"
+   ]
+  },
+  "Battle for Königshügel": {
+   "a": [
+    "Leopold Gondrecourt"
+   ]
+  },
   "Battle for Zangezur (1921)": {
    "b": [
     "Mikhail Velikanov"
@@ -2035,15 +2114,31 @@
     "Vladimir May-Mayevsky"
    ]
   },
+  "Battle of 1047 between Casimir I and Miecław": {
+   "a": [
+    "Casimir I the Restorer",
+    "Yaroslav the Wise"
+   ]
+  },
   "Battle of 73 Easting": {
    "a": [
     "Frederick M. Franks Jr."
+   ]
+  },
+  "Battle of Acajete": {
+   "b": [
+    "José de Urrea",
+    "José Antonio Mexía"
    ]
   },
   "Battle of Actium": {
    "a": [
     "Augustus",
     "Marcus Vipsanius Agrippa"
+   ],
+   "b": [
+    "Mark Antony",
+    "Cleopatra"
    ]
   },
   "Battle of Agordat (1941)": {
@@ -2051,9 +2146,41 @@
     "William Platt (British Army officer)"
    ]
   },
+  "Battle of Ahualulco": {
+   "a": [
+    "Santiago Vidaurri",
+    "~Juan Zuazua",
+    "Francisco Naranjo"
+   ],
+   "b": [
+    "Miguel Miramón",
+    "Leonardo Márquez"
+   ]
+  },
   "Battle of Al Busayyah": {
    "a": [
     "Frederick M. Franks Jr."
+   ]
+  },
+  "Battle of Al-Qahira (1569)": {
+   "a": [
+    "Özdemiroğlu Osman Pasha",
+    "Koca Sinan Pasha"
+   ]
+  },
+  "Battle of Altenkirchen": {
+   "a": [
+    "Jean-Baptiste Kléber"
+   ]
+  },
+  "Battle of Amba Alagi (1941)": {
+   "b": [
+    "Mosley Mayne"
+   ]
+  },
+  "Battle of Ambur": {
+   "b": [
+    "Chanda Sahib"
    ]
   },
   "Battle of Amiens (1918)": {
@@ -2074,6 +2201,41 @@
     "Jahan Khan (Afghan general)"
    ]
   },
+  "Battle of Amstetten": {
+   "a": [
+    "Joachim Murat",
+    "Jean Lannes"
+   ]
+  },
+  "Battle of Anandpur (1812)": {
+   "a": [
+    "Sodhi Surjan Singh"
+   ]
+  },
+  "Battle of Ancyra": {
+   "b": [
+    "Mithridates II of Pontus",
+    "Antiochus Hierax"
+   ]
+  },
+  "Battle of Anegawa": {
+   "a": [
+    "Oda Nobunaga",
+    "Tokugawa Ieyasu"
+   ]
+  },
+  "Battle of Angamos": {
+   "a": [
+    "Galvarino Riveros Cárdenas",
+    "Juan José Latorre"
+   ]
+  },
+  "Battle of Antioch (613)": {
+   "b": [
+    "Shahrbaraz",
+    "Shahin Vahmanzadegan"
+   ]
+  },
   "Battle of Anzio": {
    "a": [
     "Mark W. Clark",
@@ -2084,8 +2246,36 @@
     "Eberhard von Mackensen"
    ]
   },
+  "Battle of Aqaba": {
+   "a": [
+    "~Nasir ibn Ali ibn Hussein",
+    "Auda Abu Tayi"
+   ]
+  },
+  "Battle of Aqra Dagh": {
+   "a": [
+    "Agha Petros",
+    "Malik Khoshaba"
+   ]
+  },
   "Battle of Aradeti": {
    "b": []
+  },
+  "Battle of Arausio": {
+   "a": [
+    "Boiorix",
+    "Teutobod"
+   ],
+   "b": [
+    "Quintus Servilius Caepio (consul 106 BC)",
+    "Gnaeus Mallius Maximus"
+   ]
+  },
+  "Battle of Ardahan": {
+   "a": [
+    "Nikolai Istomin",
+    "Illarion Vorontsov-Dashkov"
+   ]
   },
   "Battle of Arginusae": {
    "b": []
@@ -2105,10 +2295,41 @@
     "Archduke Eugen of Austria"
    ]
   },
+  "Battle of Aslıhanlar–Dumlupınar": {
+   "a": [
+    "Alexandros Kontoulis"
+   ]
+  },
+  "Battle of Auldearn": {
+   "a": [
+    "James Graham, 1st Marquess of Montrose",
+    "Alasdair Mac Colla"
+   ]
+  },
   "Battle of Austerlitz": {
    "b": [
     "Mikhail Kutuzov",
     "Alexander I of Russia"
+   ]
+  },
+  "Battle of Autun (532)": {
+   "a": [
+    "Childebert I",
+    "Chlothar I"
+   ]
+  },
+  "Battle of Avesnes-le-Sec": {
+   "a": [
+    "Friedrich Wilhelm, Fürst zu Hohenlohe-Kirchberg"
+   ],
+   "b": [
+    "Nicolas Declaye"
+   ]
+  },
+  "Battle of Azua": {
+   "a": [
+    "Pedro Santana",
+    "Antonio Duvergé"
    ]
   },
   "Battle of Baghdad (2003)": {
@@ -2116,10 +2337,26 @@
     "David D. McKiernan"
    ]
   },
+  "Battle of Bairén": {
+   "a": [
+    "El Cid",
+    "Peter I of Aragon and Pamplona"
+   ]
+  },
+  "Battle of Balapur": {
+   "b": [
+    "Hussain Ali Khan Barha"
+   ]
+  },
   "Battle of Baltimore": {
    "b": [
     "Alexander Cochrane",
     "Arthur Brooke (British Army officer)"
+   ]
+  },
+  "Battle of Bar-sur-Aube": {
+   "a": [
+    "Étienne Macdonald"
    ]
   },
   "Battle of Basra (1914)": {
@@ -2133,12 +2370,48 @@
     "Jonathan Mayhew Wainwright IV"
    ]
   },
+  "Battle of Baugé": {
+   "a": [
+    "John Stewart, Earl of Buchan",
+    "Gilbert Motier de La Fayette"
+   ]
+  },
+  "Battle of Bautzen (1813)": {
+   "b": [
+    "Peter Wittgenstein",
+    "Gebhard Leberecht von Blücher"
+   ]
+  },
+  "Battle of Baxter Springs": {
+   "b": [
+    "James Pond (soldier)",
+    "James G. Blunt"
+   ]
+  },
+  "Battle of Başgedikler": {
+   "b": [
+    "~Ahmed Pasha (Başgedikler)"
+   ]
+  },
+  "Battle of Beaumont (1794)": {
+   "a": [
+    "René-Bernard Chapuy"
+   ],
+   "b": [
+    "Prince Frederick, Duke of York and Albany"
+   ]
+  },
   "Battle of Beda Fomm": {
    "a": [
     "Richard O'Connor"
    ],
    "b": [
     "Giuseppe Tellera"
+   ]
+  },
+  "Battle of Bedagallu": {
+   "a": [
+    "Rama Raya"
    ]
   },
   "Battle of Belleau Wood": {
@@ -2150,10 +2423,22 @@
     "Richard von Conta"
    ]
   },
+  "Battle of Benfleet": {
+   "a": [
+    "Edward the Elder",
+    "Æthelred, Lord of the Mercians"
+   ]
+  },
   "Battle of Berestechko": {
    "a": [
     "Bohdan Khmelnytsky",
     "İslâm III Giray"
+   ]
+  },
+  "Battle of Berezina": {
+   "b": [
+    "Peter Wittgenstein",
+    "Pavel Chichagov"
    ]
   },
   "Battle of Berlin": {
@@ -2166,10 +2451,50 @@
     "Helmuth Weidling"
    ]
   },
+  "Battle of Beroia": {
+   "a": [
+    "John II Komnenos"
+   ]
+  },
+  "Battle of Betamcarla": {
+   "a": [
+    "Rama Raya"
+   ]
+  },
+  "Battle of Biak": {
+   "a": [
+    "Horace H. Fuller",
+    "Robert L. Eichelberger"
+   ]
+  },
+  "Battle of Bitlis": {
+   "b": [
+    "Ahmed Izzet Pasha"
+   ]
+  },
+  "Battle of Blair's Landing": {
+   "a": [
+    "David Dixon Porter",
+    "Thomas Kilby Smith"
+   ]
+  },
+  "Battle of Booneville": {
+   "a": [
+    "Philip Sheridan"
+   ],
+   "b": [
+    "James Ronald Chalmers"
+   ]
+  },
   "Battle of Bosworth Field": {
    "b": [
     "Henry VII of England",
     "John de Vere, 13th Earl of Oxford"
+   ]
+  },
+  "Battle of Boxtel": {
+   "b": [
+    "Prince Frederick, Duke of York and Albany"
    ]
   },
   "Battle of Buir Lake": {
@@ -2177,9 +2502,55 @@
     "Lan Yu (general)"
    ]
   },
+  "Battle of Bulair": {
+   "a": [
+    "Georgi Todorov (general)"
+   ]
+  },
+  "Battle of Buna–Gona": {
+   "a": [
+    "Edmund Herring",
+    "Robert L. Eichelberger"
+   ]
+  },
   "Battle of Buqqar Ridge": {
    "a": [
     "Harry Chauvel"
+   ]
+  },
+  "Battle of Buzancy": {
+   "a": [
+    "Pierre Louis Charles de Failly"
+   ]
+  },
+  "Battle of Byram's Ford": {
+   "a": [
+    "James G. Blunt",
+    "Alfred Pleasonton"
+   ]
+  },
+  "Battle of Cabra": {
+   "a": [
+    "El Cid"
+   ]
+  },
+  "Battle of Calderón Bridge": {
+   "a": [
+    "Miguel Hidalgo y Costilla",
+    "Ignacio Allende",
+    "Juan Aldama"
+   ]
+  },
+  "Battle of Caldiero (1813)": {
+   "b": [
+    "Johann von Hiller"
+   ]
+  },
+  "Battle of Calimete": {
+   "a": [
+    "Máximo Gómez",
+    "Antonio Maceo",
+    "Serafín Sánchez"
    ]
   },
   "Battle of Cambrai (1917)": {
@@ -2187,10 +2558,38 @@
     "Julian Byng, 1st Viscount Byng of Vimy"
    ]
   },
+  "Battle of Cape Ecnomus": {
+   "a": [
+    "Marcus Atilius Regulus (consul 267 BC)",
+    "Lucius Manlius Vulso Longus"
+   ],
+   "b": [
+    "Hanno (son of Hannibal)",
+    "Hamilcar (fortifier of Drepanum)"
+   ]
+  },
   "Battle of Caporetto": {
    "a": [
     "Otto von Below",
     "Svetozar Boroević"
+   ]
+  },
+  "Battle of Capua (212 BC)": {
+   "b": [
+    "Quintus Fulvius Flaccus (consul 237 BC)",
+    "Appius Claudius Pulcher (consul 212 BC)"
+   ]
+  },
+  "Battle of Carham": {
+   "b": [
+    "Malcolm II of Scotland",
+    "Owain Foel"
+   ]
+  },
+  "Battle of Carillon": {
+   "a": [
+    "Louis-Joseph de Montcalm",
+    "François Gaston de Lévis"
    ]
   },
   "Battle of Carthage (698)": {
@@ -2201,9 +2600,23 @@
     "~John the Patrician"
    ]
   },
+  "Battle of Ceja del Negro": {
+   "a": [
+    "Antonio Maceo",
+    "Juan Rius Rivera"
+   ]
+  },
+  "Battle of Cetate": {
+   "b": [
+    "Alexander Karlovich Baumgarten"
+   ]
+  },
   "Battle of Ceva": {
    "a": [
     "Charles-Pierre Augereau"
+   ],
+   "b": [
+    "Giuseppe Felice, Count Vital"
    ]
   },
   "Battle of Chambois": {
@@ -2217,15 +2630,84 @@
     "Wazir Khan (Sirhind)"
    ]
   },
+  "Battle of Chandannagar": {
+   "a": [
+    "Robert Clive",
+    "Charles Watson (Royal Navy officer)"
+   ]
+  },
+  "Battle of Chantonnay (September 1793)": {
+   "a": [
+    "Maurice d'Elbée",
+    "Charles de Bonchamps"
+   ]
+  },
+  "Battle of Chelif": {
+   "b": [
+    "Mustapha Bouchelaghem"
+   ]
+  },
+  "Battle of Chenab": {
+   "a": [
+    "Charat Singh",
+    "Hari Singh Bhangi",
+    "Jassa Singh Ramgarhia"
+   ]
+  },
+  "Battle of Cheriton": {
+   "a": [
+    "Patrick Ruthven, 1st Earl of Forth",
+    "Ralph Hopton, 1st Baron Hopton"
+   ]
+  },
   "Battle of Chosin Reservoir": {
    "a": [
     "Edward Almond",
     "Oliver P. Smith"
    ]
   },
+  "Battle of Chołojów": {
+   "b": [
+    "Iona Yakir",
+    "Alexander Parkhomenko (soldier)"
+   ]
+  },
+  "Battle of Château-Thierry (1814)": {
+   "b": [
+    "Ludwig Yorck von Wartenburg",
+    "Fabian Gottlieb von der Osten-Sacken"
+   ]
+  },
+  "Battle of Cibalae": {
+   "a": [
+    "Constantine the Great"
+   ]
+  },
+  "Battle of Cissa": {
+   "b": [
+    "~Hanno (Cissa)"
+   ]
+  },
+  "Battle of Ciudad Juárez (1911)": {
+   "a": [
+    "Pascual Orozco",
+    "Pancho Villa"
+   ]
+  },
+  "Battle of Cloyd's Mountain": {
+   "b": [
+    "Albert G. Jenkins",
+    "John McCausland"
+   ]
+  },
   "Battle of Codrii Plonini": {
    "b": [
     "?"
+   ]
+  },
+  "Battle of Colberger Heide": {
+   "a": [
+    "~Jørgen Vind"
    ]
   },
   "Battle of Copenhagen (1801)": {
@@ -2234,9 +2716,38 @@
     "Hyde Parker (Royal Navy officer, born 1739)"
    ]
   },
+  "Battle of Cornul lui Sas": {
+   "a": [
+    "Ștefan IX Tomșa",
+    "Khan Temir"
+   ]
+  },
+  "Battle of Coron (1793)": {
+   "a": [
+    "Louis Marie de Lescure",
+    "~Dominique Piron"
+   ]
+  },
   "Battle of Cotton Plant": {
    "b": [
     "Albert Rust"
+   ]
+  },
+  "Battle of Craney Island": {
+   "a": [
+    "George Cockburn",
+    "John Borlase Warren"
+   ]
+  },
+  "Battle of Crannon": {
+   "a": [
+    "Antipater",
+    "Craterus"
+   ]
+  },
+  "Battle of Cremona": {
+   "b": [
+    "François de Neufville, 2nd Duke of Villeroy"
    ]
   },
   "Battle of Crete": {
@@ -2252,17 +2763,139 @@
     "John Parker Boyd"
    ]
   },
+  "Battle of Custoza (1866)": {
+   "a": [
+    "Alfonso Ferrero La Marmora"
+   ]
+  },
+  "Battle of Cynossema": {
+   "a": [
+    "Thrasybulus",
+    "Thrasyllus"
+   ]
+  },
+  "Battle of Cyzicus": {
+   "a": [
+    "Alcibiades",
+    "Thrasybulus",
+    "Theramenes"
+   ]
+  },
+  "Battle of Czarny Ostrów": {
+   "b": [
+    "Stefan Czarniecki",
+    "Jerzy Sebastian Lubomirski",
+    "Stanisław Rewera Potocki"
+   ]
+  },
+  "Battle of Dadosesani Land": {
+   "a": [
+    "Bolesław I the Brave",
+    "Mieszko II Lambert"
+   ],
+   "b": [
+    "Gero (archbishop of Magdeburg)",
+    "Gero II of the Saxon Ostmark"
+   ]
+  },
+  "Battle of Dan-no-ura": {
+   "a": [
+    "Minamoto no Yoshitsune"
+   ],
+   "b": [
+    "Taira no Munemori"
+   ]
+  },
   "Battle of Dangpo (1604)": {
    "b": []
+  },
+  "Battle of Daohuigu": {
+   "a": [
+    "Subutai"
+   ]
+  },
+  "Battle of Debrecen": {
+   "a": [
+    "Maximilian Fretter-Pico"
+   ]
+  },
+  "Battle of Deeg": {
+   "b": [
+    "Yashwantrao Holkar",
+    "Ranjit Singh of Bharatpur"
+   ]
+  },
+  "Battle of Deir ez-Zor (1941)": {
+   "a": [
+    "William Slim, 1st Viscount Slim"
+   ]
   },
   "Battle of Delft (1573)": {
    "a": [
     "Thomas Morgan (died 1595)"
    ]
   },
+  "Battle of Denbigh Green": {
+   "b": [
+    "Thomas Mytton",
+    "Michael Jones (soldier)"
+   ]
+  },
+  "Battle of Dennewitz": {
+   "a": [
+    "Charles XIV John",
+    "Friedrich Wilhelm Freiherr von Bülow",
+    "Bogislav Friedrich Emanuel von Tauentzien"
+   ]
+  },
+  "Battle of Derna (1805)": {
+   "b": [
+    "~Mustafa Bey of Derna"
+   ]
+  },
+  "Battle of Derna (1912)": {
+   "b": [
+    "Enver Pasha",
+    "Ahmed Sharif as-Senussi"
+   ]
+  },
+  "Battle of Diamond Rock": {
+   "a": [
+    "Julien Cosmao"
+   ]
+  },
+  "Battle of Dibrivka": {
+   "b": [
+    "Nestor Makhno",
+    "Fedir Shchus"
+   ]
+  },
   "Battle of Dien Bien Phu": {
    "a": [
     "Christian de Castries"
+   ]
+  },
+  "Battle of Dinwiddie Court House": {
+   "b": [
+    "George Pickett",
+    "Fitzhugh Lee"
+   ]
+  },
+  "Battle of Dodah": {
+   "b": [
+    "~Sher Muhammad Bangash"
+   ]
+  },
+  "Battle of Donauwörth": {
+   "a": [
+    "Joachim Murat",
+    "Jean-de-Dieu Soult"
+   ]
+  },
+  "Battle of Drenogllava": {
+   "a": [
+    "Idriz Seferi",
+    "Isa Boletini"
    ]
   },
   "Battle of Dunkirk": {
@@ -2275,6 +2908,44 @@
     "Fedor von Bock"
    ]
   },
+  "Battle of Dunsinane": {
+   "b": [
+    "Siward, Earl of Northumbria",
+    "Malcolm III of Scotland"
+   ]
+  },
+  "Battle of Dupplin Moor": {
+   "b": [
+    "Edward Balliol",
+    "Henry de Beaumont"
+   ]
+  },
+  "Battle of Dömitz": {
+   "a": [
+    "Patrick Ruthven, 1st Earl of Forth"
+   ]
+  },
+  "Battle of Dösjebro": {
+   "a": [
+    "Valdemar I of Denmark",
+    "Absalon"
+   ]
+  },
+  "Battle of Dębe Wielkie": {
+   "b": [
+    "Friedrich Caspar von Geismar"
+   ]
+  },
+  "Battle of Echmiadzin (1804)": {
+   "b": [
+    "Abbas Mirza"
+   ]
+  },
+  "Battle of Edson's Ridge": {
+   "b": [
+    "Kiyotake Kawaguchi"
+   ]
+  },
   "Battle of El Agheila": {
    "a": [
     "Bernard Montgomery"
@@ -2284,8 +2955,51 @@
    ]
   },
   "Battle of El Número": {
+   "a": [
+    "~Francisco Domínguez",
+    "Antonio Duvergé"
+   ],
    "b": [
     "~Jean Francois Jeannot"
+   ]
+  },
+  "Battle of El Pla": {
+   "b": [
+    "Pedro Sarsfield"
+   ]
+  },
+  "Battle of El Veladero": {
+   "a": [
+    "José María Morelos",
+    "Rafael Valdovinos"
+   ]
+  },
+  "Battle of Elixheim": {
+   "a": [
+    "John Churchill, 1st Duke of Marlborough",
+    "Henry de Nassau, Lord Overkirk"
+   ]
+  },
+  "Battle of Emesa": {
+   "b": [
+    "Zenobia",
+    "Zabdas"
+   ]
+  },
+  "Battle of Erode": {
+   "a": [
+    "Chokkanatha Nayak"
+   ]
+  },
+  "Battle of Erquelinnes": {
+   "b": [
+    "Jacques Desjardin",
+    "Louis Charbonnier"
+   ]
+  },
+  "Battle of Erzincan (1916)": {
+   "b": [
+    "Wehib Pasha"
    ]
   },
   "Battle of Ezra Church": {
@@ -2293,9 +3007,148 @@
     "Oliver Otis Howard"
    ]
   },
+  "Battle of Fairfax Court House (1861)": {
+   "a": [
+    "Charles Henry Tompkins"
+   ],
+   "b": [
+    "John Quincy Marr",
+    "William Smith (Virginia governor)"
+   ]
+  },
+  "Battle of Fancheng": {
+   "a": [
+    "Cao Cao",
+    "Xu Huang"
+   ]
+  },
+  "Battle of Faventia": {
+   "a": [
+    "Constantinianus",
+    "Alexander (discussor)"
+   ]
+  },
+  "Battle of Ferozeshah": {
+   "a": [
+    "Lal Singh",
+    "Tej Singh"
+   ],
+   "b": [
+    "Hugh Gough, 1st Viscount Gough",
+    "Henry Hardinge, 1st Viscount Hardinge"
+   ]
+  },
+  "Battle of Fleurus (1622)": {
+   "a": [
+    "Ernst von Mansfeld",
+    "Christian the Younger of Brunswick"
+   ]
+  },
   "Battle of Flodden": {
    "a": [
     "Thomas Howard, 2nd Duke of Norfolk"
+   ]
+  },
+  "Battle of Flores (1592)": {
+   "b": [
+    "John Burgh (officer)",
+    "Martin Frobisher"
+   ]
+  },
+  "Battle of Focșani": {
+   "b": [
+    "Koca Yusuf Pasha"
+   ]
+  },
+  "Battle of Fontenay-le-Comte": {
+   "b": [
+    "Louis Marie de Lescure",
+    "Charles de Bonchamps"
+   ]
+  },
+  "Battle of Fontenoy (841)": {
+   "a": [
+    "Lothair I",
+    "Pepin II of Aquitaine"
+   ],
+   "b": [
+    "Charles the Bald",
+    "Louis the German"
+   ]
+  },
+  "Battle of Forano": {
+   "a": [
+    "André Masséna",
+    "Jean-Baptiste Solignac"
+   ]
+  },
+  "Battle of Fort Davidson": {
+   "a": [
+    "James Fleming Fagan",
+    "John S. Marmaduke"
+   ]
+  },
+  "Battle of Fort Donelson": {
+   "b": [
+    "John B. Floyd"
+   ]
+  },
+  "Battle of Fort Peter": {
+   "a": [
+    "George Cockburn"
+   ]
+  },
+  "Battle of Forts Clinton and Montgomery": {
+   "a": [
+    "George Clinton (vice president)",
+    "James Clinton"
+   ]
+  },
+  "Battle of Fraga": {
+   "a": [
+    "Alfonso the Battler",
+    "Centule VI of Béarn"
+   ]
+  },
+  "Battle of Freiburg": {
+   "a": [
+    "Louis, Grand Condé",
+    "Henri de La Tour d'Auvergne, Viscount of Turenne"
+   ]
+  },
+  "Battle of Froeschwiller (1793)": {
+   "a": [
+    "Lazare Hoche",
+    "Jean-Charles Pichegru"
+   ],
+   "b": [
+    "Dagobert Sigmund von Wurmser"
+   ]
+  },
+  "Battle of Fulford": {
+   "a": [
+    "Harald Hardrada",
+    "Tostig Godwinson"
+   ]
+  },
+  "Battle of Fère-Champenoise": {
+   "a": [
+    "Karl Philipp, Prince of Schwarzenberg"
+   ]
+  },
+  "Battle of Gaixia": {
+   "a": [
+    "Emperor Gaozu of Han"
+   ]
+  },
+  "Battle of Ganja (1046)": {
+   "b": [
+    "Qutalmish"
+   ]
+  },
+  "Battle of Gawok": {
+   "b": [
+    "Diponegoro"
    ]
   },
   "Battle of Gazala": {
@@ -2304,6 +3157,33 @@
    ],
    "b": [
     "Neil Ritchie"
+   ]
+  },
+  "Battle of Gingee (1608)": {
+   "a": [
+    "Velugoti Yachama Nayaka"
+   ]
+  },
+  "Battle of Glenmama": {
+   "a": [
+    "Brian Boru",
+    "Máel Sechnaill mac Domnaill"
+   ]
+  },
+  "Battle of Globe Tavern": {
+   "b": [
+    "P. G. T. Beauregard",
+    "A. P. Hill"
+   ]
+  },
+  "Battle of Goliad": {
+   "a": [
+    "George Collinsworth"
+   ]
+  },
+  "Battle of Golymin": {
+   "a": [
+    "Joachim Murat"
    ]
   },
   "Battle of Gorizia (1916)": {
@@ -2316,12 +3196,61 @@
     "Grigory Korganov"
    ]
   },
+  "Battle of Grama": {
+   "a": [
+    "Shivappa Nayaka"
+   ]
+  },
+  "Battle of Gravia Inn": {
+   "b": [
+    "Omer Vrioni",
+    "Köse Mehmed"
+   ]
+  },
+  "Battle of Green Spring": {
+   "a": [
+    "Anthony Wayne"
+   ]
+  },
   "Battle of Grengam": {
    "a": [
     "Carl Georg Siöblad"
    ],
    "b": [
     "Mikhail Mikhailovich Golitsyn (field marshal)"
+   ]
+  },
+  "Battle of Griswoldville": {
+   "b": [
+    "Pleasant J. Philips"
+   ]
+  },
+  "Battle of Grozny (August 1996)": {
+   "b": [
+    "Aslan Maskhadov",
+    "Shamil Basayev"
+   ]
+  },
+  "Battle of Großbeeren": {
+   "b": [
+    "Jean Reynier"
+   ]
+  },
+  "Battle of Grumazi": {
+   "a": [
+    "John Zápolya",
+    "Radu of Afumați"
+   ]
+  },
+  "Battle of Grunwald": {
+   "a": [
+    "Władysław II Jagiełło",
+    "Vytautas the Great"
+   ]
+  },
+  "Battle of Gumbat": {
+   "a": [
+    "~Sher Muhammad Bangash"
    ]
   },
   "Battle of Guningtou": {
@@ -2331,6 +3260,60 @@
    ],
    "b": [
     "Ye Fei"
+   ]
+  },
+  "Battle of Gué-à-Tresmes": {
+   "a": [
+    "Auguste de Marmont",
+    "Édouard Mortier, Duke of Treviso"
+   ]
+  },
+  "Battle of Günzburg": {
+   "b": [
+    "Karl Mack von Lieberich"
+   ]
+  },
+  "Battle of Happrew": {
+   "a": [
+    "William Wallace",
+    "Simon Fraser (died 1306)"
+   ]
+  },
+  "Battle of Hatcher's Run": {
+   "b": [
+    "John B. Gordon",
+    "A. P. Hill"
+   ]
+  },
+  "Battle of Hatfield Chase": {
+   "a": [
+    "Cadwallon ap Cadfan",
+    "Penda of Mercia"
+   ]
+  },
+  "Battle of Heligoland Bight (1914)": {
+   "a": [
+    "Reginald Tyrwhitt"
+   ]
+  },
+  "Battle of Helsinki (1713)": {
+   "b": [
+    "Peter the Great",
+    "Fyodor Apraksin"
+   ]
+  },
+  "Battle of Hennersdorf": {
+   "a": [
+    "Frederick the Great"
+   ],
+   "b": [
+    "Prince Charles Alexander of Lorraine"
+   ]
+  },
+  "Battle of Hetsugigawa": {
+   "a": [
+    "Chōsokabe Motochika",
+    "Sengoku Hidehisa"
    ]
   },
   "Battle of Hoengsong": {
@@ -2347,9 +3330,99 @@
     "Kawai Tsugunosuke"
    ]
   },
+  "Battle of Hollandia": {
+   "a": [
+    "Douglas MacArthur",
+    "Robert L. Eichelberger"
+   ]
+  },
+  "Battle of Hondschoote": {
+   "a": [
+    "Jean Nicolas Houchard",
+    "Jean-Baptiste Jourdan"
+   ]
+  },
   "Battle of Hong Kong": {
    "a": [
     "Christopher Maltby"
+   ]
+  },
+  "Battle of Hoogstraten": {
+   "a": [
+    "François Roguet"
+   ]
+  },
+  "Battle of Hopton Heath": {
+   "b": [
+    "Sir John Gell, 1st Baronet",
+    "Sir William Brereton, 1st Baronet"
+   ]
+  },
+  "Battle of Horodok (1655)": {
+   "b": [
+    "Vasily Borisovich Sheremetev",
+    "Bohdan Khmelnytsky"
+   ]
+  },
+  "Battle of Huanucopampa": {
+   "a": [
+    "Chalcuchima",
+    "Quizquiz"
+   ]
+  },
+  "Battle of Höchstädt (1800)": {
+   "b": [
+    "Paul Kray"
+   ]
+  },
+  "Battle of Ibera": {
+   "a": [
+    "Gnaeus Cornelius Scipio Calvus",
+    "Publius Cornelius Scipio (consul 218 BC)"
+   ]
+  },
+  "Battle of Ichi-no-Tani": {
+   "a": [
+    "Minamoto no Yoshitsune",
+    "Minamoto no Noriyori"
+   ]
+  },
+  "Battle of Ilerda": {
+   "b": [
+    "Lucius Afranius (consul)",
+    "Marcus Petreius"
+   ]
+  },
+  "Battle of Iller River": {
+   "a": [
+    "Jean Victor Marie Moreau"
+   ]
+  },
+  "Battle of Imbrinium": {
+   "a": [
+    "Quintus Fabius Maximus Rullianus"
+   ]
+  },
+  "Battle of Ioribaiwa": {
+   "a": [
+    "Kenneth Eather"
+   ]
+  },
+  "Battle of Ipsus": {
+   "b": [
+    "Seleucus I Nicator",
+    "Lysimachus"
+   ]
+  },
+  "Battle of Irún": {
+   "b": [
+    "Alfonso Beorlegui Canet"
+   ]
+  },
+  "Battle of Italeni": {
+   "b": [
+    "Ndlela kaSompisi",
+    "~Nzobo kaSobadli"
    ]
   },
   "Battle of Iwo Jima": {
@@ -2359,15 +3432,95 @@
     "Harry Schmidt (USMC)"
    ]
   },
+  "Battle of Jalwakhir": {
+   "a": [
+    "Dollah Darya Khan"
+   ],
+   "b": [
+    "Shuja Beg Arghun"
+   ]
+  },
+  "Battle of Jarrab": {
+   "a": [
+    "Saud bin Abdulaziz Al Rashid"
+   ],
+   "b": [
+    "Ibn Saud"
+   ]
+  },
+  "Battle of Jiliște": {
+   "b": [
+    "Sokollu Mehmed Pasha",
+    "Peter the Lame",
+    "Alexander II Mircea"
+   ]
+  },
   "Battle of Jonesborough": {
    "a": [
     "William Tecumseh Sherman",
     "Oliver Otis Howard"
+   ],
+   "b": [
+    "William J. Hardee"
+   ]
+  },
+  "Battle of Julin Bridge": {
+   "a": [
+    "Valdemar I of Denmark",
+    "Absalon"
+   ]
+  },
+  "Battle of Jumonville Glen": {
+   "a": [
+    "George Washington",
+    "Tanacharison"
+   ]
+  },
+  "Battle of Juturu": {
+   "a": [
+    "Rama Raya"
+   ]
+  },
+  "Battle of Kalisz": {
+   "b": [
+    "Augustus II the Strong",
+    "Alexander Danilovich Menshikov"
    ]
   },
   "Battle of Kanagala": {
    "a": [
     "~Shivalinga Nayaka"
+   ]
+  },
+  "Battle of Kaniv (1662)": {
+   "b": [
+    "Yakym Somko",
+    "Grigory Romodanovsky"
+   ]
+  },
+  "Battle of Karanovac": {
+   "a": [
+    "Karađorđe",
+    "Radič Petrović"
+   ]
+  },
+  "Battle of Kashgar (1933)": {
+   "b": [
+    "Abdullah Bughra"
+   ]
+  },
+  "Battle of Kashgar (1934)": {
+   "a": [
+    "Ma Zhancang",
+    "Ma Fuyuan"
+   ],
+   "b": [
+    "Abdullah Bughra"
+   ]
+  },
+  "Battle of Kassala (1940)": {
+   "b": [
+    "William Platt"
    ]
   },
   "Battle of Kasserine Pass": {
@@ -2376,9 +3529,33 @@
     "Hans-Jürgen von Arnim"
    ]
   },
+  "Battle of Kcynia": {
+   "a": [
+    "Charles X Gustav",
+    "Adolph John I, Count Palatine of Kleeburg"
+   ]
+  },
+  "Battle of Khankala (1222)": {
+   "b": [
+    "Subutai",
+    "Jebe"
+   ]
+  },
   "Battle of Khorramshahr (1980)": {
    "a": [
     "~Mohammad Jahanara"
+   ]
+  },
+  "Battle of Khunan": {
+   "a": [
+    "Subutai",
+    "Jebe"
+   ]
+  },
+  "Battle of Kiev (1941)": {
+   "b": [
+    "Semyon Budyonny",
+    "Mikhail Kirponos"
    ]
   },
   "Battle of Kinburn (1787)": {
@@ -2389,9 +3566,52 @@
     "Alexander Suvorov"
    ]
   },
+  "Battle of Kinghorn": {
+   "b": [
+    "Edward Balliol",
+    "Henry de Beaumont"
+   ]
+  },
+  "Battle of Kirk Kilisse": {
+   "b": [
+    "Kölemen Abdullah Pasha"
+   ]
+  },
+  "Battle of Kisangani (1997)": {
+   "b": [
+    "James Kabarebe"
+   ]
+  },
+  "Battle of Kliszów": {
+   "b": [
+    "Augustus II the Strong"
+   ]
+  },
+  "Battle of Klöntal": {
+   "a": [
+    "Pyotr Bagration",
+    "Franz Xaver von Auffenberg"
+   ]
+  },
   "Battle of Ko Chang": {
    "a": [
     "Régis Bérenger"
+   ]
+  },
+  "Battle of Kobrin": {
+   "b": [
+    "Jean Reynier"
+   ]
+  },
+  "Battle of Kohat": {
+   "a": [
+    "~Sher Muhammad Bangash"
+   ]
+  },
+  "Battle of Kolb's Farm": {
+   "a": [
+    "Joseph Hooker",
+    "John Schofield"
    ]
   },
   "Battle of Kolberg (1945)": {
@@ -2399,9 +3619,75 @@
     "Fritz Fullriede"
    ]
   },
+  "Battle of Kollum": {
+   "a": [
+    "John Norris (soldier)",
+    "Diederik Sonoy"
+   ]
+  },
   "Battle of Kolun": {
    "b": [
     "Eberhard Graf von Schmettow"
+   ]
+  },
+  "Battle of Komaki and Nagakute": {
+   "b": [
+    "Oda Nobukatsu",
+    "Tokugawa Ieyasu"
+   ]
+  },
+  "Battle of Komali": {
+   "a": [
+    "Pemmasani Erra Timmanayudu"
+   ]
+  },
+  "Battle of Komarów": {
+   "a": [
+    "Władysław Sikorski",
+    "Juliusz Rómmel"
+   ]
+  },
+  "Battle of Konotop": {
+   "a": [
+    "Ivan Vyhovsky",
+    "Mehmed IV Giray"
+   ],
+   "b": [
+    "~Semyon Pozharsky",
+    "~Semyon Lvov"
+   ]
+  },
+  "Battle of Koporye": {
+   "a": [
+    "Carl Gustaf Armfeldt",
+    "~Anders Erik Ramsay"
+   ]
+  },
+  "Battle of Korsun–Cherkassy": {
+   "b": [
+    "Nikolai Vatutin",
+    "Ivan Konev"
+   ]
+  },
+  "Battle of Korsuń": {
+   "a": [
+    "Bohdan Khmelnytsky",
+    "Tugay Bey"
+   ],
+   "b": [
+    "Mikołaj Potocki",
+    "Marcin Kalinowski"
+   ]
+  },
+  "Battle of Kostiantyniv": {
+   "a": [
+    "Maksym Kryvonis",
+    "~Ivan Hyria"
+   ],
+   "b": [
+    "Jeremi Wiśniowiecki",
+    "Janusz Tyszkiewicz Łohojski",
+    "Władysław Dominik Zasławski"
    ]
   },
   "Battle of Kota Bharu": {
@@ -2409,9 +3695,37 @@
     "Lewis Heath"
    ]
   },
+  "Battle of Kraaipan": {
+   "b": [
+    "Koos de la Rey"
+   ]
+  },
+  "Battle of Krasne": {
+   "a": [
+    "Marcin Kalinowski",
+    "Stanisław Lanckoroński (hetman)"
+   ]
+  },
+  "Battle of Kraśnik": {
+   "a": [
+    "Viktor Dankl von Krasnik"
+   ]
+  },
+  "Battle of Krusi": {
+   "a": [
+    "Petar I Petrović-Njegoš",
+    "Jovan Radonjić"
+   ]
+  },
   "Battle of Kumsong": {
    "a": [
     "Maxwell D. Taylor"
+   ]
+  },
+  "Battle of Kup": {
+   "b": [
+    "Jassa Singh Ahluwalia",
+    "Charat Singh"
    ]
   },
   "Battle of Kursk": {
@@ -2425,11 +3739,18 @@
     "Nikolai Vatutin"
    ]
   },
+  "Battle of Kushliki": {
+   "a": [
+    "John II Casimir Vasa",
+    "Stefan Czarniecki",
+    "Kazimierz Żeromski"
+   ]
+  },
   "Battle of Kwajalein": {
    "a": [
-    "Raymond A. Spruance",
     "Richmond K. Turner",
-    "Holland Smith"
+    "Holland Smith",
+    "Charles H. Corlett"
    ]
   },
   "Battle of Königsberg": {
@@ -2437,14 +3758,55 @@
     "Aleksandr Vasilevsky"
    ]
   },
+  "Battle of Kütahya–Eskişehir": {
+   "a": [
+    "Mustafa Kemal Atatürk",
+    "İsmet İnönü"
+   ],
+   "b": [
+    "Anastasios Papoulas"
+   ]
+  },
   "Battle of Kłecko": {
    "a": [
     "Adolph John I, Count Palatine of Kleeburg"
    ]
   },
+  "Battle of La Gudiña": {
+   "a": [
+    "Henri de Massue, Earl of Galway",
+    "Fernando Mascarenhas, 2nd Marquis of Fronteira"
+   ]
+  },
+  "Battle of La Mesa": {
+   "a": [
+    "Robert F. Stockton",
+    "Stephen W. Kearny"
+   ]
+  },
+  "Battle of La Motta (1513)": {
+   "a": [
+    "Ramón de Cardona",
+    "Fernando d'Ávalos"
+   ]
+  },
+  "Battle of Lake Okeechobee": {
+   "b": [
+    "Abiaka",
+    "Billy Bowlegs",
+    "Halpatter Tustenuggee"
+   ]
+  },
   "Battle of Lalakaon": {
    "b": [
     "Petronas (general)"
+   ]
+  },
+  "Battle of Las Navas de Tolosa": {
+   "a": [
+    "Alfonso VIII of Castile",
+    "Sancho VII of Navarre",
+    "Peter II of Aragon"
    ]
   },
   "Battle of Las Salinas": {
@@ -2460,10 +3822,27 @@
     "John of Austria"
    ]
   },
+  "Battle of Leptis Parva": {
+   "a": [
+    "Hamilcar Barca",
+    "Hanno II the Great"
+   ]
+  },
+  "Battle of Lesnaya": {
+   "b": [
+    "Peter the Great"
+   ]
+  },
   "Battle of Leuctra": {
    "a": [
     "Epaminondas",
     "Pelopidas"
+   ]
+  },
+  "Battle of Leuthen": {
+   "b": [
+    "Prince Charles Alexander of Lorraine",
+    "Leopold Joseph von Daun"
    ]
   },
   "Battle of Leyte": {
@@ -2487,6 +3866,58 @@
     "Shōji Nishimura"
    ]
   },
+  "Battle of Lincelles": {
+   "b": [
+    "Prince Frederick, Duke of York and Albany",
+    "William I of the Netherlands"
+   ]
+  },
+  "Battle of Little Blue River": {
+   "a": [
+    "James G. Blunt"
+   ]
+  },
+  "Battle of Loano": {
+   "b": [
+    "Olivier, Count of Wallis"
+   ]
+  },
+  "Battle of Lodi": {
+   "b": [
+    "Karl Philipp Sebottendorf"
+   ]
+  },
+  "Battle of Loigny–Poupry": {
+   "b": [
+    "Antoine Chanzy"
+   ]
+  },
+  "Battle of Loma de las Ánimas": {
+   "a": [
+    "Manuel Doblado",
+    "Santos Degollado"
+   ]
+  },
+  "Battle of Lomas de Santa María": {
+   "a": [
+    "José María Morelos",
+    "Mariano Matamoros",
+    "Nicolás Bravo"
+   ],
+   "b": [
+    "Agustín de Iturbide"
+   ]
+  },
+  "Battle of Long Island": {
+   "b": [
+    "George Washington"
+   ]
+  },
+  "Battle of Lorca (1042)": {
+   "a": [
+    "Samuel ibn Naghrillah"
+   ]
+  },
   "Battle of Lorraine": {
    "a": [
     "Rupprecht, Crown Prince of Bavaria",
@@ -2496,6 +3927,23 @@
   "Battle of Lowestoft": {
    "a": [
     "James II of England"
+   ]
+  },
+  "Battle of Loyew (1649)": {
+   "b": [
+    "Janusz Radziwiłł (1612–1655)",
+    "Wincenty Korwin Gosiewski"
+   ]
+  },
+  "Battle of Lund": {
+   "a": [
+    "Charles XI of Sweden",
+    "Simon Grundel-Helmfelt"
+   ]
+  },
+  "Battle of Lutterberg (1758)": {
+   "b": [
+    "Charles, Prince of Soubise"
    ]
   },
   "Battle of Luzon": {
@@ -2511,6 +3959,25 @@
     "Joachim Murat"
    ]
   },
+  "Battle of Lützen (1813)": {
+   "b": [
+    "Peter Wittgenstein",
+    "Gebhard Leberecht von Blücher"
+   ]
+  },
+  "Battle of Mahilpur (1757)": {
+   "a": [
+    "Adina Beg Khan",
+    "Jassa Singh Ahluwalia",
+    "Vadbhag Singh Sodhi"
+   ]
+  },
+  "Battle of Mallavelly": {
+   "a": [
+    "George Harris, 1st Baron Harris",
+    "Arthur Wellesley, 1st Duke of Wellington"
+   ]
+  },
   "Battle of Manila (1945)": {
    "a": [
     "Oscar Griswold"
@@ -2524,7 +3991,44 @@
     "François Xavier de Schwarz"
    ],
    "b": [
-    "Juan Caro Sureda"
+    "Juan Caro Sureda",
+    "Marquis of Campoverde"
+   ]
+  },
+  "Battle of Mansurah (1221)": {
+   "a": [
+    "Pelagio Galvani",
+    "John of Brienne"
+   ]
+  },
+  "Battle of Marais des Cygnes": {
+   "a": [
+    "John B. Sanborn"
+   ]
+  },
+  "Battle of Marathon": {
+   "b": [
+    "Datis",
+    "Artaphernes (nephew of Darius I)"
+   ]
+  },
+  "Battle of Maritsa": {
+   "b": [
+    "Lala Shahin Pasha",
+    "Hacı İlbey"
+   ]
+  },
+  "Battle of Marj ar-Rum": {
+   "a": [
+    "Abu Ubayda ibn al-Jarrah",
+    "Khalid ibn al-Walid",
+    "Yazid ibn Abi Sufyan"
+   ]
+  },
+  "Battle of Marmiton River": {
+   "a": [
+    "John McNeil",
+    "Frederick Benteen"
    ]
   },
   "Battle of Marston Moor": {
@@ -2538,9 +4042,43 @@
     "William Cavendish, 1st Duke of Newcastle"
    ]
   },
+  "Battle of Martinići (1796)": {
+   "a": [
+    "Petar I Petrović-Njegoš",
+    "Jovan Radonjić"
+   ]
+  },
+  "Battle of Maysalun": {
+   "a": [
+    "Mariano Goybet"
+   ],
+   "b": [
+    "Yusuf al-Azma"
+   ]
+  },
+  "Battle of McDowell": {
+   "a": [
+    "Robert H. Milroy",
+    "Robert C. Schenck"
+   ]
+  },
+  "Battle of McGuire's Store": {
+   "a": [
+    "Francis J. Herron"
+   ],
+   "b": [
+    "~Jesse L. Cravens"
+   ]
+  },
   "Battle of Medina Ridge": {
    "a": [
     "Frederick M. Franks Jr."
+   ]
+  },
+  "Battle of Medina de Rioseco": {
+   "b": [
+    "Joaquín Blake",
+    "Gregorio García de la Cuesta"
    ]
   },
   "Battle of Melitaea": {
@@ -2548,9 +4086,21 @@
     "Leonnatus"
    ]
   },
+  "Battle of Meretun": {
+   "a": [
+    "Æthelred I of Wessex",
+    "Alfred the Great"
+   ]
+  },
   "Battle of Messines (1917)": {
    "a": [
     "Herbert Plumer"
+   ]
+  },
+  "Battle of Mezőkövesd": {
+   "a": [
+    "András Gáspár (general)",
+    "György Kmety"
    ]
   },
   "Battle of Midway": {
@@ -2564,6 +4114,28 @@
     "Chūichi Nagumo"
    ]
   },
+  "Battle of Minatogawa": {
+   "b": [
+    "Kusunoki Masashige",
+    "Nitta Yoshisada"
+   ]
+  },
+  "Battle of Mine Creek": {
+   "a": [
+    "John F. Philips",
+    "Frederick Benteen"
+   ],
+   "b": [
+    "James Fleming Fagan",
+    "John S. Marmaduke"
+   ]
+  },
+  "Battle of Mizushima": {
+   "b": [
+    "Taira no Shigehira",
+    "Taira no Tomomori"
+   ]
+  },
   "Battle of Mohi": {
    "a": [
     "Batu Khan",
@@ -2573,6 +4145,36 @@
   "Battle of Mollahasanli": {
    "a": [
     "~Muhammed Khan Turkman"
+   ]
+  },
+  "Battle of Monett's Ferry": {
+   "a": [
+    "William H. Emory"
+   ],
+   "b": [
+    "Hamilton P. Bee"
+   ]
+  },
+  "Battle of Monte de las Cruces": {
+   "a": [
+    "Miguel Hidalgo y Costilla",
+    "Ignacio Allende"
+   ]
+  },
+  "Battle of Montgisard": {
+   "a": [
+    "Baldwin IV of Jerusalem",
+    "Raynald of Châtillon"
+   ]
+  },
+  "Battle of Mookerheyde": {
+   "a": [
+    "Louis of Nassau",
+    "Henry of Nassau-Dillenburg"
+   ],
+   "b": [
+    "Sancho d'Avila",
+    "Bernardino de Mendoza"
    ]
   },
   "Battle of Mortemer": {
@@ -2593,6 +4195,36 @@
     "Georgy Zhukov"
    ]
   },
+  "Battle of Mount Puray": {
+   "a": [
+    "Licerio Geronimo",
+    "Emilio Aguinaldo"
+   ]
+  },
+  "Battle of Mount Tabor (1799)": {
+   "a": [
+    "Napoleon",
+    "Jean-Baptiste Kléber"
+   ]
+  },
+  "Battle of Mouscron": {
+   "a": [
+    "Jean-Charles Pichegru",
+    "Joseph Souham"
+   ]
+  },
+  "Battle of Muret": {
+   "b": [
+    "Peter II of Aragon",
+    "Raymond VI of Toulouse"
+   ]
+  },
+  "Battle of Márquez Bridge": {
+   "a": [
+    "Juan Manuel de Rosas",
+    "Estanislao López"
+   ]
+  },
   "Battle of Mühlberg": {
    "b": [
     "Charles V, Holy Roman Emperor",
@@ -2604,9 +4236,43 @@
     "Alif Khan"
    ]
   },
+  "Battle of Nagashino": {
+   "a": [
+    "Oda Nobunaga",
+    "Tokugawa Ieyasu"
+   ]
+  },
+  "Battle of Naissus": {
+   "a": [
+    "Gallienus",
+    "Aurelian"
+   ]
+  },
+  "Battle of Naseby": {
+   "b": [
+    "Charles I of England",
+    "Prince Rupert of the Rhine"
+   ]
+  },
+  "Battle of Nasiriyah (1915)": {
+   "a": [
+    "G. F. Gorringe"
+   ]
+  },
   "Battle of Nijmegen": {
    "b": [
     "~Leo Reinhold"
+   ]
+  },
+  "Battle of Nooitgedacht": {
+   "b": [
+    "Koos de la Rey",
+    "Christiaan Beyers"
+   ]
+  },
+  "Battle of Noonday Creek": {
+   "a": [
+    "Kenner Garrard"
    ]
   },
   "Battle of Norfolk": {
@@ -2619,9 +4285,52 @@
     "John Stricker"
    ]
   },
+  "Battle of Northampton (1460)": {
+   "a": [
+    "Edward IV",
+    "Richard Neville, 16th Earl of Warwick"
+   ]
+  },
+  "Battle of Noryang": {
+   "a": [
+    "Shimazu Yoshihiro"
+   ],
+   "b": [
+    "Yi Sun-sin",
+    "Chen Lin (Ming dynasty)"
+   ]
+  },
+  "Battle of Nuits Saint Georges": {
+   "b": [
+    "Adolf von Glümer",
+    "August von Werder"
+   ]
+  },
   "Battle of Nuremberg (1945)": {
    "a": [
     "Wade H. Haislip"
+   ]
+  },
+  "Battle of Nájera": {
+   "a": [
+    "Edward the Black Prince",
+    "Peter of Castile"
+   ]
+  },
+  "Battle of Nördlingen (1634)": {
+   "a": [
+    "Cardinal-Infante Ferdinand of Austria",
+    "Ferdinand III, Holy Roman Emperor"
+   ],
+   "b": [
+    "Gustav Horn",
+    "Bernard of Saxe-Weimar"
+   ]
+  },
+  "Battle of Nördlingen (1645)": {
+   "a": [
+    "Louis, Grand Condé",
+    "Henri de La Tour d'Auvergne, Viscount of Turenne"
    ]
   },
   "Battle of Okinawa": {
@@ -2634,6 +4343,55 @@
     "Mitsuru Ushijima"
    ]
   },
+  "Battle of Okpo": {
+   "b": [
+    "Yi Sun-sin",
+    "Wŏn Kyun"
+   ]
+  },
+  "Battle of Ostrovno": {
+   "a": [
+    "Alexander Ivanovich Ostermann-Tolstoy"
+   ]
+  },
+  "Battle of Ostróda": {
+   "a": [
+    "Stanisław Koniecpolski",
+    "James Butler (military adventurer)"
+   ]
+  },
+  "Battle of Oudenarde": {
+   "a": [
+    "John Churchill, 1st Duke of Marlborough",
+    "Henry de Nassau, Lord Overkirk",
+    "Prince Eugene of Savoy"
+   ],
+   "b": [
+    "Louis, Duke of Burgundy",
+    "Louis Joseph, Duke of Vendôme"
+   ]
+  },
+  "Battle of Paris (1814)": {
+   "b": [
+    "Joseph Bonaparte",
+    "Auguste de Marmont",
+    "Édouard Mortier, Duke of Treviso"
+   ]
+  },
+  "Battle of Partakoski": {
+   "a": [
+    "Georg Henrik Jägerhorn"
+   ],
+   "b": [
+    "Victor Amadeus of Anhalt-Bernburg-Schaumburg-Hoym"
+   ]
+  },
+  "Battle of Paso Cuello": {
+   "b": [
+    "Fructuoso Rivera",
+    "~Miguel Barreiro"
+   ]
+  },
   "Battle of Pavia": {
    "b": [
     "Fernando d'Ávalos",
@@ -2644,6 +4402,32 @@
   "Battle of Peachtree Creek": {
    "a": [
     "George Henry Thomas"
+   ]
+  },
+  "Battle of Perez Dasmariñas": {
+   "b": [
+    "Jose de Lachambre"
+   ]
+  },
+  "Battle of Peritheorion": {
+   "b": [
+    "John VI Kantakouzenos",
+    "Umur"
+   ]
+  },
+  "Battle of Peta": {
+   "b": [
+    "Omer Vrioni"
+   ]
+  },
+  "Battle of Peyrestortes": {
+   "a": [
+    "Eustache Charles d'Aoust",
+    "Jacques Gilles Henri Goguet"
+   ],
+   "b": [
+    "Juan de Courten (elder)",
+    "Jerónimo Girón-Moctezuma, Marquis de las Amarillas"
    ]
   },
   "Battle of Phase Line Bullet": {
@@ -2659,6 +4443,41 @@
    "b": [
     "Marcus Junius Brutus",
     "Gaius Cassius Longinus"
+   ]
+  },
+  "Battle of Pillau (1635)": {
+   "b": []
+  },
+  "Battle of Pobiedziska": {
+   "a": [
+    "Casimir I the Restorer",
+    "Yaroslav the Wise"
+   ]
+  },
+  "Battle of Podhajce (1667)": {
+   "a": [
+    "Petro Doroshenko",
+    "Adil Giray"
+   ]
+  },
+  "Battle of Podol": {
+   "a": [
+    "Julius von Bose"
+   ]
+  },
+  "Battle of Poison Spring": {
+   "a": [
+    "John S. Marmaduke",
+    "Samuel B. Maxey"
+   ]
+  },
+  "Battle of Polonka": {
+   "a": [
+    "Stefan Czarniecki",
+    "Paweł Jan Sapieha"
+   ],
+   "b": [
+    "Ivan Andreyevich Khovansky (Tararui)"
    ]
   },
   "Battle of Poltava": {
@@ -2683,9 +4502,82 @@
    ],
    "b": []
   },
+  "Battle of Port Gibson": {
+   "b": [
+    "John S. Bowen"
+   ]
+  },
   "Battle of Port Lyautey": {
    "a": [
     "Lucian Truscott"
+   ]
+  },
+  "Battle of Pouancé": {
+   "a": [
+    "Geoffrey III of Anjou"
+   ]
+  },
+  "Battle of Praga (1705)": {
+   "b": [
+    "Michał Serwacy Wiśniowiecki",
+    "Alexander Danilovich Menshikov"
+   ]
+  },
+  "Battle of Prestonpans": {
+   "a": [
+    "Charles Edward Stuart",
+    "George Murray (general)"
+   ]
+  },
+  "Battle of Puerto Caballos (1603)": {
+   "b": [
+    "Christopher Newport",
+    "Michael Geare"
+   ]
+  },
+  "Battle of Puruarán": {
+   "b": [
+    "Agustín de Iturbide",
+    "Ciriaco del Llano"
+   ]
+  },
+  "Battle of Pyliavtsi": {
+   "a": [
+    "Bohdan Khmelnytsky",
+    "Tugay Bey"
+   ]
+  },
+  "Battle of Pyongyang (1894)": {
+   "b": [
+    "Ye Zhichao"
+   ]
+  },
+  "Battle of Qantish": {
+   "a": [
+    "Sulayman ibn al-Hakam",
+    "Sancho García of Castile"
+   ]
+  },
+  "Battle of Quebec (1775)": {
+   "b": [
+    "Richard Montgomery",
+    "Benedict Arnold"
+   ]
+  },
+  "Battle of Ramsour's Mill": {
+   "b": [
+    "~John Moore (loyalist)"
+   ]
+  },
+  "Battle of Rapido River": {
+   "a": [
+    "Fred L. Walker"
+   ]
+  },
+  "Battle of Resaena": {
+   "a": [
+    "Gordian III",
+    "Gaius Furius Sabinius Aquila Timesitheus"
    ]
   },
   "Battle of Revolax": {
@@ -2693,9 +4585,22 @@
     "Johan Adam Cronstedt"
    ]
   },
+  "Battle of Rocoux": {
+   "b": [
+    "Prince Charles Alexander of Lorraine",
+    "John Ligonier, 1st Earl Ligonier",
+    "Karl August, Prince of Waldeck and Pyrmont"
+   ]
+  },
   "Battle of Rocquencourt": {
    "a": [
     "Rémi Joseph Isidore Exelmans"
+   ]
+  },
+  "Battle of Romani": {
+   "a": [
+    "Archibald Murray",
+    "Harry Chauvel"
    ]
   },
   "Battle of Romania": {
@@ -2713,9 +4618,48 @@
     "Mark W. Clark"
    ]
   },
+  "Battle of Rooiwal": {
+   "b": [
+    "Ferdinandus Jacobus Potgieter",
+    "Jan Kemp (South African)"
+   ]
+  },
+  "Battle of Rottofreddo": {
+   "b": [
+    "Jean Thierry du Mont, comte de Gages",
+    "Jean-Baptiste François des Marets, marquis de Maillebois"
+   ]
+  },
   "Battle of Rumaila": {
    "a": [
     "Barry McCaffrey"
+   ]
+  },
+  "Battle of Rzhev, summer 1942": {
+   "b": [
+    "Georgy Zhukov",
+    "Ivan Konev"
+   ]
+  },
+  "Battle of Río Salado": {
+   "a": [
+    "Alfonso XI of Castile",
+    "Afonso IV of Portugal"
+   ],
+   "b": [
+    "Abu al-Hasan Ali ibn Uthman",
+    "Yusuf I of Granada"
+   ]
+  },
+  "Battle of Sabugal": {
+   "b": [
+    "André Masséna"
+   ]
+  },
+  "Battle of Saguntum (75 BC)": {
+   "b": [
+    "Pompey",
+    "Quintus Caecilius Metellus Pius"
    ]
   },
   "Battle of Saipan": {
@@ -2726,6 +4670,61 @@
    ],
    "b": [
     "Yoshitsugu Saitō"
+   ]
+  },
+  "Battle of Samugarh": {
+   "a": [
+    "Aurangzeb",
+    "Murad Bakhsh"
+   ]
+  },
+  "Battle of San Juan Hill": {
+   "a": [
+    "William Rufus Shafter",
+    "Joseph Wheeler"
+   ]
+  },
+  "Battle of San Marcial": {
+   "a": [
+    "Manuel Freire de Andrade"
+   ]
+  },
+  "Battle of Sankt Michael": {
+   "a": [
+    "Paul Grenier"
+   ]
+  },
+  "Battle of Sant Llorenç de la Muga": {
+   "a": [
+    "Jacques François Dugommier",
+    "Charles-Pierre Augereau"
+   ]
+  },
+  "Battle of Santiago de Cuba": {
+   "a": [
+    "William T. Sampson",
+    "Winfield Scott Schley"
+   ]
+  },
+  "Battle of Sarakhs (1038)": {
+   "b": [
+    "Chaghri Beg",
+    "Tughril I",
+    "Ibrahim Inal"
+   ]
+  },
+  "Battle of Sassello": {
+   "a": [
+    "Jean-de-Dieu Soult"
+   ],
+   "b": [
+    "Prince Friedrich Franz Xaver of Hohenzollern-Hechingen"
+   ]
+  },
+  "Battle of Schleiz": {
+   "a": [
+    "Jean-Baptiste Drouet, Comte d'Erlon",
+    "Joachim Murat"
    ]
   },
   "Battle of Schuinshoogte": {
@@ -2742,9 +4741,66 @@
     "Paul Ludwig Ewald von Kleist"
    ]
   },
+  "Battle of Segré": {
+   "a": [
+    "Geoffrey III of Anjou"
+   ]
+  },
+  "Battle of Sena Gallica (82 BC)": {
+   "a": [
+    "Pompey"
+   ]
+  },
+  "Battle of Sentinum": {
+   "a": [
+    "Publius Decius Mus (consul 312 BC)",
+    "Quintus Fabius Maximus Rullianus"
+   ]
+  },
+  "Battle of Seray Mountain": {
+   "a": [
+    "Agha Petros",
+    "Malik Khoshaba"
+   ]
+  },
+  "Battle of Sesimbra Bay": {
+   "b": [
+    "Álvaro de Bazán, 2nd Marquess of Santa Cruz",
+    "Federico Spinola"
+   ]
+  },
   "Battle of Shepherdstown": {
    "b": [
     "William N. Pendleton"
+   ]
+  },
+  "Battle of Shiloh": {
+   "b": [
+    "Albert Sidney Johnston",
+    "P. G. T. Beauregard"
+   ]
+  },
+  "Battle of Shujabad (1780)": {
+   "a": [
+    "Nawab Muzaffar Khan",
+    "Timur Shah Durrani"
+   ],
+   "b": [
+    "Jassa Singh Ahluwalia"
+   ]
+  },
+  "Battle of Shumsk (1233)": {
+   "a": [
+    "Daniel of Galicia",
+    "Vasylko Romanovych"
+   ]
+  },
+  "Battle of Siddhout": {
+   "a": [
+    "~Kumara Anantaraju II"
+   ],
+   "b": [
+    "~Baksi Triambak Rao"
    ]
   },
   "Battle of Sidi Barrani": {
@@ -2756,12 +4812,51 @@
     "Rodolfo Graziani"
    ]
   },
+  "Battle of Sinsheim": {
+   "b": [
+    "Aeneas de Caprara"
+   ]
+  },
+  "Battle of Slankamen": {
+   "b": [
+    "Köprülüzade Fazıl Mustafa Pasha",
+    "Emeric Thököly"
+   ]
+  },
+  "Battle of Soissons (718)": {
+   "b": [
+    "Chilperic II",
+    "Ragenfrid",
+    "Odo the Great"
+   ]
+  },
+  "Battle of Sonipat": {
+   "b": []
+  },
+  "Battle of Sphacteria": {
+   "a": [
+    "Cleon",
+    "Demosthenes (general)"
+   ]
+  },
+  "Battle of St. Quentin (1557)": {
+   "a": [
+    "Louis de Gonzague, Duke of Nevers",
+    "Anne de Montmorency, 1st Duke of Montmorency"
+   ]
+  },
   "Battle of St. Vith": {
    "a": [
     "Bruce C. Clarke"
    ],
    "b": [
     "Hasso von Manteuffel"
+   ]
+  },
+  "Battle of Staffarda": {
+   "b": [
+    "Victor Amadeus II",
+    "Prince Eugene of Savoy"
    ]
   },
   "Battle of Stalingrad": {
@@ -2774,10 +4869,75 @@
     "Konstantin Rokossovsky"
    ]
   },
+  "Battle of Stamford Bridge": {
+   "b": [
+    "Harald Hardrada",
+    "Tostig Godwinson"
+   ]
+  },
+  "Battle of Steenbergen (1583)": {
+   "a": [
+    "Armand de Gontaut, Baron of Biron",
+    "John Norris (soldier)"
+   ]
+  },
   "Battle of Stirling Bridge": {
    "a": [
     "William Wallace",
     "Andrew de Moray"
+   ]
+  },
+  "Battle of Stoke Field": {
+   "a": [
+    "Henry VII of England",
+    "John de Vere, 13th Earl of Oxford"
+   ]
+  },
+  "Battle of Sudoměř": {
+   "b": [
+    "~Břeněk Švihovský of Dolany",
+    "Jan Žižka"
+   ]
+  },
+  "Battle of Sulcoit": {
+   "a": [
+    "Brian Boru"
+   ]
+  },
+  "Battle of Sullivan's Island": {
+   "b": [
+    "Henry Clinton (British Army officer, born 1730)",
+    "Sir Peter Parker, 1st Baronet"
+   ]
+  },
+  "Battle of Summit Point": {
+   "b": [
+    "Jubal Early",
+    "Richard H. Anderson (general)"
+   ]
+  },
+  "Battle of Svistov": {
+   "b": [
+    "~Ahmed Pasha (Svistov)"
+   ]
+  },
+  "Battle of Svolder": {
+   "b": [
+    "Swein Forkbeard",
+    "Olof Skötkonung",
+    "Eiríkr Hákonarson"
+   ]
+  },
+  "Battle of Szina": {
+   "b": [
+    "Bálint Török",
+    "Johann Katzianer"
+   ]
+  },
+  "Battle of Szydłowiec": {
+   "a": [
+    "~August Jasiński",
+    "Marian Langiewicz"
    ]
   },
   "Battle of Sălătrucu": {
@@ -2802,6 +4962,29 @@
     "Holland Smith"
    ]
   },
+  "Battle of Tarutino": {
+   "a": [
+    "Mikhail Kutuzov",
+    "Levin August von Bennigsen"
+   ]
+  },
+  "Battle of Tarvis (1797)": {
+   "a": [
+    "Napoleon",
+    "André Masséna"
+   ]
+  },
+  "Battle of Tashiskari": {
+   "a": [
+    "Giorgi Saakadze"
+   ]
+  },
+  "Battle of Tashkent (1365)": {
+   "b": [
+    "Amir Husayn",
+    "Timur"
+   ]
+  },
   "Battle of Tedorigawa": {
    "b": [
     "Shibata Katsuie"
@@ -2817,9 +5000,22 @@
     "Otto Liman von Sanders"
    ]
   },
+  "Battle of Terki (1721)": {
+   "a": [
+    "Aidemir Bardykhanov",
+    "~Musal Chopalov"
+   ]
+  },
   "Battle of Thiepval Ridge": {
    "a": [
     "Hubert Gough"
+   ]
+  },
+  "Battle of Thouars": {
+   "a": [
+    "Louis Marie de Lescure",
+    "Charles de Bonchamps",
+    "Henri de la Rochejaquelein"
    ]
   },
   "Battle of Thrissur": {
@@ -2827,10 +5023,34 @@
     "Eustachius De Lannoy"
    ]
   },
+  "Battle of Tiffauges": {
+   "a": [
+    "Jean-Baptiste Kléber",
+    "Jean Baptiste Camille Canclaux"
+   ]
+  },
   "Battle of Timor": {
    "a": [
     "William Leggatt",
     "Nico van Straten"
+   ]
+  },
+  "Battle of Toba–Fushimi": {
+   "a": [
+    "Prince Komatsu Akihito",
+    "Saigō Takamori",
+    "Yamaji Motoharu"
+   ]
+  },
+  "Battle of Tolbiac": {
+   "a": [
+    "Clovis I"
+   ]
+  },
+  "Battle of Toro": {
+   "a": [
+    "Afonso V of Portugal",
+    "John II of Portugal"
    ]
   },
   "Battle of Tours": {
@@ -2847,12 +5067,50 @@
     "James Van Fleet"
    ]
   },
+  "Battle of Triebl": {
+   "a": [
+    "Raimondo Montecuccoli",
+    "Johann von Werth"
+   ]
+  },
+  "Battle of Tripoli (1943)": {
+   "b": [
+    "Bernard Montgomery"
+   ]
+  },
+  "Battle of Trnava (1430)": {
+   "a": [
+    "Sigismund, Holy Roman Emperor",
+    "~Stibor II of Stiboricz"
+   ]
+  },
   "Battle of Tsorona": {
    "a": [
     "Sebhat Ephrem"
    ],
    "b": [
     "Siraj Fergessa"
+   ]
+  },
+  "Battle of Tucapel": {
+   "b": [
+    "Lautaro"
+   ]
+  },
+  "Battle of Turbessel (1108)": {
+   "a": [
+    "Tancred of Galilee",
+    "Fakhr al-Mulk Ridwan"
+   ],
+   "b": [
+    "Baldwin II of Jerusalem",
+    "Jawali Saqawa"
+   ]
+  },
+  "Battle of Turckheim": {
+   "b": [
+    "Alexander von Bournonville",
+    "Frederick William, the Great Elector"
    ]
   },
   "Battle of Tápióbicske": {
@@ -2865,6 +5123,72 @@
     "Ōmura Masujirō"
    ]
   },
+  "Battle of Utica (203 BC)": {
+   "b": [
+    "Hasdrubal Gisco",
+    "Syphax"
+   ]
+  },
+  "Battle of Uttaramallur": {
+   "a": [
+    "Velugoti Yachama Nayaka"
+   ]
+  },
+  "Battle of Val-ès-Dunes": {
+   "a": [
+    "Henry I of France",
+    "William the Conqueror"
+   ]
+  },
+  "Battle of Valenciennes (1656)": {
+   "b": [
+    "John Joseph of Austria",
+    "Louis, Grand Condé"
+   ]
+  },
+  "Battle of Valutino": {
+   "b": [
+    "Michael Andreas Barclay de Tolly"
+   ]
+  },
+  "Battle of Valverde": {
+   "b": [
+    "Henry Hopkins Sibley",
+    "Thomas Green (general)"
+   ]
+  },
+  "Battle of Varaville": {
+   "b": [
+    "Henry I of France",
+    "Geoffrey II of Anjou"
+   ]
+  },
+  "Battle of Varna": {
+   "b": [
+    "Władysław III of Poland",
+    "John Hunyadi",
+    "Mircea II of Wallachia"
+   ]
+  },
+  "Battle of Vega Real": {
+   "a": [
+    "Christopher Columbus",
+    "Bartholomew Columbus",
+    "Alonso de Ojeda"
+   ]
+  },
+  "Battle of Venta del Pozo": {
+   "b": [
+    "Stapleton Cotton, 1st Viscount Combermere",
+    "Arthur Wellesley, 1st Duke of Wellington"
+   ]
+  },
+  "Battle of Vercellae": {
+   "a": [
+    "Gaius Marius",
+    "Quintus Lutatius Catulus (consul 102 BC)"
+   ]
+  },
   "Battle of Verdun": {
    "a": [
     "Erich von Falkenhayn",
@@ -2873,6 +5197,54 @@
    "b": [
     "Philippe Pétain",
     "Robert Nivelle"
+   ]
+  },
+  "Battle of Vertières": {
+   "a": [
+    "Jean-Jacques Dessalines",
+    "François Capois"
+   ]
+  },
+  "Battle of Vienna, Virginia": {
+   "a": [
+    "Robert C. Schenck"
+   ],
+   "b": [
+    "Maxcy Gregg"
+   ]
+  },
+  "Battle of Vigo Bay": {
+   "b": [
+    "François Louis Rousselet de Châteaurenault",
+    "Manuel de Velasco y Tejada"
+   ]
+  },
+  "Battle of Vihiers": {
+   "b": [
+    "~Jacques La Barolière"
+   ]
+  },
+  "Battle of Vila Velha": {
+   "a": [
+    "John Burgoyne",
+    "Charles Lee (general)"
+   ]
+  },
+  "Battle of Villaviciosa": {
+   "a": [
+    "Louis Joseph, Duke of Vendôme",
+    "Philip V of Spain"
+   ]
+  },
+  "Battle of Villepion": {
+   "b": [
+    "Antoine Chanzy"
+   ]
+  },
+  "Battle of Vitoria": {
+   "a": [
+    "Joseph Bonaparte",
+    "Jean-Baptiste Jourdan"
    ]
   },
   "Battle of Vukovar": {
@@ -2895,9 +5267,37 @@
     "Frederick M. Franks Jr."
    ]
   },
+  "Battle of Walaja": {
+   "a": [
+    "Khalid ibn al-Walid",
+    "Al-Muthanna ibn Haritha"
+   ]
+  },
+  "Battle of Waren-Nossentin": {
+   "a": [
+    "~August von Pletz",
+    "Ludwig Yorck von Wartenburg"
+   ]
+  },
+  "Battle of Warrington Bridge (1651)": {
+   "a": [
+    "John Lambert (general)"
+   ]
+  },
+  "Battle of Warsaw (1831)": {
+   "b": [
+    "Jan Krukowiecki"
+   ]
+  },
   "Battle of Warsaw (1920)": {
    "b": [
     "Mikhail Tukhachevsky"
+   ]
+  },
+  "Battle of Wassenberg": {
+   "b": [
+    "Otto IV, Holy Roman Emperor",
+    "Bruno IV von Sayn"
    ]
   },
   "Battle of Waterloo": {
@@ -2906,10 +5306,81 @@
     "Gebhard Leberecht von Blücher"
    ]
   },
+  "Battle of Waynesboro, Virginia": {
+   "a": [
+    "George Armstrong Custer"
+   ]
+  },
+  "Battle of Wertingen": {
+   "a": [
+    "Joachim Murat",
+    "Jean Lannes"
+   ]
+  },
+  "Battle of Wetzlar": {
+   "a": [
+    "Jean-Baptiste Jourdan"
+   ]
+  },
+  "Battle of White Mountain": {
+   "a": [
+    "Charles Bonaventure de Longueval, 2nd Count of Bucquoy",
+    "Johann Tserclaes, Count of Tilly"
+   ]
+  },
+  "Battle of Willems": {
+   "a": [
+    "Jean-Charles Pichegru"
+   ]
+  },
+  "Battle of Wilson's Creek": {
+   "b": [
+    "Sterling Price",
+    "Benjamin McCulloch"
+   ]
+  },
+  "Battle of Wimpfen": {
+   "b": [
+    "Johann Tserclaes, Count of Tilly",
+    "Gonzalo Fernández de Córdoba (1585–1635)"
+   ]
+  },
+  "Battle of Winwick": {
+   "a": [
+    "William Baillie (soldier)"
+   ]
+  },
+  "Battle of Wisniowiec": {
+   "a": [
+    "Mikołaj Kamieniecki",
+    "Konstanty Ostrogski"
+   ]
+  },
+  "Battle of Wittstock": {
+   "a": [
+    "Johan Banér",
+    "Alexander Leslie, 1st Earl of Leven"
+   ],
+   "b": [
+    "Melchior von Hatzfeldt",
+    "John George I of Saxony"
+   ]
+  },
+  "Battle of Wojnicz": {
+   "b": [
+    "Stanisław Lanckoroński (hetman)",
+    "Stanisław Rewera Potocki"
+   ]
+  },
   "Battle of Wuhan": {
    "b": [
     "Yasuji Okamura",
     "Shunroku Hata"
+   ]
+  },
+  "Battle of Xuân Lộc": {
+   "b": [
+    "Lê Minh Đảo"
    ]
   },
   "Battle of Yalama": {
@@ -2917,9 +5388,70 @@
     "?"
    ]
   },
+  "Battle of Yaroslavl (1245)": {
+   "a": [
+    "Daniel of Galicia",
+    "Vasylko Romanovych"
+   ]
+  },
   "Battle of Yaunis Khan": {
    "a": [
     "Hadım Sinan Pasha"
+   ]
+  },
+  "Battle of Yellow Bayou": {
+   "a": [
+    "Joseph A. Mower"
+   ],
+   "b": [
+    "John A. Wharton"
+   ]
+  },
+  "Battle of Yellow Creek (1862)": {
+   "a": [
+    "Odon Guitar",
+    "Benjamin F. Loan"
+   ]
+  },
+  "Battle of Zafar": {
+   "a": [
+    "Khalid ibn al-Walid"
+   ]
+  },
+  "Battle of Zari": {
+   "b": [
+    "Takla Iyasus"
+   ]
+  },
+  "Battle of Zawichost": {
+   "a": [
+    "Leszek I the White",
+    "Konrad I of Masovia"
+   ]
+  },
+  "Battle of Zenta": {
+   "b": [
+    "Mustafa II"
+   ]
+  },
+  "Battle of Zhovnyn": {
+   "a": [
+    "Mikołaj Potocki"
+   ]
+  },
+  "Battle of Zhovti Vody": {
+   "a": [
+    "Bohdan Khmelnytsky",
+    "Tugay Bey"
+   ],
+   "b": [
+    "Stefan Potocki (1624–1648)",
+    "Stefan Czarniecki"
+   ]
+  },
+  "Battle of Zvenigorod (1211)": {
+   "a": [
+    "~Pat Győr"
    ]
   },
   "Battle of the Ancre": {
@@ -2928,6 +5460,17 @@
    ],
    "b": [
     "Fritz von Below"
+   ]
+  },
+  "Battle of the Asio River (82 BC)": {
+   "a": [
+    "Quintus Caecilius Metellus Pius",
+    "Pompey"
+   ]
+  },
+  "Battle of the Baztan Valley": {
+   "a": [
+    "Bon-Adrien Jeannot de Moncey"
    ]
   },
   "Battle of the Bulge": {
@@ -2941,12 +5484,31 @@
     "Walter Model"
    ]
   },
+  "Battle of the Camel": {
+   "b": [
+    "Aisha",
+    "Talha ibn Ubayd Allah",
+    "Zubayr ibn al-Awwam"
+   ]
+  },
+  "Battle of the Catalaunian Plains": {
+   "a": [
+    "Flavius Aetius",
+    "Theodoric I"
+   ]
+  },
   "Battle of the Ch'ongch'on River": {
    "a": [
     "Walton Walker"
    ],
    "b": [
     "Peng Dehuai"
+   ]
+  },
+  "Battle of the Chernaya": {
+   "a": [
+    "Aimable Pélissier",
+    "Alfonso Ferrero La Marmora"
    ]
   },
   "Battle of the Coral Sea": {
@@ -2971,6 +5533,29 @@
     "Fidel Dávila"
    ]
   },
+  "Battle of the Ford of the Biscuits": {
+   "b": [
+    "Hugh Maguire (Lord of Fermanagh)",
+    "Cormac MacBaron O'Neill"
+   ]
+  },
+  "Battle of the Great Plains": {
+   "b": [
+    "Hasdrubal Gisco",
+    "Syphax"
+   ]
+  },
+  "Battle of the Hellespont (321 BC)": {
+   "a": [
+    "Craterus",
+    "Neoptolemus (general)"
+   ]
+  },
+  "Battle of the Hills": {
+   "a": [
+    "François Anthoine"
+   ]
+  },
   "Battle of the Imjin River": {
    "b": [
     "Yang Dezhi"
@@ -2980,6 +5565,54 @@
    "a": [
     "Jebe",
     "Subutai"
+   ]
+  },
+  "Battle of the Lippe": {
+   "a": [
+    "~Juan de Córdoba"
+   ],
+   "b": [
+    "Philip of Nassau"
+   ]
+  },
+  "Battle of the Little Bighorn": {
+   "a": [
+    "Crazy Horse",
+    "Gall (Native American leader)"
+   ]
+  },
+  "Battle of the Masts": {
+   "a": [
+    "Abu al-A'war"
+   ]
+  },
+  "Battle of the Morcuera": {
+   "a": [
+    "Rodrigo of Castile"
+   ]
+  },
+  "Battle of the Port of Carthage": {
+   "a": [
+    "Lucius Hostilius Mancinus (consul 145 BC)"
+   ]
+  },
+  "Battle of the River Amnias": {
+   "a": [
+    "Archelaus (Pontic army officer)",
+    "Neoptolemus (Pontic army officer)"
+   ]
+  },
+  "Battle of the Salnitsa river": {
+   "b": [
+    "Sviatopolk II of Kiev",
+    "Davyd Sviatoslavich",
+    "Vladimir II Monomakh"
+   ]
+  },
+  "Battle of the Samara River": {
+   "a": [
+    "Stephen the Great",
+    "Meñli I Giray"
    ]
   },
   "Battle of the Sea of Azov": {
@@ -2994,14 +5627,38 @@
     "Marie Eugène Debeney"
    ]
   },
+  "Battle of the Sesia (1524)": {
+   "b": [
+    "Charles de Lannoy, 1st Prince of Sulmona",
+    "Fernando d'Ávalos"
+   ]
+  },
   "Battle of the Somme": {
    "a": [
     "Douglas Haig, 1st Earl Haig",
     "Ferdinand Foch"
    ]
   },
+  "Battle of the Sula river": {
+   "a": [
+    "Sviatopolk II of Kiev",
+    "Oleg I of Chernigov",
+    "Vladimir II Monomakh"
+   ]
+  },
+  "Battle of the Tenaru": {
+   "b": [
+    "Kiyonao Ichiki"
+   ]
+  },
   "Battle of the Twin Tunnels": {
    "b": []
+  },
+  "Battle of the Vorskla River": {
+   "b": [
+    "Vytautas the Great",
+    "Tokhtamysh"
+   ]
   },
   "Battles of Khalkhin Gol": {
    "a": [
@@ -3009,6 +5666,12 @@
    ],
    "b": [
     "Michitarō Komatsubara"
+   ]
+  },
+  "Battles of Kiestinki": {
+   "a": [
+    "Hjalmar Siilasvuo",
+    "Nikolaus von Falkenhorst"
    ]
   },
   "Battles of Rzhev": {
@@ -3045,6 +5708,41 @@
     "Maximilian von Weichs"
    ]
   },
+  "Bergmann Offensive": {
+   "b": [
+    "Georgy Bergmann"
+   ]
+  },
+  "Blockade of Almeida": {
+   "b": [
+    "Sir Alexander Campbell, 1st Baronet",
+    "Sir William Erskine, 2nd Baronet"
+   ]
+  },
+  "Bombardment of Givet": {
+   "a": [
+    "Menno van Coehoorn",
+    "Godert de Ginkel, 1st Earl of Athlone"
+   ]
+  },
+  "Bombardment of Salé (1851)": {
+   "a": [
+    "Louis Dubourdieu"
+   ]
+  },
+  "Bonny Landing": {
+   "a": [
+    "~Nelson Soroh",
+    "Benjamin Adekunle"
+   ]
+  },
+  "Boyd and Parker ambush": {
+   "b": [
+    "John Butler (Ranger)",
+    "Cornplanter",
+    "Little Beard"
+   ]
+  },
   "Brusilov offensive": {
    "a": [
     "Aleksei Brusilov"
@@ -3060,9 +5758,46 @@
     "Paul von Hindenburg"
    ]
   },
+  "Burning of Luimneach": {
+   "b": [
+    "Brian Boru",
+    "Mathgamain mac Cennétig"
+   ]
+  },
+  "Capture of Algiers (1516)": {
+   "a": [
+    "Aruj Barbarossa",
+    "Hayreddin Barbarossa"
+   ]
+  },
+  "Capture of Alhóndiga de Granaditas": {
+   "a": [
+    "Miguel Hidalgo y Costilla",
+    "Ignacio Allende"
+   ]
+  },
   "Capture of Arachosia": {
    "a": [
     "Ma'n ibn Za'ida al-Shaybani"
+   ]
+  },
+  "Capture of Axel": {
+   "a": [
+    "Philip Sidney",
+    "Maurice, Prince of Orange"
+   ]
+  },
+  "Capture of Bergamo": {
+   "a": [
+    "Pyotr Matveyevich Grekov",
+    "Adrian Karpovich Denisov"
+   ]
+  },
+  "Capture of Cádiz (1596)": {
+   "b": [
+    "Robert Devereux, 2nd Earl of Essex",
+    "Charles Howard, 1st Earl of Nottingham",
+    "Jacob van Wassenaer Duivenvoorde"
    ]
   },
   "Capture of Damascus (1918)": {
@@ -3071,9 +5806,42 @@
     "Harry Chauvel"
    ]
   },
+  "Capture of Fort Ticonderoga": {
+   "a": [
+    "Ethan Allen",
+    "Benedict Arnold"
+   ]
+  },
   "Capture of Hill 60 (Western Front)": {
    "a": [
     "Thomas Morland"
+   ]
+  },
+  "Capture of Kiev by the White Army": {
+   "a": [
+    "~Nikolai Semyonov"
+   ]
+  },
+  "Capture of Mahdia (1550)": {
+   "a": [
+    "Andrea Doria",
+    "Bernardino de Mendoza (Captain General)"
+   ]
+  },
+  "Capture of Minorca (1798)": {
+   "a": [
+    "Sir John Duckworth, 1st Baronet",
+    "Charles Stuart (British Army officer, born 1753)"
+   ]
+  },
+  "Capture of Oaxaca": {
+   "b": [
+    "Antonio Pío González-Saravia Mollinedo"
+   ]
+  },
+  "Capture of Peshawar (1834)": {
+   "a": [
+    "Hari Singh Nalwa"
    ]
   },
   "Capture of Rome": {
@@ -3084,9 +5852,42 @@
     "Hermann Kanzler"
    ]
   },
+  "Capture of Rosamorada": {
+   "a": [
+    "~Martín Espinosa",
+    "Emil Lewis Holmdahl"
+   ]
+  },
+  "Capture of Saint Vincent": {
+   "a": [
+    "Charles-Marie de Trolong du Rumain"
+   ]
+  },
+  "Capture of Valdivia": {
+   "a": [
+    "Thomas Cochrane, 10th Earl of Dundonald",
+    "Jorge Beauchef"
+   ]
+  },
+  "Chortkiv offensive": {
+   "a": [
+    "Oleksander Hrekiv"
+   ]
+  },
   "Christmas Battles": {
    "b": [
     "Radko Dimitriev"
+   ]
+  },
+  "Clifton Moor Skirmish": {
+   "b": [
+    "Prince William, Duke of Cumberland",
+    "Philip Honywood (British Army officer, died 1752)"
+   ]
+  },
+  "Combat of Croix d'Orade": {
+   "a": [
+    "~Henry Murray"
    ]
   },
   "Conquest of Tunis (1535)": {
@@ -3103,14 +5904,29 @@
     "Koca Sinan Pasha"
    ]
   },
+  "Cossack raid on Istanbul (1629)": {
+   "a": [
+    "Bohdan Khmelnytsky",
+    "Ivan Sirko"
+   ]
+  },
   "Cossack raid on Istanbul (1652)": {
    "b": [
     "Melek Ahmed Pasha"
    ]
   },
   "Cossack raids on Istanbul (1624)": {
+   "a": [
+    "Mykhailo Doroshenko",
+    "Hryhoriy Chorny"
+   ],
    "b": [
     "Damat Halil Pasha"
+   ]
+  },
+  "Crossing of the Somme": {
+   "b": [
+    "Thomas Francis, Prince of Carignano"
    ]
   },
   "Dieppe Raid": {
@@ -3124,6 +5940,18 @@
   "Djidjelli expedition": {
    "b": [
     "François de Vendôme, Duc de Beaufort"
+   ]
+  },
+  "Drake's Assault on Panama": {
+   "b": [
+    "Francis Drake",
+    "Thomas Baskerville (general)"
+   ]
+  },
+  "Dutch raid on North America": {
+   "a": [
+    "Cornelis Evertsen the Youngest",
+    "Jacob Binckes"
    ]
   },
   "Eighth Battle of the Isonzo": {
@@ -3165,6 +5993,9 @@
   "Fall of Saigon": {
    "a": [
     "Văn Tiến Dũng"
+   ],
+   "b": [
+    "Nguyễn Văn Toàn (general)"
    ]
   },
   "Fall of Singapore": {
@@ -3177,9 +6008,20 @@
     "Svetozar Boroević"
    ]
   },
+  "First Assault of Dellys": {
+   "b": [
+    "Félix-Ariel d'Assigny"
+   ]
+  },
   "First Battle of Bud Dajo": {
    "a": [
     "~Joseph W. Duncan"
+   ]
+  },
+  "First Battle of Bull Run": {
+   "b": [
+    "P. G. T. Beauregard",
+    "Joseph E. Johnston"
    ]
   },
   "First Battle of El Alamein": {
@@ -3187,8 +6029,19 @@
     "Erwin Rommel"
    ]
   },
+  "First Battle of Höchstädt": {
+   "b": [
+    "Claude Louis Hector de Villars, 1st Duke of Villars",
+    "Maximilian II Emanuel"
+   ]
+  },
   "First Battle of Maryang-san": {
    "b": []
+  },
+  "First Battle of Middlewich": {
+   "b": [
+    "Sir William Brereton, 1st Baronet"
+   ]
   },
   "First Battle of Oituz": {
    "b": [
@@ -3205,6 +6058,16 @@
     "Max von Gallwitz"
    ]
   },
+  "First Battle of Saorgio": {
+   "a": [
+    "Joseph Nikolaus de Vins"
+   ]
+  },
+  "First Battle of St Albans": {
+   "b": [
+    "Edmund Beaufort, 2nd Duke of Somerset"
+   ]
+  },
   "First Battle of Ypres": {
    "a": [
     "Ferdinand Foch",
@@ -3212,9 +6075,45 @@
     "Albert I of Belgium"
    ]
   },
+  "First Battle of the Aisne": {
+   "b": [
+    "Alexander von Kluck",
+    "Karl von Bülow"
+   ]
+  },
   "First Battle of the Isonzo": {
    "b": [
     "Svetozar Boroević"
+   ]
+  },
+  "First Battle of the Issers": {
+   "b": [
+    "Alexandre Charles Perrégaux",
+    "Maximilien Joseph Schauenburg"
+   ]
+  },
+  "First Battle of Öland": {
+   "b": [
+    "Herluf Trolle",
+    "Friedrich Knebel"
+   ]
+  },
+  "First and second battles of Wonju": {
+   "a": [
+    "Edward Almond",
+    "~Lee Hyung Koon",
+    "Raoul Magrin-Vernerey"
+   ]
+  },
+  "First siege of Porto Alegre": {
+   "b": [
+    "Manuel Marques de Sousa, Count of Porto Alegre"
+   ]
+  },
+  "Flămânda Offensive": {
+   "a": [
+    "August von Mackensen",
+    "~Karl Lucich"
    ]
   },
   "Fourth Battle of the Isonzo": {
@@ -3231,6 +6130,12 @@
    "a": [
     "Kızıl Ahmedli Mustafa Pasha",
     "Piali Pasha"
+   ]
+  },
+  "Hamilcar's defeat of Spendius and Autaritus": {
+   "b": [
+    "Spendius",
+    "Autaritus"
    ]
   },
   "Huaihai campaign": {
@@ -3281,6 +6186,11 @@
     "George Rodney, 1st Baron Rodney"
    ]
   },
+  "Lake Naroch offensive": {
+   "b": [
+    "Aleksei Evert"
+   ]
+  },
   "Liaoshen campaign": {
    "a": [
     "Wei Lihuang"
@@ -3295,6 +6205,18 @@
    ],
    "b": []
   },
+  "Liberation of Paris": {
+   "a": [
+    "Philippe Leclerc de Hauteclocque",
+    "Henri Rol-Tanguy",
+    "Raymond O. Barton"
+   ]
+  },
+  "Lochry's Defeat": {
+   "a": [
+    "Joseph Brant"
+   ]
+  },
   "March to Reims": {
    "b": [
     "John of Lancaster, Duke of Bedford"
@@ -3306,6 +6228,12 @@
    ],
    "b": [
     "Max von Gallwitz"
+   ]
+  },
+  "Morgan's Christmas Raid": {
+   "a": [
+    "John Marshall Harlan",
+    "Joseph J. Reynolds"
    ]
   },
   "Narew Offensive": {
@@ -3321,6 +6249,11 @@
    "b": [
     "Hiroaki Abe",
     "Nobutake Kondō"
+   ]
+  },
+  "Naval battle of Saint-Martin-de-Ré": {
+   "a": [
+    "Charles, Duke of Guise"
    ]
   },
   "Ninth Battle of the Isonzo": {
@@ -3352,6 +6285,9 @@
     "Erwin Rommel"
    ]
   },
+  "Operation Ancient Babylon": {
+   "b": []
+  },
   "Operation Bagration": {
    "a": [
     "Ernst Busch (field marshal)",
@@ -3361,6 +6297,19 @@
     "Georgy Zhukov",
     "Aleksandr Vasilevsky",
     "Konstantin Rokossovsky"
+   ]
+  },
+  "Operation Brevity": {
+   "a": [
+    "William Gott"
+   ],
+   "b": [
+    "Maximilian von Herff"
+   ]
+  },
+  "Operation Bøllebank": {
+   "a": [
+    "~Christer Svensson"
    ]
   },
   "Operation Cobra": {
@@ -3394,6 +6343,30 @@
     "Rudolf Sieckenius"
    ]
   },
+  "Operation Grenade": {
+   "b": [
+    "Gustav-Adolf von Zangen",
+    "Alfred Schlemm"
+   ]
+  },
+  "Operation I-Go": {
+   "b": [
+    "Isoroku Yamamoto",
+    "Jinichi Kusaka"
+   ]
+  },
+  "Operation Ke": {
+   "b": [
+    "Isoroku Yamamoto",
+    "Hitoshi Imamura"
+   ]
+  },
+  "Operation Khyber": {
+   "a": [
+    "Raheel Sharif",
+    "Qamar Javed Bajwa"
+   ]
+  },
   "Operation Lyari": {
    "b": [
     "Uzair Baloch"
@@ -3407,12 +6380,31 @@
     "Walter Model"
    ]
   },
+  "Operation Odyssey Dawn": {
+   "a": [
+    "Carter Ham",
+    "Samuel J. Locklear"
+   ],
+   "b": []
+  },
+  "Operation Plunder": {
+   "a": [
+    "Bernard Montgomery",
+    "William Hood Simpson",
+    "Miles Dempsey"
+   ]
+  },
   "Operation Queen": {
    "a": [
     "Omar Bradley"
    ],
    "b": [
     "Walter Model"
+   ]
+  },
+  "Operation Star": {
+   "a": [
+    "Filipp Golikov"
    ]
   },
   "Operation Storm": {
@@ -3423,6 +6415,22 @@
    "b": [
     "Mile Mrkšić",
     "Fikret Abdić"
+   ]
+  },
+  "Operation Summer '95": {
+   "a": [
+    "Ante Gotovina"
+   ]
+  },
+  "Operation Trio": {
+   "b": [
+    "Josip Broz Tito",
+    "~Stevan Botić"
+   ]
+  },
+  "Operation Uzice": {
+   "b": [
+    "Josip Broz Tito"
    ]
   },
   "Pingjin campaign": {
@@ -3446,6 +6454,20 @@
     "Andrey Yeryomenko"
    ]
   },
+  "Qalamoun offensive (2017)": {
+   "a": [
+    "Qasem Soleimani",
+    "Joseph Aoun"
+   ]
+  },
+  "Raid of Panipat (1770)": {
+   "b": [
+    "Zabita Khan"
+   ]
+  },
+  "Raid on Dannemarksnagore": {
+   "a": []
+  },
   "Raid on Makin Island": {
    "a": [
     "Evans Carlson"
@@ -3457,6 +6479,23 @@
   "Raid on Richmond": {
    "b": [
     "Benedict Arnold"
+   ]
+  },
+  "Raid on the Medway": {
+   "a": [
+    "Willem Joseph van Ghent",
+    "Michiel de Ruyter"
+   ]
+  },
+  "Rearguard Affair of Le Grand Fayt": {
+   "b": [
+    "Karl von Bülow"
+   ]
+  },
+  "Reconquest of New Netherland": {
+   "a": [
+    "Cornelis Evertsen the Youngest",
+    "Jacob Binckes"
    ]
   },
   "Rommel offensive": {
@@ -3474,10 +6513,39 @@
     "Robert Rollo Gillespie"
    ]
   },
+  "Sacking of Burhanpur": {
+   "a": [
+    "Sambhaji",
+    "Hambirrao Mohite"
+   ]
+  },
+  "San Juan Expedition (1780)": {
+   "b": [
+    "~John Polson",
+    "Horatio Nelson, 1st Viscount Nelson"
+   ]
+  },
   "Second Battle of Artois": {
    "a": [
     "Joseph Joffre",
     "Victor d'Urbal"
+   ]
+  },
+  "Second Battle of Cholet": {
+   "a": [
+    "Jean Léchelle",
+    "Jean-Baptiste Kléber"
+   ]
+  },
+  "Second Battle of Châtillon": {
+   "a": [
+    "Louis Marie de Lescure",
+    "Charles de Bonchamps"
+   ]
+  },
+  "Second Battle of Deep Bottom": {
+   "a": [
+    "Winfield Scott Hancock"
    ]
   },
   "Second Battle of El Alamein": {
@@ -3494,9 +6562,32 @@
     "William Waller"
    ]
   },
+  "Second Battle of Oituz": {
+   "a": [
+    "Eremia Grigorescu"
+   ],
+   "b": [
+    "Friedrich von Gerok (officer)"
+   ]
+  },
+  "Second Battle of Petersburg": {
+   "a": [
+    "Ulysses S. Grant",
+    "George Meade"
+   ],
+   "b": [
+    "P. G. T. Beauregard"
+   ]
+  },
   "Second Battle of Petrozsény": {
    "b": [
     "Ludwig Berger (colonel)"
+   ]
+  },
+  "Second Battle of Szolnok": {
+   "a": [
+    "János Damjanich",
+    "Károly Vécsey"
    ]
   },
   "Second Battle of Villers-Bretonneux": {
@@ -3513,9 +6604,20 @@
     "Herbert Plumer, 1st Viscount Plumer"
    ]
   },
+  "Second Battle of Zrínyiújvár": {
+   "b": [
+    "~Ali Pasha (Zrínyiújvár)"
+   ]
+  },
   "Second Battle of the Isonzo": {
    "b": [
     "Svetozar Boroević"
+   ]
+  },
+  "Second Battle of the James River (1673)": {
+   "a": [
+    "Cornelis Evertsen the Youngest",
+    "Jacob Binckes"
    ]
   },
   "Second Battle of the Somme": {
@@ -3533,6 +6635,12 @@
     "Petre Dumitrescu"
    ]
   },
+  "Second siege of Badajoz (1811)": {
+   "b": [
+    "William Carr Beresford",
+    "Arthur Wellesley, 1st Duke of Wellington"
+   ]
+  },
   "Second siege of Gibraltar": {
    "b": [
     "Peter of Castile, Lord of Cameros"
@@ -3543,15 +6651,90 @@
     "Svetozar Boroević"
    ]
   },
+  "Shatoy ambush": {
+   "b": [
+    "Ibn al-Khattab"
+   ]
+  },
+  "Sicilian Expedition": {
+   "a": [
+    "Nicias"
+   ]
+  },
+  "Siege of 's-Hertogenbosch (1601)": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "William Louis, Count of Nassau-Dillenburg"
+   ]
+  },
+  "Siege of Adavani": {
+   "a": [
+    "~Akkaya Cina Timma Nayaka"
+   ],
+   "b": [
+    "~Sanjar khan"
+   ]
+  },
   "Siege of Adoni": {
    "a": [
     "Hari Pant",
     "Arastu Jah"
    ]
   },
+  "Siege of Adrianople (1913)": {
+   "a": [
+    "Enver Pasha",
+    "Ahmet İzzet Pasha"
+   ]
+  },
+  "Siege of Akhoulgo": {
+   "a": [
+    "Pavel Grabbe"
+   ]
+  },
+  "Siege of Akragas (406 BC)": {
+   "a": [
+    "Hannibal Mago",
+    "Himilco (general)"
+   ]
+  },
+  "Siege of Aleppo (637)": {
+   "a": [
+    "Khalid ibn al-Walid",
+    "Abu Ubayda ibn al-Jarrah"
+   ]
+  },
+  "Siege of Alexandria (1167)": {
+   "b": [
+    "Saladin"
+   ]
+  },
   "Siege of Algeciras (1278–1279)": {
    "a": [
     "Peter of Castile, Lord of Ledesma"
+   ]
+  },
+  "Siege of Almeida (1810)": {
+   "a": [
+    "Michel Ney"
+   ]
+  },
+  "Siege of Amasra": {
+   "a": [
+    "Mehmed II",
+    "Mahmud Pasha Angelović"
+   ]
+  },
+  "Siege of Athens and Piraeus (87–86 BC)": {
+   "b": [
+    "Aristion",
+    "Archelaus (Pontic army officer)"
+   ]
+  },
+  "Siege of Augusta": {
+   "a": [
+    "Andrew Pickens (congressman)",
+    "Henry Lee III"
    ]
   },
   "Siege of Barcelona (1697)": {
@@ -3576,6 +6759,20 @@
     "Yasser Arafat"
    ]
   },
+  "Siege of Bergen op Zoom (1588)": {
+   "a": [
+    "Thomas Morgan (died 1595)",
+    "Peregrine Bertie, 13th Baron Willoughby de Eresby",
+    "Maurice, Prince of Orange"
+   ]
+  },
+  "Siege of Bohus Fortress (1564)": {
+   "b": [
+    "Klas Horn",
+    "~Gustaf Olofsson Stenbock",
+    "Klaus Fleming"
+   ]
+  },
   "Siege of Bost (1638)": {
    "a": [
     "Mihrab Khan"
@@ -3584,9 +6781,100 @@
     "Qulij Khan Turani"
    ]
   },
+  "Siege of Boston": {
+   "b": [
+    "William Howe, 5th Viscount Howe"
+   ]
+  },
+  "Siege of Brimstone Hill": {
+   "a": [
+    "François Claude Amour, marquis de Bouillé"
+   ]
+  },
+  "Siege of Bristol (1326)": {
+   "b": [
+    "Isabella of France",
+    "Roger Mortimer, 1st Earl of March"
+   ]
+  },
+  "Siege of Brăila (1809)": {
+   "a": [
+    "Alexander Prozorovsky",
+    "Mikhail Kutuzov"
+   ]
+  },
+  "Siege of Caen (1450)": {
+   "b": [
+    "Arthur III of Brittany"
+   ]
+  },
+  "Siege of Calafat": {
+   "b": [
+    "~Ahmed Pasha (Calafat)"
+   ]
+  },
+  "Siege of Cambrai (1677)": {
+   "a": [
+    "François-Henri de Montmorency, duc de Luxembourg"
+   ]
+  },
+  "Siege of Ciudad Rodrigo (1810)": {
+   "a": [
+    "Michel Ney"
+   ]
+  },
+  "Siege of Collioure (1794)": {
+   "b": [
+    "Eugenio Navarro"
+   ]
+  },
+  "Siege of Constantinople (1235–1236)": {
+   "a": [
+    "Ivan Asen II",
+    "John III Doukas Vatatzes"
+   ]
+  },
   "Siege of Constantinople (717–718)": {
    "a": [
     "Maslama ibn Abd al-Malik"
+   ]
+  },
+  "Siege of Coruña": {
+   "a": [
+    "Francis Drake",
+    "John Norris (soldier)"
+   ]
+  },
+  "Siege of Cuautla": {
+   "a": [
+    "José María Morelos",
+    "Hermenegildo Galeana",
+    "Mariano Matamoros"
+   ],
+   "b": [
+    "Félix María Calleja del Rey"
+   ]
+  },
+  "Siege of Cuddalore (1748)": {
+   "b": [
+    "Joseph François Dupleix"
+   ]
+  },
+  "Siege of Cusco": {
+   "b": [
+    "Manco Inca Yupanqui"
+   ]
+  },
+  "Siege of Cádiz": {
+   "b": [
+    "Claude-Victor Perrin",
+    "Jean-de-Dieu Soult"
+   ]
+  },
+  "Siege of Delhi (1452)": {
+   "b": [
+    "~Khwaja Bayazid",
+    "~Bibi Matto"
    ]
   },
   "Siege of Dunkirk (1944–1945)": {
@@ -3597,9 +6885,163 @@
     "Friedrich Frisius"
    ]
   },
+  "Siege of Edessa (544)": {
+   "b": [
+    "Martin (magister militum per Armeniam)",
+    "Peranius the Iberian",
+    "~Peter"
+   ]
+  },
+  "Siege of Eindhoven (1583)": {
+   "b": [
+    "Karl von Mansfeld",
+    "Claude de Berlaymont"
+   ]
+  },
+  "Siege of Eretria": {
+   "b": [
+    "Datis",
+    "Artaphernes (nephew of Darius I)"
+   ]
+  },
+  "Siege of Erivan (1804)": {
+   "a": [
+    "Abbas Mirza",
+    "Fath-Ali Shah Qajar"
+   ]
+  },
+  "Siege of Fort Mifflin": {
+   "a": [
+    "John Montresor",
+    "Richard Howe, 1st Earl Howe"
+   ]
+  },
+  "Siege of Fort Motte": {
+   "b": [
+    "Francis Marion",
+    "Henry Lee III"
+   ]
+  },
+  "Siege of Fort Pulaski": {
+   "a": [
+    "Samuel Francis Du Pont",
+    "Quincy Adams Gillmore"
+   ]
+  },
+  "Siege of Fort Watson": {
+   "a": [
+    "Henry Lee III",
+    "Francis Marion"
+   ]
+  },
   "Siege of Fort Wayne": {
    "b": [
     "William Henry Harrison"
+   ]
+  },
+  "Siege of Fredrikstad": {
+   "a": [
+    "Nils Christian Frederik Hals"
+   ]
+  },
+  "Siege of Fuenterrabía (1638)": {
+   "a": [
+    "Henri II, Prince of Condé",
+    "Bernard de Nogaret de La Valette d'Épernon",
+    "Henri de Sourdis"
+   ],
+   "b": [
+    "Juan Alfonso Enríquez de Cabrera, 5th Duke of Medina de Rioseco"
+   ]
+  },
+  "Siege of Geertruidenberg (1593)": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "Francis Vere"
+   ]
+  },
+  "Siege of Genoa (1522)": {
+   "a": [
+    "Prospero Colonna",
+    "Fernando d'Ávalos"
+   ]
+  },
+  "Siege of Genoa (1800)": {
+   "b": [
+    "Peter Karl Ott von Bátorkéz",
+    "George Elphinstone, 1st Viscount Keith"
+   ]
+  },
+  "Siege of Grave (1602)": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "Francis Vere"
+   ]
+  },
+  "Siege of Gwalior (1196)": {
+   "a": [
+    "Qutb ud-Din Aibak"
+   ]
+  },
+  "Siege of Hachigata (1590)": {
+   "a": [
+    "Maeda Toshiie",
+    "Uesugi Kagekatsu"
+   ]
+  },
+  "Siege of Heidelberg (1622)": {
+   "a": [
+    "Gerard Herbert",
+    "Horace Vere, 1st Baron Vere of Tilbury"
+   ],
+   "b": [
+    "Johann Tserclaes, Count of Tilly",
+    "Gonzalo Fernández de Córdoba (1585–1635)"
+   ]
+  },
+  "Siege of Hijiyama": {
+   "a": [
+    "Gamō Ujisato",
+    "Tsutsui Junkei",
+    "Wakisaka Yasuharu"
+   ]
+  },
+  "Siege of Hull (1642)": {
+   "a": [
+    "Robert Bertie, 1st Earl of Lindsey"
+   ]
+  },
+  "Siege of Jihlava": {
+   "a": [
+    "Jan Žižka",
+    "~Jan Hvězda of Vícemilice"
+   ]
+  },
+  "Siege of Jijel": {
+   "a": [
+    "Aruj Barbarossa",
+    "Ahmed ou el Kadhi"
+   ]
+  },
+  "Siege of Jülich (1621–1622)": {
+   "b": [
+    "Hendrik van den Bergh (count)"
+   ]
+  },
+  "Siege of Kamenets": {
+   "a": [
+    "~Mikołaj Potocki (starosta of Podolia)"
+   ],
+   "b": [
+    "Köprülüzade Fazıl Ahmed Pasha",
+    "Selim I Giray",
+    "Petro Doroshenko"
+   ]
+  },
+  "Siege of Kayseri (1490)": {
+   "b": [
+    "Uzbek min Tutuh",
+    "Al-Ashraf Qansuh al-Ghuri"
    ]
   },
   "Siege of Khe Sanh": {
@@ -3611,6 +7053,36 @@
     "Trần Quý Hai"
    ]
   },
+  "Siege of Knodsenburg": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "Francis Vere"
+   ]
+  },
+  "Siege of Kraków": {
+   "a": [
+    "Charles X Gustav",
+    "Arvid Wittenberg"
+   ]
+  },
+  "Siege of Kőszeg": {
+   "b": [
+    "Suleiman the Magnificent",
+    "Pargalı Ibrahim Pasha"
+   ]
+  },
+  "Siege of Laodicea (636)": {
+   "b": [
+    "Abu Ubayda ibn al-Jarrah",
+    "Ubadah ibn al-Samit"
+   ]
+  },
+  "Siege of Laon (741)": {
+   "a": [
+    "Carloman (mayor of the palace)",
+    "Pepin the Short"
+   ]
+  },
   "Siege of Lille (1708)": {
    "a": [
     "Prince Eugene of Savoy",
@@ -3618,6 +7090,28 @@
    ],
    "b": [
     "Louis François, duc de Boufflers"
+   ]
+  },
+  "Siege of Louisbourg (1758)": {
+   "a": [
+    "Jeffery Amherst, 1st Baron Amherst",
+    "Edward Boscawen"
+   ]
+  },
+  "Siege of Lyme Regis": {
+   "b": [
+    "~Thomas Ceeley",
+    "Robert Blake (admiral)"
+   ]
+  },
+  "Siege of Lérida": {
+   "b": [
+    "Jaime García Conde"
+   ]
+  },
+  "Siege of Léva": {
+   "b": [
+    "~Ali Pasha (Léva)"
    ]
   },
   "Siege of Maastricht (1673)": {
@@ -3639,15 +7133,138 @@
     "Joseph Anthelme Fournier"
    ]
   },
+  "Siege of Maubeuge (1793)": {
+   "a": [
+    "Jacques Desjardin"
+   ]
+  },
+  "Siege of Merv (1221)": {
+   "a": [
+    "Tolui"
+   ]
+  },
+  "Siege of Mexico City": {
+   "a": [
+    "Leonardo Márquez",
+    "~Johann Karl Khevenhüller"
+   ]
+  },
+  "Siege of Mons (1572)": {
+   "a": [
+    "Louis of Nassau",
+    "William the Silent"
+   ],
+   "b": [
+    "Fernando Álvarez de Toledo, 3rd Duke of Alba",
+    "Fadrique Álvarez de Toledo, 4th Duke of Alba"
+   ]
+  },
+  "Siege of Montevideo (1811)": {
+   "a": [
+    "José Gervasio Artigas",
+    "José Rondeau"
+   ]
+  },
+  "Siege of Morlaix (1594)": {
+   "b": [
+    "Juan del Águila",
+    "Philippe Emmanuel, Duke of Mercœur"
+   ]
+  },
+  "Siege of Multan (1398)": {
+   "a": [
+    "Pir Muhammad (son of Jahangir)",
+    "Timur"
+   ]
+  },
+  "Siege of Musashi-Matsuyama (1563)": {
+   "b": [
+    "Takeda Shingen",
+    "Hōjō Ujiyasu"
+   ]
+  },
+  "Siege of Mézières (1870–1871)": {
+   "b": [
+    "~Wilhelm von Woyna"
+   ]
+  },
+  "Siege of Nagyvárad (1660)": {
+   "b": [
+    "~Ali Pasha (Nagyvárad)"
+   ]
+  },
+  "Siege of Niezijl": {
+   "a": [
+    "John Norris (soldier)",
+    "William Louis, Count of Nassau-Dillenburg"
+   ]
+  },
+  "Siege of Nijmegen (1591)": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "Francis Vere"
+   ]
+  },
+  "Siege of Nishapur (1221)": {
+   "a": [
+    "Tolui"
+   ]
+  },
+  "Siege of Novo Brdo (1455)": {
+   "a": [
+    "Mehmed II",
+    "Ishak Bey Hranić"
+   ]
+  },
   "Siege of Orléans (1428–1429)": {
    "b": [
     "Joan of Arc",
     "Jean de Dunois"
    ]
   },
+  "Siege of Ostend": {
+   "b": [
+    "Albert VII of Austria",
+    "Ambrogio Spinola"
+   ]
+  },
+  "Siege of Palermo (1071–1072)": {
+   "a": [
+    "Robert Guiscard",
+    "Roger I of Sicily"
+   ]
+  },
+  "Siege of Pamplona (1813)": {
+   "a": [
+    "Enrique O'Donnell, Conde de La Bisbal",
+    "Carlos de España"
+   ]
+  },
+  "Siege of Panhala (1701)": {
+   "b": [
+    "~Trimbakji"
+   ]
+  },
+  "Siege of Paranda": {
+   "a": [
+    "Burhan Nizam Shah I"
+   ]
+  },
   "Siege of Paris (1870–1871)": {
    "a": [
     "Helmuth von Moltke the Elder"
+   ]
+  },
+  "Siege of Pemaquid (1696)": {
+   "a": [
+    "Pierre Le Moyne d'Iberville",
+    "Jean-Vincent d'Abbadie de Saint-Castin"
+   ]
+  },
+  "Siege of Perekop (1736)": {
+   "a": [
+    "Fetih II Giray",
+    "~Ibrahim Pasha (Perekop)"
    ]
   },
   "Siege of Petersburg": {
@@ -3658,21 +7275,92 @@
     "Robert E. Lee"
    ]
   },
+  "Siege of Phasis": {
+   "b": [
+    "Martin (magister militum per Armeniam)",
+    "Justin (consul 540)"
+   ]
+  },
+  "Siege of Péronne": {
+   "b": [
+    "August Karl von Goeben",
+    "Albert von Barnekow"
+   ]
+  },
+  "Siege of Rees (1599)": {
+   "a": [
+    "Simon VI of Lippe",
+    "Philip of Hohenlohe-Neuenstein",
+    "~Ernst of Solms"
+   ]
+  },
+  "Siege of Rheinberg (1586–1590)": {
+   "b": [
+    "Peter Ernst I von Mansfeld-Vorderort"
+   ]
+  },
+  "Siege of Rohtas": {
+   "a": [
+    "Charat Singh",
+    "Gujjar Singh Bhangi"
+   ]
+  },
   "Siege of Rouen (1591–1592)": {
    "b": [
     "Alexander Farnese, Duke of Parma",
     "André de Brancas"
    ]
   },
+  "Siege of Saint-Martin-de-Ré": {
+   "a": [
+    "George Villiers, 1st Duke of Buckingham"
+   ],
+   "b": [
+    "Jean Caylar d'Anduze de Saint-Bonnet"
+   ]
+  },
   "Siege of Samarkand (1497)": {
+   "a": [
+    "Babur",
+    "Sultan Ali bin Mahmud Mirza"
+   ],
    "b": [
     "Sultan Baysonqor Mirza bin Mahmud Mirza"
+   ]
+  },
+  "Siege of San Sebastián": {
+   "a": [
+    "Thomas Graham, 1st Baron Lynedoch"
+   ]
+  },
+  "Siege of Sarajevo": {
+   "a": [
+    "Sefer Halilović"
+   ],
+   "b": [
+    "Ratko Mladić"
    ]
   },
   "Siege of Savannah (1779)": {
    "a": [
     "Benjamin Lincoln",
     "Charles Henri Hector d'Estaing"
+   ]
+  },
+  "Siege of Schleswig": {
+   "a": [
+    "Eric II of Denmark",
+    "Adolf II of Holstein"
+   ]
+  },
+  "Siege of Schweidnitz (1762)": {
+   "a": [
+    "Frederick the Great"
+   ]
+  },
+  "Siege of Seringapatam (1659–1660)": {
+   "a": [
+    "Shivappa Nayaka"
    ]
   },
   "Siege of Sevastopol (1854–1855)": {
@@ -3686,9 +7374,88 @@
     "Alexander Sergeyevich Menshikov"
    ]
   },
+  "Siege of Silistra (1828)": {
+   "a": [
+    "~Ahmed Pasha (Silistra)"
+   ]
+  },
+  "Siege of Sluis (1604)": {
+   "a": [
+    "Maurice, Prince of Orange",
+    "Horace Vere, 1st Baron Vere of Tilbury"
+   ],
+   "b": [
+    "Ambrogio Spinola",
+    "Luis de Velasco y Velasco, 2nd Count of Salazar"
+   ]
+  },
+  "Siege of Smederevo (1804)": {
+   "a": [
+    "Karađorđe",
+    "Jakov Nenadović"
+   ]
+  },
+  "Siege of Soissons (1414)": {
+   "a": [
+    "Louis, Duke of Guyenne",
+    "Charles I, Duke of Orléans",
+    "Charles I d'Albret"
+   ]
+  },
+  "Siege of Stralsund (1628)": {
+   "a": [
+    "Heinrich Holk",
+    "Alexander Leslie, 1st Earl of Leven"
+   ]
+  },
+  "Siege of Stralsund (1807)": {
+   "a": [
+    "Édouard Mortier, Duke of Treviso",
+    "Guillaume Brune"
+   ],
+   "b": [
+    "Hans Henric von Essen"
+   ]
+  },
+  "Siege of Syracuse (343 BC)": {
+   "a": [
+    "Hicetas (general)"
+   ],
+   "b": [
+    "Timoleon"
+   ]
+  },
   "Siege of Tobruk": {
    "b": [
     "Erwin Rommel"
+   ]
+  },
+  "Siege of Tortosa (808–809)": {
+   "a": [
+    "Louis the Pious"
+   ]
+  },
+  "Siege of Trichinopoly (1741)": {
+   "a": [
+    "Raghuji I"
+   ]
+  },
+  "Siege of Tripoli (1551)": {
+   "a": [
+    "Sinan Pasha (Ottoman admiral)",
+    "Dragut"
+   ]
+  },
+  "Siege of Tunis (Mercenary War)": {
+   "a": [
+    "Hamilcar Barca",
+    "Hannibal (Mercenary War)"
+   ]
+  },
+  "Siege of Turin (1640)": {
+   "a": [
+    "Henri, Count of Harcourt",
+    "Henri de La Tour d'Auvergne, Viscount of Turenne"
    ]
   },
   "Siege of Ulsan": {
@@ -3696,9 +7463,90 @@
     "Katō Kiyomasa"
    ]
   },
+  "Siege of Vilnius (1390)": {
+   "a": [
+    "Vytautas the Great",
+    "Konrad von Wallenrode"
+   ]
+  },
+  "Siege of Wasit": {
+   "a": [
+    "Al-Hasan ibn Qahtaba",
+    "Al-Mansur"
+   ]
+  },
+  "Siege of Waterford": {
+   "a": [
+    "Oliver Cromwell",
+    "Michael Jones (soldier)",
+    "Henry Ireton"
+   ],
+   "b": [
+    "Richard O'Farrell (Irish Confederate)",
+    "Thomas Preston, 1st Viscount Tara"
+   ]
+  },
+  "Siege of Yorktown": {
+   "a": [
+    "George Washington",
+    "Jean-Baptiste Donatien de Vimeur, comte de Rochambeau",
+    "François Joseph Paul de Grasse"
+   ]
+  },
+  "Siege of Zaragoza (1808)": {
+   "a": [
+    "Charles Lefebvre-Desnouettes",
+    "Jean-Antoine Verdier"
+   ]
+  },
+  "Siege of Zhvanets": {
+   "a": [
+    "Bohdan Khmelnytsky",
+    "İslâm III Giray"
+   ]
+  },
+  "Siege of Znojmo": {
+   "b": [
+    "Sigismund, Holy Roman Emperor",
+    "Albert IV of Austria"
+   ]
+  },
+  "Siege of the Acropolis (1687)": {
+   "a": [
+    "Francesco Morosini",
+    "Otto Wilhelm Königsmarck"
+   ]
+  },
+  "Siege of the Castle of Saint George": {
+   "a": [
+    "Gonzalo Fernández de Córdoba",
+    "Benedetto Pesaro"
+   ]
+  },
   "Siege of the International Legations": {
    "b": [
     "Claude MacDonald"
+   ]
+  },
+  "Siege of İnegöl": {
+   "a": [
+    "Turgut Alp"
+   ]
+  },
+  "Siege of Ōtsu": {
+   "a": [
+    "Tachibana Muneshige"
+   ]
+  },
+  "Siege of Šabac (1521)": {
+   "b": [
+    "~Ahmed Pasha"
+   ]
+  },
+  "Siege of Žepa": {
+   "a": [
+    "Ratko Mladić",
+    "Zdravko Tolimir"
    ]
   },
   "Smolensk operation": {
@@ -3729,9 +7577,32 @@
     "Heinrich von Vietinghoff"
    ]
   },
+  "St. James' Day Battle": {
+   "a": [
+    "Prince Rupert of the Rhine",
+    "George Monck, 1st Duke of Albemarle"
+   ]
+  },
+  "Swedish offensive into Prussia (1659)": {
+   "a": [
+    "Paul Würtz",
+    "Adolph John I, Count Palatine of Kleeburg"
+   ]
+  },
+  "Tapani incident": {
+   "a": [
+    "~Yu Qingfang"
+   ]
+  },
   "Tenth Battle of the Isonzo": {
    "b": [
     "Svetozar Boroević"
+   ]
+  },
+  "Third Battle of Panipat": {
+   "a": [
+    "Ahmad Shah Durrani",
+    "Najib ad-Dawlah"
    ]
   },
   "Third Battle of Petrozsény": {
@@ -3758,6 +7629,12 @@
     "Svetozar Boroević"
    ]
   },
+  "Third siege of Porto Alegre": {
+   "a": [
+    "Bento Manuel Ribeiro",
+    "David Canabarro"
+   ]
+  },
   "Tumu Crisis": {
    "a": [
     "Esen Taishi"
@@ -3765,6 +7642,15 @@
    "b": [
     "Emperor Yingzong of Ming",
     "Wang Zhen (eunuch)"
+   ]
+  },
+  "Van Buren raid": {
+   "a": [
+    "James G. Blunt",
+    "Francis J. Herron"
+   ],
+   "b": [
+    "Thomas C. Hindman"
    ]
   },
   "Veresmart Offensive": {
@@ -3778,12 +7664,30 @@
     "Ivan Konev"
    ]
   },
+  "Voronezh–Kastornoye offensive": {
+   "b": [
+    "Filipp Golikov",
+    "Max Reyter"
+   ]
+  },
   "Warsaw Uprising": {
    "a": [
     "Tadeusz Bór-Komorowski"
    ],
    "b": [
     "Erich von dem Bach-Zelewski"
+   ]
+  },
+  "Watts' West Indies and Virginia expedition": {
+   "b": [
+    "~Abraham Cocke",
+    "Christopher Newport"
+   ]
+  },
+  "Wilson–Kautz Raid": {
+   "a": [
+    "James H. Wilson",
+    "August Kautz"
    ]
   },
   "Yehuling Campaign": {
@@ -3872,6 +7776,7 @@
   "1900 Carlist Sublevation": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "1918 Liechtenstein putsch": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "1942 Abdeen Palace incident": "a war, a revolt, a voyage, a group or another thing that is not one battle",
+  "1943 Chetnik offensive in eastern Bosnia": "three sides fought, and the third one won",
   "1951 Chinese annexation of Tibet": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "1957 United States Air Force incursion into Albanian airspace": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "1970s operation in Balochistan": "a war, a revolt, a voyage, a group or another thing that is not one battle",
@@ -3924,17 +7829,22 @@
   "Battle for Narva Bridgehead": "a campaign; its battles are counted one by one",
   "Battle of Ad-Dawrah": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Athens (1946)": "not part of a war",
+  "Battle of B-R5RB": "a battle in a computer game",
   "Battle of Baitag Bogd": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Banquan": "known only from legends or scripture",
+  "Battle of Barry": "a legend, or a battle that may never have happened",
   "Battle of Berlin (RAF campaign)": "a bombing campaign",
   "Battle of Bubiyan": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Dhat Irq": "known only from legends or scripture",
+  "Battle of Finnsburg": "a legend, or a battle that may never have happened",
   "Battle of France": "a campaign; its battles are counted one by one",
+  "Battle of Grobnik Field": "a legend, or a battle that may never have happened",
   "Battle of Hayots Dzor": "known only from legends or scripture",
   "Battle of Hill 383": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Hill Eerie": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Karánsebes": "a legend, or a battle that may never have happened",
   "Battle of Lacus Curtius": "known only from legends or scripture",
+  "Battle of Lanfeng": "the article contradicts itself about the winner",
   "Battle of Lorraine": "a campaign; its battles are counted one by one",
   "Battle of Mag Itha": "known only from legends or scripture",
   "Battle of Mayi": "no fighting took place",
@@ -3944,6 +7854,7 @@
   "Battle of Mount Zemaraim": "known only from legends or scripture",
   "Battle of Narva (1944)": "a campaign; its battles are counted one by one",
   "Battle of Northern Burma and Western Yunnan": "a campaign; its battles are counted one by one",
+  "Battle of Paso Severino": "the article contradicts itself about the winner",
   "Battle of Podgora": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Qurah and Umm al Maradim": "a small action that the commander-in-chief named in the table did not lead",
   "Battle of Romania": "a campaign; its battles are counted one by one",
@@ -4008,6 +7919,7 @@
   "Charge at Kiswe": "a small action that the commander-in-chief named in the table did not lead",
   "Charge at Sheria": "a small action that the commander-in-chief named in the table did not lead",
   "Chaseabout Raid": "no fighting took place",
+  "Chesapeake Affair": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Chico Pedro's raids": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Chita Operations": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Christianshavn Incident": "a war, a revolt, a voyage, a group or another thing that is not one battle",
@@ -4316,6 +8228,7 @@
   "Operation Cartwheel": "a campaign; its battles are counted one by one",
   "Operation Chihuahua": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Clean Heart": "a war, a revolt, a voyage, a group or another thing that is not one battle",
+  "Operation Collar (convoy)": "a campaign; its battles are counted one by one",
   "Operation Corsica": "no fighting took place",
   "Operation Crescent Wind": "a campaign; its battles are counted one by one",
   "Operation David": "a campaign; its battles are counted one by one",
@@ -4337,6 +8250,7 @@
   "Operation Juniper Shield": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Kosmaj": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Leyte Gulf": "a war, a revolt, a voyage, a group or another thing that is not one battle",
+  "Operation Lyari": "not part of a war",
   "Operation Mafuta Mingi": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Martyr's Right": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Michoacán": "a war, a revolt, a voyage, a group or another thing that is not one battle",
@@ -4347,6 +8261,7 @@
   "Operation Quintana Roo": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Sinaloa": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Operation Stonewall": "a convoy hunted by submarines and aircraft, without one general on the spot",
+  "Operation Sunrise (Nyasaland)": "not part of a war",
   "Operation Tan No. 2": "a small action that the commander-in-chief named in the table did not lead",
   "Operation Termite": "a small action that the commander-in-chief named in the table did not lead",
   "Operation Tiderace": "no fighting took place",
@@ -4492,6 +8407,7 @@
   "Usurpation of Rustum Khan": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Utrecht Schism": "a war, a revolt, a voyage, a group or another thing that is not one battle",
   "Veronese Easter": "a war, a revolt, a voyage, a group or another thing that is not one battle",
+  "Vietnamese border raids in Thailand": "a series of wars, raids or risings",
   "Voronezh–Kharkov offensive": "a campaign; its battles are counted one by one",
   "Vyborg–Petrozavodsk offensive": "a campaign; its battles are counted one by one",
   "West Indies anti-piracy operations of the United States": "a war, a revolt, a voyage, a group or another thing that is not one battle",
@@ -4754,6 +8670,7 @@
   "Aghlabids": "Aghlabid dynasty",
   "Agok Skirmish": "Agok skirmish",
   "Agrippa Menenius Lanatus": "Agrippa Menenius Lanatus (consul 503 BC)",
+  "Agustin Iturbide": "Agustín de Iturbide",
   "Agustín A. Valdez": "~Agustín A. Valdez",
   "Agustín Cosme Damián de Iturbide y Arámburu": "Agustín de Iturbide",
   "Agustín de Cepeda": "~Agustín de Cepeda",
@@ -4787,6 +8704,7 @@
   "Ahmed ibn Ibrahim al-Ghazi": "Ahmad ibn Ibrahim al-Ghazi",
   "Ahmed ‘Urabi": "Ahmed Urabi",
   "Ahmet Tevfik Alpsoy": "~Ahmet Tevfik Alpsoy",
+  "Ahmet İzzet Pasha": "Ahmed Izzet Pasha",
   "Ahnaf ibn Qais": "Al-Ahnaf",
   "Ahom Kingdom": "Ahom kingdom",
   "Ahrar ash-Sham": "Ahrar al-Sham",
@@ -4815,7 +8733,7 @@
   "Al Jawf Offensive": "Al-Jawf offensive",
   "Al Mabri Yaseen": "~Al Mabri Yaseen",
   "Al Mu'tamid ibn Abbad": "Al-Mu'tamid ibn Abbad",
-  "Al-Abbas ibn Muhammad": "~Al-Abbas ibn Muhammad",
+  "Al-Abbas ibn Muhammad": "~Al-Abbas bin Muhammad",
   "Al-Ashraf Musa, Emir of Damascus": "Al-Ashraf Musa ibn Adil",
   "Al-Ashraf Qansuh al-Ghawri": "Al-Ashraf Qansuh al-Ghuri",
   "Al-Hasakah Governorate campaign (2012–2014)": "Hasakah Governorate campaign (2012–2014)",
@@ -4898,6 +8816,7 @@
   "Aleksey Stupishin": "~Aleksey Stupishin",
   "Aleksey Velyaminov": "~Aleksey Velyaminov",
   "Aleksey Yermolov (general)": "Aleksey Yermolov",
+  "Aleramici": "",
   "Alessandro Begani": "~Alessandro Begani",
   "Alessandro Bon": "~Alessandro Bon",
   "Alessandro Farnese, Duke of Parma and Piacenza": "Alexander Farnese, Duke of Parma",
@@ -4952,6 +8871,8 @@
   "Alfonso de Aragón y de Escobar": "Alfonso de Aragón y Escobar",
   "Alfred Booker": "~Alfred Booker",
   "Alfred Pleasanton": "Alfred Pleasonton",
+  "Alfred Reade Godwin-Austen": "Reade Godwin-Austen",
+  "Alfred T. A. Torbert": "Alfred Thomas Archimedes Torbert",
   "Alfred Thomas Torbert": "Alfred Thomas Archimedes Torbert",
   "Alfred Van der Smissen": "Alfred van der Smissen",
   "Alfred von Krohn": "~Alfred von Krohn",
@@ -5149,7 +9070,7 @@
   "Anton Odukha": "~Anton Odukha",
   "Anton Slutsky": "~Anton Slutsky",
   "Anton Zhdanovych": "~Anton Zhdanovych",
-  "Anton von Puchner": "~Anton von Puchner",
+  "Anton von Puchner": "~Anton Puchner",
   "Antoni Jeziorański": "~Antoni Jeziorański",
   "Antoni Szacki": "~Antoni Szacki",
   "Antoni d'Armengol": "~Antoni d'Armengol",
@@ -5304,7 +9225,7 @@
   "Ataulf": "Athaulf",
   "Athens (polis)": "Classical Athens",
   "Atle Mjove": "Atli the Slender",
-  "Atse": "Emperor of Ethiopia",
+  "Atse": "",
   "Atsuji Sadayuki": "~Atsuji Sadayuki",
   "Attack at Country Harbour": "Attack at Mocodome",
   "Attack on Mocha": "Sefer Reis",
@@ -5317,11 +9238,13 @@
   "Audbjorn, King of Firda": "Audbjörn Frøybjørnsson",
   "August V. Kautz": "August Kautz",
   "August Wilhelm, Duke of Brunswick-Bevern": "August Wilhelm, Duke of Brunswick-Wolfenbüttel-Bevern",
+  "August von Gneisenau": "August Neidhardt von Gneisenau",
   "August von Goeben": "August Karl von Goeben",
   "August von Pletz": "~August von Pletz",
   "Auguste Dubail": "Augustin Dubail",
   "Auguste Febvrier-Despointes": "Auguste Febvrier Despointes",
   "Auguste Hay de Bonteville": "~Auguste Hay de Bonteville",
+  "Auguste Marmont": "Auguste de Marmont",
   "Augustin Le Gardeur de Courtemanche": "Augustin le Gardeur de Courtemanche",
   "Augustin de Lapierre": "~Augustin de Lapierre",
   "Augustin Édouard Michel du Faing d'Aigremont": "Édouard Michel du Faing d'Aigremont",
@@ -6245,6 +10168,7 @@
   "Battle of Tai er zhuang": "Battle of Taierzhuang",
   "Battle of Taiz (2015–2016)": "Siege of Taiz",
   "Battle of Talahandak": "Battle of Talahandak (2020)",
+  "Battle of Talas": "",
   "Battle of Tali-Ihantala": "Battle of Tali–Ihantala",
   "Battle of Taller": "Viking incursions into Gascony",
   "Battle of Tara (1150)": "Serbian revolt (1149–1150)",
@@ -6487,6 +10411,7 @@
   "Bernard Freyberg": "Bernard Freyberg, 1st Baron Freyberg",
   "Bernard II, Lord of Lippe": "Bernard II of Lippe",
   "Bernard IV, Count of Comminges": "~Bernard IV, Count of Comminges",
+  "Bernard Jaureguiberry": "Bernard Jauréguiberry",
   "Bernard Montgomery, 1st Viscount Montgomery of Alamein": "Bernard Montgomery",
   "Bernard Stewart, Lord of Aubigny": "Bernard Stewart, 3rd Lord of Aubigny",
   "Bernard VII, Count of Armagnac": "Bernard VII of Armagnac",
@@ -6512,6 +10437,7 @@
   "Bessho Yoshicika": "~Bessho Yoshicika",
   "Bessone": "",
   "Beuca (Sarmatian king)": "~Beuca",
+  "Beverly H. Robertson": "Beverly Robertson",
   "Beylik of Mascara": "Western Beylik",
   "Bhai Bachitter Singh": "Bachittar Singh",
   "Bhai Daya Singh": "Daya Singh",
@@ -6573,6 +10499,7 @@
   "Bonifacius": "Bonifatius",
   "Borbarua": "Borborua",
   "Border ruffians": "Border ruffian",
+  "Borgohain": "",
   "Boris Burienin": "~Boris Burienin",
   "Boris I": "Boris I of Bulgaria",
   "Boris Mellin": "~Boris Mellin",
@@ -6848,6 +10775,7 @@
   "Charles X of Sweden": "Charles X Gustav",
   "Charles XII": "Charles XII of Sweden",
   "Charles XIII of Sweden": "Charles XIII",
+  "Charles XIV John of Sweden": "Charles XIV John",
   "Charles d'Albert du Chesne": "~Charles d'Albert du Chesne",
   "Charles de Faultrier du Fay": "~Charles de Faultrier du Fay",
   "Charles de Gontaut, duc de Biron": "Charles de Gontaut, 1st Duke of Biron",
@@ -6907,7 +10835,8 @@
   "Chikkadevaraja": "Chikka Devaraja",
   "Chiku Yoritomo": "~Chiku Yoritomo",
   "Chin Brotherhood Alliance": "Chin Brotherhood",
-  "Chiquito (Medal of Honor recipient)": "Chiquito (Medal of Honor)",
+  "Chiquito (Medal of Honor recipient)": "",
+  "Chiquito (Medal of Honor)": "",
   "Chiquito (chief)": "~Chiquito",
   "Chiêu Văn": "~Chiêu Văn",
   "Chnodomar": "Chnodomarius",
@@ -6918,6 +10847,7 @@
   "Chopan–Shavkhal of Endirey": "~Chopan–Shavkhal of Endirey",
   "Chorianes": "~Chorianes",
   "Chouans": "Chouan",
+  "Christiaan Beyers": "Christiaan Frederik Beyers",
   "Christiaan Botha": "Chris Botha",
   "Christiaan De Wet": "Christiaan de Wet",
   "Christiaan Rudolf de Wet": "Christiaan de Wet",
@@ -7049,6 +10979,7 @@
   "Count Alcaudete": "Martín Alonso Fernández de Córdoba Montemayor y Velasco",
   "Count Eberstein": "~Count Eberstein",
   "Count Floris V of Holland": "Floris V of Holland",
+  "Count Franz Conrad von Hötzendorf": "Franz Conrad von Hötzendorf",
   "Count Guiscard": "~Count Guiscard",
   "Count Leopold Joseph von Daun": "Leopold Joseph von Daun",
   "Count Rudolph Colloredo-Wallsee": "Rudolf von Colloredo",
@@ -7082,7 +11013,7 @@
   "Crown of Castille": "Crown of Castile",
   "Crusade": "Crusades",
   "Crusaders": "Crusades",
-  "Cunha Fidié": "~Cunha Fidié",
+  "Cunha Fidié": "~João José da Cunha Fidié",
   "Cuthbert Collingwood": "Cuthbert Collingwood, 1st Baron Collingwood",
   "Cyprian Bystram": "~Cyprian Bystram",
   "Cyprian Kreutz": "Cyprian Belzig von Kreutz",
@@ -7124,6 +11055,7 @@
   "David Ankarloo": "~David Ankarloo",
   "David Bek": "Davit Bek",
   "David Blair (British Army)": "~David Blair",
+  "David D. Porter": "David Dixon Porter",
   "David Fraser (Canadian)": "David Fraser (Canadian general)",
   "David Fraser (military officer)": "David Fraser (Canadian general)",
   "David G. Farragut": "David Farragut",
@@ -7251,7 +11183,7 @@
   "Dom Francisco de Pardo": "~Dom Francisco de Pardo",
   "Dom Justo Takayama": "Justo Takayama",
   "Dom Paulo Afonso": "~Dom Paulo Afonso",
-  "Dom Pedro Miguel de Almeida Portugal e Vasconcelos": "~Dom Pedro Miguel de Almeida Portugal e Vasconcelos",
+  "Dom Pedro Miguel de Almeida Portugal e Vasconcelos": "~Pedro Miguel de Almeida Portugal e Vasconcelos",
   "Domhnall of Islay, Lord of the Isles": "Donald of Islay, Lord of the Isles",
   "Domingo Reaño": "~Domingo Reaño",
   "Domingo de Ugartechea": "Domingo Ugartechea",
@@ -7336,6 +11268,7 @@
   "Edward Harris Greathed": "Edward Greathed",
   "Edward Hawke": "Edward Hawke, 1st Baron Hawke",
   "Edward Hobart Seymour": "Edward Seymour (Royal Navy officer)",
+  "Edward Hughes (admiral)": "Edward Hughes (Royal Navy officer)",
   "Edward Hungerford (Roundhead)": "Edward Hungerford (died 1648)",
   "Edward Hutton (army)": "Edward Hutton (British Army officer)",
   "Edward I of England": "Edward I",
@@ -7348,6 +11281,7 @@
   "Edward Marcus Despard": "Edward Despard",
   "Edward Markiewicz": "~Edward Markiewicz",
   "Edward Monnox": "~Edward Monnox",
+  "Edward Neville Syfret": "Neville Syfret",
   "Edward Ord": "E. O. C. Ord",
   "Edward Pellew": "Edward Pellew, 1st Viscount Exmouth",
   "Edward R. S. Canby": "Edward Canby",
@@ -7359,6 +11293,7 @@
   "Edward, the Black Prince": "Edward the Black Prince",
   "Edwin M. Stanton": "Edwin Stanton",
   "Edwin Sunkel": "~Edwin Sunkel",
+  "Edwin V. Sumner": "Edwin Vose Sumner",
   "Edwin von Manteuffel": "Edwin Freiherr von Manteuffel",
   "Egdi Hatungimana": "~Egdi Hatungimana",
   "Egor Zelenin": "~Egor Zelenin",
@@ -7409,9 +11344,11 @@
   "Emmanouil Zymvrakakis (Army general)": "Emmanouil Zymvrakakis (army general)",
   "Emmanuel T. Bautista": "Emmanuel Bautista",
   "Emmanuel de Grouchy": "Emmanuel de Grouchy, marquis de Grouchy",
+  "Emmanuel, marquis de Grouchy": "Emmanuel de Grouchy, marquis de Grouchy",
   "Emmanuel-Armand de Richelieu, duc d'Aiguillon": "Emmanuel Armand de Vignerot du Plessis, Duke of Aiguillon",
   "Emperor Otto II": "Otto II, Holy Roman Emperor",
   "Emperor Valerian": "Valerian (emperor)",
+  "Emperor of Ethiopia": "",
   "English Commonwealth": "Commonwealth of England",
   "English East India Company": "East India Company",
   "English expedition to France (1562-1563)": "English expedition to France (1562–1563)",
@@ -7500,7 +11437,7 @@
   "Eustace III, Count of Boulogne": "Eustace III of Boulogne",
   "Eustache Kakudji": "~Eustache Kakudji",
   "Eutiquio Munguia": "~Eutiquio Munguia",
-  "Eutiquio Munguía": "~Eutiquio Munguía",
+  "Eutiquio Munguía": "~Eutiquio Munguia",
   "Everard III of Breteuil": "~Everard III of Breteuil",
   "Evgeni Nikolaevich Sergeyev": "~Evgeni Nikolaevich Sergeyev",
   "Evgeny Aleksandrovich Radkevich": "Evgeny Radkevich",
@@ -7555,6 +11492,7 @@
   "Fazlullah (militant leader)": "Fazlullah Hayat",
   "Fazıl Ahmed Pasha": "Köprülüzade Fazıl Ahmed Pasha",
   "Federales (Argentina)": "Federalist Party (Argentina)",
+  "Federico Carlos Gravina y Nápoli": "Federico Gravina",
   "Federico II Gonzaga, Duke of Mantua": "Federico II Gonzaga of Mantua",
   "Federico II di Vaudémont": "Frederick II, Count of Vaudémont",
   "Federico Veterani": "~Federico Veterani",
@@ -7567,6 +11505,7 @@
   "Feliks Jaworski": "~Feliks Jaworski",
   "Felipe Camarão": "Filipe Camarão",
   "Felix Dornheim": "~Felix Dornheim",
+  "Felix Kirk Zollicoffer": "Felix Zollicoffer",
   "Felix O'Neil": "~Felix O'Neil",
   "Fenarioğlu Ahmed Pasha": "~Fenarioğlu Ahmed Pasha",
   "Feng Ting": "~Feng Ting",
@@ -7596,12 +11535,14 @@
   "Fevzi Pasha": "Fevzi Çakmak",
   "Fez offensive": "Fez Offensive",
   "Fidas": "~Fidas",
+  "Fidel Davila": "Fidel Dávila Arrondo",
   "Fidel Dávila": "Fidel Dávila Arrondo",
   "Fifth Expedition (Somaliland)": "Somaliland campaign (1920)",
   "Fight at Pesmes": "Battle of Pesmes",
   "File:Pohonia.svg": "~File:Pohonia.svg",
   "Filip Obuchowicz": "~Filip Obuchowicz",
   "Filipe de Brito": "Filipe de Brito e Nicote",
+  "Filipp Ivanovich Golikov": "Filipp Golikov",
   "Filipp Oktyabrskiy": "Filipp Oktyabrsky",
   "Filippo Scolari": "Pippo Spano",
   "Fillippo Sanudo": "~Fillippo Sanudo",
@@ -7675,6 +11616,7 @@
   "Francesco II Gonzaga, Marquis of Mantua": "Francesco II Gonzaga of Mantua",
   "Francesco II Pico": "Francesco II Pico della Mirandola",
   "Francesco Sforza": "Francesco I Sforza",
+  "Franchet d'Espèrey": "Louis Franchet d'Espèrey",
   "Francis Favrat": "~Francis Favrat",
   "Francis Forde (army officer)": "Francis Forde (East India Company officer)",
   "Francis Jeffrey Dickens": "Francis Dickens",
@@ -7702,6 +11644,7 @@
   "Francisco Madero": "Francisco I. Madero",
   "Francisco Menéndez (black soldier)": "Francisco Menéndez (Black soldier)",
   "Francisco Moreno Fernández (vice admiral)": "~Francisco Moreno Fernández",
+  "Francisco Naranjo": "",
   "Francisco Pareja (sailor)": "~Francisco Pareja",
   "Francisco Pereira Velho": "~Francisco Pereira Velho",
   "Francisco Rodriguez (Spanish army)": "~Francisco Rodriguez",
@@ -7720,7 +11663,7 @@
   "Francisco de Paula María Baso Copons y Navia": "Francisco Copons y Navia",
   "Francisco de Saucedo": "~Francisco de Saucedo",
   "Francisco de Torres": "~Francisco de Torres",
-  "Francisco de Tutavilla y del Rufo": "~Francisco de Tutavilla y del Rufo",
+  "Francisco de Tutavilla y del Rufo": "Francisco de Tutavilla y del Rufo, Duque de San Germán",
   "Francisco de Valdés": "~Francisco de Valdés",
   "Francisco de la Vega": "~Francisco de la Vega",
   "Franciszek Gałecki": "~Franciszek Gałecki",
@@ -7759,6 +11702,8 @@
   "François Louis de Rousselet, Marquis de Châteaurenault": "François Louis Rousselet de Châteaurenault",
   "François Page": "Théogène François Page",
   "François Philippe de Latour-Foissac": "~François Philippe de Latour-Foissac",
+  "François Sebastien Charles Joseph de Croix, Count of Clerfayt": "François Sébastien Charles Joseph de Croix, Count of Clerfayt",
+  "François Sébastien de Croix de Clerfayt": "François Sébastien Charles Joseph de Croix, Count of Clerfayt",
   "François Séverin Marceau-Desgraviers": "François Séverin Marceau",
   "François V de Beauharnais": "François de Beauharnais (1714–1800)",
   "François de Bourbon, Count of Enghien": "François, Count of Enghien",
@@ -7768,6 +11713,8 @@
   "François de Schonamille": "~François de Schonamille",
   "François de Vendôme, Duc de Beaufort": "François de Vendôme, duc de Beaufort",
   "François de Vendôme, Duke of Beaufort": "François de Vendôme, duc de Beaufort",
+  "François-Athanase Charette de La Contrie": "François de Charette",
+  "François-Athanase Charette de la Contrie": "François de Charette",
   "François-Joseph Alexandre Letourneur": "~François-Joseph Alexandre Letourneur",
   "François-Joseph Paul, Comte de Grasse-Tilly": "François Joseph Paul de Grasse",
   "François-Joseph Westermann": "François Joseph Westermann",
@@ -7777,6 +11724,7 @@
   "Frederick August I, Elector of Saxony": "Augustus II the Strong",
   "Frederick Augustus Thesiger, 2nd Baron Chelmsford": "Frederic Thesiger, 2nd Baron Chelmsford",
   "Frederick Bryant": "Frederick Howard Bryant",
+  "Frederick Dobson Middleton": "Frederick Middleton",
   "Frederick Francis II, Grand Duke of Mecklenburg": "Frederick Francis II",
   "Frederick Francis II, Grand Duke of Mecklenburg-Schwerin": "Frederick Francis II",
   "Frederick Henry of Orange": "Frederick Henry, Prince of Orange",
@@ -7827,6 +11775,8 @@
   "Friedrich Adolf von Kalckreuth": "Friedrich Adolf, Count von Kalckreuth",
   "Friedrich Carl zu Stolberg-Gedern": "Frederick Charles, Prince of Stolberg-Gedern",
   "Friedrich Franz II, Grand Duke of Mecklenburg-Schwerin": "Frederick Francis II",
+  "Friedrich Franz Xaver Prince of Hohenzollern-Hechingen": "Prince Friedrich Franz Xaver of Hohenzollern-Hechingen",
+  "Friedrich III of Germany (Hohenzollern)": "Frederick III, German Emperor",
   "Friedrich Kappler": "~Friedrich Kappler",
   "Friedrich Ludwig von Wrede": "~Friedrich Ludwig von Wrede",
   "Friedrich Siebel": "~Friedrich Siebel",
@@ -7835,6 +11785,7 @@
   "Friedrich von Arentschildt": "~Friedrich von Arentschildt",
   "Friedrich von Bülow": "Friedrich Wilhelm Freiherr von Bülow",
   "Friedrich von Haseldorf": "~Friedrich von Haseldorf",
+  "Friedrich von Hotze": "Friedrich Freiherr von Hotze",
   "Friedrich von Löwenburg": "~Friedrich von Löwenburg",
   "Friedrich von Salmuth": "~Friedrich von Salmuth",
   "Friedrich von Tiefenbach": "~Friedrich von Tiefenbach",
@@ -7872,6 +11823,7 @@
   "Félix María Calleja": "Félix María Calleja del Rey",
   "Félix Pareja Mesa": "~Félix Pareja Mesa",
   "Fínghin Mac Carthaigh": "Finghin Mac Cárthaigh",
+  "G. F. Gorringe": "George Gorringe",
   "G. V. Rosen": "~G. V. Rosen",
   "G.M. Bobrowski": "~G.M. Bobrowski",
   "G.V. Ravipriya": "~G.V. Ravipriya",
@@ -7911,6 +11863,7 @@
   "Ganda Singh Dhillon": "Ganda Singh Bhangi",
   "Ganja, Azerbaijan": "",
   "Gans Vostromirsky": "~Gans Vostromirsky",
+  "Garad": "",
   "Garad Hirabu Goita Tedros": "Garad Hirabu Goita Tedros Al Somali",
   "Garad Matan": "Matan ibn Uthman Al Somali",
   "García Hurtado de Mendoza, Marquis of Cañete": "García Hurtado de Mendoza, 5th Marquis of Cañete",
@@ -7952,7 +11905,7 @@
   "General Charles Cornwallis": "Charles Cornwallis, 1st Marquess Cornwallis",
   "General Desfarges": "Marshal Desfarges",
   "General Las Minas": "Jaime de Guzmán-Dávalos y Spínola",
-  "General Miguel Ponte": "~General Miguel Ponte",
+  "General Miguel Ponte": "Miguel Ponte",
   "General Obdam": "Jacob van Wassenaer Obdam (younger)",
   "General Ségur": "Henri François, comte de Ségur",
   "General of the Artillery (Austria)": "",
@@ -7983,6 +11936,7 @@
   "George Brydges Rodney, 1st Baron Rodney": "George Rodney, 1st Baron Rodney",
   "George Burdon (Royal Navy officer)": "~George Burdon",
   "George C. Kenney": "George Kenney",
+  "George Collinsworth": "George Morse Collinsworth",
   "George Courtenay (Royal Navy officer)": "~George Courtenay",
   "George E. Pickett": "George Pickett",
   "George Evans Stewart": "George E. Stewart",
@@ -8165,6 +12119,7 @@
   "Grigory Mikhaylovich Semyonov": "Grigory Semyonov (general)",
   "Gruffydd ap Rhys": "Gruffudd ap Rhys",
   "Gu Cheng (Three Kingdoms)": "Gu Cheng (Eastern Wu)",
+  "Guam Wing": "Guanwen",
   "Guardia Civil": "Civil Guard (Spain)",
   "Guelphs": "Guelphs and Ghibellines",
   "Guglielmo Spicacci": "~Guglielmo Spicacci",
@@ -8181,7 +12136,7 @@
   "Guillaume de Bette": "Guillaume de Bette, 1st Marquess of Lede",
   "Guillaume de Lamboy": "Guillaume de Lamboy, Baron of Cortesheim",
   "Guillaume de Lamboy, baron of Cortesheim": "Guillaume de Lamboy, Baron of Cortesheim",
-  "Guillaume de Lede": "~Guillaume de Lede",
+  "Guillaume de Lede": "Guillaume de Bette, 1st Marquess of Lede",
   "Guillaume de Loos": "~Guillaume de Loos",
   "Guillaume de Penhoët": "~Guillaume de Penhoët",
   "Guillaume de Sonnac": "William of Sonnac",
@@ -8241,6 +12196,7 @@
   "Habsburg Croatia": "Kingdom of Croatia (Habsburg)",
   "Habsburg Empire": "Habsburg monarchy",
   "Habsburg Monarchy": "Habsburg monarchy",
+  "Habte Giyorgis": "Habte Giyorgis Dinagde",
   "Hachisuka Koroku": "Hachisuka Masakatsu",
   "Hachiya Sadatsugu": "~Hachiya Sadatsugu",
   "Hacı Halil Pasha": "Haji Halil Pasha",
@@ -8250,7 +12206,7 @@
   "Hadim Sinan Pasha": "Hadım Sinan Pasha",
   "Hadim Suleiman Pasha": "Hadım Suleiman Pasha",
   "Hadj Mustapha": "~Hadj Mustapha",
-  "Hadj Mustapha Dey": "~Hadj Mustapha Dey",
+  "Hadj Mustapha Dey": "~Hadj Mustapha",
   "Hadım Ali Pasha of Buda": "~Hadım Ali Pasha of Buda",
   "Hadži Mustafa Pasha": "Hadji Mustafa Pasha",
   "Hafiz Abdul Majeed": "~Hafiz Abdul Majeed",
@@ -8259,11 +12215,12 @@
   "Haidar al-Abadi": "Haider al-Abadi",
   "Haile Selassie I of Ethiopia": "Haile Selassie",
   "Haim Bar Lev": "Haim Bar-Lev",
-  "Haji": "Hajji",
+  "Haji": "",
   "Haji Imdadullah Muhajir Makki": "Imdadullah Muhajir Makki",
   "Haji Nika": "~Haji Nika",
   "Hajikano Den'emon": "~Hajikano Den'emon",
   "Hajjaj ibn Yusuf": "Al-Hajjaj ibn Yusuf",
+  "Hajji": "",
   "Hajrulla Misini": "~Hajrulla Misini",
   "Hake Gandalfsson": "~Hake Gandalfsson",
   "Hakim Khan Sur": "Hakim Khan Suri",
@@ -8290,6 +12247,7 @@
   "Hans Georg Kauffer": "~Hans Georg Kauffer",
   "Hans Georg Leijon": "~Hans Georg Leijon",
   "Hans Helgesen": "~Hans Helgesen",
+  "Hans Henric von Essen (1755–1824)": "Hans Henric von Essen",
   "Hans Henrik Gripenberg": "~Hans Henrik Gripenberg",
   "Hans Henrik von Tiesenhausen": "~Hans Henrik von Tiesenhausen",
   "Hans Joachim von Ziethen": "Hans Joachim von Zieten",
@@ -8410,6 +12368,7 @@
   "Henry Botham": "~Henry Botham",
   "Henry C. Flint": "~Henry C. Flint",
   "Henry Casimir II, Prince of Nassau-Dietz": "Henry Casimir II of Nassau-Dietz",
+  "Henry Chipembere": "Henry Masauko Blasius Chipembere",
   "Henry Clinton (1730–1795)": "Henry Clinton (British Army officer, born 1730)",
   "Henry Clinton (1738–1795)": "Henry Clinton (British Army officer, born 1730)",
   "Henry Clinton (American War of Independence)": "Henry Clinton (British Army officer, born 1730)",
@@ -8419,6 +12378,7 @@
   "Henry Franklin Kitchener, Viscount Broome": "~Henry Franklin Kitchener, Viscount Broome",
   "Henry Fuller Maitland Wilson": "Henry Wilson (British Army officer, born 1859)",
   "Henry G. Leonard, Jr": "~Henry G. Leonard, Jr",
+  "Henry George Chauvel": "Harry Chauvel",
   "Henry Godwin (Army officer)": "Henry Godwin (British Army officer)",
   "Henry H. Stevens": "~Henry H. Stevens",
   "Henry Hamilton (governor)": "Henry Hamilton (colonial administrator)",
@@ -8576,11 +12536,13 @@
   "Hue Massacre": "Massacre at Huế",
   "Hug II of Empúries": "Hugh II of Empúries",
   "Hugh Earl": "~Hugh Earl",
+  "Hugh Foot": "Hugh Foot, Baron Caradon",
   "Hugh Henry Rose, 1st Baron Strathnairn": "Hugh Rose, 1st Baron Strathnairn",
   "Hugh I, Count of Empúries": "Hugh I of Empúries",
   "Hugh II of Saint Omer": "Hugh II of Saint-Omer",
   "Hugh III  of Burgundy": "Hugh III of Burgundy",
   "Hugh IV, Duke of Burgundy": "Hugh IV of Burgundy",
+  "Hugh Kilpatrick": "Hugh Judson Kilpatrick",
   "Hugh Mackay (general)": "Hugh Mackay (Scottish general)",
   "Hugh O'Neill, 2nd Earl of Tyrone": "Hugh O'Neill, Earl of Tyrone",
   "Hugh Pierrepont": "Hugues de Pierrepont",
@@ -8786,7 +12748,7 @@
   "Ivan Skorobagatko": "~Ivan Skorobagatko",
   "Ivan Sratsimir": "Ivan Sratsimir of Bulgaria",
   "Ivan Svirhovsky": "~Ivan Svirhovsky",
-  "Ivan Vasilievich Shuysky": "Shuysky",
+  "Ivan Vasilievich Shuysky": "",
   "Ivan Vasiliyevich": "~Ivan Vasiliyevich",
   "Ivan Veshnyakov": "~Ivan Veshnyakov",
   "Ivan Yefimovich Petrov": "Ivan Petrov (army general)",
@@ -8831,6 +12793,7 @@
   "Jacopo dal Verme": "Jacopo Dal Verme",
   "Jacques Alexandre Allix de Vaux": "~Jacques Alexandre Allix de Vaux",
   "Jacques Ferdinand Planche": "~Jacques Ferdinand Planche",
+  "Jacques Hamelin": "Jacques Félix Emmanuel Hamelin",
   "Jacques Henri de Durfort de Duras": "Jacques Henri de Durfort, 1st Duke of Duras",
   "Jacques MacDonald": "Étienne Macdonald",
   "Jacques Mathurin Lafosse": "~Jacques Mathurin Lafosse",
@@ -8841,6 +12804,7 @@
   "Jacques d'Albon, Seigneur de Saint André": "Jacques d'Albon",
   "Jacques de la Brosse": "Jacques de La Brosse",
   "Jacques de la Palice": "Jacques de La Palice",
+  "Jacques-Francois Menou": "Jacques-François Menou",
   "Jacques-Mélanie Rondeau": "~Jacques-Mélanie Rondeau",
   "Jacques-Nompar de Caumont, duc de la Force": "Jacques Nompar de Caumont, 1st Duke of La Force",
   "Jahan Khan Popalzai": "Jahan Khan (Afghan general)",
@@ -8893,6 +12857,7 @@
   "James Montgomery (colonel)": "James Montgomery (soldier)",
   "James Murray (Quebec governor)": "James Murray (British Army officer, born 1721)",
   "James O. Rice": "~James O. Rice",
+  "James Outram (British officer)": "Sir James Outram, 1st Baronet",
   "James P. Major": "James Patrick Major",
   "James Parker (Medal of Honor)": "James Parker (general)",
   "James Perrigo": "~James Perrigo",
@@ -8928,6 +12893,7 @@
   "Jan Jakub Meyen": "~Jan Jakub Meyen",
   "Jan Kazimierz Sapieha the Elder": "Jan Kazimierz Sapieha",
   "Jan Kazimierz Sapieha the Younger": "Kazimierz Jan Sapieha",
+  "Jan Kemp (South African)": "Jan Kemp (general)",
   "Jan Kuli Bayan Kuli": "~Jan Kuli Bayan Kuli",
   "Jan Městecký of Opočno": "~Jan Městecký of Opočno",
   "Jan Pilecki": "~Jan Pilecki",
@@ -9005,6 +12971,7 @@
   "Jean Richer (naval officer)": "~Jean Richer",
   "Jean Thierry Dumont, Comte de Gages": "Jean Thierry du Mont, comte de Gages",
   "Jean Victor Moreau": "Jean Victor Marie Moreau",
+  "Jean de Dieu Soult": "Jean-de-Dieu Soult",
   "Jean de Gauchier": "~Jean de Gauchier",
   "Jean de Joinville": "John of Joinville",
   "Jean de Montigny (Dutch rebel)": "~Jean de Montigny",
@@ -9019,6 +12986,7 @@
   "Jean-Joseph Dessolles": "Jean Joseph Dessolles, 1st Marquis Dessolles",
   "Jean-Louis de Bussy-Rabutin": "~Jean-Louis de Bussy-Rabutin",
   "Jean-Pierre Marie Lavalette du Verdier": "~Jean-Pierre Marie Lavalette du Verdier",
+  "Jeannot de Moncey": "Bon-Adrien Jeannot de Moncey",
   "Jeffery Amherst": "Jeffery Amherst, 1st Baron Amherst",
   "Jembulat Boletoqo": "Jembulat Boletuqo",
   "Jeong Gi-ryong": "Chŏng Kiryong",
@@ -9111,6 +13079,7 @@
   "Johannes von Baysen": "Jan Bażyński",
   "Johannes von Hohenlohe": "~Johannes von Hohenlohe",
   "John Adolphus of Schleswig-Holstein-Sonderburg-Plön": "John Adolphus, Duke of Schleswig-Holstein-Sonderburg-Plön",
+  "John B. Clark Jr.": "John Bullock Clark Jr.",
   "John B. Hood": "John Bell Hood",
   "John Birch (soldier)": "John Birch (Roundhead)",
   "John Boyd (Loyalist)": "~John Boyd",
@@ -9130,6 +13099,7 @@
   "John Coming Ball": "~John Coming Ball",
   "John Comyn, 3rd Earl of Buchan": "John Comyn, Earl of Buchan",
   "John Cornwall, Baron Fanhope": "John Cornwall, 1st Baron Fanhope",
+  "John Croxton": "John T. Croxton",
   "John Dale (sailor)": "~John Dale",
   "John Davidson (general)": "John Wynn Davidson",
   "John Doukas (caesar)": "John Doukas (Caesar)",
@@ -9137,6 +13107,7 @@
   "John Ernest I, Duke of Saxe-Weimar": "John Ernest I of Saxe-Weimar",
   "John Ernst of Nassau-Weilburg": "Johann Ernst, Count of Nassau-Weilburg",
   "John Erskine, 6th Earl of Mar": "John Erskine, Earl of Mar (1675–1732)",
+  "John F. Philips": "John Finis Philips",
   "John Field (brigadier)": "John Field (Australian Army officer)",
   "John FitzAlan, 14th Earl of Arundel": "John Fitzalan, 7th Earl of Arundel",
   "John FitzGerald, 1st Baron Desmond": "John FitzThomas, 1st Baron Desmond",
@@ -9144,6 +13115,7 @@
   "John Forbes (general in the Portuguese service)": "John Forbes (Portuguese general)",
   "John Frederick I, Elector of Saxony": "John Frederick I of Saxony",
   "John Fullerton Evetts": "John Evetts",
+  "John G. Parke": "John Parke",
   "John George I, Elector of Saxony": "John George I of Saxony",
   "John George III, Elector of Saxony": "John George III of Saxony",
   "John George Walters Clark": "George Clark (British Army officer)",
@@ -9252,6 +13224,8 @@
   "Joscelin III": "Joscelin III of Edessa",
   "Joscelin III, Count of Edessa": "Joscelin III of Edessa",
   "Jose Ignacio Paua": "José Ignacio Paua",
+  "Jose Mazarredo y Salazar": "José de Mazarredo y Salazar",
+  "Jose de Lachambre": "José de Lachambre",
   "Jose de Mazarredo y Salazar": "José de Mazarredo y Salazar",
   "Josef Dietrich": "Sepp Dietrich",
   "Josef Stockard von Bernkopf": "~Josef Stockard von Bernkopf",
@@ -9276,13 +13250,14 @@
   "Joseph O'Donnell (younger)": "Joseph O'Donnell y Anhetan",
   "Joseph Wenzel I, Prince of Liechtenstein": "Joseph Wenzel I of Liechtenstein",
   "Joseph de Monbeton de Brouillan de Saint-Ovide": "~Joseph de Monbeton de Brouillan de Saint-Ovide",
-  "Joseph Édouard de La Motte Rouge": "~Joseph Édouard de La Motte Rouge",
+  "Joseph Édouard de La Motte Rouge": "Joseph Édouard de la Motte-Rouge",
   "Joseph-Antoine Le Febvre de la Barre": "Antoine Lefèbvre de La Barre",
   "Joseph-David, Count of Sade": "~Joseph-David, Count of Sade",
   "Joseph-Marie Budes de Guébriant": "~Joseph-Marie Budes de Guébriant",
   "Joseph-Michel Legardeur de Croisille et de Montesson": "~Joseph-Michel Legardeur de Croisille et de Montesson",
   "Joseph-Pierre de Vigny": "~Joseph-Pierre de Vigny",
   "Josias Rantzau": "Josias von Rantzau",
+  "Josias of Coburg": "Prince Josias of Saxe-Coburg-Saalfeld",
   "Josip Tomšić": "~Josip Tomšić",
   "José António Azevedo e Lemos": "~José António Azevedo e Lemos",
   "José Artigas": "José Gervasio Artigas",
@@ -9380,6 +13355,7 @@
   "Juan Pablo López (politician)": "~Juan Pablo López",
   "Juan Pablo Umanzor": "~Juan Pablo Umanzor",
   "Juan Pizarro II": "Juan Pizarro (conquistador)",
+  "Juan Rius Rivera": "Juan Ríus Rivera",
   "Juan Rodriguez de Castañeda": "~Juan Rodriguez de Castañeda",
   "Juan Williams Rebolledo": "Williams Rebolledo",
   "Juan de Andía": "~Juan de Andía",
@@ -9403,6 +13379,7 @@
   "Jules Bergeret": "~Jules Bergeret",
   "Jules Évenou": "~Jules Évenou",
   "Julian Byng": "Julian Byng, 1st Viscount Byng of Vimy",
+  "Julian H.G. Byng, Viscount Byng of Vimy": "Julian Byng, 1st Viscount Byng of Vimy",
   "Julian Romero": "Julián Romero",
   "Julian W. Cunningham": "Julian Cunningham",
   "Julian the Apostate": "Julian (emperor)",
@@ -9423,6 +13400,7 @@
   "Justo Arteaga Cuevas": "Justo Arteaga",
   "Justus (magister militum)": "~Justus",
   "János Móga": "~János Móga",
+  "Józef Antoni Poniatowski": "Józef Poniatowski",
   "Józef Haller de Hallenburg": "Józef Haller",
   "Józef Lasocki": "Józef Adam Lasocki",
   "Józef Miniewski": "~Józef Miniewski",
@@ -9481,6 +13459,7 @@
   "Karl Karlovich von Ungern-Sternberg": "~Karl Karlovich von Ungern-Sternberg",
   "Karl Krabbe": "~Karl Krabbe",
   "Karl Lucich": "~Karl Lucich",
+  "Karl Mack von Lieberich": "Karl Mack von Leiberich",
   "Karl Pflaum": "~Karl Pflaum",
   "Karl Wilhelm Friedrich August Leopold, Count von Werder": "August von Werder",
   "Karl Wilhelm Malm": "~Karl Wilhelm Malm",
@@ -9528,7 +13507,7 @@
   "Khamis (prince)": "~Khamis",
   "Khan Kuli Bayan Kuli": "~Khan Kuli Bayan Kuli",
   "Khazar": "Khazars",
-  "Kheiri": "~Kheiri",
+  "Kheiri": "~Kheiri Bey",
   "Khem Nayak": "Varunakulattan",
   "Khmelnytskyi Uprising": "Khmelnytsky Uprising",
   "Khour II": "Gayur-khan",
@@ -9546,7 +13525,9 @@
   "Kikkawa Okitsune": "~Kikkawa Okitsune",
   "Kikkawa Tsuneie": "~Kikkawa Tsuneie",
   "Kikuchi Taketoshi": "~Kikuchi Taketoshi",
+  "Kiladar": "",
   "Kilmichael Ambush": "Kilmichael ambush",
+  "Kilwa Sultanate": "",
   "Kim Bang-gyeong": "~Kim Bang-gyeong",
   "Kim Dae-shik": "~Kim Dae-shik",
   "Kim Jwa-jin": "Kim Chwajin",
@@ -9696,6 +13677,7 @@
   "Laelii": "Laelia gens",
   "Lake Chad attack": "List of terrorist incidents in Niger",
   "Lakhmids": "Lakhmid kingdom",
+  "Laksamana": "",
   "Lal Chand Halwai": "~Lal Chand Halwai",
   "Lam Son uprising": "Lam Sơn uprising",
   "Lambert Iheanacho": "~Lambert Iheanacho",
@@ -9781,6 +13763,7 @@
   "Liberty Boys": "",
   "Libyan Arab Jamahiriya": "History of Libya under Muammar Gaddafi",
   "Libyan National Army": "Libyan Arab Armed Forces",
+  "Licerio Geronimo": "Licerio Gerónimo",
   "Licinia (gens)": "Licinia gens",
   "Lieutenant Colonel Fleckenstein": "~Lieutenant Colonel Fleckenstein",
   "Lindsay McDonald Sylvester": "~Lindsay McDonald Sylvester",
@@ -9863,6 +13846,7 @@
   "Louis Nicolas Davout": "Louis-Nicolas Davout",
   "Louis Philippe": "Louis Philippe I",
   "Louis Sapinaud de La Verrie": "~Louis Sapinaud de La Verrie",
+  "Louis Suchet": "Louis-Gabriel Suchet",
   "Louis V of Germany": "Louis IV, Holy Roman Emperor",
   "Louis V, Duke of Bavaria": "Louis V of Bavaria",
   "Louis VII, Duke of Bavaria": "Louis VII of Bavaria",
@@ -10026,6 +14010,7 @@
   "Mahan Singh Sukerchakia": "Maha Singh",
   "Maharaja Lingga Buana": "",
   "Maharaja Ranjit Singh": "Ranjit Singh",
+  "Maharaja of Patiala": "",
   "Mahayadin Ghori": "~Mahayadin Ghori",
   "Mahbuzan": "~Mahbuzan",
   "Mahdi Sultan": "~Mahdi Sultan",
@@ -10081,6 +14066,8 @@
   "Manuel Alberto Freire de Andrade y Armijo": "Manuel Freire de Andrade",
   "Manuel Armiñán": "~Manuel Armiñán",
   "Manuel Iturralde": "Manuel Iturralde-Vinent",
+  "Manuel Luís Osório": "Manuel Luís Osório, Marquis of Erval",
+  "Manuel Luís Osório, Marquis of Herval": "Manuel Luís Osório, Marquis of Erval",
   "Manuel Montoya (Spanish officer)": "~Manuel Montoya",
   "Manuel Núñez Gaona": "~Manuel Núñez Gaona",
   "Manuel O'Doyle": "~Manuel O'Doyle",
@@ -10148,6 +14135,8 @@
   "Marquis of Mondéjar": "~Marquis of Mondéjar",
   "Marquis of Nisa": "Count of Vidigueira",
   "Marquis of Villena-Escalona": "Juan Manuel Fernández Pacheco, 8th Duke of Escalona",
+  "Marshal Claude Victor": "Claude-Victor Perrin",
+  "Marshal Nicholas Oudinot": "Nicolas Oudinot",
   "Marshal Soult": "Jean-de-Dieu Soult",
   "Marshal of France": "",
   "Martab Khan": "~Martab Khan",
@@ -10242,6 +14231,7 @@
   "Men Rodríguez de Biedma": "~Men Rodríguez de Biedma",
   "Menander Singh": "~Menander Singh",
   "Mendonça Furtado": "~Mendonça Furtado",
+  "Menelik II of Ethiopia": "Menelik II",
   "Mengesha Yohannes": "Ras Mengesha Yohannes",
   "Menides": "~Menides",
   "Menikos": "~Menikos",
@@ -10306,6 +14296,7 @@
   "Mikhail Cherkashenin": "~Mikhail Cherkashenin",
   "Mikhail Dieterichs": "Mikhail Diterikhs",
   "Mikhail Fyodorovich (posadnik)": "~Mikhail Fyodorovich",
+  "Mikhail Golenishchev-Kutuzov": "Mikhail Kutuzov",
   "Mikhail Ivanov": "",
   "Mikhail Ivanovich Leontiev": "~Mikhail Ivanovich Leontiev",
   "Mikhail Konyaev": "~Mikhail Konyaev",
@@ -10313,13 +14304,13 @@
   "Mikhail Mikhailovich Golitsyn (Field Marshal)": "Mikhail Mikhailovich Golitsyn (field marshal)",
   "Mikhail Nikolaevich Leontyev": "~Mikhail Nikolaevich Leontyev",
   "Mikhail Petrovich Petrov (general)": "Mikhail Petrov (general)",
-  "Mikhail Vorotynsky": "Vorotynsky",
+  "Mikhail Vorotynsky": "",
   "Mikhailo Ramatsky": "~Mikhailo Ramatsky",
   "Mikio Uemura": "~Mikio Uemura",
   "Mikoda Masaharu": "~Mikoda Masaharu",
   "Mikołaj \"the Red\" Radziwiłł": "Mikołaj Radziwiłł the Red",
   "Mikołaj Chodecki": "~Mikołaj Chodecki",
-  "Mikołaj Judycki": "~Mikołaj Judycki",
+  "Mikołaj Judycki": "~Mikołaj Władysław Judycki",
   "Mikołaj Potocki (general)": "~Mikołaj Potocki",
   "Mikołaj Tyszkowski": "~Mikołaj Tyszkowski",
   "Mikuláš Sokol of Lamberg": "Mikuláš Sokol of Lamberk",
@@ -10430,6 +14421,7 @@
   "Mr de Vertesalle": "~Mr de Vertesalle",
   "Mr. Hargreave": "~Mr. Hargreave",
   "Mr. Walterer": "~Mr. Walterer",
+  "Mstislavsky": "",
   "Mu'izz al-Din": "Muhammad of Ghor",
   "Muatez Billah": "~Muatez Billah",
   "Mucojo attack": "2024 Mucojo attack",
@@ -10488,6 +14480,7 @@
   "Murakami Yoshiaki": "~Murakami Yoshiaki",
   "Murat-beg Tardić": "Murat Bey Tardić",
   "Murayama Yoshitada": "~Murayama Yoshitada",
+  "Murray of Aberscross": "",
   "Murtala Mohammed": "Murtala Muhammed",
   "Murza": "",
   "Musa Molo": "Mussa Moloh",
@@ -10596,6 +14589,7 @@
   "Navraz": "~Navraz",
   "Nawab Ali Mohammad Khan Khakwani": "Ali Mohammad Khakwani",
   "Nawab Hafiz Ahmad Khan Sadozai": "~Nawab Hafiz Ahmad Khan Sadozai",
+  "Nawab Muzaffar Khan": "Muzaffar Khan Sadozai",
   "Nawab of Arcot": "",
   "Nawab of the Carnatic": "",
   "Nayakas of Keladi": "",
@@ -10604,9 +14598,10 @@
   "Nazim Pasha": "Nazım Pasha",
   "Ne-shé": "~Ne-shé",
   "Nebuchadrezzar II": "Nebuchadnezzar II",
+  "Negus": "",
   "Neishi Sheng": "~Neishi Sheng",
   "Nejd Expedition": "Expedition to Najd (1817–1818)",
-  "Nelson Russell (British Army officer)": "~Nelson Russell",
+  "Nelson Russell (British Army officer)": "Nelson Russell",
   "Nelson Soroh": "~Nelson Soroh",
   "Nestor Linnanen": "~Nestor Linnanen",
   "New Iraqi Army": "Iraqi Ground Forces",
@@ -10667,6 +14662,7 @@
   "Nikola Šubić Zrinski": "Nikola IV Zrinski",
   "Nikolai Belyaev (general)": "~Nikolai Belyaev",
   "Nikolai Bredov": "~Nikolai Bredov",
+  "Nikolai Fyodorovich Vatutin": "Nikolai Vatutin",
   "Nikolai Grigorievich Semyonov{{!}}Nikolai Semyonov": "~Nikolai Grigorievich Semyonov{{!}}Nikolai Semyonov",
   "Nikolai Grigorievich von Werden": "~Nikolai Grigorievich von Werden",
   "Nikolai Ivanovich Chorba": "~Nikolai Ivanovich Chorba",
@@ -10683,6 +14679,7 @@
   "Nikolay Liko": "~Nikolay Liko",
   "Nikolay Mikhailovich Kamensky": "Nikolay Kamensky",
   "Nikolay Nikolayevich Raevsky": "Nikolay Raevsky",
+  "Nikolay Vatutin": "Nikolai Vatutin",
   "Nils Ehrenskiöld": "~Nils Ehrenskiöld",
   "Nils Stiernsköld": "~Nils Stiernsköld",
   "Nivelle Offensive": "Nivelle offensive",
@@ -10720,7 +14717,7 @@
   "Nurse Hereford": "~Nurse Hereford",
   "Nusrat Shah": "Nasiruddin Nasrat Shah",
   "Nxele": "Makhanda (prophet)",
-  "Nzinga Ngola Kilombo Kia Kasenda": "~Nzinga Ngola Kilombo Kia Kasenda",
+  "Nzinga Ngola Kilombo Kia Kasenda": "~Kia Kasenda",
   "ONLF": "Ogaden National Liberation Front",
   "Obrad Stišović": "~Obrad Stišović",
   "Ochiai Haruyoshi": "~Ochiai Haruyoshi",
@@ -10782,7 +14779,7 @@
   "Omar N. Bradley": "Omar Bradley",
   "Omar Samatar": "~Omar Samatar",
   "Omar al-Aqta": "Umar al-Aqta",
-  "Omar ben Haddū": "~Omar ben Haddū",
+  "Omar ben Haddū": "~Omar bin Haddu",
   "Omar bin Nars al-Din": "~Omar bin Nars al-Din",
   "Omura Yoshiaki": "Ōmura Yoshiaki",
   "Ondřej Keřský of Řimovice": "~Ondřej Keřský of Řimovice",
@@ -10890,6 +14887,7 @@
   "Osman Ali (Kirghiz)": "~Osman Ali",
   "Osman Gazi": "Osman I",
   "Osman Hajy Marouf": "~Osman Hajy Marouf",
+  "Osman Nuri Paşa": "Osman Nuri Pasha",
   "Ostasio da Polenta": "Da Polenta family",
   "Ostrogothic kingdom": "Ostrogothic Kingdom",
   "Ostrogozhsk–Rossosh Offensive": "Ostrogozhsk–Rossosh offensive",
@@ -10967,8 +14965,10 @@
   "Pascual Alvarez": "Pascual Álvarez",
   "Passerino dei Bonacolsi": "~Passerino dei Bonacolsi",
   "Pathan": "Pashtuns",
+  "Patriarch Sergius I of Constantinople": "Sergius I of Constantinople",
   "Patriarch Timothy IV of Alexandria": "Timothy IV of Alexandria",
   "Patrice de Mac-Mahon": "Patrice de MacMahon",
+  "Patrice de MacMahon, Duke of Magenta": "Patrice de MacMahon",
   "Patrician (ancient Rome)": "",
   "Patricio Montojo": "Patricio Montojo y Pasarón",
   "Patrick Cuningham": "~Patrick Cuningham",
@@ -10997,6 +14997,7 @@
   "Paulo Da Silva of Soyo": "~Paulo Da Silva of Soyo",
   "Paulo do Rego": "~Paulo do Rego",
   "Pausanias of Sparta": "Pausanias (king of Sparta)",
+  "Pavel Alexeyevich Belov": "Pavel Belov",
   "Pavel Andreyevich Shuvalov (1776–1823)": "~Pavel Andreyevich Shuvalov",
   "Pavel Karyagin": "~Pavel Karyagin",
   "Pavel Plehve": "Paul von Plehwe",
@@ -11012,6 +15013,7 @@
   "Pedro Antonio Vélez": "~Pedro Antonio Vélez",
   "Pedro Antonio de Olañeta": "Pedro Antonio Olañeta",
   "Pedro Antônio Nunes": "~Pedro Antônio Nunes",
+  "Pedro Caro, 3rd Marquis of La Romana": "Pedro Caro Sureda, 3rd Marquis of La Romana",
   "Pedro Caro, 3rd Marquis of la Romana": "Pedro Caro Sureda, 3rd Marquis of La Romana",
   "Pedro Constantino da Silva": "~Pedro Constantino da Silva",
   "Pedro Estanislao Ramos": "~Pedro Estanislao Ramos",
@@ -11084,6 +15086,7 @@
   "Peter II, Duke of Brittany": "Peter II of Brittany",
   "Peter J. Osterhaus": "Peter Joseph Osterhaus",
   "Peter J. Schoomaker": "Peter Schoomaker",
+  "Peter Karl Ott von Batorkez": "Peter Karl Ott von Bátorkéz",
   "Peter Khovansky": "~Peter Khovansky",
   "Peter Mikhailovich Kaptzevich": "Peter Kaptzevich",
   "Peter Rich": "~Peter Rich",
@@ -11103,6 +15106,7 @@
   "Petro Sahaidachny": "Petro Konashevych-Sahaidachny",
   "Petru Rareş": "Petru Rareș",
   "Petrus Jacobus Joubert": "Piet Joubert",
+  "Pfuel": "",
   "Pharnabazus (5th century BC)": "Pharnabazus II",
   "Pharnapates": "~Pharnapates",
   "Pharnuches": "~Pharnuches",
@@ -11155,7 +15159,9 @@
   "Pierre de Ménau": "~Pierre de Ménau",
   "Pierre de Ténarre de Grosbois": "~Pierre de Ténarre de Grosbois",
   "Pierre Émile Aubert": "~Pierre Émile Aubert",
+  "Pierre-Antoine, comte Dupont de l'Étang": "Pierre Dupont de l'Étang",
   "Pierre-Louis Prieur": "Pierre Louis Prieur",
+  "Piet Cronje": "Piet Cronjé",
   "Piet De Villers": "~Piet De Villers",
   "Pieter Adriaanszoon van der Werff": "~Pieter Adriaanszoon van der Werff",
   "Pietro Doria": "~Pietro Doria",
@@ -11289,6 +15295,7 @@
   "Qing Dynasty": "Qing dynasty",
   "Qolsharif": "Kul Sharif",
   "Quannah Parker": "Quanah Parker",
+  "Quartermaster": "",
   "Qubaz": "~Qubaz",
   "Queen Nzinga": "Nzinga of Ndongo and Matamba",
   "Queipo de Llano": "Gonzalo Queipo de Llano",
@@ -11396,7 +15403,7 @@
   "Ramón López Rayón": "~Ramón López Rayón",
   "Ramón María Narváez y Campos": "Ramón María Narváez",
   "Ramón Pardiñas": "~Ramón Pardiñas",
-  "Ramón de Castro": "~Ramón de Castro",
+  "Ramón de Castro": "~Ramón de Castro y Gutiérrez",
   "Rani (Slavic tribe)": "Rani (tribe)",
   "Rani of Jhansi": "Lakshmibai, Rani of Jhansi",
   "Ranieri Capocci": "Raniero Capocci",
@@ -11422,6 +15429,7 @@
   "Raymond IV, Count of Toulouse": "Raymond IV of Toulouse",
   "Raymond IV, Count of Tripoli": "Raymond IV of Tripoli",
   "Raymond Marie de Kergariou, Chevalier de Coatles": "~Raymond Marie de Kergariou, Chevalier de Coatles",
+  "Raymond Spruance": "Raymond A. Spruance",
   "Raymond VI, Count of Toulouse": "Raymond VI of Toulouse",
   "Raymond-Roger, Count of Foix": "Raymond-Roger of Foix",
   "Raymonnet de la Guerre": "~Raymonnet de la Guerre",
@@ -11436,7 +15444,7 @@
   "Refik Lendo": "~Refik Lendo",
   "Reginald de Dunstanville, 1st Earl of Cornwall": "Reginald de Dunstanville, Earl of Cornwall",
   "Regulator Movement in North Carolina": "Regulator Movement (North Carolina)",
-  "Reinhold Essen": "~Reinhold Essen",
+  "Reinhold Essen": "~Reinhold-Wilhelm Ivanovich von Essen",
   "Reinhold-Wilhelm Ivanovich von Essen": "~Reinhold-Wilhelm Ivanovich von Essen",
   "Relief of Konstanz (1633)": "Swedish intervention in the Thirty Years' War",
   "Rembald de Voczon": "~Rembald de Voczon",
@@ -11481,6 +15489,7 @@
   "Richard Hewlett (American Revolutionary War)": "Richard Hewlett (military officer)",
   "Richard Houghton (lieutenant)": "~Richard Houghton",
   "Richard Howe": "Richard Howe, Earl Howe",
+  "Richard Howe, 1st Earl Howe": "Richard Howe, Earl Howe",
   "Richard Kellett": "~Richard Kellett",
   "Richard L. Page": "Richard Lucian Page",
   "Richard Lucas (Royal Navy officer)": "~Richard Lucas",
@@ -11491,7 +15500,7 @@
   "Richard Pedder": "~Richard Pedder",
   "Richard Wainwright (Spanish–American War naval officer)": "Richard Wainwright (admiral)",
   "Richard Wales": "~Richard Wales",
-  "Richard d'Alton": "~Richard d'Alton",
+  "Richard d'Alton": "~Richard D'Alton",
   "Richard de Luci": "Richard de Lucy",
   "Richard of Acerra": "Richard, Count of Acerra",
   "Richard, Duke of Burgundy": "Richard the Justiciar",
@@ -11502,6 +15511,7 @@
   "Rinieri della Sassetta": "~Rinieri della Sassetta",
   "Risto Galevski": "~Risto Galevski",
   "Rob Walker (soldier)": "~Rob Walker",
+  "Robert A. Toombs": "Robert Toombs",
   "Robert Abercromby of Airthrey": "Robert Abercromby (British Army officer)",
   "Robert Baden-Powell": "Robert Baden-Powell, 1st Baron Baden-Powell",
   "Robert Bradshaw (sailor)": "~Robert Bradshaw",
@@ -11572,7 +15582,8 @@
   "Ronald Lawrence Hughes": "Ronald Laurence Hughes",
   "Ropar": "",
   "Rosso della Turca": "~Rosso della Turca",
-  "Rostislavichi of Smolensk": "Rostislavichi",
+  "Rostislavichi": "",
+  "Rostislavichi of Smolensk": "",
   "Roundheads": "Roundhead",
   "Rowley Bulteel": "~Rowley Bulteel",
   "Royalist (Spanish American Revolution)": "Royalist (Spanish American independence)",
@@ -11617,7 +15628,8 @@
   "Saad El Shazly": "Saad el-Shazly",
   "Saadat Ali Khan I": "Saadat Khan",
   "Saadi dynasty": "Saadi Sultanate",
-  "Saamoothiri": "Zamorin",
+  "Saamoothiri": "",
+  "Sabagadis": "Subagadis Woldu",
   "Sabirs": "Sabir people",
   "Sabuk al-Muflihi": "~Sabuk al-Muflihi",
   "Saburo Okumura": "~Saburo Okumura",
@@ -11647,6 +15659,7 @@
   "Sahib Singh (Sikhism)": "Sahib Singh (Sikh martyr)",
   "Sahibzada Ajit Singh": "Ajit Singh (Sikhism)",
   "Saichi Oba": "~Saichi Oba",
+  "Saidullah": "Sartor Faqir",
   "Sainte-Thérèse Raid": "Sainte-Thérèse raid",
   "Saito Tatsuoki": "Saitō Tatsuoki",
   "Saitō Tokugen": "~Saitō Tokugen",
@@ -11886,17 +15899,20 @@
   "Shimura Takaharu": "~Shimura Takaharu",
   "Shin Sung-Mo": "Shin Song-mo",
   "Shin'ichi Ichise": "~Shin'ichi Ichise",
+  "Shintaro Hashimoto": "Shintarō Hashimoto",
   "Shirvanshah": "Shirvanshahs",
   "Shirzad (Sasanian commander)": "~Shirzad",
   "Shishido Mototsugu": "~Shishido Mototsugu",
   "Shizume Koreaki": "~Shizume Koreaki",
   "Shizuo Sakaguchi": "~Shizuo Sakaguchi",
   "Shogo Hasebe": "~Shogo Hasebe",
+  "Shoji Nishimura": "Shōji Nishimura",
   "Shovkhal I": "~Shovkhal I",
   "Shozo Sakurai": "Shōzō Sakurai",
-  "Shuisky": "Shuysky",
+  "Shuisky": "",
   "Shunzaburo Mugikura": "~Shunzaburo Mugikura",
   "Shurie Farah Sabriye": "~Shurie Farah Sabriye",
+  "Shuysky": "",
   "Shwe Kokko Offensive": "Shwe Kokko offensive",
   "Shyt Mareci": "~Shyt Mareci",
   "Shōni Sukeyoshi": "~Shōni Sukeyoshi",
@@ -12213,7 +16229,9 @@
   "Sir Alan Cunningham": "Alan Cunningham",
   "Sir Alexander Bruce of Earlshall": "~Sir Alexander Bruce of Earlshall",
   "Sir Arthur Harris, 1st Baronet": "Arthur Harris",
+  "Sir Arthur William Currie": "Arthur Currie",
   "Sir Conyers Clifford": "Conyers Clifford",
+  "Sir David Beatty": "David Beatty, 1st Earl Beatty",
   "Sir David Lindsay": "David Lyndsay",
   "Sir Douglas Haig": "Douglas Haig, 1st Earl Haig",
   "Sir Duncan Campbell of Auchinbreck": "Sir Duncan Campbell, 2nd Baronet",
@@ -12234,11 +16252,13 @@
   "Sir Horace Smith-Dorrien": "Horace Smith-Dorrien",
   "Sir Horatio Nelson": "Horatio Nelson, 1st Viscount Nelson",
   "Sir Hugh Cholmley, 1st Baronet": "Sir Hugh Cholmeley, 1st Baronet",
+  "Sir Ian Hamilton": "Ian Hamilton (British Army officer)",
   "Sir James Saumarez": "James Saumarez, 1st Baron de Saumarez",
   "Sir John Forster": "John Forster (soldier)",
   "Sir John French": "John French, 1st Earl of Ypres",
   "Sir John Jellicoe": "John Jellicoe, 1st Earl Jellicoe",
   "Sir John Leake": "John Leake",
+  "Sir John Monash": "John Monash",
   "Sir John Segrave": "John Segrave, 2nd Baron Segrave",
   "Sir Lachlan Mor Maclean": "Lachlan Mor Maclean",
   "Sir Matthew Boynton, 1st Baronet": "Matthew Boynton",
@@ -12258,14 +16278,17 @@
   "Sir William Phips": "William Phips",
   "Sir William Wallace": "William Wallace",
   "Sir William Waller": "William Waller",
+  "Siraj Fergessa": "Siraj Fegessa",
   "Siraj ud-Daulah": "Siraj-ud-Daulah",
   "Siraj-ud-Daula": "Siraj-ud-Daulah",
   "Sirotci": "Orebites",
   "Siunjek Sultan": "~Siunjek Sultan",
   "Six Pradhan Kajis": "~Six Pradhan Kajis",
+  "Sixt von Armin": "Friedrich Sixt von Armin",
   "Sixt von Trautson": "~Sixt von Trautson",
   "Sixth Battle of the Isonzo": "Battle of Gorizia (1916)",
   "Siyavush Qullar-aqasi": "Siyavosh Beg",
+  "Skanke (noble family)": "",
   "Skender Pasha": "Mihaloğlu İskender Pasha",
   "Skirmish Near Fort Niagara": "Skirmish near Fort Niagara",
   "Skirmish at Bowman's Place": "St. George, West Virginia",
@@ -12293,6 +16316,7 @@
   "Song Hŭirip": "~Song Hŭirip",
   "Song Shi-Lun": "Song Shilun",
   "Song Yŏchong": "~Song Yŏchong",
+  "Sonipat": "",
   "Sons of Liberty": "",
   "Sophron of Ephesus": "~Sophron of Ephesus",
   "Sotirios Moutousis": "~Sotirios Moutousis",
@@ -12339,6 +16363,8 @@
   "Stephen C. Rowan": "Stephen Clegg Rowan",
   "Stephen Decatur, Jr.": "Stephen Decatur",
   "Stephen Decatur, Sr.": "Stephen Decatur Sr.",
+  "Stephen Dill Lee": "Stephen D. Lee",
+  "Stephen Gano Burbridge": "Stephen G. Burbridge",
   "Stephen I, Count of Burgundy": "Stephen of Burgundy",
   "Stephen III of Moldavia": "Stephen the Great",
   "Stephen K. Hayt": "~Stephen K. Hayt",
@@ -12402,6 +16428,7 @@
   "Surkis ambush": "Surkish",
   "Susenghphaa": "Pratap Singha",
   "Susukida Kanesuke": "~Susukida Kanesuke",
+  "Sutherland of Killipheder": "",
   "Sutjeska offensive": "Operation Schwarz",
   "Suwa Koichiro": "~Suwa Koichiro",
   "Suwa Morinao": "~Suwa Morinao",
@@ -12452,6 +16479,7 @@
   "Tachibana no Tomochi": "~Tachibana no Tomochi",
   "Tadashi Oki": "~Tadashi Oki",
   "Taddeo da Sessa": "Taddeo da Suessa",
+  "Tadeusz Kosciuszko": "Tadeusz Kościuszko",
   "Tadeusz Majewski": "~Tadeusz Majewski",
   "Tafari Makonnen": "Haile Selassie",
   "Taguchi Shigeyoshi": "~Taguchi Shigeyoshi",
@@ -12589,6 +16617,7 @@
   "Thomas Butler, 10th Earl of Ormonde": "Thomas Butler, 10th Earl of Ormond",
   "Thomas C. Devin": "Thomas Devin",
   "Thomas Camoys, Baron Camoys": "Thomas Camoys, 1st Baron Camoys",
+  "Thomas Carmichael Hindman": "Thomas C. Hindman",
   "Thomas Charlton Smith": "~Thomas Charlton Smith",
   "Thomas Cliffeton": "~Thomas Cliffeton",
   "Thomas Coke (Seneschal of Gascony)": "Thomas Coke (seneschal of Gascony)",
@@ -12597,6 +16626,7 @@
   "Thomas Fairfax, 3rd Lord Fairfax of Cameron": "Thomas Fairfax",
   "Thomas Gordon (admiral)": "Thomas Gordon (Royal Scots Navy officer)",
   "Thomas Gower (died 1461)": "~Thomas Gower",
+  "Thomas Graham, Lord Lynedoch": "Thomas Graham, 1st Baron Lynedoch",
   "Thomas II of Savoy": "Thomas, Count of Flanders",
   "Thomas J. Churchill": "Thomas James Churchill",
   "Thomas J. Jackson": "Stonewall Jackson",
@@ -12817,7 +16847,7 @@
   "Vasily Krutov": "~Vasily Krutov",
   "Vasily Lopukhin": "~Vasily Lopukhin",
   "Vasily Morozov-Saltykov": "~Vasily Morozov-Saltykov",
-  "Vasily Nemoy Shuysky": "Shuysky",
+  "Vasily Nemoy Shuysky": "",
   "Vasily Shepelev": "~Vasily Shepelev",
   "Vasily Sheremetev": "Vasily Borisovich Sheremetev",
   "Vasyl Andrusyak": "~Vasyl Andrusyak",
@@ -12831,10 +16861,13 @@
   "Vetilia gens": "",
   "Vice Admiral Benjamin Blake": "Benjamin Blake (admiral)",
   "Vicente Campo Elías": "~Vicente Campo Elías",
+  "Vicente Cerna y Cerna": "Vicente Cerna",
+  "Vicente Ramón Guerrero Saldaña": "Vicente Guerrero",
   "Vicente Rojo": "Vicente Rojo Lluch",
   "Vicente Villamizar": "~Vicente Villamizar",
   "Vicente da Silva da Fonseca": "~Vicente da Silva da Fonseca",
-  "Viceroy of HuGuang": "Viceroy of Huguang",
+  "Viceroy of HuGuang": "",
+  "Viceroy of Huguang": "",
   "Vicksburg Campaign": "Vicksburg campaign",
   "Victor Amadeus II of Savoy": "Victor Amadeus II",
   "Victor Dieckmann": "~Victor Dieckmann",
@@ -12849,6 +16882,7 @@
   "Vijayanagara Civil War (1542–1543)": "",
   "Vijayapāla, Crown Prince of Kandy": "~Vijayapāla, Crown Prince of Kandy",
   "Viktor Cherokov": "~Viktor Cherokov",
+  "Viktor Dankl": "Viktor Dankl von Krasnik",
   "Villaret de Joyeuse": "Louis Thomas Villaret de Joyeuse",
   "Villistas": "Pancho Villa",
   "Vilno-Dvinsk offensive": "Battle of Vilnius (1915)",
@@ -12879,10 +16913,11 @@
   "Voivode Dmitr": "Siege of Kiev (1240)",
   "Vok I of Rosenberg": "~Vok I of Rosenberg",
   "Volquin": "Volkwin",
-  "Von Crailsheim": "~Von Crailsheim",
+  "Von Crailsheim": "~von Crailsheim",
   "Von Duhring": "~Von Duhring",
   "Voortrekkers": "Great Trek",
   "Voronezh–Kastornoye operation": "Voronezh–Kastornoye offensive",
+  "Vorotynsky": "",
   "Vrana Konti": "Vrana (military commander)",
   "Vsevolod Yakovlev": "~Vsevolod Yakovlev",
   "Vukan of Rascia": "Vukan, Grand Prince of Serbia",
@@ -12986,6 +17021,7 @@
   "William Basse (naval officer)": "~William Basse",
   "William Berkeley, 1st Marquess of Berkeley": "William de Berkeley, 1st Marquess of Berkeley",
   "William Birdwood, 1st Baron Birdwood": "William Birdwood",
+  "William Carr Beresford": "William Beresford, 1st Viscount Beresford",
   "William Cavendish, 1st Duke of Newcastle-upon-Tyne": "William Cavendish, 1st Duke of Newcastle",
   "William Christopher Hughes Jr.": "~William Christopher Hughes Jr.",
   "William Cowell (naval officer)": "~William Cowell",
@@ -13040,6 +17076,8 @@
   "William Platt (British Army officer)": "~William Platt",
   "William R. Davie": "William Richardson Davie",
   "William R. Scurry": "William Read Scurry",
+  "William Rupertus": "William H. Rupertus",
+  "William S. Rosecrans": "William Rosecrans",
   "William Slim": "William Slim, 1st Viscount Slim",
   "William Stavers": "~William Stavers",
   "William Sutherland (British army officer)": "William Sutherland (British Army officer)",
@@ -13195,7 +17233,9 @@
   "Zaid ibn Shaker": "Zeid bin Shaker",
   "Zakhar Danilovich Mishukov": "~Zakhar Danilovich Mishukov",
   "Zaman Shah": "Zaman Shah Durrani",
-  "Zamorin of Calicut": "Zamorin",
+  "Zamindar": "",
+  "Zamorin": "",
+  "Zamorin of Calicut": "",
   "Zanetos Grigorakis": "Tzanetos Grigorakis",
   "Zaporizhian Cossacks": "Zaporozhian Cossacks",
   "Zarzas": "~Zarzas",
@@ -13226,7 +17266,7 @@
   "Zirid Dynasty": "Zirid dynasty",
   "Zirids": "Zirid dynasty",
   "Ziwedu kaMpande": "~Ziwedu kaMpande",
-  "Ziyad ibn Salih": "Battle of Talas",
+  "Ziyad ibn Salih": "",
   "Ziyadat Allah III": "Ziyadat Allah III of Ifriqiya",
   "Zolotin": "~Zolotin",
   "Zong Luohou": "~Zong Luohou",
@@ -13237,35 +17277,82 @@
   "Zvi Ayalon": "Tzvi Ayalon",
   "Zygmunt Wenda": "~Zygmunt Wenda",
   "`Ali Mana": "~`Ali Mana",
+  "~'Ali Morad Khan": "~Ali-Morad Khan",
+  "~Abd al-Wahid Al-Hawwari": "~Abd al-Wahid ibn Yazid al-Hawwari",
+  "~Abdul Amir Yarallah": "Abdul-Amir Yarallah",
+  "~Al-Abbas ibn Muhammad": "~Al-Abbas bin Muhammad",
   "~Aleksandr Mikhailovich Vasilevsky": "Aleksandr Vasilevsky",
+  "~Ali Hadim Pasha": "~Hadim Ali Pasha of Buda",
   "~Alonso de Cereceda Governor of Santo Domingo ad interim": "~Alonso de Cereceda",
+  "~Anton von Puchner": "~Anton Puchner",
+  "~Archduke Joseph Ferdinand": "Archduke Joseph Ferdinand of Austria",
+  "~BG Richard J. Allen": "~Richard J. Allen",
   "~Bem": "Józef Bem",
   "~C. F. Hauswolff Georg Samuel von Gegerfelt": "~Georg Samuel von Gegerfelt",
+  "~Cap. Middleton Mobley": "~Middleton Mobley",
   "~Cmdr. Carlos Nicholas": "~Carlos Nicholas",
+  "~Count Estêvão Da Silva": "~Estêvão Da Silva of Soyo",
+  "~Cpt. Walter B. Elliot": "~Walter B. Elliot",
+  "~Cunha Fidié": "~João José da Cunha Fidié",
   "~Damjanich": "János Damjanich",
+  "~Dom Estevão da Gama": "Estêvão da Gama (16th century)",
+  "~Dom Pedro Miguel de Almeida Portugal e Vasconcelos": "~Pedro Miguel de Almeida Portugal e Vasconcelos",
   "~Early Vasa Sweden Petter Severinsson Juusten": "~Petter Severinsson Juusten",
+  "~Ehsan Ali Khan": "~Ehsan Ali",
+  "~El Haji Ag Gamou": "El Hadj Ag Gamou",
+  "~Eutiquio Munguía": "~Eutiquio Munguia",
   "~First Philippine Republic Teodorico Luna": "~Teodorico Luna",
+  "~Fo’ad Hamoudeh": "~Fo'ad Hamoudeh",
+  "~Francisco de Tutavilla y del Rufo": "Francisco de Tutavilla y del Rufo, Duque de San Germán",
+  "~Frederick Mansfeld": "~Joachim Frederick von Mansfeld",
+  "~Frederick von Mansfeld": "~Joachim Frederick von Mansfeld",
+  "~Gabriel Zuloaga": "~Gabriel de Zuloaga",
+  "~General Miguel Ponte": "Miguel Ponte",
+  "~George. N. Hollins": "George N. Hollins",
+  "~Guillaume de Lede": "Guillaume de Bette, 1st Marquess of Lede",
   "~Görgey": "Artúr Görgei",
   "~H.R Amaraweera - Northern Naval Area Commander": "~H. R. Amaraweera",
+  "~Hadj Mustapha Dey": "~Hadj Mustapha",
   "~Haynau": "Julius Jacob von Haynau",
   "~Jelačić": "Josip Jelačić",
   "~John Campbell and COL Joseph Ryan": "~John F. Campbell",
+  "~Joseph Édouard de La Motte Rouge": "Joseph Édouard de la Motte-Rouge",
+  "~Josephus Jacobus": "Josephus Jacobus van Geen",
+  "~Kheiri": "~Kheiri Bey",
   "~Kingdom of Great Britain Arent Brandt": "~Arent Brandt",
   "~Kingdom of Portugal William Cox": "~William Cox",
   "~Klapka": "György Klapka",
   "~Kmety": "György Kmety",
   "~Kumakskau Shawnee brother of Tecumseh": "~Kumskaka",
+  "~Le Cong Phe": "~Lê Công Phê",
+  "~Manuel Vierna Belando": "~Manuel de Vierna y Belando",
+  "~Mikołaj Judycki": "~Mikołaj Władysław Judycki",
+  "~Mollinger": "~F. Mollinger",
   "~Móga": "~János Móga",
+  "~Nelson Russell": "Nelson Russell",
+  "~Nzinga Ngola Kilombo Kia Kasenda": "~Kia Kasenda",
   "~Officer Commanding of No.  Brigade: Brigadier Taw Hla": "~Taw Hla",
+  "~Oliver O. Howard": "Oliver Otis Howard",
+  "~Omar ben Haddū": "~Omar bin Haddu",
   "~Perczel": "Mór Perczel",
+  "~Pinto de Araújo Correia": "~Sebastião Pinto de Araújo Correia",
+  "~Ramón de Castro": "~Ramón de Castro y Gutiérrez",
   "~Rebel \"Hetman\" Mehovetsky": "~Mikołaj Mechowiecki",
+  "~Reinhold Essen": "~Reinhold-Wilhelm Ivanovich von Essen",
+  "~Richard d'Alton": "~Richard D'Alton",
   "~Rodrigo Díaz de Vivar": "El Cid",
+  "~Sakaguchi Shizuo": "~Shizuo Sakaguchi",
+  "~Salakamraju Chikka Tirumala": "~Salakamraju Tirumala",
   "~Schlik": "Franz Schlik",
   "~Second-Major Genzel": "~Genzel",
   "~Spanish Empire Enrique de las Morenas": "~Enrique de las Morenas",
+  "~Tanaka Raizo": "Raizō Tanaka",
+  "~Tristão Vaz de Veiga": "~Tristão Vaz da Veiga",
   "~United States Daniel McNeill": "~Daniel McNeill",
   "~United States David Lee \"Tex\" Hill": "Tex Hill",
   "~United States Israel Fearing": "~Israel Fearing",
+  "~Von Crailsheim": "~von Crailsheim",
+  "~al-Nasir Yusuf": "An-Nasir Yusuf",
   "~• François Athanase Charette de La Contrie": "François de Charette",
   "Álvaro Troncoso": "~Álvaro Troncoso",
   "Álvaro da Costa de Sousa de Macedo": "~Álvaro da Costa de Sousa de Macedo",
@@ -13287,6 +17374,7 @@
   "Çandarlı Ali Pasha": "Çandarlızade Ali Pasha",
   "Çarhacı Ali Pasha": "Ali Pasha (vizier)",
   "Édouard Adolphe Casimir Joseph Mortier": "Édouard Mortier, Duke of Treviso",
+  "Édouard Jean-Baptiste Milhaud": "Édouard Jean Baptiste Milhaud",
   "Édouard Mortier": "Édouard Mortier, Duke of Treviso",
   "Édouard Mortier, Duke of Trévise": "Édouard Mortier, Duke of Treviso",
   "Édouard Mortier, duc de Trévise": "Édouard Mortier, Duke of Treviso",
@@ -13379,6 +17467,9 @@
   "Battle of Thrissur": {
    "Marthanda Varma": ""
   },
+  "Battle of Trachea": {
+   "John the Armenian": "~John the Armenian (Trachea)"
+  },
   "Battle of Varna": {
    "Simon Rozgonyi": ""
   },
@@ -13412,6 +17503,9 @@
   "Siege of Fort St. Jean": {
    "Joseph Stopford": ""
   },
+  "Siege of Mandsaur": {
+   "Malik Ayaz": "Malik Ayyaz"
+  },
   "Siege of Namwon": {
    "Yuan Yang": ""
   },
@@ -13426,17 +17520,205 @@
   }
  },
  "nations": {
+  "Action off Elba (1504)": {
+   "b": "Ottoman Empire"
+  },
+  "Ambush near Gajre": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Ambush near Tanuševci": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Ambush of Geary": {
+   "a": "Kingdom of Great Britain"
+  },
+  "Attack on the Brazilian Fort in Punta del Este": {
+   "a": "Argentina"
+  },
+  "Battle of Ahualulco": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Amba Jebelli": {
+   "a": "Ethiopian Empire",
+   "b": "Ethiopian Empire"
+  },
+  "Battle of Aussig": {
+   "b": "Sigismund and the princes of the Empire"
+  },
+  "Battle of Baku": {
+   "b": "Baku Commune"
+  },
+  "Battle of Bamberg": {
+   "a": "Catholic League of Germany"
+  },
   "Battle of Bang Bo (Zhennan Pass)": {
    "b": "Qing dynasty"
   },
   "Battle of Baotou": {
    "a": "Republic of China"
   },
+  "Battle of Basra (1991)": {
+   "b": "Iraqi rebels"
+  },
+  "Battle of Beaver Dams": {
+   "a": "United Kingdom"
+  },
+  "Battle of Billericay": {
+   "a": "Kingdom of England",
+   "b": "Peasants of 1381"
+  },
+  "Battle of Blackburn's Ford": {
+   "b": "Confederate States of America"
+  },
+  "Battle of Bliska": {
+   "a": "Kingdom of Hungary",
+   "b": "Šubić family"
+  },
+  "Battle of Bois-de-Céné": {
+   "b": "Vendean rebels"
+  },
+  "Battle of Boju": {
+   "a": "State of Wu"
+  },
+  "Battle of Bonefield": {
+   "a": "Kingdom of Hungary",
+   "b": "Kingdom of Hungary"
+  },
+  "Battle of Botkyrka": {
+   "a": "Sweden"
+  },
+  "Battle of Burdigala": {
+   "b": "Helvetii"
+  },
+  "Battle of Calpulalpan": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Carazúa": {
+   "b": "Colombia"
+  },
+  "Battle of Casas Grandes": {
+   "a": "Maderistas"
+  },
+  "Battle of Cassel (1071)": {
+   "a": "County of Flanders",
+   "b": "Kingdom of France"
+  },
+  "Battle of Celaya (1858)": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Chesterfield": {
+   "a": "Kingdom of England"
+  },
+  "Battle of Chinhat": {
+   "b": "Mutinying sepoys"
+  },
+  "Battle of Ciudad Juárez (1911)": {
+   "a": "Maderistas"
+  },
+  "Battle of Coyotepe Hill": {
+   "b": "Nicaragua"
+  },
+  "Battle of Cuautla": {
+   "a": "Maderistas"
+  },
+  "Battle of Curlew Pass": {
+   "b": "Gaelic Ireland"
+  },
+  "Battle of Dayr al-Jamajim": {
+   "b": "Army of Ibn al-Ash'ath"
+  },
+  "Battle of Derasge": {
+   "a": "Ethiopian Empire",
+   "b": "Ethiopian Empire"
+  },
+  "Battle of Didgori": {
+   "b": "Kingdom of Georgia"
+  },
+  "Battle of Do Ab": {
+   "a": "United States"
+  },
+  "Battle of Domažlice": {
+   "a": "Sigismund and the princes of the Empire"
+  },
+  "Battle of Dushak": {
+   "a": "United Kingdom"
+  },
   "Battle of Dösjebro": {
    "a": "Denmark"
   },
+  "Battle of Elands River (1901)": {
+   "a": "United Kingdom"
+  },
+  "Battle of Endagabatan": {
+   "b": "Ethiopian Empire"
+  },
+  "Battle of Estancia de las Vacas": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Evans Creek": {
+   "a": "United States",
+   "b": "Rogue River Indians"
+  },
+  "Battle of Evesham": {
+   "a": "Kingdom of England"
+  },
+  "Battle of Fei River": {
+   "b": "Eastern Jin"
+  },
+  "Battle of Firmum": {
+   "a": "Roman Republic",
+   "b": "Italian rebels"
+  },
+  "Battle of Fontenoy (841)": {
+   "a": "Franks",
+   "b": "Franks"
+  },
+  "Battle of Fornham": {
+   "a": "Enemies of Henry II"
+  },
+  "Battle of Ghazni (998)": {
+   "a": "Ghaznavids",
+   "b": "Ghaznavids"
+  },
+  "Battle of Great Bridge": {
+   "b": "Kingdom of Great Britain"
+  },
+  "Battle of Guiling": {
+   "b": "State of Wei"
+  },
+  "Battle of Gur Amba": {
+   "a": "Ethiopian Empire",
+   "b": "Ethiopian Empire"
+  },
+  "Battle of Gurun": {
+   "a": "United Kingdom",
+   "b": "Empire of Japan"
+  },
+  "Battle of Habry": {
+   "b": "Sigismund and the princes of the Empire"
+  },
+  "Battle of Haddorp": {
+   "b": "Dacke's peasants"
+  },
+  "Battle of Hova": {
+   "a": "Sweden",
+   "b": "Sweden"
+  },
   "Battle of Hòa Mộc": {
    "b": "Qing dynasty"
+  },
+  "Battle of Isaszeg (1265)": {
+   "a": "Kingdom of Hungary"
+  },
+  "Battle of Itararé": {
+   "a": "Brazil",
+   "b": "Brazil"
+  },
+  "Battle of Ixtlahuaca": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Jhelum (1857)": {
+   "b": "Mutinying sepoys"
   },
   "Battle of Jianqiao": {
    "b": "Republic of China"
@@ -13444,11 +17726,99 @@
   "Battle of Jiuliancheng": {
    "b": "Qing dynasty"
   },
+  "Battle of Jutphaas": {
+   "a": "Dutch Republic",
+   "b": "Dutch Republic"
+  },
+  "Battle of Kampala": {
+   "a": "Uganda"
+  },
+  "Battle of Kemp's Landing": {
+   "b": "Kingdom of Great Britain"
+  },
+  "Battle of Khalkhyn Temple": {
+   "a": "Mongolian People's Republic"
+  },
+  "Battle of Kilmacrennan": {
+   "b": "Gaelic Ireland"
+  },
+  "Battle of Korakesion": {
+   "b": "Pirates of Cilicia"
+  },
+  "Battle of Kutná Hora": {
+   "a": "Sigismund and the princes of the Empire"
+  },
+  "Battle of La Bolsa": {
+   "b": "United States"
+  },
+  "Battle of La Gudiña": {
+   "b": "Spain"
+  },
+  "Battle of Lewes": {
+   "a": "Kingdom of England"
+  },
+  "Battle of Lidah Tanah (1836)": {
+   "a": "Sarawak Malays"
+  },
+  "Battle of Lize": {
+   "a": "State of Wu"
+  },
+  "Battle of Loma Alta": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of Loma de las Ánimas": {
+   "a": "Liberals of Mexico"
+  },
   "Battle of Lüshunkou": {
    "b": "Qing dynasty"
   },
+  "Battle of Maling": {
+   "b": "State of Wei"
+  },
+  "Battle of Mashkullorë": {
+   "a": "Albanians"
+  },
+  "Battle of Matejče": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Battle of Mladá Vožice": {
+   "b": "Royalists of Bohemia"
+  },
+  "Battle of Mount Vesuvius": {
+   "b": "Slave army"
+  },
+  "Battle of Mulroy": {
+   "a": "Clan MacDonald of Keppoch"
+  },
+  "Battle of Nanyang": {
+   "a": "Shun dynasty"
+  },
+  "Battle of Nebovidy": {
+   "a": "Sigismund and the princes of the Empire"
+  },
+  "Battle of Neu Titschein": {
+   "b": "Catholic League of Germany"
+  },
+  "Battle of Nikuštak": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Battle of Německý Brod": {
+   "b": "Sigismund and the princes of the Empire"
+  },
   "Battle of Okinawa": {
    "a": "United States"
+  },
+  "Battle of Orizare": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Battle of Ostia": {
+   "b": "Saracens"
+  },
+  "Battle of Peking (1900)": {
+   "a": "Eight-Nation Alliance"
+  },
+  "Battle of Peñuelas": {
+   "a": "Liberals of Mexico"
   },
   "Battle of Philippi": {
    "a": "Roman Republic",
@@ -13457,20 +17827,174 @@
   "Battle of Phu Lam Tao": {
    "b": "Qing dynasty"
   },
+  "Battle of Picenum": {
+   "a": "Slave army"
+  },
+  "Battle of Pingxingguan": {
+   "a": "Republic of China"
+  },
+  "Battle of Praia da Vitória": {
+   "a": "Liberals of Portugal"
+  },
   "Battle of Pungdo": {
    "b": "Qing dynasty"
+  },
+  "Battle of Pyongyang (1894)": {
+   "b": "Qing dynasty"
+  },
+  "Battle of Qala-i-Jangi": {
+   "a": "Northern Alliance"
+  },
+  "Battle of Quatiguá": {
+   "a": "Brazil",
+   "b": "Brazil"
+  },
+  "Battle of Raduša": {
+   "b": "National Liberation Army of the Albanians"
+  },
+  "Battle of Rimini (432)": {
+   "a": "Western Roman Empire",
+   "b": "Western Roman Empire"
+  },
+  "Battle of Round Mountain": {
+   "a": "Creek"
   },
   "Battle of Saint-Denis (1567)": {
    "b": "Kingdom of France"
   },
+  "Battle of Samugarh": {
+   "a": "Mughal Empire",
+   "b": "Mughal Empire"
+  },
+  "Battle of San Felipe del Obraje": {
+   "a": "Liberals of Mexico"
+  },
+  "Battle of San Joaquín": {
+   "a": "Liberals of Mexico",
+   "b": "Conservatives"
+  },
+  "Battle of San Marcial": {
+   "a": "Spain"
+  },
+  "Battle of Sarimbun Beach": {
+   "a": "Australia",
+   "b": "Empire of Japan"
+  },
+  "Battle of Sauchieburn": {
+   "b": "Scotland"
+  },
+  "Battle of Seonghwan": {
+   "b": "Qing dynasty"
+  },
   "Battle of Shanghai": {
    "a": "Republic of China"
+  },
+  "Battle of Slupčane": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Battle of Stainmore": {
+   "a": "Kingdom of Northumbria",
+   "b": "Vikings"
+  },
+  "Battle of Suggs": {
+   "a": "United States"
+  },
+  "Battle of Tachov": {
+   "b": "Sigismund and the princes of the Empire"
+  },
+  "Battle of Tanuševci": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Battle of Tetovo": {
+   "b": "National Liberation Army of the Albanians"
+  },
+  "Battle of Tientsin": {
+   "a": "Eight-Nation Alliance"
+  },
+  "Battle of Tordesillas (1520)": {
+   "b": "Spain"
+  },
+  "Battle of Toungoo": {
+   "a": "Republic of China",
+   "b": "Empire of Japan"
+  },
+  "Battle of Utica": {
+   "b": "Mercenaries and Libyans"
+  },
+  "Battle of Vaksince": {
+   "b": "National Liberation Army of the Albanians"
+  },
+  "Battle of Varamin": {
+   "a": "Qajar Iran"
+  },
+  "Battle of Villalar": {
+   "a": "Spain"
+  },
+  "Battle of Vilémov": {
+   "b": "Kingdom of Hungary"
+  },
+  "Battle of Virserum": {
+   "b": "Dacke's peasants"
+  },
+  "Battle of Vítkov Hill": {
+   "a": "Sigismund and the princes of the Empire"
   },
   "Battle of Weihaiwei": {
    "b": "Qing dynasty"
   },
+  "Battle of Yangcun": {
+   "a": "Eight-Nation Alliance"
+  },
+  "Battle of Yenişehir (1513)": {
+   "a": "Ottoman Empire",
+   "b": "Ottoman Empire"
+  },
+  "Battle of the Bagradas River (240 BC)": {
+   "b": "Mercenaries and Libyans"
+  },
+  "Battle of the Boyne": {
+   "b": "Jacobites"
+  },
+  "Battle of the Ford of the Biscuits": {
+   "b": "Gaelic Ireland"
+  },
+  "Battle of the Saw": {
+   "b": "Mercenaries and Libyans"
+  },
+  "Battle of the Visayas (1899)": {
+   "a": "United States",
+   "b": "First Philippine Republic"
+  },
   "Battle of the Yalu River (1894)": {
    "b": "Qing dynasty"
+  },
+  "Battles of Kopperberget and Opphöga ferry": {
+   "a": "Sweden"
+  },
+  "Brest attack": {
+   "a": "National Liberation Army of the Albanians"
+  },
+  "Burning of Derry": {
+   "b": "Gaelic Ireland"
+  },
+  "Capture of Siniawan (1836)": {
+   "a": "Sarawak Malays"
+  },
+  "Chesapeake–Leopard affair": {
+   "b": "United States"
+  },
+  "First Battle of Gaza": {
+   "a": "United Kingdom"
+  },
+  "Five Days of Milan": {
+   "a": "Milanese insurgents"
+  },
+  "Great Siege of Montevideo": {
+   "a": "National Party",
+   "b": "Colorado Party"
+  },
+  "Hamilcar's defeat of Spendius and Autaritus": {
+   "b": "Mercenaries and Libyans"
   },
   "January 28 incident": {
    "a": "Republic of China"
@@ -13478,17 +18002,164 @@
   "Jiangnan Operation": {
    "a": "Republic of China"
   },
+  "Johnson South Reef skirmish": {
+   "b": "Vietnam"
+  },
+  "Kermanshah operation": {
+   "a": "Russian Empire"
+  },
+  "Kharkiv Operation (June 1919)": {
+   "a": "Armed Forces of South Russia"
+  },
+  "Offensive on Teslić (1994)": {
+   "a": "Republika Srpska",
+   "b": "Bosnia and Herzegovina"
+  },
+  "Operation Angela": {
+   "a": "Republika Srpska",
+   "b": "Herzeg-Bosnia"
+  },
+  "Operation MH-1": {
+   "b": "National Liberation Army of the Albanians"
+  },
+  "Operation MH-2": {
+   "b": "National Liberation Army of the Albanians"
+  },
+  "Operation Samwest": {
+   "a": "Free France"
+  },
+  "Operation South": {
+   "a": "Democratic Republic of the Congo"
+  },
+  "Operation Trio": {
+   "b": "Yugoslav Partisans"
+  },
+  "Operation Uzice": {
+   "a": "Nazi Germany",
+   "b": "Yugoslav Partisans"
+  },
+  "Operation Écouvillon": {
+   "a": "Spain"
+  },
+  "Sack of Kiev (1169)": {
+   "b": "Vladimir-Suzdal"
+  },
+  "Samakh raid (1920)": {
+   "a": "Yishuv"
+  },
+  "Second Battle of Vailele": {
+   "a": "United States"
+  },
+  "Seymour Expedition": {
+   "a": "Eight-Nation Alliance"
+  },
+  "Siege of Adoni (1556)": {
+   "b": "Rebels of Adoni"
+  },
+  "Siege of Apia": {
+   "a": "United States"
+  },
+  "Siege of Bijapur": {
+   "a": "Mughal Empire",
+   "b": "Bijapur"
+  },
+  "Siege of Cahir Castle": {
+   "b": "Gaelic Ireland"
+  },
   "Siege of Chartres (1568)": {
    "b": "Kingdom of France"
+  },
+  "Siege of Cusco": {
+   "b": "Inca Empire"
+  },
+  "Siege of Damascus (1148)": {
+   "b": "Burid dynasty"
+  },
+  "Siege of Geertruidenberg (1351–1352)": {
+   "a": "Cod Alliance Treaty",
+   "b": "Hook Alliance Treaty"
+  },
+  "Siege of Jinji": {
+   "a": "Mughal Empire",
+   "b": "Maratha Empire"
+  },
+  "Siege of Kenilworth": {
+   "a": "Kingdom of England"
+  },
+  "Siege of Kinsale": {
+   "b": "Gaelic Ireland"
+  },
+  "Siege of Klis": {
+   "a": "Kingdom of Croatia",
+   "b": "Ottoman Empire"
+  },
+  "Siege of Marawi": {
+   "b": "Islamic State"
+  },
+  "Siege of Mbombwe": {
+   "b": "Followers of John Chilembwe"
+  },
+  "Siege of Monrovia": {
+   "b": "LURD rebels"
+  },
+  "Siege of Mostar": {
+   "a": "Herzeg-Bosnia",
+   "b": "Bosnia and Herzegovina"
   },
   "Siege of Myitkyina": {
    "a": "Republic of China"
   },
+  "Siege of Nagapatnam (1658)": {
+   "b": "Dutch Republic"
+  },
+  "Siege of Port-au-Prince (1793)": {
+   "b": "Colonists of Saint-Domingue"
+  },
+  "Siege of Porto": {
+   "a": "Liberals of Portugal"
+  },
+  "Siege of Rouen (1562)": {
+   "b": "Huguenots"
+  },
+  "Siege of Sarajevo": {
+   "b": "Republika Srpska"
+  },
+  "Siege of Sozak": {
+   "b": "Khanate of Kokand"
+  },
+  "Siege of Stegeborg (1543)": {
+   "b": "Dacke's peasants"
+  },
+  "Siege of Syracuse (343 BC)": {
+   "a": "Leontini",
+   "b": "Ancient Corinth"
+  },
+  "Siege of Tabriz (1908–1909)": {
+   "a": "Qajar Iran"
+  },
+  "Siege of Tory Island": {
+   "b": "Gaelic Ireland"
+  },
   "Siege of Toulon (1793)": {
    "b": "Kingdom of Great Britain"
   },
+  "Siege of Tunis (Mercenary War)": {
+   "b": "Mercenaries and Libyans"
+  },
+  "Siege of the Acropolis (1687)": {
+   "b": "Ottoman Empire"
+  },
   "Surprise of Meaux": {
    "b": "Kingdom of France"
+  },
+  "Tapani incident": {
+   "a": "Taiwanese rebels"
+  },
+  "Tauran Incident": {
+   "a": "Mongolian People's Republic"
+  },
+  "Zelenopillia rocket attack": {
+   "a": "Ukraine"
   }
  },
  "not_in_charge": [
@@ -13881,7 +18552,10 @@
   "Sergei Kirov",
   "Anastas Mikoyan",
   "Sergo Ordzhonikidze",
-  "Amílcar Cabral"
+  "Amílcar Cabral",
+  "Secretary-General of Hezbollah",
+  "Battalion",
+  "Federal Investigation Agency"
  ],
  "parts": {
   "1842 retreat from Kabul": [
@@ -14147,14 +18821,26 @@
   "Operation Mersad": {
    "b": 210000
   },
+  "Operation Uzice": {
+   "b": 20000
+  },
   "Second Battle of Laghman": {
    "a": null
   },
   "Siege of Constantinople (1235–1236)": {
    "a": null
   },
+  "Siege of Cusco": {
+   "b": 70000
+  },
   "Siege of Maubeuge": {
    "a": 60000
+  },
+  "Siege of Sarajevo": {
+   "b": 23000
+  },
+  "Siege of Syracuse (343 BC)": {
+   "b": 6400
   }
  },
  "under": {
@@ -14169,6 +18855,9 @@
   ],
   "Harry Chauvel": [
    "Edmund Allenby, 1st Viscount Allenby"
+  ],
+  "Heraclius II of Georgia": [
+   "Nader Shah"
   ],
   "Horace Vere, 1st Baron Vere of Tilbury": [
    "Maurice, Prince of Orange"
@@ -14217,6 +18906,7 @@
   "Battle of Aldy": "a",
   "Battle of Alfarrobeira": "a",
   "Battle of Algiers (1541)": "b",
+  "Battle of Aliaga": "a",
   "Battle of Alvøen": "a",
   "Battle of Am Dam": "b",
   "Battle of Am Zoer": "b",
@@ -14243,6 +18933,7 @@
   "Battle of Benadir": "draw",
   "Battle of Berby": "draw",
   "Battle of Biltine": "a",
+  "Battle of Binakayan–Dalahican": "a",
   "Battle of Binh Gia": "b",
   "Battle of Bir Hakeim": "draw",
   "Battle of Blaauwberg": "a",
@@ -14261,6 +18952,7 @@
   "Battle of Bugojno": "a",
   "Battle of Cacabelos": "draw",
   "Battle of Cadoret": "a",
+  "Battle of Callann": "a",
   "Battle of Cambrai (1917)": "draw",
   "Battle of Campaldino": "a",
   "Battle of Cap-Français (1793)": "a",
@@ -14289,6 +18981,7 @@
   "Battle of Columbus (1916)": "a",
   "Battle of Coron (1793)": "a",
   "Battle of Corrichie": "a",
+  "Battle of Creadran Cille": "a",
   "Battle of Crug Mawr": "a",
   "Battle of Cuarte": "a",
   "Battle of Cuito Cuanavale": "draw",
@@ -14333,16 +19026,19 @@
   "Battle of Gegodog": "a",
   "Battle of Giria": "b",
   "Battle of Glen Shiel": "a",
+  "Battle of Glođane": "draw",
   "Battle of Gokul": "a",
   "Battle of Goodrich's Landing": "draw",
   "Battle of Gorangpo": "a",
   "Battle of Gravia Inn": "a",
+  "Battle of Great Bridge": "a",
   "Battle of Grengam": "draw",
   "Battle of Guadarrama": "a",
   "Battle of Guanajuato": "b",
   "Battle of Guningtou": "a",
   "Battle of Gò Công": "a",
   "Battle of Hakodate": "a",
+  "Battle of Halidzor": "a",
   "Battle of Hamdh": "a",
   "Battle of Hannut": "draw",
   "Battle of Hanoi (1946)": "a",
@@ -14359,9 +19055,11 @@
   "Battle of Horlivka": "b",
   "Battle of Hubbardton": "b",
   "Battle of Humenné": "a",
+  "Battle of Hungry Hill": "a",
   "Battle of Ia Drang": "draw",
   "Battle of Ilidža": "a",
   "Battle of Imbituba": "b",
+  "Battle of Imus": "a",
   "Battle of In Emsal": "b",
   "Battle of Iron Works Hill": "b",
   "Battle of Jeddah (1925)": "a",
@@ -14410,6 +19108,7 @@
   "Battle of Long Sault": "b",
   "Battle of Long Tan": "a",
   "Battle of Lower Juba": "b",
+  "Battle of Lođa": "draw",
   "Battle of Lào Cai": "draw",
   "Battle of Machias (1777)": "b",
   "Battle of Macta": "b",
@@ -14451,6 +19150,7 @@
   "Battle of Nola (214 BC)": "b",
   "Battle of Nola (215 BC)": "b",
   "Battle of Northern Henan": "b",
+  "Battle of Noveleta": "a",
   "Battle of Novoazovsk": "b",
   "Battle of Numistro": "draw",
   "Battle of Oivi–Gorari": "a",
@@ -14505,8 +19205,10 @@
   "Battle of Saint-Pol-de-Léon": "a",
   "Battle of Salt River": "b",
   "Battle of Saltillo": "b",
+  "Battle of San Francisco de Malabon": "a",
   "Battle of San Jacinto (1856)": "a",
   "Battle of San Joaquín": "b",
+  "Battle of San Jose de Buenavista": "a",
   "Battle of San Lorenzo": "a",
   "Battle of San Pasqual": "draw",
   "Battle of Santa Clara": "b",
@@ -14534,6 +19236,7 @@
   "Battle of Tabaruzaka": "a",
   "Battle of Tabqa": "a",
   "Battle of Taillebourg": "a",
+  "Battle of Talisay": "a",
   "Battle of Tamassi": "a",
   "Battle of Taranto": "a",
   "Battle of Tetovo": "draw",
@@ -14542,6 +19245,7 @@
   "Battle of Tientsin": "a",
   "Battle of Tinchebray": "b",
   "Battle of Toba–Fushimi": "a",
+  "Battle of Tochar Cruachain-Bri-Ele": "a",
   "Battle of Tonegawa": "draw",
   "Battle of Tonle Sap": "b",
   "Battle of Torran-Roy": "draw",
@@ -14587,6 +19291,7 @@
   "Battle of Yungay": "a",
   "Battle of Zacatecas (1914)": "a",
   "Battle of Zadwórze": "b",
+  "Battle of Zapote Bridge (1897)": "a",
   "Battle of Zboriv (1649)": "draw",
   "Battle of Zenta": "a",
   "Battle of Zhenhai": "draw",
@@ -14664,6 +19369,7 @@
   "First siege of Porto Alegre": "b",
   "Fort Harrison, Indiana": "b",
   "Four Four Bravo ambush": "a",
+  "Frederick I's expedition to Głogów": "b",
   "Glorious First of June": "a",
   "Gorlice–Tarnów offensive": "a",
   "Gorongosa Offensive": "a",
@@ -14779,6 +19485,8 @@
   "Siege of Caudebec": "a",
   "Siege of Chartres (1568)": "b",
   "Siege of Coimbatore": "a",
+  "Siege of Coron (1533–1534)": "draw",
+  "Siege of Delhi (1452)": "b",
   "Siege of Dublin (1649)": "a",
   "Siege of Dunkirk (1944–1945)": "draw",
   "Siege of Exeter (1068)": "b",
@@ -14816,6 +19524,7 @@
   "Siege of Meissen": "b",
   "Siege of Minowa": "b",
   "Siege of Moscow (1618)": "b",
+  "Siege of Mostar": "draw",
   "Siege of Musashi-Matsuyama (1537)": "b",
   "Siege of Musashi-Matsuyama (1563)": "b",
   "Siege of Neuss": "b",
@@ -14836,6 +19545,7 @@
   "Siege of Sancerre": "a",
   "Siege of Sardis (498 BC)": "draw",
   "Siege of Shaizar (1138)": "a",
+  "Siege of Syracuse (343 BC)": "b",
   "Siege of Tabriz (1908–1909)": "a",
   "Siege of Taganrog": "a",
   "Siege of Takamatsu": "a",
@@ -14860,6 +19570,7 @@
   "South China Sea raid": "a",
   "Stracin–Kumanovo operation": "a",
   "Stuart's Christmas Raid": "a",
+  "Sudbury Fight": "b",
   "Summer Offensive of 1947 in Northeast China": "b",
   "Surprise of Meaux": "b",
   "Swedish expedition to Livonia": "a",
@@ -14888,6 +19599,7 @@
   "Battle of the River Berre": 737,
   "First Battle of Lexington": 1861,
   "Incident at Guangling": 224,
+  "Siege of Mostar": 1993,
   "Siege of Nîmes": 737,
   "Siege of Samarkand (1490s)": 1496
  }

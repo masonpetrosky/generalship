@@ -21,20 +21,22 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 - The audience is people on the internet who like generals, not academics, and the project may become a long YouTube
   video. So the public pages stay simple, compare no versions, and say who each general was.
 
-### Current state (2026-12-22)
+### Current state (2026-12-23)
 
-- **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,607` generals and
-  admirals from `14,803` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
+- **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
+  admirals from `14,792` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.
-  - Napoleon leads with `+26.5`, far ahead of Maurice of Nassau (`+8.6`) and Mehmed the Conqueror (`+8.1`). Most others are close
-    together: `2,480` are within one win of average.
-  - `14,585` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`773` are in both). For
+  - Napoleon leads with `+25.9`, far ahead of Maurice of Nassau (`+7.8`) and Mehmed the Conqueror (`+7.6`). Most others are close
+    together: `2,531` are within one win of average.
+  - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). For
     40% no army sizes are known for both sides, and these count as equal. Numbers from before 1500 are not used.
-  - On hidden battles the model names 67.2% of the winners with the generals' names and 65.4% without (log loss 0.6047 and 0.6228).
-  - Of the 708 names with at least three battles in Arsht's data, 664 are ranked. 38 fought only under somebody else,
+  - The leaders of `742` battles and the results of `22` were corrected on 2026-12-23. Only questionable cases were read, so more
+    mistakes will turn up.
+  - On hidden battles the model names 67.0% of the winners with the generals' names and 65.3% without (log loss 0.6070 and 0.6235).
+  - Of the 708 names with at least three battles in Arsht's data, 668 are ranked. 34 fought only under somebody else,
     5 are rulers who never led a battle in person, and 1 was not found.
   - Every battle counts the same, and wars with an article for each small siege weigh more. So Maurice of Nassau
-    (34 of 37 battles are sieges) stands high and Nelson low (place 2,584).
+    (34 of 36 battles are sieges) stands high and Nelson low (place 2,644).
 - **The checked ratings behind it (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
   [design](bodart-ratings-v8.md). `186` ranked commanders from `995` battles, all with checked troop numbers. The
   model is that of `bodart-spreads-v1`: it estimates how much commanders and nations differ, gives nations a part
@@ -177,7 +179,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 1. **Let big battles count more** (see [open owner decisions](#open-owner-decisions)). Today a small siege counts as much as
    Waterloo. That is the ranking's most visible weakness.
-2. **More descriptions written by hand.** 1,697 of the 2,607 generals have one, 638 with a short story. The others have
+2. **More descriptions written by hand.** 1,931 of the 2,652 generals have one, 700 with a short story. The others have
    Wikipedia's short description.
 3. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
    are new to `v8`, with troop numbers for both sides and a commander whom `v8` knows. If the model is right, names
@@ -199,7 +201,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 | --- | --- |
 | 0. Working research foundation | Complete (infrastructure only) |
 | 1. First reviewed campaign dossiers | Coverage complete (`384` ACW + `325` Napoleonic). Cross-engagement identities, replacement boundaries, and information sets remain |
-| 2. Baseline audit and expanded coverage | `14,803` battles of all ages from Wikipedia and Bodart, read by a program with doubtful cases decided by hand. ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
+| 2. Baseline audit and expanded coverage | `14,792` battles of all ages from Wikipedia and Bodart, read by a program with doubtful cases decided by hand. ACW coverage, Bodart bulk table (`1,682` entries), four pre-Napoleonic compact wars and page readings of `293` battles for 1716–1905 done, all `995` battles of `v8` checked; OCR/identity limits stay visible. Original-project reproduction retired |
 | 3. Enriched prediction and command inference | One ranking for all of history (`world-ranking-v1`). Exploratory ratings with nation admitted (`v8`) and wins above an average commander, plus the nation, robustness, drift, spreads, army-size, era-slope and graded-vs-binary diagnostics. The test on unseen battles is passed. Mediator/confounder separation remains |
 | 4. Inspectable research interface | Static site for everybody: the ranking with search, a page for each general and a plain explanation; reports and Napoleonic pilot views under research notes. The `v8` explorer is retired. Wider disputes views remain |
 
