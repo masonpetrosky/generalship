@@ -1,4 +1,5 @@
-# Runs the offline test suite and checks (`make check`) on the oldest and newest supported Python.
+# Every push: lint and type check. The full checks (`make check`) run on the owner's Mac before each push
+# (`.githooks/pre-push`), because GitHub's Macs were often not available. Here they run only when started by hand.
 name: check
 
 on:
@@ -11,11 +12,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.ref }}
+  group: check-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   check:
+    if: github.event_name == 'workflow_dispatch'
     # Saved Bodart v3+ runs bind their exact code hashes and were fitted on Apple Silicon libm;
     # macos-latest tests clean checkouts on Python 3.11 and 3.15 without altering frozen runs.
     runs-on: macos-latest

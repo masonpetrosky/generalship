@@ -105,5 +105,11 @@ your task touches, not the whole log.
   related batch of commits. The owner authorizes routine pushes to `origin/main`
   for this repository without another confirmation. Follow an explicit later
   override and retain the evidence and validation requirements above.
+- Owner decision, 2026-12-23: the full checks run on the owner's Mac, not on GitHub, whose Macs were
+  often not available. The hook `.githooks/pre-push` (switched on by `make hooks`) tests a clean copy of
+  each pushed commit on Python 3.11 and 3.15 and stops the push if anything fails. It takes about three
+  minutes, so run `make check-push` in the background after committing and push once it has passed.
+  Never skip it with `--no-verify`. GitHub only lints, checks types and publishes the website; the full
+  checks can be started there by hand (`gh workflow run check`).
 - Use normal fast-forward pushes. Verify the remote commit after pushing and
   report any work that remains local.

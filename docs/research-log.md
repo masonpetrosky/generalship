@@ -12,6 +12,10 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Full checks moved from GitHub to the owner's Mac, 2026-12-23
+
+GitHub's Macs were often not available, so its checks stalled, and one commit (`3d03e41`) was pushed although a local check had failed. The owner agreed to run the full checks locally. A hook now tests a clean copy of every pushed commit on Python 3.11 and 3.15 and stops the push if anything fails (`scripts/check_push.py`). GitHub keeps the lint and type checks and publishes the website. No data and no result changed. The cost: no other computer tests the code routinely any more.
+
 ## Who was besieging, and a list for each kind of battle, 2026-12-23
 
 The owner agreed to two changes. The model learns who besieged whom, and readers can look at field battles, sieges and sea battles by themselves. Weights by the size of a battle were dropped: army sizes are missing for 40% of the battles and unreliable before 1500.

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs every check on a clean copy of what is being pushed; a failure stops the push. Switched on by `make hooks`.
+exec python3 scripts/check_push.py --hook

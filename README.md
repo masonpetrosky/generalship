@@ -76,6 +76,7 @@ python3 -m generalship site                        # build the website in _site/
 python3 -m generalship.world_ranking               # check the saved ranking against the battles
 python3 -m generalship.world_ranking --run --write # work out the ranking again (a few minutes)
 make check                                         # all tests
+make hooks                                         # test a clean copy before every push (needs Python 3.11 and 3.15)
 make reproduce                                     # rebuild every saved report
 ```
 

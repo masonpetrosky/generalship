@@ -1,8 +1,16 @@
 PYTHON ?= python3
 
-.PHONY: check check-serial lint typecheck reproduce ranking bodart-army-sizes harbottle-check bodart-forward-test bodart-wins-above-average bodart-ratings-v8 bodart-final-test bodart-spreads bodart-nation-drift bodart-ratings-v7 bodart-page-readings bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
+.PHONY: check check-push hooks check-serial lint typecheck reproduce ranking bodart-army-sizes harbottle-check bodart-forward-test bodart-wins-above-average bodart-ratings-v8 bodart-final-test bodart-spreads bodart-nation-drift bodart-ratings-v7 bodart-page-readings bodart-ratings-v6 bodart-commander-robustness bodart-nation-era bodart-nation-confounding bodart-era-slope bodart-graded-vs-binary bodart-ratings-v5 bodart-louis-xiv bodart-tyw bodart-graded-multi bodart-graded-1701 bodart-ratings-v4 bodart-graded bodart-1701-1714 bodart-ratings-v3 bodart-syw bodart-ratings-v2 bodart-ratings bodart-bulk commander-comparison estimate-evaluation commander-ratings estimate-evaluation-v2 commander-ratings-v2 strength-imputation commander-ratings-v3 rating-uncertainty strength-imputation-v2 commander-ratings-v4 napoleonic-methods packet review-bundle
 check:
 	$(PYTHON) scripts/run_checks.py
+
+# Every check on a clean copy of HEAD, on Python 3.11 and 3.15.
+check-push:
+	$(PYTHON) scripts/check_push.py
+
+# Run check-push before every push from this clone and stop the push if it fails.
+hooks:
+	git config core.hooksPath .githooks
 
 lint:
 	ruff check generalship tests scripts
