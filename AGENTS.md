@@ -54,6 +54,8 @@ your task touches, not the whole log.
   never his battles, code or scores. Wikipedia's battle articles are a source for this list.
 - Owner direction, 2026-12-22: every general in the list has a description of who that was, in our own
   words where possible, checked against a saved source like any other claim.
+- Owner direction, 2026-12-23: the public pages do not present uncertainty (no ranges of places or scores). It is not an
+  academic project. The CSV and the method keep them.
 - If a dossier first pass is explicitly needed, prioritize comparable coverage across
   its frozen cohort, grouped by complete source campaigns. Read `docs/roadmap.md`;
   an unresolved question in an old packet is not automatically the next task.

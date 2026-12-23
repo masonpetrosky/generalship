@@ -45,10 +45,8 @@ model works out what an average general would have done from the size of the arm
 each country was at the time, and who the opponent was. If you know baseball, this is the idea behind wins above
 replacement, except that we compare with an average general.
 
-Four things to know before you argue with the list:
+Three things to know before you argue with the list:
 
-- Most scores are close together. 2,507 of the 2,652 generals are within one win of average, so places in the middle mean little.
-  The full list gives the range of places each one could just as well have.
 - For 40% of the battles we found no size for at least one army, so we guessed it. The website marks these guesses with “about”.
 - It counts battles. Conquests, planning, supply and the art of avoiding a battle do not show up.
 - A general who led nearly all battles of a country shares the credit with its army, because nobody can tell the two apart.

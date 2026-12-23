@@ -30,7 +30,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
     together: `2,507` are within one win of average.
   - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). Every
     side has an army size since 2026-12-23. For 40% of the battles at least one is our own estimate, and 301 old numbers were made smaller.
-  - Large battles count for more, up to double, compared with others of their time. The list gives the range of likely places.
+  - Large battles count for more, up to double, compared with others of their time. The public pages show no ranges (owner, 2026-12-23); they are in the CSV.
   - The leaders of `742` battles and the results of `22` were corrected on 2026-12-23. Only questionable cases were read, so more
     mistakes will turn up.
   - Since 2026-12-23 the model knows who was besieging in all but 14 of the 2,593 sieges, and the website ranks field battles, sieges and sea battles by themselves too.

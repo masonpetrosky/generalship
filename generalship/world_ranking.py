@@ -472,11 +472,6 @@ def span(g):
     return first if first == last else f'{first}–{last}'
 
 
-def between(places):
-    first, last = places
-    return f'{first:,}' if first == last else f'{first:,}–{last:,}'
-
-
 def signed(x):
     text = f'{x:+.1f}'
     return ('0.0' if text in ('+0.0', '-0.0') else text).replace('-', '−')
@@ -484,9 +479,9 @@ def signed(x):
 
 def table(generals):
     """The ranking as a Markdown table."""
-    lines = ['| Place | Likely place | General | Who was that? | Score | Won–lost–undecided | Years |', '|---:|:---:|---|---|---:|:---:|---|']
+    lines = ['| Place | General | Who was that? | Score | Won–lost–undecided | Years |', '|---:|---|---|---:|:---:|---|']
     for g in generals:
-        lines.append(f'| {g.place:,} | {between(g.places)} | {g.name} | {g.who.replace("|", "/")} | {signed(g.score)} | {g.won}–{g.lost}–{g.drawn} | {span(g)} |')
+        lines.append(f'| {g.place:,} | {g.name} | {g.who.replace("|", "/")} | {signed(g.score)} | {g.won}–{g.lost}–{g.drawn} | {span(g)} |')
     return '\n'.join(lines)
 
 
@@ -496,7 +491,7 @@ def render_report(world):
             f'[On the website]({WEBSITE}ranking.html) you can search this list, and every general has a page with all battles.\n\n'
             f'The score is the number of battles a general won beyond what an average general would have won in the same place. {first.name} won {first.won} of {first.battles} battles. '
             f'With the same armies and the same enemies, an average general would have won about {first.expected:.0f}. Two things then change the score. Some of the difference was probably luck, which we take off. And large battles count more than small ones, up to twice as much, compared with other battles of the time. That gives {signed(first.score)}. '
-            f'The list holds everyone who was in charge in at least {NEEDED} of our {world.battle_count:,} battles, and {world.summary["few"]} well-known ones with fewer. Most scores are close together, so places in the middle mean little. '
+            f'The list holds everyone who was in charge in at least {NEEDED} of our {world.battle_count:,} battles, and {world.summary["few"]} well-known ones with fewer. '
             f'[How it works]({WEBSITE}how-it-works.html)\n\n{table(world.generals)}\n')
 
 

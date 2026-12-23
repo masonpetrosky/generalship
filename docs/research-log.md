@@ -12,6 +12,18 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Why Alexander, Scipio and Genghis Khan are low, and no ranges on the public pages, 2026-12-23
+
+The owner asked whether these three places are deserved, and does not want the uncertainty shown to readers. The ranges are off the public pages. No score changed.
+
+- **Their results are read correctly.** Alexander 15–0, Scipio 6–1 (he gave up the siege of Utica), Genghis Khan 8–2 (Dalan Baljut and Khalakhaljid Sands).
+- **Some battles are missing.** Aornos and the Mallian campaign have articles that are not in the table. The sieges of Western Xia and Scipio's battle at the Ebro in 206 BC have none.
+- **Two other models did not help.** Without the strength of a nation in 25 years, predictions got worse (log loss 0.6090 instead of 0.6023), and so they did when old army sizes counted (0.6037).
+  Alexander stayed between 65 and 75, Genghis Khan between 317 and 477, Scipio between 209 and 238.
+- **One other way to score, tried but not adopted:** judge an army only by how it did under other generals. Now Macedon's strength is mostly learned from Alexander's own wins and then takes part of the
+  credit. Applied to everybody, Alexander goes from 71 to 37, Genghis Khan from 352 to 284, Scipio from 221 to 234. Timur rises to 3, Skanderbeg to 5, Lee falls to 9. The chances and the predictions
+  stay the same. These are short runs of a prototype.
+
 ## A size for every army, and large battles count for more, 2026-12-23
 
 The owner asked for a sense of scale, and for best estimates wherever a size is missing or an old number is exaggerated. This reverses

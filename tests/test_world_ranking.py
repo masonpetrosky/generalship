@@ -164,11 +164,13 @@ class Sentences(unittest.TestCase):
         self.assertRegex(self.say(1, 0, .5, .1, -.3, .5), 'would have won this battle about half the time. One battle says little')
         self.assertRegex(self.say(0, 2, .3, -.1, -.6, .4), 'most likely have lost both battles too. Two battles say little')
 
-    def test_luck_is_named_and_the_range_given_unless_the_score_is_clear(self):
+    def test_luck_is_named_and_no_range_is_given(self):
         clear, open_, bad, plain = self.say(70, 11, 42, 26.3, 19.8, 32.7, 3), self.say(8, 1, 5, 1.2, -.4, 2.8), self.say(6, 4, 7.6, -.7, -2.6, 1.2, 2), self.say(20, 10, 15, .01, -3, 3)
-        self.assertIn('which leaves a score of +26.3. Luck alone is unlikely to explain it.', clear)
-        self.assertNotIn('true value', clear)
-        self.assertIn('Much of the difference could be luck with so few battles, so the score is only +1.2. The true value could be anywhere from −0.4 to +2.8.', open_)
+        self.assertIn('After taking off a share for luck the score is +26.3.', clear)
+        self.assertIn('After taking off a share for luck, which is larger with so few battles, the score is +1.2.', open_)
+        self.assertIn('After taking off a share for bad luck the score is −0.7.', bad)
+        for text in (clear, open_, bad, plain):
+            self.assertNotRegex(text, 'anywhere|true value|unlikely')
         self.assertIn('That is more than were won here.', bad)
         self.assertIn('That makes this record an average one.', plain)
 
@@ -177,8 +179,7 @@ class Sentences(unittest.TestCase):
         self.assertIn('Most of them were small for their time, so they count for less.', self.say(20, 5, 14, 2, .2, 4, worth=.5))
         self.assertNotIn('for their time', self.say(20, 5, 14, 4, 1, 7))
 
-    def test_a_place_comes_with_a_range(self):
-        self.assertEqual([ws.likely(SimpleNamespace(places=p)) for p in ([2, 31], [1, 1])], ['Could be anywhere from 2nd to 31st', 'Almost certainly 1st'])
+    def test_the_range_of_places_is_worked_out_from_the_draws(self):
         self.assertEqual(wr.likely_places([[3, 1, 9, 2], [1, 3, 9, 2]], [0, 1, 3]), {0: [1, 3], 1: [1, 3], 3: [2, 2]})
 
     def test_a_record_that_looks_better_than_the_score_is_explained(self):
