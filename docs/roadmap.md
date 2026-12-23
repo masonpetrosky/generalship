@@ -23,7 +23,9 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Current state (2026-12-23)
 
-- **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
+- **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 460 generals by battles (40%), wars (35%) and what changed (25%). First on the website
+  since 2026-12-23.
+- **The ranking by battles (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
   admirals from `14,792` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.
   - Napoleon leads with `+37.5`, far ahead of Mehmed the Conqueror (`+9.5`) and Robert E. Lee (`+6.8`). Most others are close

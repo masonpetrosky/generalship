@@ -44,6 +44,7 @@ CLI_CHECKS = [
     ('cli:bodart-army-sizes', ['generalship.bodart_army_sizes']),
     ('cli:world-battles', ['generalship.world_battles']),
     ('cli:world-ranking', ['generalship.world_ranking']),
+    ('cli:greatest', ['generalship.greatest']),
     ('cli:napoleonic-boundaries', ['generalship.napoleonic_boundaries']),
     ('cli:napoleonic-authority', ['generalship.napoleonic_authority']),
     ('cli:napoleonic-inventory', ['generalship.napoleonic_inventory']),

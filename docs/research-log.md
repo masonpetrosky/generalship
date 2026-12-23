@@ -12,6 +12,17 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## The greatest generals: battles, wars and what changed, 2026-12-23
+
+The owner asked for the full impact of a person and not a list of battles, and allowed judgement and subagents. [The scale](greatest-generals-v1.md) was committed (`342f2cf`) before the first grade.
+
+- **460 generals, two judged parts each.** First grades by Claude, second ones by four separate Claude agents without the first. Within one point for 376 people on wars and 400 on what changed; 42 settled
+  by a second look.
+- **The top:** Napoleon, Mehmed the Conqueror, Julius Caesar, Duke of Wellington, Ulysses S. Grant, Prince Eugene of Savoy, Mustafa Kemal Atatürk, Frederick the Great, Timur (Tamerlane), Khalid ibn al-Walid.
+- **The three from the entry below:** Alexander 14, Scipio 48, Genghis Khan 51. Lee is 262, Hannibal 294, Forrest 146.
+- **On the website** this list comes first. The ranking by battles stays as "best in battle", unchanged.
+- **Limits:** all graders are the same model; the 27 corrected reasons were checked from knowledge and saved introductions, not from new sources.
+
 ## Why Alexander, Scipio and Genghis Khan are low, and no ranges on the public pages, 2026-12-23
 
 The owner asked whether these three places are deserved, and does not want the uncertainty shown to readers. The ranges are off the public pages. No score changed.

@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote
 
+from . import greatest as gg
 from . import world_ranking as wr
 
 # Alegreya for titles and names, Alegreya Sans for the rest. The files are our own copies, so every reader sees the same
@@ -84,6 +85,11 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .years { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 8px; padding: 0; list-style: none; }
 .years li { display: flex; flex-direction: column; gap: 4px; } .years b { font-weight: 400; color: var(--soft); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; }
 .years .strip.big { gap: 4px; }
+.great li, .head.great { grid-template-columns: 3.4rem minmax(0, 1fr) 230px 4.4rem; }
+.bars { display: grid; grid-template-columns: auto minmax(0, 1fr) 1.9rem; gap: 3px 10px; align-items: center; font-size: 1rem; line-height: 1.3; } .bars span { color: var(--soft); }
+.bars i { height: 8px; background: linear-gradient(var(--win), var(--win)) no-repeat 0 / var(--w) 100%, var(--hover); } .bars i.l { background: linear-gradient(var(--loss), var(--loss)) no-repeat 0 / var(--w) 100%, var(--hover); }
+.bars b { text-align: right; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+.impact .bars { max-width: 420px; margin: 18px 0 0; }
 .feats { padding: 0; margin: 8px 0 0; list-style: none; max-width: 70ch; } .feats li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } th { font-weight: 400; color: var(--soft); font-size: 1rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 18px 9px 0; border-bottom: 1px solid var(--line); } thead th { border-bottom: 2px solid var(--ink); vertical-align: bottom; line-height: 1.25; }
@@ -99,10 +105,11 @@ td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); 
 .under { margin: 0; padding: 0; list-style: none; columns: 340px; column-gap: 40px; } .under li { break-inside: avoid; padding: 5px 0; }
 
 @media (max-width: 760px) {
-  body { font-size: 1.125rem; } .list .name { font-size: 1.35rem; } .wrap { padding-left: 18px; padding-right: 18px; } .top .wrap { gap: 4px 18px; } .top .wrap a:not(.brand) { font-size: 1rem; } .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
+  body { font-size: 1.125rem; } .top .brand { flex: 1 0 100%; } .list .name { font-size: 1.35rem; } .wrap { padding-left: 18px; padding-right: 18px; } .top .wrap { gap: 4px 18px; } .top .wrap a:not(.brand) { font-size: 1rem; } .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
   .list li { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
   .list .place { font-size: 1.1rem; padding-top: .15rem; } .list .score { font-size: 1.3rem; grid-area: 1 / 3; } .list .strip { grid-column: 2 / 4; margin-top: 4px; }
   .head { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 12px; } .head span:nth-child(3) { display: none; }
+  .great li, .head.great { grid-template-columns: 2.3rem minmax(0, 1fr) auto; } .great .bars { grid-column: 2 / 4; margin-top: 4px; }
   .strip.big i { width: 16px; height: 10px; } .record dd { font-size: 1.6rem; } .record { gap: 12px 28px; }
   .tools input { width: 100%; } .tools > div { flex: 1 1 100%; } .tools > div.half { flex: 1 1 40%; } .tools select { width: 100%; }
   .story, .person .role { font-size: 1.15rem; } .hero .hills { opacity: .3; }
@@ -178,17 +185,18 @@ LIST_JS = """
 """
 FEW_JS = """
 (() => {
-  const items = Array.from(document.querySelectorAll('.few li')), count = document.querySelector('.count'), find = document.getElementById('find');
-  const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(), text = items.map(li => plain(li.textContent));
+  const items = Array.from(document.querySelectorAll('[data-find] > li')), count = document.querySelector('.count'), find = document.getElementById('find'), age = document.getElementById('age');
+  const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(), text = items.map(li => plain(li.textContent + ' ' + (li.dataset.s || '')));
   function show() {
     const words = plain(find.value).split(/\\s+/).filter(Boolean);
     let n = 0;
-    items.forEach((li, i) => { li.hidden = !words.every(w => text[i].includes(w)); n += !li.hidden; });
+    items.forEach((li, i) => { li.hidden = !(words.every(w => text[i].includes(w)) && (!age || !age.value || li.dataset.a === age.value)); n += !li.hidden; });
     count.textContent = n === items.length ? `All ${n.toLocaleString('en')}` : n === 0 ? 'Nobody fits. Try a shorter name or a country.' : `${n.toLocaleString('en')} of ${items.length.toLocaleString('en')}`;
     history.replaceState(null, '', find.value ? '?' + new URLSearchParams({find: find.value}) : location.pathname);
   }
   find.value = new URLSearchParams(location.search).get('find') || '';
   find.addEventListener('input', show);
+  if (age) age.addEventListener('change', show);
   document.querySelector('.tools').hidden = false;
   show();
 })();
@@ -322,6 +330,8 @@ class WorldPages:
             self.world = wr.load(site.root)
             self.generals = self.world.generals
             self.by_key = {g.key: g for g in self.generals}
+            self.greatest = gg.load(site.root, self.world)
+            self.graded = {x.key: x for x in self.greatest}
 
     def write(self, rel, title, summary, body, depth=0, scripts=()):
         up = '../' * depth
@@ -332,7 +342,7 @@ class WorldPages:
                 + f'<link rel="stylesheet" href="{up}generals.css">'
                 + ''.join(f'<script src="{up}{s}" defer></script>' for s in scripts)
                 + f'</head><body><header class="top"><div class="wrap"><a class="brand" href="{up}index.html">Generalship</a>'
-                f'<a href="{up}ranking.html">All generals</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
+                f'<a href="{up}greatest.html">The greatest</a><a href="{up}ranking.html">Best in battle</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
                 f'<footer class="foot"><div class="wrap">A hobby project, made for fun. Battles from <a href="https://en.wikipedia.org/wiki/Lists_of_battles">Wikipedia</a> '
                 f'and from Gaston Bodart’s war lexicon of 1908. <a href="{up}how-it-works.html">How it works</a>, <a href="{up}research.html">research notes</a>, '
                 f'<a href="{self.site.repository}">code and data</a>.</div></footer></body></html>\n')
@@ -360,6 +370,7 @@ class WorldPages:
         (self.site.out / 'generals.js').write_text(LIST_JS.lstrip(), encoding='utf-8')
         (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
         self.home()
+        self.great()
         self.everyone()
         self.others()
         for g in self.generals:
@@ -367,33 +378,63 @@ class WorldPages:
         self.how()
 
     def home(self):
-        first, world = self.generals[0], self.world
+        first, world = self.greatest[0], self.world
+        g = first.general
         ages = ''.join(
-            f'<section><h3><a href="ranking.html?age={key}">{esc(label)}</a></h3><ol>'
-            + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.score)}</span></li>' for g in [g for g in self.generals if g.age == key][:5]) + '</ol></section>'
-            for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
-        kinds = ''.join(
+            f'<section><h3>{esc(label)}</h3><ol>'
+            + ''.join(f'<li>{self.link(x.general)}<span>{x.total:.0f}</span></li>' for x in [x for x in self.greatest if x.general.age == key][:5]) + '</ol></section>'
+            for key, label, _ in wr.AGES if any(x.general.age == key for x in self.greatest))
+        kinds = '<section><h3><a href="ranking.html">In all battles</a></h3><ol>' + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.score)}</span></li>' for g in self.generals[:5]) + '</ol></section>' + ''.join(
             f'<section><h3><a href="ranking.html?kind={kind}">{label}</a></h3><ol>' + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.kinds[kind].score)}</span></li>' for g in world.ranked[kind][:5]) + '</ol></section>'
             for kind, (label, *_) in KINDS.items())
         body = (
             f'<section class="hero">{hills()}<div class="wrap"><h1>Who was the greatest general in history?</h1>'
-            f'<p class="answer">By our count, {self.link(first)}. He won {first.won} of his {first.battles} battles. With the same armies and the same enemies, '
-            f'an average general would have won {about(first.expected)}.</p>{blocks(first.fights, big=True)}'
-            f'<p class="note">Every battle he commanded, in order. Filled: won. Hollow: lost.{" Half: undecided." if first.drawn else ""}</p></div></section>'
-            f'<main class="wrap"><h2>The top {HOME}</h2><p>The score says how many battles a general won beyond what an average general would have won in the same place. Large battles count for more, and a share for luck is taken off. '
-            f'It covers {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p>{self.HEAD}<ol class="list">'
-            + ''.join(self.row(g, strip_titles=True) for g in self.generals[:HOME]) + '</ol>'
-            f'<p><a href="ranking.html">See all {len(self.generals):,} generals</a></p>'
-            f'<h2>Field battles, sieges and the sea</h2><p>The same score, but for one kind of battle at a time.</p><div class="ages">{kinds}</div>'
-            f'<h2>The best of each age</h2><div class="ages">{ages}</div>'
-            '<h2>What the score means</h2><p>'
-            'The score only says how much better a general did in battle than expected. It does not measure conquests, strategy, supply or politics, and it counts only for the general who was in charge. <a href="how-it-works.html">How it works</a></p></main>')
-        self.write('index.html', 'Who was the greatest general in history?', f'{len(self.generals):,} generals from {year(world.first_year)} to {world.last_year}, ranked by the battles they won beyond what an average general would have won.', body)
+            f'<p class="answer">By our count, {self.link(g)}. He {esc(first.reason[0].lower() + first.reason[1:])}</p>{blocks(g.fights, big=True)}'
+            f'<p class="note">Every battle {esc(g.name)} commanded, in order. Filled: won.{" Hollow: lost." if g.lost else ""}{" Half: undecided." if g.drawn else ""}</p></div></section>'
+            f'<main class="wrap"><h2>The top {HOME}</h2><p>{self.THREE}</p>{self.GREAT_HEAD}<ol class="list great">' + ''.join(map(self.great_row, self.greatest[:HOME])) + '</ol>'
+            f'<p><a href="greatest.html">See all {len(self.greatest)}</a></p>'
+            f'<h2>The greatest of each age</h2><div class="ages">{ages}</div>'
+            f'<h2>The best in battle</h2><p>Forget the wars and the empires: who won more battles than anybody would have expected? This ranking covers {len(self.generals):,} generals and '
+            f'{counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p><div class="ages">{kinds}</div></main>')
+        self.write('index.html', 'Who was the greatest general in history?', f'The {len(self.greatest)} greatest generals from {year(world.first_year)} to {world.last_year}, ranked by their battles, their wars and what they changed.', body)
+
+    THREE = ('Three things count: how much better a general did in battle than expected, whether the wars were won, and what they changed in the world. '
+             'The total puts them together. <a href="how-it-works.html">How it works</a>')
+    GREAT_HEAD = '<div class="head great"><span>Place</span><span>General</span><span>What counts</span><span>Total</span></div>'
+
+    @staticmethod
+    def parts(x):
+        """The three parts as bars, from -10 to 10."""
+        def bar(label, value):
+            width = min(100, round(abs(value) * 10))
+            return f'<span>{label}</span><i{" class=l" if value < 0 else ""} style="--w:{width}%"></i><b>{gg.points(value)}</b>'
+        return '<div class="bars">' + bar('Battles', x.battles) + bar('Wars', x.wars) + bar('Change', x.change) + '</div>'
+
+    def great_row(self, x):
+        g = x.general
+        words = ' '.join(dict.fromkeys([g.nation, *g.nations, g.key]))
+        return (f'<li data-p={x.place} data-a={g.age} data-s="{esc(words)}"><span class="place">{x.place}</span><div><span class="name">{self.link(g)}</span>'
+                f'<span class="who">{esc(x.reason)}</span><span class="when">{years(g.first, g.last)}, {esc(g.nation)}</span></div>{self.parts(x)}<span class="score">{x.total:.0f}</span></li>')
+
+    def great(self):
+        ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(x.general.age == key for x in self.greatest))
+        body = (
+            f'<main class="wrap plain"><h1>The greatest generals</h1><p>{self.THREE}</p>'
+            f'<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p>'
+            '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
+            f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div></div>'
+            f'<p class="count" aria-live="polite">All {len(self.greatest)}</p>{self.GREAT_HEAD}<ol class="list great" data-find>' + ''.join(map(self.great_row, self.greatest)) + '</ol></main>')
+        self.write('greatest.html', 'The greatest generals in history', 'The greatest generals in history, ranked by their battles, their wars and what they changed.', body, scripts=('others.js',))
+
+    def impact(self, g):
+        """What the list of the greatest says about somebody."""
+        x = self.graded.get(g.key)
+        return f'<section class="impact"><p class="story"><b><a href="../greatest.html">{ordinal(x.place)} in our ranking of the greatest generals</a>.</b> {esc(x.reason)}</p>{self.parts(x)}</section>' if x else ''
 
     def everyone(self):
         ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
         body = (
-            f'<main class="wrap plain"><h1>All {len(self.generals):,} generals</h1><p>The score says how many battles a general won beyond what an average general would have won in the same place. Large battles count for more, and a share for luck is taken off. '
+            f'<main class="wrap plain"><h1>The best in battle</h1><p>Here only battles count, not wars won or empires built. For those, see <a href="greatest.html">the greatest generals</a>.</p><p>The score says how many battles a general won beyond what an average general would have won in the same place. Large battles count for more, and a share for luck is taken off. '
             f'<a href="how-it-works.html">How it works</a></p><p>Somebody is missing? <a id="more" href="others.html">{len(self.world.others):,} more generals</a> led in only one or two battles, which is too few to rank them.</p>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
             f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div>'
@@ -402,7 +443,7 @@ class WorldPages:
             '<div class="half"><label for="order">Order</label><select id="order"><option value="score">Best first</option><option value="battles">Most battles first</option>'
             '<option value="first">Oldest first</option><option value="name">By name</option></select></div></div>'
             f'<p class="count" aria-live="polite">All {len(self.generals):,} generals</p>{self.HEAD}<ol class="list">' + ''.join(self.row(g) for g in self.generals) + '</ol></main>')
-        self.write('ranking.html', f'All {len(self.generals):,} generals, ranked', 'Every general in one list, with a short description of who each one was. Search by name or country.', body, scripts=('generals.js',))
+        self.write('ranking.html', f'The best in battle: {len(self.generals):,} generals, ranked', 'Every general in one list, with a short description of who each one was. Search by name or country.', body, scripts=('generals.js',))
 
     def others(self):
         def item(g):
@@ -416,7 +457,7 @@ class WorldPages:
             f'<main class="wrap plain"><h1>{len(self.world.others):,} more generals</h1><p>In our battles they were in charge only once or twice, or always fought under somebody else. That says too little about them for a place in <a href="ranking.html">the ranking</a>. '
             f'{self.world.summary["unlisted"]:,} others are left out here, because Wikipedia has no article about them.</p>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div></div>'
-            f'<p class="count" aria-live="polite">All {len(self.world.others):,}</p><ul class="few">' + ''.join(map(item, self.world.others)) + '</ul></main>')
+            f'<p class="count" aria-live="polite">All {len(self.world.others):,}</p><ul class="few" data-find>' + ''.join(map(item, self.world.others)) + '</ul></main>')
         self.write('others.html', f'{len(self.world.others):,} more generals', 'Generals with too few battles of their own for a place in the ranking.', body, scripts=('others.js',))
 
     def below(self, g):
@@ -459,6 +500,7 @@ class WorldPages:
         body = (
             f'<main class="wrap person"><h1>{esc(g.name)}</h1><p class="role">{esc(g.who)}{life}</p>'
             + (f'<p class="story">{esc(g.story)}</p>' if g.story else '') + (f'<p class="wars">{esc(in_wars(g.wars))}</p>' if g.wars else '')
+            + self.impact(g) + '<h2>In battle</h2>'
             + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Score</dt><dd>{wr.signed(g.score)}</dd></div>'
             f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
             + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'
@@ -470,7 +512,9 @@ class WorldPages:
             + '<nav class="next" aria-label="Neighbours in the ranking">'
             + (f'<span>{ordinal(before.place)}: {self.link(before, "../")}</span>' if before else '<span></span>')
             + (f'<span>{ordinal(after.place)}: {self.link(after, "../")}</span>' if after else '<span></span>') + '</nav></main>')
-        self.write(f'generals/{g.slug}.html', f'{g.name}: {ordinal(g.place)} of {len(world.generals):,} generals', f'{g.who}. {record(g)}. Score: {wr.signed(g.score)}.', body, 1)
+        great = self.graded.get(g.key)
+        title = f'{ordinal(great.place)} of the greatest generals' if great else f'{ordinal(g.place)} of {len(world.generals):,} generals in battle'
+        self.write(f'generals/{g.slug}.html', f'{g.name}: {title}', f'{g.who}. {record(g)}.', body, 1)
 
     def apart(self, g):
         """The places for field battles, sieges and sea battles, if there was more than one kind."""
@@ -509,7 +553,7 @@ class WorldPages:
         nelson, alexander, genghis = (self.by_key.get(k) for k in ('Horatio Nelson, 1st Viscount Nelson', 'Alexander the Great', 'Genghis Khan'))
         if not (nelson and alexander and genghis):
             return ''
-        return ('<h2>Why is my favourite so far down?</h2><p>Three names that surprised us too:</p><ul>'
+        return ('<h2>Why is my favourite so low in battle?</h2><p>Three names that surprised us too. All of them do better in the list of the greatest.</p><ul>'
                 f'<li><b>{self.link(alexander)}</b> won all {alexander.won} of his battles and is still only {ordinal(alexander.place)}. He led nearly every battle that Macedon fought in those years. '
                 'So nobody can tell how much was his work and how much his army’s, and the two share the credit.</li>'
                 f'<li><b>{self.link(genghis)}</b> is {ordinal(genghis.place)}. He won {genghis.won} of {genghis.battles}, but the Mongols won most of their battles under other leaders too.</li>'
@@ -531,8 +575,15 @@ class WorldPages:
         taker = max(self.generals[:10], key=lambda g: sum(f.kind == 'siege' for f in g.fights))
         sieges = sum(f.kind == 'siege' for f in taker.fights)
         body = (
-            '<main class="wrap plain"><h1>How the ranking works</h1>'
-            f'<h2>The score</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
+            '<main class="wrap plain"><h1>How it works</h1>'
+            f'<h2>The greatest generals</h2><p>A great general is more than a list of battles. So <a href="greatest.html">the list of the {len(self.greatest)} greatest</a> counts three things:</p><ul>'
+            '<li><b>Battles (40%).</b> How much better somebody did in battle than expected. This comes from the ranking by battles, which is explained below.</li>'
+            '<li><b>Wars (35%).</b> Did the wars this person ran end well, and against what enemies? The one in charge also gets credit for what others won on their orders. Losing the war counts against them, however many battles they won.</li>'
+            '<li><b>What changed (25%).</b> Lands won or lost, states founded, saved or destroyed, ways of fighting that others copied, and whether any of it lasted. This is about how large the effect was, not whether it was good.</li></ul>'
+            '<p>The last two are judgements, not calculations. An AI graded everybody from −10 to 10 on a fixed scale, a second one graded them again without knowing the first grades, and where the two disagreed the case was looked at once more. '
+            'The scale was written before anybody was graded. You may well see some of them differently, and that is half the fun.</p>'
+            '<p>The list has the best 200 from the ranking by battles, and others who are famous for leading armies. A total of 50 is the middle of this group.</p>'
+            f'<h2>The ranking by battles</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
             f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Large battles count for more, up to twice as much as a middling one, and some of the difference was probably luck, which we take off. That leaves a score of {wr.signed(first.score)}.</p>'
             '<p>Large means large for its time. The biggest battles of an age count about double, one in the middle counts once, and the smallest hardly count. So Cannae counts almost as much as Borodino, although fewer men fought there.</p>'
             '<p>If you know baseball, this is the idea behind wins above replacement, except that we compare with an average general and not with a substitute.</p>'
@@ -550,10 +601,10 @@ class WorldPages:
             f'<h2>Do generals matter at all?</h2><p>A little. We hid every fifth battle and let the model guess the winner from all the others. Knowing only the armies and the countries, it got {world.test["all"]["without_names"]["right"]:.0%} right. '
             f'Knowing the generals too, it got {world.test["all"]["with_names"]["right"]:.0%} right. Where both generals had at least five battles, names raised it from {world.test["experienced"]["without_names"]["right"]:.0%} to {world.test["experienced"]["with_names"]["right"]:.0%}. '
             'The rest is luck and everything the model does not know.</p>'
-            + self.surprises() + '<h2>What it cannot tell you</h2><ul>'
+            + self.surprises() + '<h2>What the ranking by battles cannot tell you</h2><ul>'
             '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
             '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts only where something looked odd, so now and then the wrong one gets the credit.</li>'
-            '<li>It measures battles won beyond what was to be expected, and nothing else. Conquests, planning, supply, politics and the art of avoiding a battle do not show up. A high place does not make somebody a better general in every sense, let alone a good person.</li>'
+            '<li>It measures battles won beyond what was to be expected, and nothing else. Conquests, planning, supply, politics and the art of avoiding a battle do not show up here. A high place does not make somebody a better general in every sense, let alone a good person.</li>'
             f'<li>For {s["size_guessed_share"]:.0%} of the battles we found no number for at least one of the armies. There we made our best guess, from what is known about the campaign or from similar battles of the same war and time. '
             'Such a guess can easily be twice too large or too small. Very large armies from before 1500 were made smaller, because the chroniclers exaggerated. The pages mark our guesses with “about”.</li>'
             '<li>An average general counts as equally good in every age. Whether that is true, nobody knows.</li>'
@@ -562,7 +613,7 @@ class WorldPages:
             '<li>Wikipedia contains mistakes, and so does our reading of it: an AI read the articles, built the model and wrote most of the descriptions. If you find a mistake, <a href="'
             f'{self.site.repository}/issues">please tell us</a>.</li>'
             '</ul>'
-            '<h2>Who is in the list</h2>'
+            '<h2>Who is in the ranking by battles</h2>'
             f'<p>Everyone who was in charge in at least {wr.NEEDED} of these battles, admirals included. {s["few"]:,} well-known people with fewer are in as well: those with a Wikipedia article in at least {wr.FAMOUS} languages, and the names from the list in the next paragraph. '
             'Kings and presidents count only where they led the army themselves.</p>'
             f'<p>The idea for this project came from <a href="https://github.com/ethanarsht/military_rankings">Ethan Arsht’s ranking</a> of 2017. We wanted all of his well-known generals here too. '
@@ -571,4 +622,4 @@ class WorldPages:
             + (f'So are {esc(listed(s["asked_away"]))}, who gave orders from afar and never led a battle in person. ' if s['asked_away'] else '') + f'{self.missing(s["asked_missing"])}</p>'
             '<h2>Where to find the details</h2><p>The <a href="research.html">research notes</a> hold the tests, the earlier versions and the sources. All code and data are <a href="'
             f'{self.site.repository}">on GitHub</a>. The texts and tables from Wikipedia, and what we made from them, are under the licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></main>')
-        self.write('how-it-works.html', 'How the ranking of generals works', 'How we count the battles a general won beyond what an average general would have won.', body)
+        self.write('how-it-works.html', 'How the rankings of generals work', 'How we count the battles a general won beyond what an average general would have won.', body)

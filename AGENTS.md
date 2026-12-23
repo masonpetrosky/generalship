@@ -43,7 +43,7 @@ your task touches, not the whole log.
   a fun activity and need not be maximally rigorous. So a missing army size alone does not
   rule out a battle or a source in new work: guess it and mark it as a guess.
 - Owner direction, 2026-12-22: a full ranking list of generals is the whole point of the project.
-  `artifacts/ranking.md` is that list. Keep it first in the README and on the website, and
+  `artifacts/ranking.md` was that list until 2026-12-23 (see below for the list that is now first). Keep both lists first in the README and on the website, and
   update it whenever its battles or its model change (`docs/world-ranking-v1.md`).
 - Owner direction, 2026-12-22: the audience is people on the internet who like generals, not
   academics, and the project may become a long YouTube video. The public pages (home, ranking,
@@ -56,6 +56,9 @@ your task touches, not the whole log.
   words where possible, checked against a saved source like any other claim.
 - Owner direction, 2026-12-23: the public pages do not present uncertainty (no ranges of places or scores). It is not an
   academic project. The CSV and the method keep them.
+- Owner direction, 2026-12-23: judge the full impact of a general, not only the battles. `artifacts/greatest-generals.md` is now the first list in the README and on the
+  website, and `artifacts/ranking.md` (battles only) is the second. Own judgement and subagents are allowed for its grades; follow `docs/greatest-generals-v1.md`, give new people a blind second
+  grade, and never change a grade because of the place it leads to. Update it whenever the ranking by battles changes (`python3 -m generalship.greatest --write`).
 - If a dossier first pass is explicitly needed, prioritize comparable coverage across
   its frozen cohort, grouped by complete source campaigns. Read `docs/roadmap.md`;
   an unresolved question in an old packet is not automatically the next task.

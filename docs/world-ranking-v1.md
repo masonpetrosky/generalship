@@ -1,6 +1,6 @@
 # The ranking of generals: how it is made and what was tested
 
-This is the method behind [the public ranking](https://masonpetrosky.github.io/generalship/). The
+This is the method behind [the ranking by battles](https://masonpetrosky.github.io/generalship/ranking.html), which is also 40% of [the list of the greatest generals](greatest-generals-v1.md). The
 [plain version](https://masonpetrosky.github.io/generalship/how-it-works.html) says the same in fewer words. Everything here is
 primary-verified: the same AI agent that built it also checked it, and nobody else has.
 

@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from generalship import greatest as gg
 from generalship import world_ranking as wr
 from generalship.site import build_site, markdown, slug
 from generalship.sources import read_json
@@ -74,10 +75,21 @@ class SiteTests(unittest.TestCase):
     def test_the_first_page_answers_the_question_and_the_menu_is_short(self):
         page, world = (self.out / 'index.html').read_text(encoding='utf-8'), wr.load(ROOT)
         self.assertIn('<h1>Who was the greatest general in history?</h1>', page)
-        self.assertIn(f'By our count, <a href="generals/{world.generals[0].slug}.html">{html.escape(world.generals[0].name)}</a>.', page)
+        found = gg.load(ROOT, world)
+        self.assertIn(f'By our count, <a href="generals/{found[0].general.slug}.html">{html.escape(found[0].general.name)}</a>.', page)
+        self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [x.general.slug for x in found[:25]])
         self.assertEqual(page.count('<li data-p='), 25)
         menu = page[page.index('<header'):page.index('</header>')]
-        self.assertEqual(re.findall(r'>([^<]+)</a>', menu), ['Generalship', 'All generals', 'How it works'])
+        self.assertEqual(re.findall(r'>([^<]+)</a>', menu), ['Generalship', 'The greatest', 'Best in battle', 'How it works'])
+
+    def test_the_greatest_have_their_own_page_and_a_reason_on_each_generals_page(self):
+        page, found = (self.out / 'greatest.html').read_text(encoding='utf-8'), gg.load(ROOT, wr.load(ROOT))
+        self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [x.general.slug for x in found])
+        for x in found:
+            own = (self.out / f'generals/{x.general.slug}.html').read_text(encoding='utf-8')
+            self.assertIn(html.escape(x.reason), own)
+            self.assertIn('in our ranking of the greatest generals', own)
+        self.assertEqual((self.out / 'downloads/greatest-generals.csv').read_bytes(), (ROOT / gg.TABLE).read_bytes())
 
     def test_every_general_has_a_place_a_description_and_a_page(self):
         page, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), wr.load(ROOT)
@@ -117,14 +129,14 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
-        for path in (self.out / 'index.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
+        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
             text = html.unescape(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8')))
             self.assertEqual(research.findall(text), [], path.name)
 
     def test_short_records_and_the_wish_list_are_explained(self):
         world, how = wr.load(ROOT), (self.out / 'how-it-works.html').read_text(encoding='utf-8')
         page = (self.out / 'others.html').read_text(encoding='utf-8')
-        self.assertEqual(page[page.index('<ul class="few">'):].count('<li>'), len(world.others))
+        self.assertEqual(page[page.index('<ul class="few" data-find>'):].count('<li>'), len(world.others))
         self.assertIn(f'His data name {world.summary["asked"]:,} people with at least three battles. {world.summary["asked_ranked"]:,} of them are in our ranking', how)
         self.assertIn('Missing is only Mike Inveso, because none of our battles names this person.', how)
         self.assertIn('So are Adolf Hitler, Joseph Stalin, Muammar Gaddafi, Ronald Reagan and Saddam Hussein, who gave orders from afar', how)

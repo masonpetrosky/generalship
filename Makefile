@@ -52,6 +52,7 @@ check-serial:
 	$(PYTHON) -m generalship.bodart_army_sizes
 	$(PYTHON) -m generalship.world_battles
 	$(PYTHON) -m generalship.world_ranking
+	$(PYTHON) -m generalship.greatest
 	$(PYTHON) -m generalship check
 	$(PYTHON) -m generalship.napoleonic_boundaries
 	$(PYTHON) -m generalship.napoleonic_authority
@@ -98,6 +99,7 @@ reproduce:
 	$(PYTHON) -m generalship.bodart_army_sizes --write
 	$(PYTHON) -m generalship.world_battles --write
 	$(PYTHON) -m generalship.world_ranking --write
+	$(PYTHON) -m generalship.greatest --write
 	$(PYTHON) -m generalship.commander_comparison --write
 	$(PYTHON) -m generalship.napoleonic_boundaries --write
 	$(PYTHON) -m generalship.napoleonic_authority --write
@@ -191,6 +193,7 @@ harbottle-check:
 ranking:
 	$(PYTHON) -m generalship.world_battles --write
 	$(PYTHON) -m generalship.world_ranking --write
+	$(PYTHON) -m generalship.greatest --write
 
 bodart-army-sizes:
 	$(PYTHON) -m generalship.bodart_army_sizes --write

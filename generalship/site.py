@@ -14,6 +14,7 @@ import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from . import greatest as gg
 from . import world_ranking as wr
 from .bodart_last_pages import source_registry
 from .harbottle_check import source_registry_with_harbottle
@@ -30,7 +31,8 @@ REGISTRY = 'data/command/commanders-v2.json'
 RUNS = ('artifacts/commander-ratings-v4', 'artifacts/commander-ratings-v3')  # the newest present run is shown
 OVERVIEW = 'docs/research-overview.md'
 REPORTS = ((OVERVIEW, 'Overview of the research'),
-           ('docs/world-ranking-v1.md', 'The ranking of generals: how it is made and what was tested'),
+           ('docs/greatest-generals-v1.md', 'The greatest generals: how they are graded'),
+           ('docs/world-ranking-v1.md', 'The ranking by battles: how it is made and what was tested'),
            ('artifacts/bodart-ratings-v8.md', 'Bodart v8: commander ratings from every usable land battle of the book (995 battles)'),
            ('docs/bodart-ratings-v8.md', 'Bodart ratings v8: fixed design and battle list'),
            ('artifacts/bodart-wins-above-average-v1.md', 'Bodart: how many wins was each commander worth?'),
@@ -98,7 +100,7 @@ REPORTS = ((OVERVIEW, 'Overview of the research'),
            ('docs/methodology.md', 'Methodology'),
            ('docs/evidence-contract.md', 'Evidence contract'),
            ('docs/roadmap.md', 'Roadmap'))
-DOWNLOADS = {wr.TABLE: 'downloads/ranking.csv',
+DOWNLOADS = {wr.TABLE: 'downloads/ranking.csv', gg.TABLE: 'downloads/greatest-generals.csv',
              wr.BATTLES: 'downloads/battles.csv',
              'artifacts/bodart-bulk-v1.csv': 'downloads/bodart-bulk-v1.csv',
              'artifacts/bodart-ratings-v8.csv': 'downloads/bodart-ratings-v8.csv',
@@ -419,6 +421,8 @@ class Site:
             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), path))
             if resolved in DOWNLOADS:
                 return '../' + DOWNLOADS[resolved]
+            if resolved == gg.REPORT and self.world.available:
+                return '../greatest.html' + (f'#{frag}' if frag else '')
             if resolved == wr.REPORT and self.world.available:
                 return '../ranking.html' + (f'#{frag}' if frag else '')
             for p, _ in self.reports:
