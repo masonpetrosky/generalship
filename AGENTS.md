@@ -39,6 +39,9 @@ your task touches, not the whole log.
 - Owner direction, 2026-10-20: develop independently from historical sources and our
   own model definitions. Do not import Arsht's data or code or use his ranking as
   the target. Preserve the earlier comparison as a historical result.
+- Owner direction, 2026-12-22: educated guesses about army sizes are fine. The project is
+  a fun activity and need not be maximally rigorous. So a missing army size alone does not
+  rule out a battle or a source in new work: guess it and mark it as a guess.
 - If a dossier first pass is explicitly needed, prioritize comparable coverage across
   its frozen cohort, grouped by complete source campaigns. Read `docs/roadmap.md`;
   an unresolved question in an old packet is not automatically the next task.

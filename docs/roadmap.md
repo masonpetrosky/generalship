@@ -13,6 +13,9 @@ consequential exceptions. Develop independently from historical sources and our 
 definitions (do not import Arsht's dataset/code or treat his ranking as a target). Full
 seven-dimension dossiers and unrelated interface features are not the default next task.
 
+**Owner direction (2026-12-22):** educated guesses about army sizes are fine. The project is a fun activity and need not
+be maximally rigorous.
+
 ### Current state (2026-12-22)
 
 - **Current ratings (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
@@ -156,15 +159,22 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Commanders before 1789 need a much larger source.** About 300 battles would have to count, and there are 78, or 80
-   with Harbottle. Bodart's sieges have not been tried. His machine-read table has 228 of them before 1789 (unchecked),
-   but in about 85% the fortress fell, so each says little about its commanders.
+1. **More battles before 1789 from Wikipedia, if the owner agrees** (see [open owner decisions](#open-owner-decisions)).
+   About 300 battles would have to count, and there are 78. A [search](research-log.md#search-for-a-larger-list-of-battles-before-1789-2026-12-22)
+   found no old book that is large enough. With Wikipedia's list and guesses for missing army sizes about 170 would
+   count, and with the smaller lists about 200. Bodart's sieges have not been tried. His machine-read table has 228 of
+   them before 1789 (unchecked), but in about 85% the fortress fell, so each says little about its commanders.
 2. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
    are new to `v8`, with troop numbers for both sides and a commander whom `v8` knows. If the model is right, names
    would show a clear gain on them in only 19% of cases, and Harbottle's new battles hardly change that.
 
 ## Open owner decisions
 
+- **Wikipedia as a source for battles before 1789:** it would roughly double the number of battles that count and of
+  commanders with three or more battles. But Arsht's ranking started from the same lists, and the owner wanted this
+  project to be independent of his work. His data and code would not be used in any case. The list may also be
+  lopsided: in its new battles the larger army won only about half the time. If the answer is yes, the battles would go
+  into a new version, and `v8` would stay as it is.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains

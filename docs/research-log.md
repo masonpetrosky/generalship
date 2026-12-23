@@ -12,6 +12,41 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Search for a larger list of battles before 1789, 2026-12-22
+
+In the forward test only 78 battles before 1789 count, and about 290 are needed for a clear answer. The owner agreed to a search for a larger list. It was only a search: no source was added, no model was fitted and no rating changed. While it was running, the owner relaxed the standard: "I'm fine with making educated guesses about army sizes. This is just a fun activity. It doesn't have to be maximally academically rigorous." So lists without army sizes were looked at again, and Wikipedia, which had been set aside, was counted properly.
+
+**Result.** The old books do not have enough battles, even if missing army sizes are guessed. Wikipedia's [list of battles from 1601 to 1800](https://en.wikipedia.org/wiki/List_of_battles_1601%E2%80%931800) comes much closer.
+
+| Battles before 1789 | New ones | Would count | Chance of a clear answer |
+| --- | ---: | ---: | ---: |
+| Bodart alone | – | 78 | 39% |
+| with Harbottle, two websites and Carrington, sizes printed | 78 | 91 | 43% |
+| the same, missing sizes guessed | 139 | 101 | 46% |
+| with Wikipedia, sizes printed | about 430 | about 140 | about 56% |
+| **with Wikipedia, missing sizes guessed** | **about 550** | **about 170** | **about 62%** |
+| with all of them | about 630 | about 200 | about 68% |
+
+A battle counts if a commander already has three battles in earlier years. A clear answer means that commander names show a clear gain, if `v8` is right. Except for Bodart and Harbottle the numbers are quick estimates.
+
+- **Wikipedia's list.** It links 1,228 articles on battles from 1618 to 1788. About 760 tell of a land battle and name a commander on each side and the winner in the summary box. About 630 of these also give both army sizes. About 200 are on Bodart's list already.
+- **New commanders.** 113 instead of 58 would have three or more battles before 1789. Among those with fewer than three in Bodart are Nader Shah (14), Stefan Czarniecki (12), Cornwallis (8), Montrose and Prince Rupert (6 each).
+- **The catch.** Ethan Arsht started his ranking from [Wikipedia's lists of battles](https://towardsdatascience.com/napoleon-was-the-best-general-ever-and-the-math-proves-it-86efed303eeb/) too. None of his data would be used, but the source would be the same, and the owner wanted this project to be independent of his work. That is an [open owner decision](roadmap.md#open-owner-decisions).
+- **How good is it?** On the battles that both have, Wikipedia names the same winner as Bodart in 167 of the 172 that could be compared; two of the five others are reading errors of the program. The same army is the larger one in 139 of 166. But in Wikipedia's new battles the larger army won only about half the time (163 of 337), against 57% in Bodart (178 of 310). So its choice of battles or its army sizes may be lopsided, for example towards victories against the odds.
+
+**The other lists.**
+
+- **Good, but small:** the websites Kronoskaf on the [Seven Years' War](https://www.kronoskaf.com/syw/index.php?title=Battles) and the [War of the Spanish Succession](https://www.kronoskaf.com/wss/index.php?title=Battles) (31 new battles, 13 of them doubtful) and Carrington's [*Battle Maps and Charts of the American Revolution*](https://archive.org/details/battlemapsandcha00carriala) of 1881 (about 18).
+- **Commanders and winners, but hardly any army sizes:** 65 battles that Harbottle tells without both sizes, and Rothenburg's [*Schlachten, Belagerungen und Gefechte*](https://archive.org/details/bub_gb_ILERAAAAYAAJ) of 1835. His volumes on 1618–41 give about 90 fights a heading of their own (65 to 115, from a sample of 45 pages). Of 13 new ones, about half name both commanders and none gives both sizes. That could bring some 50 battles after much reading in old print.
+- **No commanders:** [*Österreichs Kriege seit 1495*](https://books.google.com/books?id=63xJAAAAYAAJ) (1878) lists dozens of fights of the imperial armies on a page, with the day and often who won. Straehle's *Lexicon* (1853) does the same for Prussia.
+- **No winner:** Zur Nedden's [*Schlachten-Calender*](https://archive.org/details/11062324bsb) (1820).
+- **One-sided or thin:** the Russian army's [index of 1695–1800](https://archive.org/details/hronologicheskijukazatelvoennyhdejstvij29) often leaves out the enemy's commander. Mankell, Quincy, Lühe, Decker, Borthwick (1866), Helmuth (1864) and *Victoires et conquêtes* are narratives, or have mainly the well-known battles that Bodart has too.
+- **Not measured:** Dawson's *Battles of the United States*, Bosscha's book on the Dutch wars, Grant's *British Battles* and Bodart's own sieges.
+
+**How it was done.** The books were read on the web, most of them in samples. For Wikipedia a program read the summary box of 1,165 articles and took the first-named commander on each side. Its names were matched to Bodart's by surname, the frequent ones by hand. Battles were matched by year, place and commanders, and the doubtful pairs and Bodart's unmatched battles were checked by eye. In a random sample of 24 new ones, 22 were land battles, one was a sea fight and one a siege. Sieges and most sea fights were then removed, but a few may still be counted. The counts come from the forward test's own code, and a separate recount gave the same numbers. If one commander in ten were read wrongly, about 160 battles would count instead of 170. None of this is a data set: before a battle is used, its article has to be read.
+
+**Mistakes, found and corrected.** The first counts of Wikipedia were wrong in both directions. Pictures of flags had been taken for commanders, and first names had led to the wrong people, such as Karl Evald von Rönne for Charles XII. 30 battles on Bodart's list had been counted as new, mostly because the names differ, such as White Mountain and Prag, or Saratoga and Stillwater. Eight new ones had been taken for battles of his. The number that would count had stood at 200 before these corrections and is now about 170. Two battles that stand in both Harbottle and Kronoskaf had been counted twice. A scan catalogued as Rothenburg's dictionary of all battles in Germany is in fact his volume on 1809; the dictionary itself was not found.
+
 ## How much do the ratings depend on exact army sizes? (`bodart-army-sizes-v1`), 2026-12-22
 
 The check of Harbottle's book had shown how far two books differ on army sizes, while `v8` takes Bodart's as exact. The owner agreed to a test of how much this matters ([design](bodart-army-sizes-v1.md), [report](../artifacts/bodart-army-sizes-v1.md), [table](../artifacts/bodart-army-sizes-v1.csv)). The design, code, tests and a trial on invented winners were pushed first (`121c357`), then the result of the single run (`2252598`). `v8`'s model was fitted again to 40 lists in which all 995 battles have other army sizes. The invented errors follow the differences between Harbottle and Bodart in 97 battles, large ones and one-sided ones included. No new source was used.
