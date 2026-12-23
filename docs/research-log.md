@@ -12,6 +12,45 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## A size for every army, and large battles count for more, 2026-12-23
+
+The owner asked for a sense of scale, and for best estimates wherever a size is missing or an old number is exaggerated. This reverses
+the decision of the same day not to weight battles by size.
+
+- **Every army has a size now.** Before, 5,958 of the 14,792 battles lacked one. 748 were estimated by hand, 9,033 worked out from other battles, and 301
+  numbers from before 1500 made smaller. Hidden sizes were met within a factor of 1.9 (enemy known) or 2.2 (unknown) half of the time.
+- **Large battles count up to double**, compared with other battles of their time. Three strengths were tried, and the middle one was taken.
+- **Old sizes still do not say who should have won.** A first run let them. The model then found that larger armies lost more often before 1500 (weight −0.41), because
+  chroniclers made the beaten army larger. That run was dropped, although it predicted hidden battles slightly better (log loss 0.6015).
+- **Predictions hardly changed:** 67.4% right before and after, log loss 0.6034 to 0.6027.
+- **Selma** is now a defeat of Forrest. The article says that Richard Taylor gave Forrest the command of the defence and left.
+- **Each place comes with a range.** For most generals it is very wide, for example 2 to 1,044 for Lee.
+
+| Place | General | Score | Likely place | Place before | Score before |
+| ---: | --- | ---: | :---: | ---: | ---: |
+| 1 | Napoleon | +37.5 | 1 | 1 | +23.8 |
+| 2 | Mehmed the Conqueror | +9.5 | 2–31 | 3 | +5.9 |
+| 3 | Robert E. Lee | +6.8 | 2–1,044 | 8 | +3.8 |
+| 4 | Maurice of Nassau | +6.2 | 3–49 | 2 | +6.5 |
+| 5 | Duke of Wellington | +5.9 | 2–517 | 7 | +4.1 |
+| 6 | Nader Shah | +5.8 | 2–1,386 | 9 | +3.6 |
+| 7 | Hannibal | +5.5 | 3–141 | 4 | +5.4 |
+| 8 | Prince Eugene of Savoy | +5.4 | 3–151 | 13 | +3.3 |
+| 9 | Alexander Suvorov | +5.1 | 5–71 | 6 | +4.4 |
+| 10 | Timur (Tamerlane) | +4.8 | 3–245 | 18 | +3.0 |
+| 11 | Ahmad Shah Durrani | +4.8 | 3–1,020 | 12 | +3.4 |
+| 12 | Jean Victor Moreau | +4.7 | 3–1,299 | 19 | +2.9 |
+| 13 | Ulysses S. Grant | +4.7 | 3–2,287 | 25 | +2.6 |
+| 14 | Frederick the Great | +4.6 | 3–2,480 | 21 | +2.7 |
+| 15 | P. G. T. Beauregard | +4.5 | 5–187 | 10 | +3.4 |
+| 16 | Nathan Bedford Forrest | +4.2 | 8–111 | 5 | +4.8 |
+| 17 | Murad II | +4.2 | 5–402 | 20 | +2.8 |
+| 18 | Walter Model | +4.2 | 4–906 | 28 | +2.4 |
+| 19 | Julius Caesar | +4.2 | 6–325 | 11 | +3.4 |
+| 20 | Ibrahim Pasha of Egypt | +4.2 | 4–776 | 17 | +3.0 |
+
+The scores before and after do not measure the same thing, because battles counted the same before.
+
 ## Full checks moved from GitHub to the owner's Mac, 2026-12-23
 
 GitHub's Macs were often not available, so its checks stalled, and one commit (`3d03e41`) was pushed although a local check had failed. The owner agreed to run the full checks locally. A hook now tests a clean copy of every pushed commit on Python 3.11 and 3.15 and stops the push if anything fails (`scripts/check_push.py`). GitHub keeps the lint and type checks and publishes the website. No data and no result changed. The cost: no other computer tests the code routinely any more.

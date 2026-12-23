@@ -5,26 +5,26 @@ This is the method behind [the public ranking](https://masonpetrosky.github.io/g
 primary-verified: the same AI agent that built it also checked it, and nobody else has.
 
 **In short:** 2,652 generals from 14,792 battles between 1457 BC and 2017, ordered by the number of battles
-they won beyond what an average general would have won in their place. The list is broad and rough. For smaller sets of
+they won beyond what an average general would have won in their place, with large battles counting for more. The list is broad and rough. For smaller sets of
 battles with carefully checked numbers, see the [ratings from Bodart's lexicon](../artifacts/bodart-ratings-v8.md).
 
-| Place | General | Won–lost–undecided | Average general | Wins above average | 90% range | Rating |
-| ---: | --- | :---: | ---: | ---: | :---: | ---: |
-| 1 | Napoleon | 71–11–3 | 44.4 | +23.8 | +17.0 to +30.2 | +1.64 |
-| 2 | Maurice of Nassau | 32–4–0 | 21.4 | +6.5 | +3.1 to +10.1 | +1.31 |
-| 3 | Mehmed the Conqueror | 26–3–1 | 17.5 | +5.9 | +2.3 to +9.5 | +1.20 |
-| 4 | Hannibal | 15–9–3 | 8.7 | +5.4 | +1.5 to +9.3 | +1.01 |
-| 5 | Nathan Bedford Forrest | 15–2–0 | 7.2 | +4.8 | +2.2 to +7.0 | +1.31 |
-| 6 | Alexander Suvorov | 21–1–0 | 13.2 | +4.4 | +1.9 to +6.9 | +1.26 |
-| 7 | Duke of Wellington | 33–5–4 | 29.7 | +4.1 | +0.4 to +7.7 | +0.70 |
-| 8 | Robert E. Lee | 10–12–8 | 8.8 | +3.8 | +0.1 to +7.7 | +0.60 |
-| 9 | Nader Shah | 21–3–1 | 15.9 | +3.6 | +0.2 to +7.2 | +0.83 |
-| 10 | P. G. T. Beauregard | 11–3–3 | 6.8 | +3.4 | +0.9 to +5.8 | +1.01 |
-| 11 | Julius Caesar | 21–3–0 | 15.5 | +3.4 | +0.7 to +6.1 | +0.87 |
-| 12 | Ahmad Shah Durrani | 17–3–1 | 11.7 | +3.4 | +0.5 to +6.3 | +0.94 |
-| 13 | Prince Eugene of Savoy | 15–3–2 | 9.2 | +3.3 | +0.9 to +5.7 | +1.06 |
-| 14 | Charles XII of Sweden | 20–5–1 | 15.6 | +3.3 | +0.1 to +6.4 | +0.76 |
-| 15 | J. E. B. Stuart | 9–4–9 | 8.7 | +3.2 | +0.2 to +6.3 | +0.65 |
+| Place | General | Won–lost–undecided | Average general | Score | 90% range | Likely place | Rating |
+| ---: | --- | :---: | ---: | ---: | :---: | :---: | ---: |
+| 1 | Napoleon | 71–11–3 | 45.0 | +37.5 | +26.7 to +48.4 | 1 | +1.60 |
+| 2 | Mehmed the Conqueror | 26–3–1 | 17.4 | +9.5 | +3.6 to +15.6 | 2–31 | +1.21 |
+| 3 | Robert E. Lee | 10–12–8 | 8.7 | +6.8 | +0.1 to +13.9 | 2–1,044 | +0.61 |
+| 4 | Maurice of Nassau | 32–4–0 | 21.5 | +6.2 | +2.9 to +9.4 | 3–49 | +1.30 |
+| 5 | Duke of Wellington | 33–5–4 | 29.8 | +5.9 | +0.5 to +11.1 | 2–517 | +0.69 |
+| 6 | Nader Shah | 21–3–1 | 16.0 | +5.8 | 0.0 to +11.9 | 2–1,386 | +0.82 |
+| 7 | Hannibal | 15–9–3 | 8.7 | +5.5 | +1.4 to +9.4 | 3–141 | +0.99 |
+| 8 | Prince Eugene of Savoy | 15–3–2 | 9.3 | +5.4 | +1.4 to +9.4 | 3–151 | +1.03 |
+| 9 | Alexander Suvorov | 21–1–0 | 13.1 | +5.1 | +2.3 to +7.8 | 5–71 | +1.26 |
+| 10 | Timur (Tamerlane) | 20–1–0 | 14.6 | +4.8 | +0.9 to +9.5 | 3–245 | +1.07 |
+| 11 | Ahmad Shah Durrani | 17–3–1 | 12.1 | +4.8 | +0.1 to +8.8 | 3–1,020 | +0.90 |
+| 12 | Jean Victor Moreau | 16–5–0 | 11.5 | +4.7 | 0.0 to +9.1 | 3–1,299 | +0.70 |
+| 13 | Ulysses S. Grant | 14–2–5 | 12.5 | +4.7 | −0.4 to +9.4 | 3–2,287 | +0.64 |
+| 14 | Frederick the Great | 17–5–1 | 13.4 | +4.6 | −0.8 to +9.7 | 3–2,480 | +0.62 |
+| 15 | P. G. T. Beauregard | 11–3–3 | 6.9 | +4.5 | +1.2 to +7.8 | 5–187 | +0.99 |
 
 The rating is the general's own part of the log odds in one battle. The score adds up what it was worth in all of them.
 The [full table](../artifacts/ranking.csv) has these columns for everybody.
@@ -65,13 +65,29 @@ hand and listed in [`data/world/decisions-v1.json`](../data/world/decisions-v1.j
   table and the introduction of the article both name somebody else.
 - **How much of this was read.** The first step is done by the program. For the other two, only questionable cases were read: 625
   sides whose first commander did not fit the introduction, 371 battles named in the generals' own articles and 461 sides whose
-  introduction names several leaders. With earlier decisions, the leaders of 925 battles are set by hand. The introductions of these
-  battles are saved in `data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz`, and a test looks up
+  introduction names several leaders. With earlier decisions, the leaders of 926 battles are set by hand. The introductions of these
+  battles are saved in `data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz` and, for Selma, in the file of 2026-12-23, and a test looks up
   every name there or in the table. In battles that did not look questionable, the first name in the table may still be the wrong one.
 - **Who won.** From the result field. Of 13,801 battles only in Wikipedia, 781 count as undecided. 715 results that the
   program could not read, or read wrongly, were settled by hand, some of them from the text of the article.
-- **Army sizes.** The strength field. The middle is taken where it gives a range. Words such as "several thousand" become a guess
-  (`size_guessed`). 8,834 battles have both sizes. The 5,958 others count as a fight between equal armies.
+- **Army sizes.** Every side of every battle has one, and the table says where it comes from (`basis_a`, `basis_b`):
+
+  | Basis | Sides | What it is |
+  | --- | ---: | --- |
+  | `table` | 18,950 | A number in the strength field or the lexicon, the middle where it gives a range |
+  | `units` | 552 | Worked out from units or words such as "several thousand" |
+  | `shrunk` | 301 | A number from before 1500, made smaller |
+  | `ours` | 748 | Our own estimate, by hand, for 428 battles of well-known generals ([`sizes-v1.json`](../data/world/sizes-v1.json)) |
+  | `estimate` | 9,033 | Our own estimate, worked out from other battles |
+
+  In 5,966 battles (40%) at least one side is an estimate of ours. The estimates by hand are educated guesses, not citations. Sentences with
+  numbers of men from those articles, found by a program, helped with some of them and are saved in `data/raw/wikipedia-2026-12-23/size-passages.jsonl.gz`, but most say
+  nothing about the missing army. The other estimates come from the enemy's size, the war, the period, the nation, the general and the losses
+  (`generalship/army_sizes.py`).
+- **Exaggerated armies.** Before 1500 a man count above a limit is replaced by the square root of the number times the limit. The limit is 20,000 where the
+  table calls the number a claim or names a chronicler, and 60,000 where it says nothing or mixes old and modern numbers. A number that is
+  only called modern stays. So 550,000 becomes 180,000. In 25 armies for which a table gives both, the chronicler's number was typically
+  about four times the modern one. The limits are a judgement, not a measurement.
 - **Who besieged whom.** The tables do not say it, so it comes from the introductions of the articles
   (`data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz`). Two sets of rules read each one. The first looks for who attacked and who
   defended. The second looks for whether the place fell or held, and combines this with the winner. The besieger of 1,526 sieges was settled by
@@ -108,22 +124,31 @@ people with an article in at least 50 language editions of Wikipedia.
 The chance of one side is a logistic function of four things, each counted as this side minus the other:
 
 1. **Size of the armies:** a weight times the logarithm of their ratio, at most ten to one. Field battles, sieges, sea battles
-   and battles with the lexicon's numbers have a weight of their own. Sizes before 1500 are not used.
-2. **Besieger:** a weight for the side that laid siege, one where the army sizes are known and one where they are not, because besiegers
-   usually had more men.
+   and battles with the lexicon's numbers have a weight of their own, and so have battles with a size that we estimated. Sizes before 1500 are
+   not used here, only for how much a battle counts.
+2. **Besieger:** a weight for the side that laid siege, one where the army sizes are known and one where they are estimated or from before 1500,
+   because besiegers usually had more men.
 3. **Nation:** a lasting part, and a part for each stretch of 25 years.
 4. **The general in charge:** the average of all who shared the command. An unknown general is somebody new each time.
 
 Undecided battles count as half a win for each side.
 
 The parts of nations and generals are drawn from normal distributions around zero whose spreads the battles decide:
-0.57 for nations, 0.54 for a nation in a period and 0.65 for generals. So a short record stays close to average. The estimate
+0.58 for nations, 0.52 for a nation in a period and 0.65 for generals. So a short record stays close to average. The estimate
 uses 8 series of 3,000 random draws each (Gibbs sampling with Pólya-Gamma variables, as in `v8`).
 
-**Wins above average.** For each battle: the chance with this general minus the chance with an average one (part 4 set to
-zero), everything else staying the same. The score is the sum. It is not wins above replacement, because nobody knows what a
+**The score.** For each battle: the chance with this general minus the chance with an average one (part 4 set to
+zero), everything else staying the same. This is multiplied by how much the battle counts, and the score is the sum. It is not wins above replacement, because nobody knows what a
 replacement general would have done. The website and the table also give the score for field battles, sieges and sea battles alone. It is the
 same sum over part of the battles, for everybody with at least three of that kind.
+
+**How much a battle counts.** The battles of one period are ordered by the size of both armies together, ships apart from men. The largest counts
+almost 2, one in the middle 1, the smallest almost 0. The periods end in 500, 1500, 1650, 1789, 1816, 1870, 1914, 1939 and 1946. So
+Cannae (1.87) counts almost as much as Borodino (1.99). The chances themselves do not change. This is a choice about what the list should value. No test can
+say whether it is right. The owner asked for a sense of scale, and this strength was chosen among three before the final sizes were in.
+
+**Likely place.** All ranked generals are put in order in every saved random draw. The range holds nine of ten of a general's places. It is
+wide because most scores are close together.
 
 ## What was tested
 
@@ -131,17 +156,17 @@ same sum over part of the battles, for everybody with at least three of that kin
 
 | Battles | Number | Everything | Without names | Without the besieger |
 | --- | ---: | --- | --- | --- |
-| All that were decided | 13,969 | 67.4% right, log loss 0.603 | 66.1% right, log loss 0.617 | 67.1% right, log loss 0.607 |
-| Both generals with at least five battles | 1,161 | 71.3% right, log loss 0.567 | 68.2% right, log loss 0.604 | 72.1% right, log loss 0.559 |
-| Sieges | 2,519 | 72.5% right, log loss 0.556 | 72.2% right, log loss 0.567 | 68.2% right, log loss 0.593 |
+| All that were decided | 13,969 | 67.4% right, log loss 0.603 | 66.2% right, log loss 0.616 | 67.1% right, log loss 0.606 |
+| Both generals with at least five battles | 1,161 | 71.6% right, log loss 0.567 | 68.6% right, log loss 0.602 | 72.4% right, log loss 0.557 |
+| Sieges | 2,519 | 72.7% right, log loss 0.555 | 72.6% right, log loss 0.564 | 68.8% right, log loss 0.587 |
 
 A coin flip has a log loss of 0.693. So names help, but only a little. Part of the gain can come from the way
 battles are recorded: a general who loses badly often gets no further battle, so one known from other battles is more
 likely to have won this one. The [forward test](../artifacts/bodart-forward-test-v1.md) with Bodart's battles avoids this, and names helped there too.
 
-**Does it help to know who was besieging?** In sieges, clearly: 72.5% right instead of 68.2%. Over all battles the
+**Does it help to know who was besieging?** In sieges, clearly: 72.7% right instead of 68.8%. Over all battles the
 gain is small, because only one in six is a siege. Where both generals had at least five battles, the predictions got a little worse
-(log loss 0.567 instead of 0.559). We cannot say why, and it may be chance.
+(log loss 0.567 instead of 0.557). We cannot say why, and it may be chance.
 
 The besieger won 1,798 of the 2,509 decided sieges (72%). Before, the model gave besiegers only 58% in a random sample of 150
 sieges read by hand, so everybody who besieged a lot looked better than they were. Titles such as "Capture of" or "Fall of" always mean that the attacker won.
@@ -152,11 +177,18 @@ battles were predicted right, and with the leaders corrected 66.8% (log loss 0.6
 the same battles). The leaders were corrected because the first name was wrong, for example at San Sebastián, where the table
 starts with Wellington and Thomas Graham led the siege.
 
+**How good are the estimates of army sizes?** Known sizes were hidden and estimated from the rest. With the enemy's size known, half of the estimates
+were within a factor of 1.9 (4,414 sizes). With neither known, within 2.2 (8,824). Before 1500 both are 1.9. The other half were further off. The
+estimates by hand could not be tested like this. Filling in the sizes changed the predictions of hidden battles very little:
+log loss 0.6034 before, 0.6027 after.
+
 **How much do army sizes say?** Much less than in the lexicon. An army twice as large won 67% of the time in the battles with the
-lexicon's numbers, but only 54% in the field battles from Wikipedia, 54% in sieges and 55% at sea, all else
+lexicon's numbers, but only 55% in the field battles from Wikipedia, 54% in sieges, 55% at sea and 55% where we estimated a size, all else
 being equal. Before 1500 the numbers cannot be right: the smaller army would have won 64% of the field battles. In a first version of
-the table they made the predictions of hidden battles worse even with a small weight (log loss 0.638 instead of 0.618). That is
-why they are left out.
+the table they made the predictions of hidden battles worse even with a small weight (log loss 0.638 instead of 0.618). With the exaggerated armies made smaller, the model
+still found that the larger army lost more often before 1500 (a weight of −0.41). That would even have predicted hidden battles slightly better (log loss 0.6015), but it
+is no real effect of having more men: chroniclers made the beaten army larger. It would credit winners for the exaggeration. That is
+why these sizes only decide how much a battle counts.
 
 **Do the two sources agree?** 772 battles are in both. In 700 they name the same winner and in 18 another one. In 28 Wikipedia
 calls the battle undecided, and in 26 the comparison was not possible. Where they disagree, the battle counts as undecided,
@@ -181,8 +213,10 @@ a battle before the age of 13 or after death.
 
 ## How far to trust it
 
-- **First place:** Napoleon, clearly. For 33 generals the whole 90% range lies above average, for nobody below.
-- **Most of the list is close together.** 2,557 of 2,652 are within one win of average.
+- **First place:** Napoleon, clearly. For 30 generals the whole 90% range lies above average, for nobody below.
+- **Most of the list is close together.** 2,507 of 2,652 are within one win of average.
+- **Many sizes are guesses.** They decide how much a battle counts, so a general with several wrong ones can move by many places.
+- **It is not a measure of greatness.** The score knows nothing of conquests, planning or supply.
 - **Wars with many articles help.** 34 of the 36 battles of Maurice of Nassau and 16 of the 30 of Mehmed the Conqueror are sieges, many of them small ones
   with an article of their own. That puts both higher than generals whose sieges nobody described. Since the model
   knows who was besieging, a siege won from outside counts for less, but the effect is still there.
@@ -202,8 +236,9 @@ a battle before the age of 13 or after death.
 | [`data/world/battles-v1.csv`](../data/world/battles-v1.csv) | The battles |
 | [`data/world/people-v1.json`](../data/world/people-v1.json) | Names, descriptions, years of life |
 | [`data/world/decisions-v1.json`](../data/world/decisions-v1.json) | What was decided by hand |
+| [`data/world/sizes-v1.json`](../data/world/sizes-v1.json) | Army sizes estimated by hand |
 | [`data/world/besiegers-v1.json`](../data/world/besiegers-v1.json) | Who besieged whom |
 | [`data/world/nations-v1.json`](../data/world/nations-v1.json) | The names of each nation |
-| `generalship/wikitext.py`, `world_battles.py`, `world_ranking.py`, `world_site.py` | Reader, table, model, pages |
+| `generalship/wikitext.py`, `army_sizes.py`, `world_battles.py`, `world_ranking.py`, `world_site.py` | Reader, table, model, pages |
 
 `python3 -m generalship.world_ranking --run --write` works everything out again in about four minutes.

@@ -26,19 +26,20 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 - **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
   admirals from `14,792` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.
-  - Napoleon leads with `+23.8`, far ahead of Maurice of Nassau (`+6.5`) and Mehmed the Conqueror (`+5.9`). Most others are close
-    together: `2,557` are within one win of average.
-  - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). For
-    40% no army sizes are known for both sides, and these count as equal. Numbers from before 1500 are not used.
+  - Napoleon leads with `+37.5`, far ahead of Mehmed the Conqueror (`+9.5`) and Robert E. Lee (`+6.8`). Most others are close
+    together: `2,507` are within one win of average.
+  - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). Every
+    side has an army size since 2026-12-23. For 40% of the battles at least one is our own estimate, and 301 old numbers were made smaller.
+  - Large battles count for more, up to double, compared with others of their time. The list gives the range of likely places.
   - The leaders of `742` battles and the results of `22` were corrected on 2026-12-23. Only questionable cases were read, so more
     mistakes will turn up.
   - Since 2026-12-23 the model knows who was besieging in all but 14 of the 2,593 sieges, and the website ranks field battles, sieges and sea battles by themselves too.
-  - On hidden battles the model names 67.4% of the winners with the generals' names and 66.1% without (log loss 0.6034 and 0.6171).
-    In sieges it is 72.5%, up from 68.2% without the besieger.
+  - On hidden battles the model names 67.4% of the winners with the generals' names and 66.2% without (log loss 0.6027 and 0.6158).
+    In sieges it is 72.7%, up from 68.8% without the besieger.
   - Of the 708 names with at least three battles in Arsht's data, 668 are ranked. 34 fought only under somebody else,
     5 are rulers who never led a battle in person, and 1 was not found.
-  - Every battle counts the same, and wars with an article for each small siege weigh more. So Maurice of Nassau
-    (34 of 36 battles are sieges) stands high and Nelson low (place 2,642).
+  - Wars with an article for each small siege weigh more. So Maurice of Nassau
+    (34 of 36 battles are sieges) stands high and Nelson low (place 2,627).
 - **The checked ratings behind it (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
   [design](bodart-ratings-v8.md). `186` ranked commanders from `995` battles, all with checked troop numbers. The
   model is that of `bodart-spreads-v1`: it estimates how much commanders and nations differ, gives nations a part

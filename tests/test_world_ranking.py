@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 QUICK = {'chains': 2, 'sweeps': 160, 'drop': 40, 'workers': 1}
 
 
-def battle(n, a, b, result, sizes=(None, None), year=1700, kind='land', nations=('', '')):
-    return wr.Battle(f'W{n:05}', f'Battle {n}', year, kind, wr.Side(nations[0], tuple(a.split('+')), sizes[0]), wr.Side(nations[1], tuple(b.split('+')), sizes[1]), 'men', result, 'wikipedia', f'Battle {n}')
+def battle(n, a, b, result, sizes=(None, None), year=1700, kind='land', nations=('', ''), guessed=False):
+    return wr.Battle(f'W{n:05}', f'Battle {n}', year, kind, wr.Side(nations[0], tuple(a.split('+')), sizes[0], guessed=guessed), wr.Side(nations[1], tuple(b.split('+')), sizes[1], guessed=guessed), 'men', result, 'wikipedia', f'Battle {n}')
 
 
 class Sizes(unittest.TestCase):
@@ -35,6 +35,23 @@ class Sizes(unittest.TestCase):
     def test_unknown_sizes_and_those_before_1500_do_not_count(self):
         self.assertIsNone(wr.larger(battle(1, 'A', 'B', 'a', (90000, None))))
         self.assertIsNone(wr.larger(battle(1, 'A', 'B', 'a', (50000, 86000), year=-216)))
+
+    def test_our_own_estimates_have_a_weight_of_their_own(self):
+        self.assertEqual(wr.larger(battle(1, 'A', 'B', 'a', (2000, 1000), guessed=True)), ('estimated', math.log(2)))
+        self.assertEqual(wr.sized(battle(1, 'A', 'B', 'a', (2000, 1000), guessed=True).a, 'men'), 'about 2,000')
+
+    def test_a_large_battle_counts_up_to_twice_as_much_as_one_in_the_middle_of_its_own_time(self):
+        old, new = ([battle(n, 'A', 'B', 'a', (size * n, size * n), year=year) for n in range(1, 102)] for size, year in ((100, -200), (1000, 1810)))
+        worth = wr.importance(old + new)
+        self.assertEqual(worth[:101], worth[101:])
+        self.assertAlmostEqual(worth[50], 1)
+        self.assertLess(worth[0], .02)
+        self.assertGreater(worth[100], 1.98)
+        self.assertEqual(wr.importance([battle(n, 'A', 'B', 'a', (500, 500)) for n in range(3)]), [1, 1, 1])
+
+    def test_ships_are_compared_with_ships(self):
+        fleet = battle(1, 'A', 'B', 'a', (30, 30), kind='sea')._replace(unit='ships')
+        self.assertEqual(wr.importance([fleet, battle(2, 'A', 'B', 'a', (9000, 9000))]), [1, 1])
 
     def test_sieges_ships_and_the_lexicon_have_weights_of_their_own(self):
         self.assertEqual([wr.larger(battle(1, 'A', 'B', 'a', (2, 1), kind=k))[0] for k in ('land', 'siege', 'sea')], ['land', 'siege', 'sea'])
@@ -140,8 +157,8 @@ class Sentences(unittest.TestCase):
     """What the page of a general says about the score."""
 
     @staticmethod
-    def say(won, lost, expected, score, low, high, drawn=0):
-        return ws.WorldPages.verdict(None, SimpleNamespace(battles=won + lost + drawn, won=won, lost=lost, drawn=drawn, expected=expected, score=score, low=low, high=high))
+    def say(won, lost, expected, score, low, high, drawn=0, worth=1.0):
+        return ws.WorldPages.verdict(None, SimpleNamespace(battles=won + lost + drawn, won=won, lost=lost, drawn=drawn, expected=expected, score=score, low=low, high=high, worth=worth, more=worth * (won + drawn / 2 - expected)))
 
     def test_one_or_two_battles_say_little(self):
         self.assertRegex(self.say(1, 0, .5, .1, -.3, .5), 'would have won this battle about half the time. One battle says little')
@@ -149,11 +166,20 @@ class Sentences(unittest.TestCase):
 
     def test_luck_is_named_and_the_range_given_unless_the_score_is_clear(self):
         clear, open_, bad, plain = self.say(70, 11, 42, 26.3, 19.8, 32.7, 3), self.say(8, 1, 5, 1.2, -.4, 2.8), self.say(6, 4, 7.6, -.7, -2.6, 1.2, 2), self.say(20, 10, 15, .01, -3, 3)
-        self.assertIn('luck alone is unlikely to explain it', clear)
+        self.assertIn('which leaves a score of +26.3. Luck alone is unlikely to explain it.', clear)
         self.assertNotIn('true value', clear)
         self.assertIn('Much of the difference could be luck with so few battles, so the score is only +1.2. The true value could be anywhere from −0.4 to +2.8.', open_)
         self.assertIn('That is more than were won here.', bad)
         self.assertIn('That makes this record an average one.', plain)
+
+    def test_large_and_small_battles_are_explained(self):
+        self.assertIn('Most of them were large for their time, so they count for more.', self.say(20, 5, 14, 7, 2, 12, worth=1.6))
+        self.assertIn('Most of them were small for their time, so they count for less.', self.say(20, 5, 14, 2, .2, 4, worth=.5))
+        self.assertNotIn('for their time', self.say(20, 5, 14, 4, 1, 7))
+
+    def test_a_place_comes_with_a_range(self):
+        self.assertEqual([ws.likely(SimpleNamespace(places=p)) for p in ([2, 31], [1, 1])], ['Could be anywhere from 2nd to 31st', 'Almost certainly 1st'])
+        self.assertEqual(wr.likely_places([[3, 1, 9, 2], [1, 3, 9, 2]], [0, 1, 3]), {0: [1, 3], 1: [1, 3], 3: [2, 2]})
 
     def test_a_record_that_looks_better_than_the_score_is_explained(self):
         self.assertIn('Judging by all the other battles of the time, the score is still slightly below average.', self.say(5, 3, 4.6, -.2, -1.5, 1.1))
@@ -223,6 +249,11 @@ class SavedList(unittest.TestCase):
         lost = ' '.join(f.name for f in nelson.fights if f.result == 'lost')
         self.assertIn('Tenerife', lost)
         self.assertIn('Boulogne', lost)
+
+    def test_every_battle_has_a_size_and_the_range_of_places_holds_the_place_of_most(self):
+        self.assertTrue(all(b.a.size and b.b.size for b in self.world.battles))
+        self.assertTrue(all(1 <= g.places[0] <= g.places[1] <= len(self.world.generals) for g in self.world.generals))
+        self.assertTrue(all(g.places[0] <= g.place <= g.places[1] for g in self.world.generals[:50]))
 
     def test_the_draws_agree_with_each_other(self):
         noise = [r['noise'] / (0.25 + 0.05 * abs(r['score'])) for r in self.saved['people'].values()]

@@ -5,6 +5,16 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Sentences about army sizes, and the article on Selma, 2026-12-23
+
+From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
+
+- `size-passages.jsonl.gz` (36,036 bytes): for the 428 battles whose army sizes we estimated by hand, up to twelve sentences of the article that name a number of
+  men, with its revision number. A program found them. Most say nothing about the missing army, so the estimates in `data/world/sizes-v1.json` remain our own guesses.
+- `battle-introductions.jsonl.gz` (725 bytes): the introduction of one article, the Battle of Selma, and the sentences saying that Forrest led the defence.
+
+Hashes are in `data/world/sources.json`.
+
 ## Introductions of the articles on sieges, 2026-12-23
 
 `data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz` (787,191 bytes): the introductions of 2,590 articles about sieges from the

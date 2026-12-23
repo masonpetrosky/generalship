@@ -9,6 +9,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from generalship import army_sizes
 from generalship import wikitext as wt
 from generalship import world_battles as wb
 from generalship.sources import read_json
@@ -154,7 +155,9 @@ class SavedTable(unittest.TestCase):
             self.assertIn(r['result'], ('a', 'b', 'draw'))
             self.assertIn(r['kind'], ('land', 'siege', 'sea'))
             self.assertNotEqual((r['commander_a'], r['commander_b']), (wb.UNKNOWN, wb.UNKNOWN))
-            self.assertEqual(bool(r['size_a']), bool(r['size_b']))
+            for s in 'ab':
+                self.assertGreater(float(r['size_' + s]), 0)
+                self.assertIn(r['basis_' + s], army_sizes.BASES)
 
     def test_the_countries_of_the_lexicon_go_by_the_same_names_as_wikipedias(self):
         groups = {name for name, _ in read_json(ROOT / wb.NATIONS)['groups']}
@@ -182,8 +185,10 @@ class SavedTable(unittest.TestCase):
     def test_the_leaders_set_by_hand_are_named_in_the_saved_sources(self):
         decided = read_json(ROOT / wb.DECISIONS)
         tables = {a['title']: a['box'] for a in wb.articles(ROOT)}
-        with gzip.open(ROOT / 'data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
-            texts = {a['title']: a for a in map(json.loads, f)}
+        texts = {}
+        for day in ('22', '23'):
+            with gzip.open(ROOT / f'data/raw/wikipedia-2026-12-{day}/battle-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
+                texts |= {a['title']: a for a in map(json.loads, f)}
         self.assertEqual((set(decided['commanders']) | set(decided['winners'])) - set(texts), {'Battle of Oum Souigh'})  # this article has only a table
 
         def words(text):

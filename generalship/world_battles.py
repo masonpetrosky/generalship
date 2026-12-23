@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from functools import partial
 from pathlib import Path
 
+from . import army_sizes
 from . import bodart_common as bc
 from . import wikitext as wt
 from .sources import read_json
@@ -25,7 +26,8 @@ NATIONS = 'data/world/nations-v1.json'
 BESIEGERS = 'data/world/besiegers-v1.json'  # who besieged whom, read from the texts of the articles
 BODART = 'data/bodart/ratings-v8/cohort.json'
 TABLE = 'data/world/battles-v1.csv'
-COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a nation_b commander_b also_b size_b unit size_guessed result besieger source page revision bodart'.split()
+LOST = re.compile(r'killed|dead|casualt|wounded|captured|prisoner|losses|missing')
+COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a basis_a nation_b commander_b also_b size_b basis_b unit result besieger source page revision bodart'.split()
 
 require = partial(bc.require, prefix='World battles')
 
@@ -138,13 +140,20 @@ def read_article(article, decided, group):
         if side in decided['sizes'].get(title, {}):
             number = decided['sizes'][title][side]
             size = None if number is None else (number, 'ships' if where == 'sea' else 'men', False)
-        row['size_' + side] = size
+        row |= {'size_' + side: size, 'strength_' + side: box.get('strength' + k, '')}
+    row['losses'] = losses(box, year)
     row['result'] = decided['winners'].get(title) or {1: 'a', 2: 'b', 0: 'draw', None: None}[wt.read_winner(box)]
     a, b = row['commander_a'], row['commander_b']
     problems = ((title in decided['left_out'], decided['left_out'].get(title)), (title in decided['part_of'], 'part of a longer battle that is counted as a whole'),
                 (not is_battle(title) and title not in decided['is_a_battle'], 'a war or campaign'), (year is None, 'year unknown'), (year is not None and year > LAST, f'after {LAST}'), (row['result'] == 'none', 'no winner can be named'),
                 (row['result'] is None, 'winner unclear'), (not a and not b, 'neither commander is known'), (bool(set(a) & set(b)), 'the same commander on both sides'))
     return row | {'commander_a': a or [UNKNOWN], 'commander_b': b or [UNKNOWN], 'problem': next((reason for wrong, reason in problems if wrong), None)}
+
+
+def losses(box, year):
+    """The largest number for each side in the fields for casualties, added up. None if there is none."""
+    most = [max((n['value'] for line in wt.lines(box.get('casualties' + k, '')) for n in wt.numbers(line, year) if n['kind'] in ('men', 'bare') or LOST.match(n['words'] or '')), default=0) for k in '12']
+    return sum(most) or None
 
 
 # ---------- all of them ----------
@@ -275,11 +284,10 @@ def derive(root):
     rows, why['contains other battles of the table'] = without_containers(rows, decided['is_a_battle'])
     rows, why['part of a longer battle that the same general led'] = without_parts(rows, decided['is_a_battle'])
     rows.sort(key=lambda r: (r['year'], r['day'] or 1300, r['battle']))
+    army_sizes.fill(rows, army_sizes.by_hand(root))
     for n, r in enumerate(rows, 1):
         r['id'] = f'W{n:05}'
-        a, b = r['size_a'], r['size_b']
-        both = a and b and a[1] == b[1] and a[0] > 0 and b[0] > 0
-        r |= {'unit': a[1] if both else 'men', 'size_guessed': 'yes' if both and (a[2] or b[2]) else '', 'size_a': f'{a[0]:.0f}' if both else '', 'size_b': f'{b[0]:.0f}' if both else '',
+        r |= {**{f'size_{s}': f'{r[f"size_{s}"]:.0f}' for s in 'ab'},
               **{f'also_{s}': ' | '.join(p for p in r['named_' + s] if p not in (*r['commander_a'], *r['commander_b']) and p not in decided['not_in_charge']) for s in 'ab'}}
         r |= {f'commander_{s}': ' | '.join(r['commander_' + s]) for s in 'ab'}
     return rows, why

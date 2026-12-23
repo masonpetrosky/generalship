@@ -67,6 +67,7 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .list .name a { color: var(--ink); text-decoration: none; } .list .name a:hover { text-decoration: underline; }
 .list .who { display: block; line-height: 1.4; }
 .list .when { display: block; color: var(--soft); font-size: 1rem; }
+.list .range[hidden] { display: none; }
 .list .score { font-size: 1.5rem; font-weight: 700; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .head { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 250px 5.6rem; gap: 20px; color: var(--soft); font-size: 1rem; line-height: 1.25; border-bottom: 2px solid var(--ink); padding: 0 0 8px; align-items: end; }
 .head span:first-child, .head span:last-child { text-align: right; }
@@ -139,6 +140,7 @@ LIST_JS = """
       if (!own) return;
       p.li.querySelector('.place').textContent = (+own.place).toLocaleString('en');
       p.li.querySelector('.score').textContent = own.score;
+      p.li.querySelector('.range').hidden = !!letter;  // the range is that of the whole list
       p.li.querySelector('.rec').textContent = own.record;
       p.li.querySelector('.strip').setAttribute('aria-label', own.record);
     });
@@ -273,6 +275,11 @@ def counted(n, one, many=None):
     return f'{n:,} {one if n == 1 else many or one + "s"}'
 
 
+def likely(g):
+    first, last = g.places
+    return f'Could be anywhere from {ordinal(first)} to {ordinal(last)}' if first != last else f'Almost certainly {ordinal(first)}'
+
+
 def record(g):
     """'56 won, 10 lost, 2 undecided', without the parts that are zero (but always with the wins)."""
     return ', '.join([f'{g.won} won'] + [f'{n} {word}' for n, word in ((g.lost, 'lost'), (g.drawn, 'undecided')) if n])
@@ -349,10 +356,10 @@ class WorldPages:
         letters = ''.join(KINDS[f.kind][2] for f in g.fights)
         values = ' '.join(f'{k}:{own.place}:{wr.signed(own.score)}' for k, own in g.kinds.items())
         return (f'<li data-p={g.place} data-n={g.battles} data-y={g.first} data-a={g.age} data-k={letters if len(set(letters)) > 1 else letters[0]} data-v="{values}" data-s="{esc(words)}"><span class="place">{g.place:,}</span><div><span class="name">{self.link(g)}</span>'
-                f'<span class="who">{esc(g.who)}</span><span class="when">{years(g.first, g.last)}, <span class="rec">{record(g)}</span></span></div>{blocks(g.fights, title=strip_titles)}'
+                f'<span class="who">{esc(g.who)}</span><span class="when">{years(g.first, g.last)}, <span class="rec">{record(g)}</span></span><span class="when range">{likely(g)}</span></div>{blocks(g.fights, title=strip_titles)}'
                 f'<span class="score">{wr.signed(g.score)}</span></li>')
 
-    HEAD = '<div class="head"><span>Place</span><span>General</span><span>Battles, in order</span><span>Wins above average</span></div>'
+    HEAD = '<div class="head"><span>Place</span><span>General</span><span>Battles, in order</span><span>Score</span></div>'
 
     def build(self):
         shutil.copytree(FONTS, self.site.out / 'fonts')
@@ -380,15 +387,15 @@ class WorldPages:
             f'<p class="answer">By our count, {self.link(first)}. He won {first.won} of his {first.battles} battles. With the same armies and the same enemies, '
             f'an average general would have won {about(first.expected)}.</p>{blocks(first.fights, big=True)}'
             f'<p class="note">Every battle he commanded, in order. Filled: won. Hollow: lost.{" Half: undecided." if first.drawn else ""}</p></div></section>'
-            f'<main class="wrap"><h2>The top {HOME}</h2><p>The score says how many battles a general won beyond what an average general would have won in the same place, after taking off a share for luck. '
+            f'<main class="wrap"><h2>The top {HOME}</h2><p>The score says how many battles a general won beyond what an average general would have won in the same place. Large battles count for more, and a share for luck is taken off. '
             f'It covers {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p>{self.HEAD}<ol class="list">'
             + ''.join(self.row(g, strip_titles=True) for g in self.generals[:HOME]) + '</ol>'
             f'<p><a href="ranking.html">See all {len(self.generals):,} generals</a></p>'
             f'<h2>Field battles, sieges and the sea</h2><p>The same score, but for one kind of battle at a time.</p><div class="ages">{kinds}</div>'
             f'<h2>The best of each age</h2><div class="ages">{ages}</div>'
             '<h2>How far can you trust this?</h2><p>'
-            f'{self.first_place()} Further down it gets close: a single battle more or less can move a general by dozens of places. '
-            'The score only counts battles, not strategy, supply or politics, and only for the general who was in charge. <a href="how-it-works.html">How it works</a></p></main>')
+            f'{self.first_place()} Further down it gets close: a single battle more or less can move a general by dozens of places. So each name comes with the range of places it could just as well have. '
+            'The score only says how much better a general did in battle than expected. It does not measure conquests, strategy, supply or politics, and it counts only for the general who was in charge. <a href="how-it-works.html">How it works</a></p></main>')
         self.write('index.html', 'Who was the greatest general in history?', f'{len(self.generals):,} generals from {year(world.first_year)} to {world.last_year}, ranked by the battles they won beyond what an average general would have won.', body)
 
     def first_place(self):
@@ -400,7 +407,7 @@ class WorldPages:
     def everyone(self):
         ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
         body = (
-            f'<main class="wrap plain"><h1>All {len(self.generals):,} generals</h1><p>The score says how many battles a general won beyond what an average general would have won in the same place, after taking off a share for luck. '
+            f'<main class="wrap plain"><h1>All {len(self.generals):,} generals</h1><p>The score says how many battles a general won beyond what an average general would have won in the same place. Large battles count for more, and a share for luck is taken off. '
             f'<a href="how-it-works.html">How it works</a></p><p>Somebody is missing? <a id="more" href="others.html">{len(self.world.others):,} more generals</a> led in only one or two battles, which is too few to rank them.</p>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
             f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div>'
@@ -456,30 +463,28 @@ class WorldPages:
         for f in g.fights:
             groups.setdefault(f.year, []).append(f)
         timeline = ''.join(f'<li>{blocks(own, big=True)}<b>{year(y)}</b></li>' for y, own in groups.items())
-        sized = any(f.own and f.enemy for f in g.fights)
+        guessed = any(f.own_text.startswith('about') or f.enemy_text.startswith('about') for f in g.fights)
         rows = ''.join(
             f'<tr><td class="n">{year(f.year)}</td><td>{self.battle(f)}</td><td class="r{ {"won": "", "lost": " l", "undecided": " d"}[f.result]}"><i></i>{f.result.capitalize()}</td><td>{self.names(f.foes, "../")}</td>'
-            + (f'<td class="n">{f.own_text}</td><td class="n">{f.enemy_text}</td>' if sized else '') + '</tr>' for f in g.fights)
+            f'<td class="n">{f.own_text}</td><td class="n">{f.enemy_text}</td></tr>' for f in g.fights)
         i = g.place - 1
         before, after = (self.generals[i - 1] if i else None), (self.generals[i + 1] if i + 1 < len(self.generals) else None)
-        unknown = any(not (f.own and f.enemy) for f in g.fights)
-        sizes = '<th class="n">Own side</th><th class="n">Enemy</th>' if sized else ''
         life = f' <span class="life">({esc(g.life)})</span>' if g.life else ''
         body = (
             f'<main class="wrap person"><h1>{esc(g.name)}</h1><p class="role">{esc(g.who)}{life}</p>'
             + (f'<p class="story">{esc(g.story)}</p>' if g.story else '') + (f'<p class="wars">{esc(in_wars(g.wars))}</p>' if g.wars else '')
-            + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Wins above average</dt><dd>{wr.signed(g.score)}</dd></div>'
+            + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Score</dt><dd>{wr.signed(g.score)}</dd></div>'
             f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
             + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'
-            f'<p>{self.verdict(g)}</p>{self.apart(g)}'
+            f'<p>{self.verdict(g)}{f" {likely(g)}." if g.battles >= wr.NEEDED else ""}</p>{self.apart(g)}'
             f'<ul class="years">{timeline}</ul>{self.feats(g)}'
-            f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th>{sizes}</tr></thead><tbody>{rows}</tbody></table></div>'
-            + (f'<p class="soft">{"Where a number is missing, both sides count" if sized else "Nobody seems to know how large the armies were, so both sides count"} as equally strong.</p>' if unknown else '') + self.below(g)
+            f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th><th class="n">Own side</th><th class="n">Enemy</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            + ('<p class="soft">“About” means that we found no number, so this is our own estimate.</p>' if guessed else '') + self.below(g)
             + (f'<p><a href="{esc(wr.article(g.key))}">Read more about {esc(g.name)} on Wikipedia</a></p>' if g.linked else '')
             + '<nav class="next" aria-label="Neighbours in the ranking">'
             + (f'<span>{ordinal(before.place)}: {self.link(before, "../")}</span>' if before else '<span></span>')
             + (f'<span>{ordinal(after.place)}: {self.link(after, "../")}</span>' if after else '<span></span>') + '</nav></main>')
-        self.write(f'generals/{g.slug}.html', f'{g.name}: {ordinal(g.place)} of {len(world.generals):,} generals', f'{g.who}. {record(g)}. Wins above average: {wr.signed(g.score)}.', body, 1)
+        self.write(f'generals/{g.slug}.html', f'{g.name}: {ordinal(g.place)} of {len(world.generals):,} generals', f'{g.who}. {record(g)}. Score: {wr.signed(g.score)}.', body, 1)
 
     def apart(self, g):
         """The places for field battles, sieges and sea battles, if there was more than one kind."""
@@ -490,8 +495,9 @@ class WorldPages:
 
     def verdict(self, g):
         """What the score means for this general, in a few sentences."""
-        more = g.won + g.drawn / 2 - g.expected
-        same = f'With the same armies and the same enemies, an average general would have won {about(g.expected)} of these {counted(g.battles, "battle")}.'
+        more = g.more
+        same = (f'With the same armies and the same enemies, an average general would have won {about(g.expected)} of these {counted(g.battles, "battle")}.'
+                + (' Most of them were large for their time, so they count for more.' if g.worth > 1.2 else ' Most of them were small for their time, so they count for less.' if g.worth < .8 else ''))
         between = f'The true value could be anywhere from {wr.signed(g.low)} to {wr.signed(g.high)}.'
         if g.battles == 1:
             return f'With the same armies and the same enemy, an average general would have won this battle {odds(g.expected)}. One battle says little about anybody, so the score stays close to average.'
@@ -503,9 +509,9 @@ class WorldPages:
             return f'{same} That makes this record an average one. {between}'
         if more * g.score < 0:  # the record looks better or worse than the score, which leans on the other battles of the time
             return f'{same} Judging by all the other battles of the time, the score is still slightly {"above" if g.score > 0 else "below"} average. {between}'
-        text = same if g.score > 0 else f'{same} That is more than were won here.'
+        text = same if g.score > 0 else same.replace('battles.', 'battles. That is more than were won here.', 1) if g.expected > g.won + g.drawn / 2 else same
         if g.low > 0 or g.high < 0:
-            return f'{text} Some of the difference was probably {luck}, so the score is {"lower" if g.score > 0 else "not as low"}, but {luck} alone is unlikely to explain it.'
+            return f'{text} Some of the difference was probably {luck}, which leaves a score of {wr.signed(g.score)}. {luck.capitalize()} alone is unlikely to explain it.'
         if abs(more) - abs(g.score) > .5:  # the model keeps back what may have been luck
             return f'{text} {much.capitalize()} of the difference could be {luck}{" with so few battles" if g.battles < 12 else ""}, so the score is only {wr.signed(g.score)}. {between}'
         return f'{text} It could also be {luck}. {between}'
@@ -528,7 +534,7 @@ class WorldPages:
                 'So nobody can tell how much was his work and how much his army’s, and the two share the credit.</li>'
                 f'<li><b>{self.link(genghis)}</b> is {ordinal(genghis.place)}. He won {genghis.won} of {genghis.battles}, but the Mongols won most of their battles under other leaders too.</li>'
                 f'<li><b>{self.link(nelson)}</b> is {ordinal(nelson.place)}. British ships won most sea battles of his time, whoever was in command, and he won {nelson.won} of {nelson.battles}. '
-                'Every battle counts the same, so Trafalgar cannot make up for the failed attacks on Tenerife and Boulogne.</li></ul>')
+                'Trafalgar counts about double, but so does the failed attack on Boulogne, and the one on Tenerife counts too.</li></ul>')
 
     def besieging(self):
         """How much it helps to be the one outside the walls."""
@@ -547,14 +553,15 @@ class WorldPages:
         body = (
             '<main class="wrap plain"><h1>How the ranking works</h1>'
             f'<h2>The score</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
-            f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Some of the difference was probably luck, so the score is a bit lower: {wr.signed(first.score)}.</p>'
+            f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Large battles count for more, up to twice as much as a middling one, and some of the difference was probably luck, which we take off. That leaves a score of {wr.signed(first.score)}.</p>'
+            '<p>Large means large for its time. The biggest battles of an age count about double, one in the middle counts once, and the smallest hardly count. So Cannae counts almost as much as Borodino, although fewer men fought there.</p>'
             '<p>If you know baseball, this is the idea behind wins above replacement, except that we compare with an average general and not with a substitute.</p>'
             f'<h2>What goes in</h2><p>We use {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}: field battles, sieges and sea battles. For each we need to know who won and who was in charge, at least on one side. '
             f'{s["from_wikipedia"]:,} come from Wikipedia’s articles on battles, {s["from_bodart"]:,} from a war lexicon that Gaston Bodart published in 1908.</p>'
             '<h2>What an average general would have done</h2><p>A computer model works out each side’s chances from four things:</p><ul>'
             f'<li><b>The size of the armies.</b> They matter less than you might think. With everything else equal, an army twice as large won about {wr.twice(world.weights["lexicon"]):.0%} of the battles in the lexicon and only {wr.twice(world.weights["land"]):.0%} of the field battles on Wikipedia, '
-            f'where many numbers are guesses and the small army that beat the big one is a favourite story. Before {wr.OLD} we leave the sizes out. '
-            f'If the old numbers were right, the smaller army won {s["old_smaller_won"]:.0%} of those battles. More likely, the chroniclers exaggerated.</li>'
+            f'where many numbers are guesses and the small army that beat the big one is a favourite story. '
+            f'Before {wr.army_sizes.OLD} the winners liked to make the beaten army enormous. So for those battles we use the sizes only to say how big the battle was, not who should have won it.</li>'
             f'<li><b>Who was besieging.</b> {self.besieging()}</li>'
             f'<li><b>The country.</b> Some countries had better armies than others, whoever led them. The model works that out from all their battles, also for each stretch of {wr.SPAN} years.</li>'
             '<li><b>The opponent.</b> Beating a great general counts for more than beating a poor one.</li></ul>'
@@ -566,14 +573,15 @@ class WorldPages:
             + self.surprises() + '<h2>What it cannot tell you</h2><ul>'
             '<li>Only the general in charge gets the credit. Allies who commanded side by side share it. Brilliant subordinates score only in the battles they led themselves.</li>'
             '<li>Many articles list several commanders for one side. We count the first one, unless the text says that somebody else led. We read the texts only where something looked odd, so now and then the wrong one gets the credit.</li>'
-            '<li>It counts battles. Planning, supply, politics and the art of avoiding a battle do not show up.</li>'
-            f'<li>For {s["size_unknown_share"]:.0%} of the battles nobody seems to know one of the army sizes. There we count both sides as equally strong.</li>'
+            '<li>It measures battles won beyond what was to be expected, and nothing else. Conquests, planning, supply, politics and the art of avoiding a battle do not show up. A high place does not make somebody a better general in every sense, let alone a good person.</li>'
+            f'<li>For {s["size_guessed_share"]:.0%} of the battles we found no number for at least one of the armies. There we made our best guess, from what is known about the campaign or from similar battles of the same war and time. '
+            'Such a guess can easily be twice too large or too small. Very large armies from before 1500 were made smaller, because the chroniclers exaggerated. The pages mark our guesses with “about”.</li>'
             '<li>An average general counts as equally good in every age. Whether that is true, nobody knows.</li>'
             f'<li>Wikipedia covers some wars far better than others. {sieges} of the {taker.battles} battles of {esc(taker.name)} are sieges, because one small siege after another of his war has its own article. '
             'That helps him against generals whose sieges nobody has written about.</li>'
             '<li>Wikipedia contains mistakes, and so does our reading of it: an AI read the articles, built the model and wrote most of the descriptions. If you find a mistake, <a href="'
             f'{self.site.repository}/issues">please tell us</a>.</li>'
-            f'<li>Most scores are close together. {s["within_one"]:,} of the {len(self.generals):,} generals are within one win of average, so their places say little.</li></ul>'
+            f'<li>Most scores are close together. {s["within_one"]:,} of the {len(self.generals):,} generals are within one win of average, so their places say little. That is why we give a range of places. In nine of ten cases the true place should lie within it, if the model is right.</li></ul>'
             '<h2>Who is in the list</h2>'
             f'<p>Everyone who was in charge in at least {wr.NEEDED} of these battles, admirals included. {s["few"]:,} well-known people with fewer are in as well: those with a Wikipedia article in at least {wr.FAMOUS} languages, and the names from the list in the next paragraph. '
             'Kings and presidents count only where they led the army themselves.</p>'
