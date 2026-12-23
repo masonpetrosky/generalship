@@ -92,7 +92,7 @@ class Descriptions(unittest.TestCase):
 
     def test_the_saved_texts_are_the_recorded_ones(self):
         recorded = json.loads((ROOT / 'data/world/sources.json').read_text(encoding='utf-8'))['sources']
-        self.assertEqual({s['path'] for s in recorded}, {p.relative_to(ROOT).as_posix() for p in (ROOT / TEXTS).parent.iterdir()})
+        self.assertEqual({s['path'] for s in recorded}, {p.relative_to(ROOT).as_posix() for p in (ROOT / 'data/raw').glob('wikipedia-*/*')})
         for source in recorded:
             self.assertEqual(hashlib.sha256((ROOT / source['path']).read_bytes()).hexdigest(), source['sha256'], source['path'])
 
