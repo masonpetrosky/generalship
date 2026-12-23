@@ -90,6 +90,20 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(own[own.index('<h2>All battles</h2>'):].count('<tr><td class="n">'), g.battles, g.name)
         self.assertEqual((self.out / 'downloads/ranking.csv').read_bytes(), (ROOT / wr.TABLE).read_bytes())
 
+    def test_readers_can_look_at_field_battles_sieges_and_the_sea_alone(self):
+        page, home, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), (self.out / 'index.html').read_text(encoding='utf-8'), wr.load(ROOT)
+        self.assertEqual(re.findall(r'<option value="([^"]*)">', page[page.index('<select id="kind">'):page.index('<label for="order">')]), ['', 'land', 'siege', 'sea'])
+        rows = re.findall(r'<li data-p=(\d+) data-n=\d+ data-y=-?\d+ data-a=[\w-]+ data-k=([fsw]+) data-v="([^"]*)"', page)
+        self.assertEqual(len(rows), len(world.generals))
+        for g, (place, letters, values) in zip(world.generals, rows):
+            kinds = ''.join({'land': 'f', 'siege': 's', 'sea': 'w'}[f.kind] for f in g.fights)
+            self.assertEqual((int(place), letters), (g.place, kinds if len(set(kinds)) > 1 else kinds[0]), g.name)
+            self.assertEqual(values, ' '.join(f'{k}:{own.place}:{wr.signed(own.score)}' for k, own in g.kinds.items()), g.name)
+        for kind, ranked in world.ranked.items():
+            part = home[home.index(f'ranking.html?kind={kind}'):]
+            self.assertEqual(re.findall(r'<li><a href="generals/([^"]+)\.html">', part[:part.index('</ol>')]), [g.slug for g in ranked[:5]])
+        self.assertTrue('split(/\\s+/)' in (self.out / 'generals.js').read_text(encoding='utf-8'))
+
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
         for path in (self.out / 'index.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):

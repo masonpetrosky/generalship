@@ -22,12 +22,14 @@ from .sources import read_json
 RAW = 'data/raw/wikipedia-2026-12-22/battle-tables.jsonl.gz'
 DECISIONS = 'data/world/decisions-v1.json'
 NATIONS = 'data/world/nations-v1.json'
+BESIEGERS = 'data/world/besiegers-v1.json'  # who besieged whom, read from the texts of the articles
 BODART = 'data/bodart/ratings-v8/cohort.json'
 TABLE = 'data/world/battles-v1.csv'
-COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a nation_b commander_b also_b size_b unit size_guessed result source page revision bodart'.split()
+COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a nation_b commander_b also_b size_b unit size_guessed result besieger source page revision bodart'.split()
 
 require = partial(bc.require, prefix='World battles')
 
+BESIEGED = re.compile(r'\b(?:sieges?|fall|sack) of\b', re.I)
 SIEGE = re.compile(r'\bsieges?\b|^(?:(?:First|Second|Third|Fourth|Fifth|Final|Great|Allied|French|British|\w+) )?(?:Fall|Capture|Sack|Conquest|Relief|Storming|Bombardment|Blockade|Defen[cs]e|Investment|Surrender)\b', re.I)
 WHOLE_WAR = re.compile(r'\b(?:wars?|campaigns?|front|theat(?:er|re)|conflicts?|crusade|rebellion|revolt|uprising|revolution|insurgency|conquests?|invasions?|mutiny|riots?|massacre|bombing|air raids?|terror|assassination|coup|blitz'
                        r'|strikes?|airlift|crisis|intervention|expedition of|genocide|migration|settlement|list of|order of battle|disaster|pogrom|execution|history of|treaty)\b', re.I)
@@ -100,6 +102,8 @@ def nation(entries):
 
 
 def kind(article, box):
+    if BESIEGED.search(article['title']):  # also with ships, such as Tyre and Gibraltar
+        return 'siege'
     sizes = [wt.read_size(box.get(f'strength{k}', '')) for k in '12']
     if AT_SEA.search(article.get('description', '').lower()) or re.search(r'\b(?:naval|sea)\b', article['title'], re.I) or all(s and s[1] == 'ships' for s in sizes) or all(wt.counts_ships(box.get(f'strength{k}', '')) for k in '12'):
         return 'sea'
@@ -118,7 +122,7 @@ def read_article(article, decided, group):
         links = links | {name: namesakes[who] for name, who in links.items() if who in namesakes} | namesakes
     date, where = wt.plain(box.get('date', '')), decided['kinds'].get(title) or kind(article, box)
     year = decided['years'].get(title) or wt.read_year(date, title) or wt.read_year('', article.get('description', ''))
-    row = {'battle': title, 'page': title, 'revision': article['rev'], 'year': year, 'day': wt.read_day(date), 'kind': where, 'war': wt.read_war(box, year), 'bodart': '', 'source': 'wikipedia',
+    row = {'battle': title, 'page': title, 'revision': article['rev'], 'year': year, 'day': wt.read_day(date), 'kind': where, 'besieger': decided['besiegers'].get(title, '') if where == 'siege' else '', 'war': wt.read_war(box, year), 'bodart': '', 'source': 'wikipedia',
            'part_of': [links.get(t, t) for e in wt.entries(box.get('partof', '')) for t, _ in e['links']]}
     for k, side in zip('12', 'ab'):
         listed = wt.entries(box.get('commander' + k, ''))
@@ -213,9 +217,11 @@ def without_parts(rows, own):
 def from_bodart(b, page, name, decided, group):
     """A battle from Bodart's lexicon. If Wikipedia has it too and names another winner, it counts as undecided ('lexicon_stands' lists articles about several fights, of which the lexicon means one)."""
     people = decided['bodart_people']
-    row = {'battle': name or b['place'], 'page': '', 'revision': '', 'day': 0, 'kind': 'land', 'war': '', 'part_of': [], 'named_a': [], 'named_b': []}
+    row = {'battle': name or b['place'], 'page': '', 'revision': '', 'day': 0, 'war': '', 'part_of': [], 'named_a': [], 'named_b': []}
     if page:
         row |= {k: page[k] for k in ('page', 'revision', 'day', 'war', 'part_of')} | {'battle': name or page['battle']}
+    row['kind'] = 'siege' if BESIEGED.search(row['battle']) else 'land'  # mostly fights with an army that came to the rescue
+    row |= {'besieger': decided['besiegers'].get(row['page'] or b['id'], '') if row['kind'] == 'siege' else ''}
     row |= {'year': b['year'], 'bodart': b['id'], 'source': 'both' if page and not name else 'bodart', 'result': {1: 'a', 0: 'b'}[b['y']], 'problem': None}
     for side in 'ab':
         row['commander_' + side] = list(dict.fromkeys(people.get(x) or '~' + x for x in b.get('joint_' + side) or [b[side]]))
@@ -243,7 +249,8 @@ def from_bodart(b, page, name, decided, group):
 def decisions(root):
     """Everything decided by hand."""
     decided = read_json(Path(root) / DECISIONS)
-    return decided | {k: set(decided[k]) for k in ('not_in_charge', 'is_a_battle')} | {'part_of': {part for parts in decided['parts'].values() for part in parts}}
+    return decided | {k: set(decided[k]) for k in ('not_in_charge', 'is_a_battle')} | {
+        'part_of': {part for parts in decided['parts'].values() for part in parts}, 'besiegers': read_json(Path(root) / BESIEGERS)['besiegers']}
 
 
 def derive(root):

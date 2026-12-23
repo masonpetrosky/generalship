@@ -12,6 +12,38 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Who was besieging, and a list for each kind of battle, 2026-12-23
+
+The owner agreed to two changes. The model learns who besieged whom, and readers can look at field battles, sieges and sea battles by themselves. Weights by the size of a battle were dropped: army sizes are missing for 40% of the battles and unreliable before 1500.
+
+**Result.** Napoleon still leads and the next five are the same.
+
+| Place | General | Won–lost–undecided | Wins above average | Place before | Score before |
+| ---: | --- | :---: | ---: | ---: | ---: |
+| 1 | Napoleon | 71–11–3 | +23.8 | 1 | +25.9 |
+| 2 | Maurice of Nassau | 32–4–0 | +6.5 | 2 | +7.8 |
+| 3 | Mehmed the Conqueror | 26–3–1 | +5.9 | 3 | +7.6 |
+| 4 | Hannibal | 15–9–3 | +5.4 | 4 | +6.0 |
+| 5 | Nathan Bedford Forrest | 15–2–0 | +4.8 | 5 | +5.1 |
+| 6 | Alexander Suvorov | 21–1–0 | +4.4 | 6 | +4.6 |
+| 7 | Duke of Wellington | 33–5–4 | +4.1 | 9 | +4.4 |
+| 8 | Robert E. Lee | 10–12–8 | +3.8 | 12 | +4.1 |
+| 9 | Nader Shah | 21–3–1 | +3.6 | 8 | +4.4 |
+| 10 | P. G. T. Beauregard | 11–3–3 | +3.4 | 16 | +3.6 |
+
+- **Besiegers won 72% of the sieges** (1,798 of 2,509). A random sample of 150 read beforehand gave 74%. The old model had given them only 58% in that sample.
+- **Predictions of hidden sieges** went from 68.2% to 72.5% right (log loss 0.5925 to 0.5562, 2,519 sieges). Over all battles it is 67.1% to 67.4% (0.6072 to 0.6034).
+- **One group got worse.** In the 1,161 battles where both generals have at least five, it went from 72.1% to 71.3% right (log loss 0.5586 to 0.5672). The reason is unknown.
+- **Who lost most.** Napoleon −2.1 (place 1 to 1); Mehmed the Conqueror −1.7 (place 3 to 3); Timur (Tamerlane) −1.5 (place 7 to 18); Maurice of Nassau −1.3 (place 2 to 2); Toyotomi Hideyoshi −1.1 (place 25 to 35); Alexander Farnese, Duke of Parma −1.1 (place 17 to 27). Napoleon lost much without many sieges, because generals as a whole now differ less (0.65 instead of 0.71), so every score is pulled a little further towards average.
+- **Maurice of Nassau stays second.** He took 24 of the 26 places he besieged and saved 6 of 8.
+- **Each kind by itself.** Field battles (1,629 generals): Napoleon (+21.9), Hannibal (+4.8), Nathan Bedford Forrest (+4.8). Sieges (242): Maurice of Nassau (+6.0), Mehmed the Conqueror (+2.6), Alexander Farnese, Duke of Parma (+1.9). At sea (103): Yi Sun-sin (+2.3), Michiel de Ruyter (+1.3), Miguel Grau (+0.9).
+
+**How the besiegers were found.** Two sets of rules read the introductions of the articles. Where they disagreed or found too little, the text was read, and so were the 385 weakest cases on which they agreed. That turned up 14 wrong ones. All in all 1,526 of 2,593 were settled by reading. In a random sample of 110 on which the rules had agreed, two were wrong, both among those weaker cases. 14 stay open, each with its reason.
+
+**Kinds put right.** 41 sieges had been filed as sea or field battles, among them Alexander's siege of Tyre and the Great Siege of Gibraltar, and 23 captured ships, bridges and hills as sieges. The sieges now count soldiers instead of ships where the article gives both.
+
+**Limits.** An article called "Capture of" or "Fall of" always tells of a place that fell. Without these 389, besiegers won 67%. So the model gives besiegers perhaps a little too much, and generals who took many places a little too little. The second set of rules uses the winner, so a wrong winner can also lead to a wrong besieger.
+
 ## Who really led: commanders and winners corrected, 2026-12-23
 
 The first list credited most battles to the commander named first in Wikipedia's table. That was wrong in some famous ones. At San Sebastián in 1813 the table starts with Wellington, but Thomas Graham led the siege. So the cases that looked questionable were read, and the ranking was worked out again.

@@ -26,17 +26,19 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 - **The ranking (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,652` generals and
   admirals from `14,792` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.
-  - Napoleon leads with `+25.9`, far ahead of Maurice of Nassau (`+7.8`) and Mehmed the Conqueror (`+7.6`). Most others are close
-    together: `2,531` are within one win of average.
+  - Napoleon leads with `+23.8`, far ahead of Maurice of Nassau (`+6.5`) and Mehmed the Conqueror (`+5.9`). Most others are close
+    together: `2,557` are within one win of average.
   - `14,573` of the battles come from Wikipedia's summary tables, `991` from Bodart's lexicon (`772` are in both). For
     40% no army sizes are known for both sides, and these count as equal. Numbers from before 1500 are not used.
   - The leaders of `742` battles and the results of `22` were corrected on 2026-12-23. Only questionable cases were read, so more
     mistakes will turn up.
-  - On hidden battles the model names 67.0% of the winners with the generals' names and 65.3% without (log loss 0.6070 and 0.6235).
+  - Since 2026-12-23 the model knows who was besieging in all but 14 of the 2,593 sieges, and the website ranks field battles, sieges and sea battles by themselves too.
+  - On hidden battles the model names 67.4% of the winners with the generals' names and 66.1% without (log loss 0.6034 and 0.6171).
+    In sieges it is 72.5%, up from 68.2% without the besieger.
   - Of the 708 names with at least three battles in Arsht's data, 668 are ranked. 34 fought only under somebody else,
     5 are rulers who never led a battle in person, and 1 was not found.
   - Every battle counts the same, and wars with an article for each small siege weigh more. So Maurice of Nassau
-    (34 of 36 battles are sieges) stands high and Nelson low (place 2,644).
+    (34 of 36 battles are sieges) stands high and Nelson low (place 2,642).
 - **The checked ratings behind it (`bodart-ratings-v8`):** [report](../artifacts/bodart-ratings-v8.md),
   [design](bodart-ratings-v8.md). `186` ranked commanders from `995` battles, all with checked troop numbers. The
   model is that of `bodart-spreads-v1`: it estimates how much commanders and nations differ, gives nations a part
@@ -177,8 +179,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Next queued options
 
-1. **Let big battles count more** (see [open owner decisions](#open-owner-decisions)). Today a small siege counts as much as
-   Waterloo. That is the ranking's most visible weakness.
+1. **Read more of the leaders.** Only questionable battles were read. In the others the first name in the table may be the wrong one.
 2. **More descriptions written by hand.** 1,931 of the 2,652 generals have one, 700 with a short story. The others have
    Wikipedia's short description.
 3. **A fresh test of `v8` would be too weak** with the battles at hand. The project's own Civil War list has `64` that
@@ -187,9 +188,6 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ## Open owner decisions
 
-- **Should big battles count more?** In `world-ranking-v1` each battle counts the same. Weights by the number of troops would fit
-  what most people mean by a great general, but army sizes are missing for many battles and unreliable before 1500. The rule
-  has to be fixed before looking at who gains from it.
 - **Graded outcomes:** the complete 22-entry [1805 pilot](research/napoleonic-1805-loss-feasibility-v1.md)
   does not support one common loss-based grade, and `bodart-graded-vs-binary-v1` confirmed binary
   `1/0` outperforms `g_comp` on win/loss prediction. A broader strategic-outcome scale remains

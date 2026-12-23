@@ -44,7 +44,7 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .hero .note { margin: 12px 0 0; color: var(--soft); font-size: 1rem; }
 
 .strip { display: flex; flex-wrap: wrap; gap: 3px 2px; align-content: center; }
-.strip i { width: 11px; height: 7px; background: var(--win); }
+.strip i { width: 11px; height: 7px; background: var(--win); } .strip i[hidden] { display: none; }
 .strip i.l { background: none; box-shadow: inset 0 0 0 1.5px var(--loss); }
 .strip i.d { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--win); }
 .strip.big { gap: 6px 4px; } .strip.big i { width: 24px; height: 15px; }
@@ -102,39 +102,68 @@ td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); 
 LIST_JS = """
 (() => {
   const list = document.querySelector('.list'), items = Array.from(list.children), count = document.querySelector('.count');
-  const find = document.getElementById('find'), age = document.getElementById('age'), order = document.getElementById('order');
+  const find = document.getElementById('find'), age = document.getElementById('age'), order = document.getElementById('order'), kind = document.getElementById('kind');
   const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
   const text = items.map(li => plain(li.textContent + ' ' + li.dataset.s)), more = document.getElementById('more');
+  const kinds = {land: 'field battles', siege: 'sieges', sea: 'battles at sea'}, letters = {land: 'f', siege: 's', sea: 'w'};
+  const parts = items.map(li => {
+    const blocks = Array.from(li.querySelectorAll('.strip i')), k = li.dataset.k.length === 1 ? li.dataset.k.repeat(blocks.length) : li.dataset.k;
+    const own = {}, all = {place: li.dataset.p, score: li.querySelector('.score').textContent, record: li.querySelector('.rec').textContent, n: +li.dataset.n};
+    li.dataset.v.split(' ').filter(Boolean).forEach(v => { const [name, place, score] = v.split(':'); own[name] = {place, score}; });
+    return {li, blocks, k, own, all};
+  });
+  const at = new Map(parts.map(p => [p.li, p])), now = li => kind.value ? at.get(li).own[kind.value] : at.get(li).all;
   const by = {
-    score: (a, b) => a.dataset.p - b.dataset.p, battles: (a, b) => b.dataset.n - a.dataset.n || a.dataset.p - b.dataset.p,
+    score: (a, b) => now(a).place - now(b).place, battles: (a, b) => now(b).n - now(a).n || now(a).place - now(b).place,
     first: (a, b) => a.dataset.y - b.dataset.y, name: (a, b) => a.querySelector('a').textContent.localeCompare(b.querySelector('a').textContent)
   };
+  function choose() {
+    parts.forEach(p => {
+      const letter = letters[kind.value];
+      p.blocks.forEach((b, i) => { b.hidden = !!letter && p.k[i] !== letter; });
+      if (letter && p.own[kind.value]) {
+        const seen = p.blocks.filter(b => !b.hidden), count = c => seen.filter(b => b.className === c).length, lost = count('l'), open = count('d');
+        Object.assign(p.own[kind.value], {n: seen.length, record: [`${count('')} won`, lost && `${lost} lost`, open && `${open} undecided`].filter(Boolean).join(', ')});
+      }
+      const own = letter ? p.own[kind.value] : p.all;
+      if (!own) return;
+      p.li.querySelector('.place').textContent = (+own.place).toLocaleString('en');
+      p.li.querySelector('.score').textContent = own.score;
+      p.li.querySelector('.rec').textContent = own.record;
+      p.li.querySelector('.strip').setAttribute('aria-label', own.record);
+    });
+    sort();
+  }
   function show() {
-    const words = plain(find.value).split(/\\s+/).filter(Boolean);
+    const words = plain(find.value).split(/\\s+/).filter(Boolean), pool = items.filter(now).length;
     let n = 0;
     items.forEach((li, i) => {
-      const ok = (!age.value || li.dataset.a === age.value) && words.every(w => text[i].includes(w));
+      const ok = !!now(li) && (!age.value || li.dataset.a === age.value) && words.every(w => text[i].includes(w));
       li.hidden = !ok;
       n += ok;
     });
-    count.textContent = n === items.length ? `All ${n.toLocaleString('en')} generals` : n === 0 ? 'Nobody in the ranking fits. Try a shorter name, a country or another age.' : `${n.toLocaleString('en')} of ${items.length.toLocaleString('en')} generals`;
+    const who = kind.value ? `generals with at least 3 ${kinds[kind.value]}` : 'generals';
+    count.textContent = n === pool ? `All ${n.toLocaleString('en')} ${who}` : n === 0 ? 'Nobody in the ranking fits. Try a shorter name, a country or another age.' : `${n.toLocaleString('en')} of ${pool.toLocaleString('en')} ${who}`;
     more.href = 'others.html' + (find.value ? '?' + new URLSearchParams({find: find.value}) : '');
     const q = new URLSearchParams();
     if (find.value) q.set('find', find.value);
     if (age.value) q.set('age', age.value);
+    if (kind.value) q.set('kind', kind.value);
     if (order.value !== 'score') q.set('order', order.value);
     history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
   }
-  function sort() { list.append(...items.slice().sort(by[order.value])); show(); }
+  function sort() { list.append(...items.filter(now).sort(by[order.value])); show(); }
   const q = new URLSearchParams(location.search);
   find.value = q.get('find') || '';
   age.value = q.get('age') || '';
   order.value = by[q.get('order')] ? q.get('order') : 'score';
+  kind.value = kinds[q.get('kind')] ? q.get('kind') : '';
   find.addEventListener('input', show);
+  kind.addEventListener('change', choose);
   age.addEventListener('change', show);
   order.addEventListener('change', sort);
   document.querySelector('.tools').hidden = false;
-  sort();
+  choose();
 })();
 """
 FEW_JS = """
@@ -156,6 +185,7 @@ FEW_JS = """
 """
 ICON = "data:image/svg+xml," + quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#1f4f8a' d='M2 7h28v18H2z'/><path stroke='#fff' stroke-width='2.4' d='M2 7l28 18M30 7L2 25'/></svg>")
 HOME = 25  # generals on the first page
+KINDS = {'land': ('In field battles', 'field battles', 'f'), 'siege': ('In sieges', 'sieges', 's'), 'sea': ('At sea', 'battles at sea', 'w')}
 
 
 def esc(x):
@@ -304,8 +334,10 @@ class WorldPages:
 
     def row(self, g, strip_titles=False):
         words = ' '.join(dict.fromkeys([g.nation, *g.nations, g.key]))
-        return (f'<li data-p={g.place} data-n={g.battles} data-y={g.first} data-a={g.age} data-s="{esc(words)}"><span class="place">{g.place:,}</span><div><span class="name">{self.link(g)}</span>'
-                f'<span class="who">{esc(g.who)}</span><span class="when">{years(g.first, g.last)}, {record(g)}</span></div>{blocks(g.fights, title=strip_titles)}'
+        letters = ''.join(KINDS[f.kind][2] for f in g.fights)
+        values = ' '.join(f'{k}:{own.place}:{wr.signed(own.score)}' for k, own in g.kinds.items())
+        return (f'<li data-p={g.place} data-n={g.battles} data-y={g.first} data-a={g.age} data-k={letters if len(set(letters)) > 1 else letters[0]} data-v="{values}" data-s="{esc(words)}"><span class="place">{g.place:,}</span><div><span class="name">{self.link(g)}</span>'
+                f'<span class="who">{esc(g.who)}</span><span class="when">{years(g.first, g.last)}, <span class="rec">{record(g)}</span></span></div>{blocks(g.fights, title=strip_titles)}'
                 f'<span class="score">{wr.signed(g.score)}</span></li>')
 
     HEAD = '<div class="head"><span>Place</span><span>General</span><span>Battles, in order</span><span>Wins above average</span></div>'
@@ -327,6 +359,9 @@ class WorldPages:
             f'<section><h3><a href="ranking.html?age={key}">{esc(label)}</a></h3><ol>'
             + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.score)}</span></li>' for g in [g for g in self.generals if g.age == key][:5]) + '</ol></section>'
             for key, label, _ in wr.AGES if any(g.age == key for g in self.generals))
+        kinds = ''.join(
+            f'<section><h3><a href="ranking.html?kind={kind}">{label}</a></h3><ol>' + ''.join(f'<li>{self.link(g)}<span>{wr.signed(g.kinds[kind].score)}</span></li>' for g in world.ranked[kind][:5]) + '</ol></section>'
+            for kind, (label, *_) in KINDS.items())
         body = (
             f'<section class="hero">{hills()}<div class="wrap"><h1>Who was the greatest general in history?</h1>'
             f'<p class="answer">By our count, {self.link(first)}. He won {first.won} of his {first.battles} battles. With the same armies and the same enemies, '
@@ -336,6 +371,7 @@ class WorldPages:
             f'It covers {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p>{self.HEAD}<ol class="list">'
             + ''.join(self.row(g, strip_titles=True) for g in self.generals[:HOME]) + '</ol>'
             f'<p><a href="ranking.html">See all {len(self.generals):,} generals</a></p>'
+            f'<h2>Field battles, sieges and the sea</h2><p>The same score, but for one kind of battle at a time.</p><div class="ages">{kinds}</div>'
             f'<h2>The best of each age</h2><div class="ages">{ages}</div>'
             '<h2>How far can you trust this?</h2><p>'
             f'{self.first_place()} Further down it gets close: a single battle more or less can move a general by dozens of places. '
@@ -355,6 +391,8 @@ class WorldPages:
             f'<a href="how-it-works.html">How it works</a></p><p>Somebody is missing? <a id="more" href="others.html">{len(self.world.others):,} more generals</a> led in only one or two battles, which is too few to rank them.</p>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
             f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div>'
+            '<div class="half"><label for="kind">Kind of battle</label><select id="kind"><option value="">All battles</option><option value="land">Field battles</option>'
+            '<option value="siege">Sieges</option><option value="sea">At sea</option></select></div>'
             '<div class="half"><label for="order">Order</label><select id="order"><option value="score">Best first</option><option value="battles">Most battles first</option>'
             '<option value="first">Oldest first</option><option value="name">By name</option></select></div></div>'
             f'<p class="count" aria-live="polite">All {len(self.generals):,} generals</p>{self.HEAD}<ol class="list">' + ''.join(self.row(g) for g in self.generals) + '</ol></main>')
@@ -387,7 +425,7 @@ class WorldPages:
         def line(f):
             armies = f' with {f.own_text} against {f.enemy_text}' if f.own and f.enemy else ''
             foe = '' if all(name == 'unknown' for _, name in f.foes) else f' ({self.names(f.foes, "../")})' if armies else f' against {self.names(f.foes, "../")}'
-            return f'<li>{self.battle(f)} ({year(f.year)}){armies}{foe}. An average general would have won this {odds(f.chance)}.</li>'
+            return f'<li>{self.battle(f)} ({year(f.year)}){", as the besieged," if f.besieged else ""}{armies}{foe}. An average general would have won this {odds(f.chance)}.</li>'
         wins = sorted((f for f in g.fights if f.result == 'won' and f.chance < .5), key=lambda f: f.chance)[:3]
         losses = sorted((f for f in g.fights if f.result == 'lost' and f.chance > .5), key=lambda f: -f.chance)[:2]
         return ((f'<h2>{"Hardest wins" if len(wins) > 1 else "Hardest win"}</h2><ul class="feats">{"".join(map(line, wins))}</ul>' if wins else '')
@@ -420,7 +458,7 @@ class WorldPages:
             + f'<dl class="record"><div><dt>Place</dt><dd>{ordinal(g.place)}</dd></div><div><dt>Wins above average</dt><dd>{wr.signed(g.score)}</dd></div>'
             f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
             + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'
-            f'<p>{self.verdict(g)}</p>'
+            f'<p>{self.verdict(g)}</p>{self.apart(g)}'
             f'<ul class="years">{timeline}</ul>{self.feats(g)}'
             f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th>{sizes}</tr></thead><tbody>{rows}</tbody></table></div>'
             + (f'<p class="soft">{"Where a number is missing, both sides count" if sized else "Nobody seems to know how large the armies were, so both sides count"} as equally strong.</p>' if unknown else '') + self.below(g)
@@ -429,6 +467,13 @@ class WorldPages:
             + (f'<span>{ordinal(before.place)}: {self.link(before, "../")}</span>' if before else '<span></span>')
             + (f'<span>{ordinal(after.place)}: {self.link(after, "../")}</span>' if after else '<span></span>') + '</nav></main>')
         self.write(f'generals/{g.slug}.html', f'{g.name}: {ordinal(g.place)} of {len(world.generals):,} generals', f'{g.who}. {record(g)}. Wins above average: {wr.signed(g.score)}.', body, 1)
+
+    def apart(self, g):
+        """The places for field battles, sieges and sea battles, if there was more than one kind."""
+        if not g.kinds or len({f.kind for f in g.fights}) < 2:
+            return ''
+        places = [f'<a href="../ranking.html?kind={k}">{ordinal(own.place)} of {len(self.world.ranked[k]):,}</a> {KINDS[k][0].lower()} ({wr.signed(own.score)})' for k, own in g.kinds.items()]
+        return f'<p>Each kind of battle by itself: {listed(places)}.</p>'
 
     def verdict(self, g):
         """What the score means for this general, in a few sentences."""
@@ -472,6 +517,15 @@ class WorldPages:
                 f'<li><b>{self.link(nelson)}</b> is {ordinal(nelson.place)}. British ships won most sea battles of his time, whoever was in command, and he won {nelson.won} of {nelson.battles}. '
                 'Every battle counts the same, so Trafalgar cannot make up for the failed attacks on Tenerife and Boulogne.</li></ul>')
 
+    def besieging(self):
+        """How much it helps to be the one outside the walls."""
+        known = [b for b in self.world.battles if b.besieger and b.result != 'draw']
+        took = sum(b.besieger == b.result for b in known) / len(known)
+        unknown = sum(b.kind == 'siege' and not b.besieger for b in self.world.battles)
+        return (f'Whoever laid siege to a place won {took:.0%} of the sieges. Nobody starts a siege without a good chance, and history remembers the places that fell. '
+                'So taking a city earns a general less than holding one, and an army that came to the rescue counts with the besieged.'
+                + (f' For {unknown} sieges we could not tell who was outside, so both sides count the same.' if unknown else ''))
+
     def how(self):
         world, first = self.world, self.generals[0]
         s = world.summary
@@ -484,10 +538,11 @@ class WorldPages:
             '<p>If you know baseball, this is the idea behind wins above replacement, except that we compare with an average general and not with a substitute.</p>'
             f'<h2>What goes in</h2><p>We use {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}: field battles, sieges and sea battles. For each we need to know who won and who was in charge, at least on one side. '
             f'{s["from_wikipedia"]:,} come from Wikipedia’s articles on battles, {s["from_bodart"]:,} from a war lexicon that Gaston Bodart published in 1908.</p>'
-            '<h2>What an average general would have done</h2><p>A computer model works out each side’s chances from three things:</p><ul>'
+            '<h2>What an average general would have done</h2><p>A computer model works out each side’s chances from four things:</p><ul>'
             f'<li><b>The size of the armies.</b> They matter less than you might think. With everything else equal, an army twice as large won about {wr.twice(world.weights["lexicon"]):.0%} of the battles in the lexicon and only {wr.twice(world.weights["land"]):.0%} of the field battles on Wikipedia, '
             f'where many numbers are guesses and the small army that beat the big one is a favourite story. Before {wr.OLD} we leave the sizes out. '
             f'If the old numbers were right, the smaller army won {s["old_smaller_won"]:.0%} of those battles. More likely, the chroniclers exaggerated.</li>'
+            f'<li><b>Who was besieging.</b> {self.besieging()}</li>'
             f'<li><b>The country.</b> Some countries had better armies than others, whoever led them. The model works that out from all their battles, also for each stretch of {wr.SPAN} years.</li>'
             '<li><b>The opponent.</b> Beating a great general counts for more than beating a poor one.</li></ul>'
             '<p>What is left goes to the general. The model is careful with short records: three wins in three battles can be luck, so they do not lift anyone to the top. '

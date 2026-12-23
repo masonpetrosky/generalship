@@ -29,7 +29,7 @@ def lexicon(**fields):
 
 
 class Rules(unittest.TestCase):
-    def derive(self, articles, bodart=(), **decided):
+    def derive(self, articles, bodart=(), besiegers=None, **decided):
         """The table that follows from a few articles, a few battles of the lexicon and some decisions, by name of the battle."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -38,6 +38,7 @@ class Rules(unittest.TestCase):
             with gzip.open(root / wb.RAW, 'wt', encoding='utf-8') as f:
                 f.writelines(json.dumps(a) + '\n' for a in articles)
             (root / wb.DECISIONS).write_text(json.dumps(NOTHING | decided))
+            (root / wb.BESIEGERS).write_text(json.dumps({'besiegers': besiegers or {}}))
             (root / wb.NATIONS).write_text(json.dumps({'groups': [['France', 'fr[ae]n'], ['Spain', 'spa[in]']]}))
             (root / wb.BODART).write_text(json.dumps({'rows': list(bodart)}))
             rows, why = wb.derive(root)
@@ -80,6 +81,13 @@ class Rules(unittest.TestCase):
         self.assertEqual((list(rows), why['part of a longer battle that the same general led']), (['Siege of A'], ['Battle of B']))
         self.assertEqual(set(self.derive([whole, part], is_a_battle=['Battle of B'])[0]), {'Siege of A', 'Battle of B'})
         self.assertEqual(set(self.derive([whole, article('Battle of B', 1643, '[[W]]', '[[Z]]', part='[[Siege of A]]')])[0]), {'Siege of A', 'Battle of B'})
+
+    def test_only_a_siege_has_a_besieger_and_an_unknown_one_stays_empty(self):
+        """Ships took part in many sieges, such as Tyre and Gibraltar; they are sieges all the same."""
+        pages = [article(f'{what} of {x}', 1643, '[[X]]', '[[Y]]') for what, x in (('Siege', 'A'), ('Siege', 'B'), ('Battle', 'C'))]
+        pages[1]['description'] = 'Naval battle'
+        rows, _ = self.derive(pages, besiegers={'Siege of A': 'b', 'Battle of C': 'a'})
+        self.assertEqual([(rows[p['title']]['kind'], rows[p['title']]['besieger']) for p in pages], [('siege', 'b'), ('siege', ''), ('land', '')])
 
     def test_an_operation_gives_way_to_its_battles(self):
         parts = [article(f'Battle of {x}', 1944, f'[[{x}]]', '[[Y]]', part='[[Operation O]]') for x in 'AB']
@@ -191,6 +199,24 @@ class SavedTable(unittest.TestCase):
                 if not (name - titles or name) & there:
                     unnamed.append((page, person))
         self.assertEqual(unnamed, [])
+
+    def test_every_siege_has_a_besieger_or_a_reason_why_not(self):
+        saved, sieges = read_json(ROOT / wb.BESIEGERS), {r['page'] or r['bodart']: r for r in self.rows if r['kind'] == 'siege'}
+        self.assertEqual((set(saved['besiegers']) | set(saved['unclear']), set(saved['besiegers']) & set(saved['unclear'])), (set(sieges), set()))
+        self.assertEqual({r['besieger'] for r in self.rows if r['kind'] != 'siege'}, {''})
+        self.assertEqual({page: r['besieger'] for page, r in sieges.items() if r['besieger']}, saved['besiegers'])
+        self.assertLess(len(saved['unclear']), 0.02 * len(sieges))
+        with gzip.open(ROOT / 'data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz', 'rt', encoding='utf-8') as f:
+            texts = {a['title']: a['introduction'] or a['text'] for a in map(json.loads, f)}
+        self.assertEqual({page for page, r in sieges.items() if not texts.get(page) and r['page']}, set())
+
+    def test_famous_sieges_have_the_right_besieger(self):
+        for page, besieger in (('Siege of Tyre (332 BC)', 'Alexander the Great'), ('Siege of Syracuse (213–212 BC)', 'Marcus Claudius Marcellus'), ('Fall of Constantinople', 'Mehmed II'), ('Siege of Vienna (1529)', 'Suleiman the Magnificent'),
+                               ('Great Siege of Malta', 'Mustafa Pasha'), ('Siege of Orléans (1428–1429)', 'Thomas Montagu, 4th Earl of Salisbury'), ('Siege of Vicksburg', 'Ulysses S. Grant'), ('Siege of Acre (1799)', 'Napoleon'), ('Siege of Kut', 'Nureddin Pasha'), ('Siege of Yorktown', 'George Washington')):
+            r = self.by_page.get(page)
+            if r is None:
+                self.fail(page)
+            self.assertIn(besieger, r['commander_' + r['besieger']], page)
 
     def test_results_that_also_fit_the_other_side_have_the_right_winner(self):
         for page, winner in (('Battle of Imus', 'Emilio Aguinaldo'), ('Battle of Great Bridge', 'William Woodford'), ('Siege of Syracuse (343 BC)', 'Timoleon'), ('Siege of San Sebastián', 'Thomas Graham, 1st Baron Lynedoch')):

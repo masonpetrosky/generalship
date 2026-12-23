@@ -5,6 +5,12 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Introductions of the articles on sieges, 2026-12-23
+
+`data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz` (787,191 bytes): the introductions of 2,590 articles about sieges from the
+English Wikipedia, read on 2026-12-23, each with the revision number of its article. For 99 of them the introduction was missing or did not say
+who was besieging, so the text of the article is there too, without tables and notes. Same licence as below. The hash is in `data/world/sources.json`.
+
 ## Introductions behind the decisions made by hand, 2026-12-23
 
 Two more sets of texts from the English Wikipedia, read on 2026-12-22 and 2026-12-23, in the same folder and under the same licence as below:

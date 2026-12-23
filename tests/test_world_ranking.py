@@ -41,6 +41,36 @@ class Sizes(unittest.TestCase):
         self.assertEqual(wr.larger(battle(1, 'A', 'B', 'a', (2, 1))._replace(source='both'))[0], 'lexicon')
 
 
+class Besiegers(unittest.TestCase):
+    @staticmethod
+    def siege(besieger, sizes=(None, None), kind='siege', result='a', n=1):
+        return battle(n, f'A{n % 9}', f'B{n % 7}', result, sizes, kind=kind)._replace(besieger=besieger)
+
+    def test_the_besieger_counts_for_the_side_that_besieged_and_only_in_sieges(self):
+        self.assertEqual([wr.attack(self.siege(x)) for x in ('a', 'b', '')], [('besieger, sizes unknown', 1.0), ('besieger, sizes unknown', -1.0), None])
+        self.assertEqual(wr.attack(self.siege('a', (2, 1))), ('besieger, sizes known', 1.0))
+        self.assertIsNone(wr.attack(self.siege('a', kind='land')))
+
+    def test_a_besieger_who_wins_as_often_as_all_others_gains_nothing(self):
+        rng, fights = random.Random(3), []
+        for n in range(600):  # the besieger wins 3 times in 4, whoever it is
+            side, wins = rng.choice('ab'), rng.random() < 0.75
+            fights.append(self.siege(side, result=side if wins else 'ab'.replace(side, ''), n=n))
+        found = wr.estimate(fights, **QUICK)
+        self.assertAlmostEqual(wr.favour(found['weights']['besieger, sizes unknown']), 0.75, delta=0.06)
+        self.assertLess(max(abs(r['score']) for r in found['people'].values()), 6)
+        test = wr.hidden_battles(fights, sweeps=60, drop=20, workers=1)['sieges']
+        self.assertEqual(test['battles'], 600)
+        self.assertLess(test['with_names']['log_loss'], test['without_besieger']['log_loss'])
+
+    def test_the_score_is_the_sum_of_the_scores_for_each_kind_of_battle(self):
+        fights = [battle(n, 'A', f'B{n % 5}', 'a' if n % 3 else 'b', kind=wr.KINDS[n % 3]) for n in range(60)]
+        found = wr.estimate(fights, chains=2, sweeps=40, drop=10, workers=1)['people']
+        self.assertEqual(set(found['A']['by_kind']), set(wr.KINDS))
+        for r in found.values():
+            self.assertAlmostEqual(sum(r['by_kind'].values()), r['score'], delta=0.0021)
+
+
 class Estimate(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -146,6 +176,19 @@ class SavedList(unittest.TestCase):
         for g in self.world.generals:
             self.assertEqual((g.battles, g.won + g.lost + g.drawn), (len(g.fights), len(g.fights)), g.name)
             self.assertAlmostEqual(g.expected, sum(self.saved['people'][g.key]['expected'].values()), places=6)
+
+    def test_each_kind_of_battle_has_its_own_places(self):
+        for kind, ranked in self.world.ranked.items():
+            self.assertEqual([g.kinds[kind].place for g in ranked], list(range(1, len(ranked) + 1)))
+            self.assertEqual([g.kinds[kind].score for g in ranked], sorted((g.kinds[kind].score for g in ranked), reverse=True))
+            self.assertEqual({g.key for g in ranked}, {g.key for g in self.world.generals if sum(f.kind == kind for f in g.fights) >= wr.NEEDED})
+        for key, r in self.saved['people'].items():
+            self.assertAlmostEqual(sum(r['by_kind'].values()), r['score'], delta=0.0021, msg=key)
+
+    def test_the_besieger_is_worth_more_where_the_armies_are_unknown_and_both_help(self):
+        known, unknown = (self.saved['weights'][f'besieger, sizes {x}'] for x in ('known', 'unknown'))
+        self.assertGreater(min(known, unknown), 0)
+        self.assertEqual(self.saved['test']['sieges']['battles'], sum(b.kind == 'siege' and b.result != 'draw' for b in self.world.battles))
 
     def test_nobody_the_owner_asked_for_is_missing(self):
         self.assertEqual(self.world.summary['asked_missing'], ['Mike Inveso'])  # no battle and no article knows him
