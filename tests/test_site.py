@@ -104,6 +104,17 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(re.findall(r'<li><a href="generals/([^"]+)\.html">', part[:part.index('</ol>')]), [g.slug for g in ranked[:5]])
         self.assertTrue('split(/\\s+/)' in (self.out / 'generals.js').read_text(encoding='utf-8'))
 
+    def test_the_fonts_are_our_own_copies_with_their_licences(self):
+        css = (self.out / 'generals.css').read_text(encoding='utf-8')
+        files = re.findall(r'url\("([^"]+)"\)', css)
+        self.assertEqual(len(files), 3)
+        for name in files:
+            self.assertEqual((self.out / name).read_bytes()[:4], b'wOF2')
+        for name in ('alegreya', 'alegreya-sans'):
+            self.assertIn('SIL Open Font License', (self.out / f'fonts/{name}-license.txt').read_text(encoding='utf-8'))
+        for page in ('index.html', 'generals/napoleon.html'):
+            self.assertNotIn('fonts.googleapis.com', (self.out / page).read_text(encoding='utf-8') + css)
+
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
         for path in (self.out / 'index.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):

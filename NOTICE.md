@@ -101,6 +101,15 @@ short descriptions, slightly shortened. These two files, the ranking made from t
 `artifacts/ranking.md` and `artifacts/ranking.csv`) and the public pages of the website may be used under the same
 licence, CC BY-SA 4.0. Neither Wikipedia's authors nor the Wikimedia Foundation endorse them.
 
+## Fonts
+
+The public pages use [Alegreya](https://github.com/huertatipografica/Alegreya) (copyright 2011 The Alegreya Project
+Authors) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) (copyright 2013 The Alegreya Sans
+Project Authors), under the SIL Open Font License 1.1. The licences are next to the fonts in `generalship/fonts/` and on
+the website. The files came from [Google Fonts](https://github.com/google/fonts/tree/main/ofl) on 2026-12-23 and were
+changed: fontTools cut them down to the Latin letters, marks and numerals the site needs, kept only the bold weights
+of Alegreya, and saved them as WOFF2. The MIT licence of the code does not cover them.
+
 ## Inspiration
 
 Ethan Arsht's [military_rankings](https://github.com/ethanarsht/military_rankings)

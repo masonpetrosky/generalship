@@ -20,6 +20,9 @@ generalship = "generalship.cli:main"
 [tool.setuptools]
 packages = ["generalship"]
 
+[tool.setuptools.package-data]
+generalship = ["fonts/*"]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 120

@@ -9,12 +9,21 @@ import html
 import math
 import random
 import re
+import shutil
+from pathlib import Path
 from urllib.parse import quote
 
 from . import world_ranking as wr
 
-FONT = '"Gill Sans Nova", "Gill Sans", "Gill Sans MT", Seravek, Calibri, "Noto Sans", sans-serif'
+# Alegreya for titles and names, Alegreya Sans for the rest. The files are our own copies, so every reader sees the same
+# letters and nobody's visit is sent to a font service. NOTICE.md says how they were made.
+FONTS = Path(__file__).parent / 'fonts'
+TITLE = '"Alegreya", Georgia, serif'
+FONT = '"Alegreya Sans", "Gill Sans Nova", "Gill Sans", "Gill Sans MT", Seravek, Calibri, "Noto Sans", sans-serif'
 CSS = """
+@font-face { font-family: "Alegreya"; font-weight: 700 800; font-display: swap; src: url("fonts/alegreya.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("fonts/alegreya-sans-regular.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("fonts/alegreya-sans-bold.woff2") format("woff2"); }
 :root { --paper: #eef2ec; --sheet: #f9fbf7; --ink: #14283a; --soft: #4e606c; --line: #cbd5ce; --win: #1f4f8a; --loss: #b23a2e;
         --hill: #8d6b3a; --hover: #e1e9e6; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
@@ -22,7 +31,8 @@ CSS = """
           --hill: #c4a36a; --hover: #1c3445; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.55 FONT; word-spacing: .05em; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.2rem/1.55 FONT; word-spacing: .09em; font-variant-numeric: lining-nums; }
+h1, h2, h3, .top .brand, .list .name { font-family: TITLE; font-weight: 700; }
 a { color: var(--win); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--hill); outline-offset: 2px; }
@@ -30,10 +40,10 @@ a:hover { text-decoration-thickness: 2px; }
 .top { background: var(--sheet); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-top: 14px; padding-bottom: 14px; }
 .top a { color: var(--ink); text-decoration: none; } .top a:hover { text-decoration: underline; }
-.top .brand { font-weight: 700; font-size: 1.25rem; margin-right: auto; }
+.top .brand { font-size: 1.45rem; margin-right: auto; }
 .foot { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 48px; color: var(--soft); font-size: 1rem; }
-h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-h2 { font-size: 1.6rem; line-height: 1.2; margin: 56px 0 12px; } h3 { font-size: 1.2rem; margin: 28px 0 4px; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: 1.8rem; line-height: 1.2; margin: 56px 0 12px; } h3 { font-size: 1.35rem; margin: 28px 0 4px; }
 p { max-width: 68ch; } .soft { color: var(--soft); }
 
 .hero { position: relative; background: var(--sheet); border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -52,12 +62,12 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 250px 5.6rem; gap: 2px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .list li[hidden] { display: none; }
-.list .place { font-size: 1.35rem; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
-.list .name { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+.list .place { font-size: 1.35rem; color: var(--soft); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.list .name { font-size: 1.5rem; line-height: 1.15; }
 .list .name a { color: var(--ink); text-decoration: none; } .list .name a:hover { text-decoration: underline; }
 .list .who { display: block; line-height: 1.4; }
 .list .when { display: block; color: var(--soft); font-size: 1rem; }
-.list .score { font-size: 1.5rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.list .score { font-size: 1.5rem; font-weight: 700; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .head { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 250px 5.6rem; gap: 20px; color: var(--soft); font-size: 1rem; line-height: 1.25; border-bottom: 2px solid var(--ink); padding: 0 0 8px; align-items: end; }
 .head span:first-child, .head span:last-child { text-align: right; }
 
@@ -68,28 +78,28 @@ p { max-width: 68ch; } .soft { color: var(--soft); }
 .count { margin: 0 0 8px; }
 
 .record { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 28px 0 8px; padding: 0; }
-.record div { margin: 0; } .record dt { color: var(--soft); font-size: 1rem; } .record dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.record div { margin: 0; } .record dt { color: var(--soft); font-size: 1rem; } .record dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
 .story { font-size: 1.3rem; line-height: 1.5; max-width: 60ch; margin: 18px 0 0; }
 .wars { margin: 12px 0 0; max-width: 66ch; } .person { padding-top: 44px; } .person .role { font-size: 1.3rem; color: var(--soft); margin: 8px 0 0; } .life { white-space: nowrap; }
 .years { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 8px; padding: 0; list-style: none; }
-.years li { display: flex; flex-direction: column; gap: 4px; } .years b { font-weight: 400; color: var(--soft); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.years li { display: flex; flex-direction: column; gap: 4px; } .years b { font-weight: 400; color: var(--soft); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; }
 .years .strip.big { gap: 4px; }
 .feats { padding: 0; margin: 8px 0 0; list-style: none; max-width: 70ch; } .feats li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } th { font-weight: 400; color: var(--soft); font-size: 1rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 18px 9px 0; border-bottom: 1px solid var(--line); } thead th { border-bottom: 2px solid var(--ink); vertical-align: bottom; line-height: 1.25; }
-td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } td.r { white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; } td.r { white-space: nowrap; }
 td.r i { display: inline-block; width: 18px; height: 11px; margin-right: 8px; background: var(--win); } td.r.l i { background: none; box-shadow: inset 0 0 0 1.5px var(--loss); }
 td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--win); }
 .next { display: flex; justify-content: space-between; gap: 20px; margin-top: 56px; }
 .ages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; margin-top: 20px; }
 .ages h3 { margin: 0 0 6px; } .ages ol { margin: 0; padding: 0; list-style: none; } .ages li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-.ages li span { font-variant-numeric: tabular-nums; }
+.ages li span { font-variant-numeric: lining-nums tabular-nums; }
 .few { list-style: none; margin: 0; padding: 0; columns: 320px; column-gap: 40px; } .few li { break-inside: avoid; padding: 5px 0; line-height: 1.35; } .few li[hidden] { display: none; } .few span { display: block; color: var(--soft); font-size: 1rem; } .few .role { color: var(--ink); }
 .plain { padding-top: 44px; } .plain p, .plain > ul:not([class]) li { max-width: 66ch; } .plain > ul:not([class]) li { margin: 6px 0; }
 .under { margin: 0; padding: 0; list-style: none; columns: 340px; column-gap: 40px; } .under li { break-inside: avoid; padding: 5px 0; }
 
 @media (max-width: 760px) {
-  body { font-size: 1.0625rem; } .wrap { padding-left: 18px; padding-right: 18px; } .top .wrap { gap: 4px 18px; } .top .wrap a:not(.brand) { font-size: 1rem; } .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
+  body { font-size: 1.125rem; } .list .name { font-size: 1.35rem; } .wrap { padding-left: 18px; padding-right: 18px; } .top .wrap { gap: 4px 18px; } .top .wrap a:not(.brand) { font-size: 1rem; } .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
   .list li { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
   .list .place { font-size: 1.1rem; padding-top: .15rem; } .list .score { font-size: 1.3rem; grid-area: 1 / 3; } .list .strip { grid-column: 2 / 4; margin-top: 4px; }
   .head { grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 12px; } .head span:nth-child(3) { display: none; }
@@ -98,7 +108,7 @@ td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); 
   .story, .person .role { font-size: 1.15rem; } .hero .hills { opacity: .3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-""".replace('FONT', FONT)
+""".replace('FONT', FONT).replace('TITLE', TITLE)
 LIST_JS = """
 (() => {
   const list = document.querySelector('.list'), items = Array.from(list.children), count = document.querySelector('.count');
@@ -317,7 +327,9 @@ class WorldPages:
         up = '../' * depth
         page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><meta property="og:title" content="{esc(title)}">'
-                f'<meta property="og:description" content="{esc(summary)}"><link rel="icon" href="{ICON}"><link rel="stylesheet" href="{up}generals.css">'
+                f'<meta property="og:description" content="{esc(summary)}"><link rel="icon" href="{ICON}">'
+                + ''.join(f'<link rel="preload" href="{up}fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>' for name in ('alegreya', 'alegreya-sans-regular'))
+                + f'<link rel="stylesheet" href="{up}generals.css">'
                 + ''.join(f'<script src="{up}{s}" defer></script>' for s in scripts)
                 + f'</head><body><header class="top"><div class="wrap"><a class="brand" href="{up}index.html">Generalship</a>'
                 f'<a href="{up}ranking.html">All generals</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
@@ -343,6 +355,7 @@ class WorldPages:
     HEAD = '<div class="head"><span>Place</span><span>General</span><span>Battles, in order</span><span>Wins above average</span></div>'
 
     def build(self):
+        shutil.copytree(FONTS, self.site.out / 'fonts')
         (self.site.out / 'generals.css').write_text(CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'generals.js').write_text(LIST_JS.lstrip(), encoding='utf-8')
         (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
