@@ -137,6 +137,35 @@ class Estimate(unittest.TestCase):
         self.assertEqual((set(found['people']), found['others']), ({'A'}, {}))
 
 
+class Armies(unittest.TestCase):
+    """The army of a general is judged by how it did under others."""
+
+    @staticmethod
+    def wars(others_win):
+        """King leads every battle of Alone and wins them all. Chief does the same for Shared, which others lead too."""
+        rng, fights = random.Random(4), []
+        for n in range(16):
+            fights.append(battle(n, 'King', f'E{n}', 'a', nations=('Alone', '')))
+            fights.append(battle(100 + n, 'Chief', f'F{n}', 'a', nations=('Shared', '')))
+        fights += [battle(200 + n, f'O{n % 12}', f'H{n}', 'a' if rng.random() < others_win else 'b', nations=('Shared', '')) for n in range(60)]
+        return wr.estimate(fights, chains=2, sweeps=400, drop=60, workers=1)['people']
+
+    def test_nobody_loses_credit_to_an_army_that_only_won_under_them(self):
+        found = self.wars(.9)
+        average = {p: sum(found[p]['expected'].values()) / 16 for p in ('King', 'Chief')}
+        self.assertAlmostEqual(average['King'], .5, delta=.12)
+        self.assertGreater(average['Chief'], average['King'] + .15)
+        self.assertGreater(found['King']['score'], found['Chief']['score'] + 2)
+
+    def test_winning_with_an_army_that_others_lost_with_counts_for_more(self):
+        self.assertGreater(self.wars(.2)['Chief']['score'], self.wars(.9)['Chief']['score'] + 2)
+
+    def test_the_two_sides_of_a_civil_war_have_no_army_to_judge(self):
+        model = wr.Model([battle(1, 'A', 'B', 'a', nations=('Rome', 'Rome')), battle(2, 'A', 'C', 'a', nations=('Rome', 'Gaul'))])
+        led = {model.names[i]: [side and side[2] for *_, side in own] for i, own in model.led.items()}
+        self.assertEqual(led, {'A': [None, 1.0], 'B': [None], 'C': [-1.0]})
+
+
 class Words(unittest.TestCase):
     def test_numbers_years_and_names(self):
         self.assertEqual([wr.number(x, 'men') for x in (None, 850, 12345, 236000)], ['', '850', '12,300', '236,000'])
@@ -172,6 +201,7 @@ class Sentences(unittest.TestCase):
         for text in (clear, open_, bad, plain):
             self.assertNotRegex(text, 'anywhere|true value|unlikely')
         self.assertIn('That is more than were won here.', bad)
+        self.assertIn('the record is worth slightly more than it looks: the score is +2.4.', self.say(17, 14, 17.9, 2.4, -1, 5, 5))
         self.assertIn('That makes this record an average one.', plain)
 
     def test_large_and_small_battles_are_explained(self):
@@ -230,20 +260,18 @@ class SavedList(unittest.TestCase):
         self.assertFalse(welcome & {g.key for g in self.world.others if g.battles})
 
     def test_what_the_pages_say_about_three_famous_names_is_true(self):
-        """Alexander led nearly all battles of Macedon, the Mongols won under others too, and so did British ships without Nelson."""
+        """Alexander won all battles, the Mongols won under others too, and so did British ships without Nelson."""
         def tally(country, first, last, leader, sea=False):
-            out = {'led': 0, 'others': 0, 'won': 0, 'lost': 0}
+            out = {'won': 0, 'lost': 0}
             for b in self.world.battles:
                 for own, sign in ((b.a, 'a'), (b.b, 'b')):
                     if own.nation == country and first <= b.year <= last and (not sea or b.kind == 'sea') and b.a.nation != b.b.nation:
                         led = leader in own.people
-                        out['led' if led else 'others'] += 1
                         out['won'] += not led and b.result == sign
                         out['lost'] += not led and b.result not in (sign, 'draw')
             return out
         alexander, genghis, nelson = (next(g for g in self.world.generals if g.key == k) for k in ('Alexander the Great', 'Genghis Khan', 'Horatio Nelson, 1st Viscount Nelson'))
-        macedon, mongols, ships = tally('Macedon', -335, -326, alexander.key), tally('Mongols', 1200, 1227, genghis.key), tally('Britain', 1780, 1805, nelson.key, True)
-        self.assertGreater(macedon['led'], 5 * macedon['others'])
+        mongols, ships = tally('Mongols', 1200, 1227, genghis.key), tally('Britain', 1780, 1805, nelson.key, True)
         self.assertGreater(mongols['won'], 2 * mongols['lost'])
         self.assertGreater(ships['won'], 2 * ships['lost'])
         self.assertEqual((alexander.won, alexander.battles), (15, 15))

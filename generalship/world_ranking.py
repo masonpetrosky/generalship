@@ -4,6 +4,8 @@ The battles come from data/world/battles-v1.csv, who the generals were from data
 each side depends on the size of the armies, on who besieged whom, on the nation (always, and in that quarter century) and on
 who was in charge.
 How much each of these counts is worked out from the battles themselves.
+For the score of a general, the army is judged only by how it did under others. So nobody loses credit to an army for its
+victories under that same general.
 A large battle adds more to the score than a small one: up to twice as much, compared with the other battles of its time.
 Everybody in charge at least three times gets a place. So does everybody the owner asked for and everybody famous, if they
 were in charge at all. Famous means an article in at least FAMOUS language editions of Wikipedia.
@@ -52,6 +54,7 @@ EARLIER = {'Britain': (1707, 'England'), 'Austria': (1648, 'Holy Roman Empire'),
 START = {'size': 2.0, 'role': 2.0, 'nation': 0.7, 'time': 0.5, 'person': 0.8}  # the first two stay as they are and leave those weights wide open
 WIDEST = 3.0  # before seeing the data, every spread between 0 and this is taken to be equally likely
 CHAINS, SWEEPS, DROP, THIN = 8, 3000, 500, 10
+JUDGE = 5  # every so many draws the scores are worked out, which takes longer than a draw
 HIDE = 5  # parts of the battles for the test with hidden battles
 TIMES = (500, 1500, 1650, 1789, 1816, 1870, 1914, 1939, 1946)  # a battle is large or small compared with the others between two of these years
 AGES = (('ancient', 'Ancient world (before 500)', 500), ('medieval', 'Middle Ages (500 to 1500)', 1500), ('gunpowder', 'Pike and musket (1500 to 1788)', 1789),
@@ -161,6 +164,13 @@ class Model:
             for i, v in row:
                 self.touch[i].append((n, v))
         self.kinds, self.worth = [b.kind for b in battles], importance(battles)
+        side = [[(self.index['nation', self.names[i][0]], i, v) for i, v in row if self.part[i] == 'time'] if {'nation', 'time'} <= {*parts} else [] for row in self.rows]
+        self.sides = side  # for each battle: both nations, with their part for that quarter century
+        self.periods = defaultdict(list)
+        for i, part in enumerate(self.part):
+            if part == 'time' and 'nation' in parts:
+                self.periods[self.index['nation', self.names[i][0]]].append(i)
+        self.led = {i: [(b, v, next((s for s in side[b] if s[2] * v > 0), None)) for b, v in self.touch[i]] for i, part in enumerate(self.part) if part == 'person'}
         self.people, self.weights = ([i for i, part in enumerate(self.part) if part in k] for k in (('person',), FIXED))
 
     def row(self, battle, parts):
@@ -181,17 +191,58 @@ class Model:
         return [(i, v) for i, v in row.items() if v]
 
 
+def armies_under_others(model, x, eta, weight, prior, kappa, rng):
+    """For every general and every battle: how strong the army would look without the battles this general led.
+
+    One random draw of the two parts of the nation, everything else staying as it is in this draw. An army that nobody else
+    led comes out as an average one, give or take how much armies differ.
+    """
+    precision, total = defaultdict(float), defaultdict(float)
+    told = []  # what each battle says about each of its two armies
+    for b, sides in enumerate(model.sides):
+        own = {}
+        for nation, period, v in sides:
+            w = weight[b]
+            own[period] = p, h = w * v * v, v * (kappa[b] - w * (eta[b] - v * (x[nation] + x[period])))
+            precision[period] += p
+            total[period] += h
+        told.append(own)
+    wide, narrow, out = prior['nation'], prior['time'], {}
+    for i, led in model.led.items():
+        without = {}
+        for b, _, side in led:
+            if side:
+                p, h = without.get(side[1], (precision[side[1]], total[side[1]]))
+                without[side[1]] = max(p - told[b][side[1]][0], 0.0), h - told[b][side[1]][1]
+        strength = {}
+        for nation in dict.fromkeys(side[0] for *_, side in led if side):
+            all_p, all_h = wide, 0.0
+            for period in model.periods[nation]:
+                p, h = without.get(period) or (precision[period], total[period])
+                share = narrow / (p + narrow)
+                all_p += p * share
+                all_h += h * share
+            always = all_h / all_p + rng.gauss(0, 1) / math.sqrt(all_p)
+            for period in model.periods[nation]:
+                if period in without:
+                    p, h = without[period]
+                    strength[period] = always + (h - p * always) / (p + narrow) + rng.gauss(0, 1) / math.sqrt(p + narrow)
+        for b, _, side in led:
+            out[i, b] = side[2] * (strength[side[1]] - x[side[0]] - x[side[1]]) if side else 0.0
+    return out
+
+
 def chain(job, model):
     """One series of random draws (Gibbs sampling): its averages, and every tenth draw of each score."""
     seed, sweeps, drop = job
-    rng = random.Random(seed)
+    rng, other = random.Random(seed), random.Random(f'{seed}-armies')
     gauss, sqrt, exp = rng.gauss, math.sqrt, math.exp
     n = len(model.names)
     x, eta, spread = [0.0] * n, [0.0] * len(model.rows), dict(START)
     member = {k: [i for i in range(n) if model.part[i] == k] for k in PARTS}
     kappa = [y - 0.5 for y in model.points]
     rating, expected, gained, hidden = [0.0] * n, defaultdict(float), defaultdict(float), [0.0] * len(model.hidden)
-    spreads, draws, kept = [], [], 0
+    spreads, draws, kept, judged = [], [], 0, 0
     for t in range(sweeps):
         weight = [polya_gamma(z, rng) for z in eta]
         prior = {k: s ** -2 for k, s in spread.items()}
@@ -215,27 +266,32 @@ def chain(job, model):
         if t < drop:
             continue
         kept += 1
-        now = []
         for i in model.people:
-            total = 0.0
-            for b, v in model.touch[i]:
-                sign = 1 if v > 0 else -1
-                chance, without = 1 / (1 + exp(-sign * eta[b])), 1 / (1 + exp(-sign * (eta[b] - v * x[i])))
-                gain = model.worth[b] * (chance - without)
-                total += gain
-                expected[i, b] += without
-                gained[i, model.kinds[b]] += gain
             rating[i] += x[i]
-            now.append(total)
         for i in model.weights:
             rating[i] += x[i]
         for b, row in enumerate(model.hidden):
             hidden[b] += 1 / (1 + exp(-sum(v * x[i] for i, v in row)))
         spreads.append([spread[k] for k in PARTS])
+        if model.hidden or kept % JUDGE:
+            continue
+        judged += 1
+        now, change = [], armies_under_others(model, x, eta, weight, prior, kappa, other)
+        for i in model.people:
+            total = 0.0
+            for b, v in model.touch[i]:
+                sign = 1 if v > 0 else -1
+                chance, without = 1 / (1 + exp(-sign * eta[b])), 1 / (1 + exp(-sign * (eta[b] - v * x[i] + change[i, b])))
+                gain = model.worth[b] * (chance - without)
+                total += gain
+                expected[i, b] += without
+                gained[i, model.kinds[b]] += gain
+            now.append(total)
         if kept % THIN == 0:
             draws.append(now)
-    return {'rating': [rating[i] / kept for i in model.people], 'score': [math.fsum(gained[i, k] for k in KINDS) / kept for i in model.people],
-            'by_kind': {k: v / kept for k, v in gained.items()}, 'expected': {k: v / kept for k, v in expected.items()},
+    judged = max(judged, 1)
+    return {'rating': [rating[i] / kept for i in model.people], 'score': [math.fsum(gained[i, k] for k in KINDS) / judged for i in model.people],
+            'by_kind': {k: v / judged for k, v in gained.items()}, 'expected': {k: v / judged for k, v in expected.items()},
             'spreads': [sum(c) / kept for c in zip(*spreads)], 'weights': [rating[i] / kept for i in model.weights], 'hidden': [p / kept for p in hidden], 'draws': draws}
 
 
@@ -457,7 +513,7 @@ def short_record(key, name, who, own, below, score):
 # ---------- what is saved ----------
 
 def settings():
-    return {'needed': NEEDED, 'famous': FAMOUS, 'old': army_sizes.OLD, 'times': list(TIMES), 'span': SPAN, 'widest': WIDEST, 'chains': CHAINS, 'sweeps': SWEEPS, 'drop': DROP}
+    return {'needed': NEEDED, 'famous': FAMOUS, 'old': army_sizes.OLD, 'times': list(TIMES), 'span': SPAN, 'judge': JUDGE, 'army': 'as it did under others', 'widest': WIDEST, 'chains': CHAINS, 'sweeps': SWEEPS, 'drop': DROP}
 
 
 def run(root):

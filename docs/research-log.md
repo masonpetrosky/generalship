@@ -12,6 +12,14 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## An army is judged by how it did under others, 2026-12-23
+
+The owner agreed to the other way to score that the entry below on Alexander, Scipio and Genghis Khan calls "tried but not adopted".
+
+- **What changed:** for the average general, the nation's strength is estimated without the battles of the general in question ([method](world-ranking-v1.md)). Chances, weights and hidden battles are exactly as before.
+- **Ranking by battles:** Alexander the Great 72 to 38; Timur (Tamerlane) 10 to 3; Skanderbeg 26 to 5; Genghis Khan 366 to 265; Scipio Africanus 219 to 240; Hannibal 7 to 6; Robert E. Lee 3 to 8; Saladin 192 to 1,895. Saladin's fall was checked: his relatives and officers won 18 of 24 other battles with the same army.
+- **The greatest generals:** Alexander the Great 14 to 7; Timur (Tamerlane) 9 to 4; Skanderbeg 46 to 30; Genghis Khan 51 to 41; Scipio Africanus 48 to 54; Hannibal 294 to 304; Robert E. Lee 262 to 303; Saladin 85 to 212. Nine people who are new in the first 200 by battles were graded, so 469 are in the list. No old grade changed.
+
 ## The greatest generals: battles, wars and what changed, 2026-12-23
 
 The owner asked for the full impact of a person and not a list of battles, and allowed judgement and subagents. [The scale](greatest-generals-v1.md) was committed (`342f2cf`) before the first grade.

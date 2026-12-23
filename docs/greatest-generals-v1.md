@@ -5,7 +5,7 @@ formula does not help. This scale was written and committed before the first gra
 
 ## Who is graded
 
-460 generals from the [ranking by battles](world-ranking-v1.md): its first 200, and others picked by hand because they are known for leading armies. Fame alone
+469 generals from the [ranking by battles](world-ranking-v1.md): its first 200, and others picked by hand because they are known for leading armies. Fame alone
 is not enough: Copernicus once defended a castle and is not in the list. The rest keep their place in the ranking by battles.
 
 ## Three parts
@@ -53,9 +53,10 @@ the case is looked at again. Otherwise the average counts. Nobody's grade is cha
 
 ## How it went
 
-- **460 people were graded on 2026-12-23.** The plan said about 350; more well-known commanders were added. The last 36 came in after a first look at the order, because names such as Hulegu Khan and Murad I were
+- **469 people were graded on 2026-12-23.** The plan said about 350; more well-known commanders were added. The last 36 came in after a first look at the order, because names such as Hulegu Khan and Murad I were
   missing. They were graded in the same way.
-- **The two grades mostly agree.** They are at most one point apart for 376 people on wars and 400 on what changed. 42 people were settled by a second look, each with a reason in
+  Nine more came into the first 200 when the ranking by battles changed later that day.
+- **The two grades mostly agree.** They are at most one point apart for 382 people on wars and 406 on what changed. 44 people were settled by a second look, each with a reason in
   [the grades](../data/world/grades-v1.json). One of them, Ioan Culcer, was looked at again because the first grade made more of his command than there was.
 - **The graders are all Claude.** They saw the same introductions from Wikipedia and learned from the same books, so agreeing proves less than it would with people. This is not an independent review.
 - **The reasons were checked once more** by agents that had not graded those people. They corrected 27 of them, from their own knowledge and the introductions, without looking up further sources.

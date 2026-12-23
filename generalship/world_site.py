@@ -538,6 +538,8 @@ class WorldPages:
         if more * g.score < 0:  # the record looks better or worse than the score, which leans on the other battles of the time
             return f'{same} Judging by all the other battles of the time, the score is still slightly {"above" if g.score > 0 else "below"} average.'
         text = same if g.score > 0 else same.replace('battles.', 'battles. That is more than were won here.', 1) if g.expected > g.won + g.drawn / 2 else same
+        if g.score > more + .05 and g.score > 0:
+            return f'{text} Judging by all the other battles of the time, the record is worth slightly more than it looks: the score is {wr.signed(g.score)}.'
         return f'{text} After taking off a share for {"luck" if g.score > 0 else "bad luck"}{", which is larger with so few battles," if g.battles < 12 else ""} the score is {wr.signed(g.score)}.'
 
     @staticmethod
@@ -553,9 +555,9 @@ class WorldPages:
         nelson, alexander, genghis = (self.by_key.get(k) for k in ('Horatio Nelson, 1st Viscount Nelson', 'Alexander the Great', 'Genghis Khan'))
         if not (nelson and alexander and genghis):
             return ''
-        return ('<h2>Why is my favourite so low in battle?</h2><p>Three names that surprised us too. All of them do better in the list of the greatest.</p><ul>'
-                f'<li><b>{self.link(alexander)}</b> won all {alexander.won} of his battles and is still only {ordinal(alexander.place)}. He led nearly every battle that Macedon fought in those years. '
-                'So nobody can tell how much was his work and how much his army’s, and the two share the credit.</li>'
+        return ('<h2>Why is my favourite so low in battle?</h2><p>Three names that may surprise you. All of them do better in the list of the greatest.</p><ul>'
+                f'<li><b>{self.link(alexander)}</b> won all {alexander.won} of his battles and is {ordinal(alexander.place)}. An average general would have won {about(alexander.expected)} of them too, and nobody can win more than all. '
+                'A long career with a few defeats can bring more than a short one without any.</li>'
                 f'<li><b>{self.link(genghis)}</b> is {ordinal(genghis.place)}. He won {genghis.won} of {genghis.battles}, but the Mongols won most of their battles under other leaders too.</li>'
                 f'<li><b>{self.link(nelson)}</b> is {ordinal(nelson.place)}. British ships won most sea battles of his time, whoever was in command, and he won {nelson.won} of {nelson.battles}. '
                 'Trafalgar counts about double, but so does the failed attack on Boulogne, and the one on Tenerife counts too.</li></ul>')
@@ -597,7 +599,7 @@ class WorldPages:
             f'<li><b>The country.</b> Some countries had better armies than others, whoever led them. The model works that out from all their battles, also for each stretch of {wr.SPAN} years.</li>'
             '<li><b>The opponent.</b> Beating a great general counts for more than beating a poor one.</li></ul>'
             '<p>What is left goes to the general. The model is careful with short records: three wins in three battles can be luck, so they do not lift anyone to the top. '
-            'A general who led nearly all battles of a country at one time shares the credit with that country’s army, because nobody can tell the two apart.</p>'
+            'And an army counts as good only if it also did well under others. So nobody loses credit for making an army great, and winning with one that others won with too counts for less.</p>'
             f'<h2>Do generals matter at all?</h2><p>A little. We hid every fifth battle and let the model guess the winner from all the others. Knowing only the armies and the countries, it got {world.test["all"]["without_names"]["right"]:.0%} right. '
             f'Knowing the generals too, it got {world.test["all"]["with_names"]["right"]:.0%} right. Where both generals had at least five battles, names raised it from {world.test["experienced"]["without_names"]["right"]:.0%} to {world.test["experienced"]["with_names"]["right"]:.0%}. '
             'The rest is luck and everything the model does not know.</p>'
