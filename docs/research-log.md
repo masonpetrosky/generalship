@@ -12,6 +12,27 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Who really led the battles of places 101 to 200, 2026-12-23
+
+The owner agreed to the same check for the next hundred of the greatest generals, and to short stories for everybody in the first 200 who had none.
+
+- **What was read:** the articles about 898 battles, 612 of them for the first time. That includes the battles of people who came into the first 200 through the corrections, such as Joan of Arc, Henry V and Nathan Bedford Forrest.
+  Together with the first hundred, every article about a battle led by one of the first 200 has now been read. 33 battles are only in Bodart's lexicon.
+- **Leaders:** 39 were wrong, about 6 in 100 of the newly read battles. Examples: Surrey and not Edward I won at Dunbar in 1296, Ranjit Singh’s general Misr Diwan Chand took Multan and won at Shopian, Dobbie, Lloyd and Park held Malta and not
+  Andrew Cunningham, and Papagos sat in Athens while others fought three battles in Albania and Epirus. Joan of Arc was captured early in the siege of Compiègne, which others won months later. No result had to be changed.
+- **Missing battles:** 13 were added. Four were in the saved tables, but their result or date could not be read (Laguna 1839, Curitibanos, Birten, Chem River). The other nine are in
+  [`added-battles-v1.json`](../data/world/added-battles-v1.json): Caerlaverock, Fréteval, the third siege of Kolberg, Caesarea, Mopsuestia, Tarsus, and three fights of Akbar in Gujarat. None of the nine has a table of its own, so we wrote
+  one from the text, and most of their army sizes are our guesses.
+- **Left out on purpose:** battles that somebody else led (Weardale), raids and whole campaigns (Burnt Candlemas, Garha), and fights that an article only names (Ryabaya Mogila). The other battles that the articles mention have no article of their own.
+- **A rule put right:** if the winner in an article is unclear and the lexicon decides, leaders set by hand and other named commanders were ignored. This gave other commanders to 23 battles and the command at Olszynka Grochowska to Chłopicki.
+- **Ranking by battles:** Alexandros Papagos 183 to 344, Manuel Baquedano 180 to 291, Ranjit Singh 189 to 292, Aurangzeb 92 to 155, Andrew Cunningham 135 to 215;
+  Richard the Lionheart 187 to 147, the Great Condé 105 to 77, Takeda Shingen 70 to 52. Napoleon stays first.
+- **The greatest generals:** Nikephoros II Phokas 193 to 120, Akbar the Great 143 to 93, Ferdinand II of Aragon 159 to 122; Papagos 175 to 233, Leon Trotsky 106 to 138, Cunningham 137 to 178.
+  The first 25 are the same people. No grade changed, and nobody new needed one.
+- **Hidden battles:** 67.4% right instead of 67.2%, log loss 0.603 instead of 0.605. Splits and battles are not quite the same, so this says little.
+- **Short stories:** 45 were written in our own words and checked against the introductions, saved sentences and our battle table. A test looks up every number in them, not the other facts, which were compared by reading.
+- This work was checked by its author and not reviewed by anybody else.
+
 ## Longer stories for the first 25, 2026-12-23
 
 The owner asked for the stories after they were suggested as the next step and as a possible start for a video script.

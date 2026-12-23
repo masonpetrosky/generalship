@@ -1,8 +1,11 @@
 {
  "kind": "world-added-battles",
  "version": 1,
- "about": "Battles that data/raw/wikipedia-2026-12-22/battle-tables.jsonl.gz lacks, found on 2026-12-23 in the articles about the first 100 of the greatest generals. 'table_by' says whether the summary table is Wikipedia's own or was written by us from the text of an article that has none. The key is the title of the article, with # and the heading where one article has several battles.",
- "texts": "data/raw/wikipedia-2026-12-23/top-100-battle-introductions.jsonl.gz",
+ "about": "Battles that data/raw/wikipedia-2026-12-22/battle-tables.jsonl.gz lacks, found on 2026-12-23 in the articles about the first 200 of the greatest generals. 'table_by' says whether the summary table is Wikipedia's own or was written by us from the text of an article that has none. The key is the title of the article, with # and the heading where one article has several battles.",
+ "texts": [
+  "data/raw/wikipedia-2026-12-23/top-100-battle-introductions.jsonl.gz",
+  "data/raw/wikipedia-2026-12-23/places-101-200-battle-introductions.jsonl.gz"
+ ],
  "battles": {
   "Action of 14 April 1655": {
    "name": "Battle of Porto Farina",
@@ -10,6 +13,13 @@
    "table_by": "us, from the text of the article",
    "description": "naval battle",
    "box": "{{Infobox military conflict\n| date = 14 April 1655\n| result = English victory\n| combatant1 = [[Commonwealth of England]]\n| combatant2 = [[Barbary corsairs]]\n| commander1 = [[Robert Blake (admiral)|Robert Blake]]\n| commander2 = \n| strength1 = 16 ships\n| strength2 = 9 ships\n}}"
+  },
+  "Akbar#Battle of Ahmedabad (1573)": {
+   "name": "Battle of Ahmedabad (1573)",
+   "revision": 1389165958,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = 2 September 1573\n| result = Mughal victory\n| combatant1 = [[Mughal Empire]]\n| combatant2 = The Mirzas of [[Gujarat]]\n| commander1 = [[Akbar]]\n| commander2 = Muhammad Husain Mirza\n}}"
   },
   "Aornos": {
    "name": "Siege of Aornos",
@@ -32,12 +42,47 @@
    "description": "",
    "box": "{{Infobox military conflict\n| date = August 1087\n| result = Pecheneg victory\n| combatant1 = [[Byzantine Empire]]\n| combatant2 = [[Pechenegs]]\n| commander1 = [[Alexios I Komnenos]]\n| commander2 = \n}}"
   },
+  "Battle of Fréteval": {
+   "name": "Battle of Fréteval",
+   "revision": 1382574454,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = 3 July 1194\n| result = Angevin victory\n| combatant1 = [[Angevin Empire]]\n| combatant2 = [[Kingdom of France]]\n| commander1 = [[Richard I of England]]\n| commander2 = [[Philip II of France]]\n}}"
+  },
   "Battle of Kunjpura": {
    "name": "Battle of Kunjpura",
    "revision": 1376284121,
    "table_by": "wikipedia",
    "description": "",
    "box": "{{Infobox military conflict\n| conflict    = Battle of Kunjpura\n| location    = [[Kunjpura]], [[Haryana]]\n| date        = 17 October 1760\n| result      = [[Maratha]] victory\n| combatant1  = {{flag|Maratha Empire}}\n| combatant2  = [[Durrani Empire]]<br>{{flagicon image|Flag of the Rampur State.svg|25px}} [[Kingdom of Rohilkhand]]\n| commander1  = [[File:Flag of the Maratha Empire.svg|25px]] [[Sadashiv Rao Bhau]]<br>[[File:Flag of the Maratha Empire.svg|25px]] [[Ibrahim Khan Gardi]]<br>[[File:Flag of the Maratha Empire.svg|25px]] [[Mahadaji Scindia]]<br>[[File:Flag of the Maratha Empire.svg|25px]] [[Jankoji Rao Scindia]]<br>[[File:Flag of the Maratha Empire.svg|25px]] [[Malharrao Holkar]]\n| commander2  = [[File:Seal of Ahmad Shah Durrani.png|20px]] [[Najabat Khan]]{{DOW}}<br>Abdus Samad Khan{{KIA}}<br>Momin Khan{{KIA}}<br>[[Mian Qutb Shah]]{{executed}}<ref>{{Cite book |last=Gupta |first=Hari Ram |url=http://archive.org/details/marathas-and-panipat-pdfdrive.com |title=Marathas And Panipat |date=2021-06-13 |publisher=Panjab University, 1961}}</ref>\n| strength2   = Unknown\n| part_of     = [[Afghan-Maratha War]]\n| casualties1 = Unknown\n| casualties2 = 20,000\n| strength1   = Unknown\n}}"
+  },
+  "Byzantine reconquest of Cilicia#Siege of Mopsuestia (965)": {
+   "name": "Siege of Mopsuestia (965)",
+   "revision": 1392858667,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = July 965\n| result = Byzantine victory\n| combatant1 = [[Byzantine Empire]]\n| combatant2 = [[Hamdanid dynasty|Emirate of Aleppo]]\n| commander1 = [[Nikephoros II Phokas]]<br>[[John I Tzimiskes]]\n| commander2 = \n}}"
+  },
+  "Byzantine reconquest of Cilicia#Siege of Tarsus (965)": {
+   "name": "Siege of Tarsus (965)",
+   "revision": 1392858667,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = August 965\n| result = Byzantine victory\n| combatant1 = [[Byzantine Empire]]\n| combatant2 = [[Hamdanid dynasty|Emirate of Aleppo]]\n| commander1 = [[Nikephoros II Phokas]]<br>[[Leo Phokas the Younger]]<br>[[John I Tzimiskes]]\n| commander2 = \n}}"
+  },
+  "Caerlaverock Castle#Siege of Caerlaverock": {
+   "name": "Siege of Caerlaverock (1300)",
+   "revision": 1391099197,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = July 1300\n| result = English victory\n| combatant1 = [[Kingdom of England]]\n| combatant2 = [[Kingdom of Scotland]]\n| commander1 = [[Edward I]]\n| commander2 = Eustace Maxwell\n| strength2 = 60 men\n}}"
+  },
+  "Conquest of Caesarea Maritima (634–641)": {
+   "name": "Siege of Caesarea Maritima (641)",
+   "revision": 1374374076,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = December 640 – May 641\n| result = Rashidun victory\n| combatant1 = [[Rashidun Caliphate]]\n| combatant2 = [[Byzantine Empire]]\n| commander1 = [[Mu'awiya I]]\n| commander2 = \n| strength1 = 17,000 men\n| strength2 = 7,000 men\n}}"
   },
   "Conquest of Tunis (1534)": {
    "name": "Conquest of Tunis (1534)",
@@ -53,6 +98,20 @@
    "description": "",
    "box": "{{Infobox military conflict\n| conflict          = Mallian campaign\n| part_of           = the [[Indian campaign of Alexander the Great]]\n| image             = AlexanderConquestsInIndia.jpg\n| image_size        = 250\n| caption           = Alexander's Indian conquests, with the Mallian campaign at the confluence of the Hydraotis and the Hydaspes\n| coordinates       = {{coord|30|42|N| 72|18|E|display=inline, title}}\n| pushpin_map       = West Asia\n| pushpin_relief    = \n| pushpin_map_size  = 300\n| pushpin_mark_size = \n| pushpin_caption   = Location within South Asia\n| pushpin_label     = Malli\n| date              = November 326 – February 325 BC\n| result            = [[Macedonian Empire|Macedonian]] victory\n| location          = [[Punjab region]]\n| casus             = \n| combatant1        = [[Macedon]]<br>[[League of Corinth]]\n| combatant2        = [[Mallian people|Mallians]]\n| commander1        = [[Alexander the Great]]{{WIA}}<br>[[Hephaestion]]<br>[[Peithon]]<br>[[Craterus]]\n| commander2        = Various\n}}"
   },
+  "Mughal conquest of Gujarat#Battle on the Mahi River (1572)": {
+   "name": "Battle on the Mahi River (1572)",
+   "revision": 1385774971,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = December 1572\n| result = Mughal victory\n| combatant1 = [[Mughal Empire]]\n| combatant2 = The Mirzas of [[Gujarat]]\n| commander1 = [[Akbar]]\n| commander2 = Ibrahim Husain Mirza\n| strength1 = 200 men\n}}"
+  },
+  "Mughal conquest of Gujarat#Siege of Surat (1573)": {
+   "name": "Siege of Surat (1573)",
+   "revision": 1385774971,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = January – 26 February 1573\n| result = Mughal victory\n| combatant1 = [[Mughal Empire]]\n| combatant2 = The Mirzas of [[Gujarat]]\n| commander1 = [[Akbar]]\n| commander2 = \n}}"
+  },
   "Siege of Baghdad (1393)": {
    "name": "Siege of Baghdad (1393)",
    "revision": 1366188743,
@@ -66,6 +125,13 @@
    "table_by": "us, from the text of the article",
    "description": "",
    "box": "{{Infobox military conflict\n| date = September 1076\n| result = The siege was lifted\n| combatant1 = [[Kingdom of England]]\n| combatant2 = [[Kingdom of France]]\n| commander1 = [[William the Conqueror]]\n| commander2 = {{flagicon|France}} [[Philip I of France]]<br>{{flagicon|Brittany}} [[Ralph de Gael]]<br>[[Fulk IV of Anjou]]\n}}"
+  },
+  "Siege of Kolberg (Seven Years' War)#Third siege (1761)": {
+   "name": "Siege of Kolberg (1761)",
+   "revision": 1391940781,
+   "table_by": "us, from the text of the article",
+   "description": "",
+   "box": "{{Infobox military conflict\n| date = 22 August – 16 December 1761\n| result = Russian victory\n| combatant1 = [[Russian Empire]]\n| combatant2 = [[Kingdom of Prussia]]\n| commander1 = [[Pyotr Rumyantsev]]\n| commander2 = [[Frederick II Eugene, Duke of Württemberg]]<br>[[Dubislav Friedrich von Platen]]\n| strength2 = 20,000 men\n}}"
   },
   "Siege of Sainte-Suzanne": {
    "name": "Siege of Sainte-Suzanne",

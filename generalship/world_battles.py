@@ -238,14 +238,14 @@ def from_bodart(b, page, name, decided, group):
         row['commander_' + side] = list(dict.fromkeys(people.get(x) or '~' + x for x in b.get('joint_' + side) or [b[side]]))
         row['nation_' + side] = group(b['nation_' + side])
         row['size_' + side] = (b['personnel_' + side], 'men', False)
-    if page and not name and page['result'] in ('a', 'b', 'draw'):
+    if page and not name:
         def fit(x, y):
             return len(set(row['commander_' + x]) & {*page['named_' + y], *page['commander_' + y]})
         same, other = fit('a', 'a') + fit('b', 'b'), fit('a', 'b') + fit('b', 'a')
         if same == other:  # no commander in common: the nations tell which side is which
             same, other = (sum(row['nation_' + x] == page['nation_' + y] for x, y in pairs) for pairs in (('aa', 'bb'), ('ab', 'ba')))
-        winner = page['result'] if same > other else {'a': 'b', 'b': 'a', 'draw': 'draw'}[page['result']]
-        if b['id'] not in decided['lexicon_stands'] and (page['result'] == 'draw' or same != other and winner != row['result']):
+        winner = page['result'] if same > other else {'a': 'b', 'b': 'a'}.get(page['result'], page['result'])  # None where the article is unclear: the lexicon decides
+        if winner and b['id'] not in decided['lexicon_stands'] and (winner == 'draw' or same != other and winner != row['result']):
             row['result'] = 'draw'
         if same != other:
             for side, there in zip('ab', 'ab' if same > other else 'ba'):

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PEOPLE, BATTLES = 'data/world/people-v1.json', 'data/world/battles-v1.csv'
-TEXTS = [f'data/raw/wikipedia-2026-12-{day}/introductions.jsonl.gz' for day in ('22', '23')]
+TEXTS = [f'data/raw/wikipedia-2026-12-{day}/introductions.jsonl.gz' for day in ('22', '23')] + ['data/raw/wikipedia-2026-12-23/more-introductions.jsonl.gz']
 BEGAN_BEFORE = {'Fazıl Ahmed Pasha'}  # he was a boy when the siege of Candia began and took it over later
 WORKED_OUT = {('Tokugawa Ieyasu', '250'), ('Jan Karol Chodkiewicz', '11000'), ('Almanzor', '56')}  # from 1603 to 1868; 'almost 11,000' for 10,868; 'about fifty-six campaigns'
 
