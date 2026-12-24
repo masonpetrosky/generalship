@@ -1,7 +1,9 @@
 # The greatest generals: how they are graded
 
 The owner asked on 2026-12-23 for a list that looks at the full impact of a general and not only at battles, and for judgement where a
-formula does not help. This scale was written and committed before the first grade was given.
+formula does not help. The first scale was written and committed before the first grade was given. The owner then asked whether Hannibal can really be blamed for losing
+his war, and the grades turned out to pass over parts of the scale: the odds, and methods that others copied. So the scale below was made clearer, committed, and everybody was
+graded again from the beginning.
 
 ## Who is graded
 
@@ -19,6 +21,13 @@ is not enough: Copernicus once defended a castle and is not in the list. The res
 **Battles.** The battle score s becomes 10 · s / (|s| + 3), so that one very long career does not outweigh everything else.
 
 **Wars.** Did the wars and campaigns this person directed succeed, and against what odds? Wars led by subordinates under their direction count. Lost ones count against them.
+Four rules, the same for winners and losers:
+
+1. **The odds.** What could a good general have reached with the same means against the same enemy? Winning against a much weaker enemy earns the lower end of a row or less. Losing to a much stronger one costs less.
+2. **Their share.** Only what they decided counts, and only as far as they decided it. A general is not charged with fronts, supplies or politics that others were in charge of, and gets no credit for them either. A ruler or commander-in-chief answers for
+   more than a general who was sent. Whoever chose to start a war answers for that choice.
+3. **The whole career.** Won and lost campaigns are weighed together. A lost last war does not wipe out what was won before, and early victories do not wipe out the defeat.
+4. **Single battles do not count here.** They have a part of their own. What counts is what campaigns achieved.
 
 | Grade | Meaning |
 | ---: | --- |
@@ -27,12 +36,16 @@ is not enough: Copernicus once defended a castle and is not in the list. The res
 | 4 to 6 | A decisive share in a great war that others directed, or won smaller wars in full charge |
 | 1 to 3 | Successful campaigns that did not decide the war |
 | 0 | Even, or no war directed |
-| −1 to −3 | Campaigns that failed |
-| −4 to −6 | Lost the war they directed |
+| −1 to −3 | Campaigns that failed, or a lost war that few could have won or that others lost as much as they did |
+| −4 to −6 | Lost a war they directed and had a fair chance to win |
 | −7 to −10 | Lost a war that could have been won or avoided, through grave mistakes of their own |
 
 **What changed.** What did their wars change, and did it last? Land won or lost, states founded, saved or destroyed, and armies or methods that others copied. This is about the size of
-the effect of their wars, not about whether it was good. Religion, law and art do not count.
+the effect of their wars, not about whether it was good. Religion, law and art do not count. Three rules, again for winners and losers:
+
+1. **Their share.** As above: gains and losses count as far as this person brought them about.
+2. **Not the same thing twice.** That a war was won or lost is already in the grade for wars. Here only what followed from it counts. A state that was going to fall anyway is not held against its last defender.
+3. **Methods count for everybody.** A way of fighting that later armies are known to have copied or taught goes into the grade, also when its inventor lost. Being famous or admired is not enough. Effects in both directions are weighed against each other.
 
 | Grade | Meaning |
 | ---: | --- |
@@ -40,8 +53,8 @@ the effect of their wars, not about whether it was good. Religion, law and art d
 | 7 to 8 | Made, saved or destroyed a major state, for generations |
 | 4 to 6 | A lasting effect on one state or region, or methods that others copied |
 | 1 to 3 | A limited or short effect |
-| 0 | None that can be seen |
-| Below 0 | Their own state or cause was left smaller or ruined |
+| 0 | None that can be seen, or gains and losses that balance |
+| Below 0 | They themselves left their own state or cause smaller or ruined, and nothing else outweighs it |
 
 **Together.** The three parts are first given the same average and the same spread among all graded generals, because otherwise the one with the widest grades would count for more than its
 weight says. Then they are weighted. The total is shown on a scale where 50 is the middle of this group.
