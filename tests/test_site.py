@@ -91,6 +91,26 @@ class SiteTests(unittest.TestCase):
             self.assertIn('in our ranking of the greatest generals', own)
         self.assertEqual((self.out / 'downloads/greatest-generals.csv').read_bytes(), (ROOT / gg.TABLE).read_bytes())
 
+    def test_the_sliders_have_what_they_need_and_start_with_our_weights(self):
+        page, found = (self.out / 'greatest.html').read_text(encoding='utf-8'), gg.load(ROOT, wr.load(ROOT))
+        rows = re.findall(r'<li data-p=(\d+) data-r=(\d+) data-a=[\w-]+ data-v="([^"]+)"', page)
+        values = [dict(zip(gg.WEIGHTS, map(float, v.split()), strict=True)) for *_, v in rows]
+        order = sorted(range(len(rows)), key=lambda i: (-round(gg.total(values)[i], 2), int(rows[i][1])))  # as in greatest.js
+        self.assertEqual([int(rows[i][0]) for i in order], [x.place for x in found])
+        for part, weight in gg.WEIGHTS.items():
+            self.assertIn(f'<input id="w-{part}" type="range" min="0" max="100" step="5" value="{round(100 * weight)}">', page)
+        script = (self.out / 'greatest.js').read_text(encoding='utf-8')
+        self.assertIn(f'OURS = {[round(100 * w) for w in gg.WEIGHTS.values()]}', script)
+        for name in set(re.findall(r"\$\('([\w-]+)'\)", script)):
+            self.assertIn(f'id="{name}"', page)
+
+    def test_somebody_is_found_under_every_name_and_country(self):
+        for page, words in (('greatest.html', {'napoleon': 'Bonaparte', 'dwight-d-eisenhower': 'United States', 'saladin': 'Salahuddin'}), ('ranking.html', {'napoleon': 'Bonaparte'})):
+            text = (self.out / page).read_text(encoding='utf-8')
+            for person, word in words.items():
+                row = next(r for r in text.split('<li ') if f'href="generals/{person}.html"' in r)
+                self.assertIn(word, row)
+
     def test_famous_names_further_down_have_a_page_that_says_why(self):
         page, world = (self.out / 'where-is-hannibal.html').read_text(encoding='utf-8'), wr.load(ROOT)
         places = {x.key: x.place for x in gg.load(ROOT, world)}

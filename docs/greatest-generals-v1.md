@@ -7,7 +7,7 @@ graded again from the beginning.
 
 ## Who is graded
 
-497 generals from the [ranking by battles](world-ranking-v1.md): its first 200, and others picked by hand because they are known for leading armies. Fame alone
+498 generals from the [ranking by battles](world-ranking-v1.md): its first 200, and others picked by hand because they are known for leading armies. Fame alone
 is not enough: Copernicus once defended a castle and is not in the list. The rest keep their place in the ranking by battles.
 
 ## Three parts
@@ -74,6 +74,7 @@ scores or the places. Where two grades are three or more points apart, another a
 - **What moved.** People who had a grade below 0 for wars gained 1.7 points on average, and those who had 5 or more lost 0.2. For what changed the numbers are +1.9 and 0. This is what the clearer rules ask for. Half of all places moved by 13 or fewer.
   71 people are still below 0 for wars, after 94, and 45 for what changed, after 74. Losing a war still costs: Joachim Murat, who failed when he fought for himself, fell from 234 to 361.
 - **The graders are all Claude.** They saw the same introductions and learned from the same books, so agreeing proves less than it would with people. The rules about odds were written with Hannibal in mind, though the graders did not know that. This is not an independent review.
+- **One more person.** James H. Wilson came into the first 200 by battles when double entries and misread army sizes were corrected later that day. Two agents graded him without seeing each other, any other grade or his place.
 - **Who is in it.** The first 200 by battles must be graded. Whoever leaves the first 200 stays in the list.
 - **The reasons.** One agent compared the reasons of the 145 people whose grades changed by 1.5 points or more with the new grades and wrote 29 new ones, and another checked those. They worked from their own knowledge and the introductions.
 - **The total** gives each part the same average and spread in this group, adds them up with the weights, and puts the middle of the group at 50. So a total can change a little when people are added.

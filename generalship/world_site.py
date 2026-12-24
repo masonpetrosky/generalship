@@ -117,6 +117,21 @@ td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); 
   .story, .person .role { font-size: 1.15rem; } .hero .hills { opacity: .3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.weigh { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 10px 0 12px; margin: 24px 0 0; }
+.weigh[hidden], .quick[hidden] { display: none; }
+.weigh .one { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.4rem; gap: 14px; align-items: center; }
+.weigh output { text-align: right; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.weigh input { width: 100%; height: 36px; margin: 0; accent-color: var(--win); cursor: pointer; }
+.weigh .top3 { margin: 6px 0 0; max-width: none; line-height: 1.35; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; align-items: center; }
+.quick button { font: inherit; font-size: 1rem; color: inherit; background: var(--sheet); border: 1px solid var(--soft); border-radius: 3px; padding: 6px 12px; min-height: 44px; cursor: pointer; }
+.quick button:hover { background: var(--hover); } .quick button[aria-pressed=true] { background: var(--win); border-color: var(--win); color: var(--paper); }
+.quick .link { width: 100%; font: inherit; font-size: 1rem; padding: 8px 10px; color: inherit; background: var(--sheet); border: 1px solid var(--soft); }
+.moved { display: block; font-size: 1rem; color: var(--soft); } .moved:empty { display: none; }
+.great li { scroll-margin-top: 220px; }
+@media (max-width: 760px) { .weigh { margin-left: -18px; margin-right: -18px; padding: 6px 18px 8px; } .weigh .one { grid-template-columns: 6.6rem minmax(0, 1fr) 2.9rem; gap: 10px; } .weigh .top3 { font-size: 1rem; margin-top: 2px; } }
+@media (max-height: 520px) { .weigh { position: static; } }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 """.replace('FONT', FONT).replace('TITLE', TITLE)
 LIST_JS = """
 (() => {
@@ -183,6 +198,74 @@ LIST_JS = """
   order.addEventListener('change', sort);
   document.querySelector('.tools').hidden = false;
   choose();
+})();
+"""
+GREAT_JS = """
+(() => {
+  const OURS = @OURS@, list = document.querySelector('.list'), items = Array.from(list.children), $ = id => document.getElementById(id);
+  const sliders = ['w-battles', 'w-wars', 'w-change'].map($), find = $('find'), age = $('age'), count = document.querySelector('.count');
+  const top3 = document.querySelector('.top3'), said = $('said'), quick = document.querySelector('.quick'), copy = $('copy'), field = $('link');
+  const plain = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  const people = items.map(li => ({li, v: li.dataset.v.split(' ').map(Number), battle: +li.dataset.r, ours: +li.dataset.p, name: li.querySelector('a').textContent,
+    text: plain(li.textContent + ' ' + li.dataset.s), place: li.querySelector('.place'), score: li.querySelector('.score'), moved: li.querySelector('.moved')}));
+  // Every part gets the same average and spread, as in greatest.py.
+  [0, 1, 2].forEach(k => {
+    const mean = people.reduce((s, p) => s + p.v[k], 0) / people.length, spread = Math.sqrt(people.reduce((s, p) => s + (p.v[k] - mean) ** 2, 0) / people.length);
+    people.forEach(p => { p.v[k] = (p.v[k] - mean) / spread; });
+  });
+  const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : {1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th');
+  const values = () => sliders.map(s => +s.value), same = (a, b) => { const x = a[0] + a[1] + a[2], y = b[0] + b[1] + b[2]; return a.every((v, i) => Math.abs(v / x - b[i] / y) < 1e-9); };
+  const shares = w => w.map(v => Math.round(100 * v / (w[0] + w[1] + w[2])));
+  function address() {
+    const q = new URLSearchParams();
+    if (!same(values(), OURS)) q.set('w', values().join('-'));
+    if (find.value) q.set('find', find.value);
+    if (age.value) q.set('age', age.value);
+    return location.href.split(/[?#]/)[0] + (q.toString() ? '?' + q : '');
+  }
+  let timer;
+  function later() { // the address bar and screen readers hear only where it ends, not every step of a drag
+    clearTimeout(timer);
+    timer = setTimeout(() => { try { history.replaceState(null, '', address()); } catch { /* some browsers refuse this for files */ } said.textContent = top3.textContent + ' ' + count.textContent; }, 400);
+    field.hidden = true; copy.textContent = 'Copy link to this list';
+  }
+  function filter() {
+    const words = plain(find.value).split(/\\s+/).filter(Boolean);
+    let n = 0;
+    people.forEach(p => { const ok = (!age.value || p.li.dataset.a === age.value) && words.every(w => p.text.includes(w)); p.li.hidden = !ok; n += ok; });
+    count.textContent = n === people.length ? `All ${n}` : n === 0 ? 'Nobody fits. Try a shorter name or a country.' : `${n} of ${people.length}`;
+    later();
+  }
+  function weigh() {
+    const w = values(), sum = w[0] + w[1] + w[2], ours = same(w, OURS);
+    shares(w).forEach((s, i) => { sliders[i].nextElementSibling.textContent = s + '%'; sliders[i].setAttribute('aria-valuetext', s + ' percent of the total'); });
+    people.forEach(p => { p.total = Math.round(100 * (50 + 15 * (w[0] * p.v[0] + w[1] * p.v[1] + w[2] * p.v[2]) / sum)) / 100; });
+    const order = [...people].sort((a, b) => b.total - a.total || a.battle - b.battle);
+    order.forEach((p, i) => { p.now = i + 1; p.place.textContent = i + 1; p.score.textContent = Math.round(p.total); p.moved.textContent = p.now === p.ours ? '' : `${ordinal(p.ours)} with our weights`; });
+    if (order.some((p, i) => list.children[i] !== p.li)) list.append(...order.map(p => p.li));
+    top3.textContent = `First: ${order[0].name}, then ${order[1].name} and ${order[2].name}.`;
+    quick.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', same(w, b.dataset.w.split('-').map(Number))));
+    later();
+  }
+  let waiting = false;
+  sliders.forEach(s => s.addEventListener('input', () => {
+    if (!values().some(Boolean)) s.value = s.step; // something has to count
+    if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; weigh(); }); }
+  }));
+  const set = w => sliders.forEach((s, i) => { s.value = w[i]; });
+  quick.addEventListener('click', e => { if (e.target.dataset.w) { set(e.target.dataset.w.split('-')); weigh(); } });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(address()); copy.textContent = 'Link copied'; said.textContent = 'Link copied'; }
+    catch { field.hidden = false; field.value = address(); field.focus(); field.select(); }
+  });
+  const q = new URLSearchParams(location.search), sent = /^(\\d{1,3})-(\\d{1,3})-(\\d{1,3})$/.exec(q.get('w') || ''), w = sent && sent.slice(1).map(Number);
+  set(w && w.every(v => v <= 100) && w.some(Boolean) ? w : OURS);
+  find.value = q.get('find') || '';
+  if (Array.from(age.options).some(o => o.value === q.get('age'))) age.value = q.get('age');
+  find.addEventListener('input', filter);
+  age.addEventListener('change', filter);
+  document.querySelectorAll('.ask, .weigh, .quick, .tools').forEach(x => { x.hidden = false; });
+  weigh(); filter();
 })();
 """
 FEW_JS = """
@@ -325,6 +408,11 @@ def odds(p):
     return 'about 9 times in 10'
 
 
+def search_words(g):
+    """Countries and other names under which a general should be found, each word once."""
+    return ' '.join(dict.fromkeys(' '.join([g.nation, *g.nations, g.key.lstrip('~'), *g.aliases]).split()))
+
+
 class WorldPages:
     def __init__(self, site):
         self.site = site
@@ -358,7 +446,7 @@ class WorldPages:
         return f'<a href="{up}generals/{g.slug}.html">{esc(g.name)}</a>'
 
     def row(self, g, strip_titles=False):
-        words = ' '.join(dict.fromkeys([g.nation, *g.nations, g.key]))
+        words = search_words(g)
         letters = ''.join(KINDS[f.kind][2] for f in g.fights)
         values = ' '.join(f'{k}:{own.place}:{wr.signed(own.score)}' for k, own in g.kinds.items())
         return (f'<li data-p={g.place} data-n={g.battles} data-y={g.first} data-a={g.age} data-k={letters if len(set(letters)) > 1 else letters[0]} data-v="{values}" data-s="{esc(words)}"><span class="place">{g.place:,}</span><div><span class="name">{self.link(g)}</span>'
@@ -371,6 +459,7 @@ class WorldPages:
         shutil.copytree(FONTS, self.site.out / 'fonts')
         (self.site.out / 'generals.css').write_text(CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'generals.js').write_text(LIST_JS.lstrip(), encoding='utf-8')
+        (self.site.out / 'greatest.js').write_text(GREAT_JS.lstrip().replace('@OURS@', str([round(100 * w) for w in gg.WEIGHTS.values()])), encoding='utf-8')
         (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
         self.home()
         self.great()
@@ -417,19 +506,29 @@ class WorldPages:
 
     def great_row(self, x):
         g = x.general
-        words = ' '.join(dict.fromkeys([g.nation, *g.nations, g.key]))
-        return (f'<li data-p={x.place} data-a={g.age} data-s="{esc(words)}"><span class="place">{x.place}</span><div><span class="name">{self.link(g)}</span>'
-                f'<span class="who">{esc(x.reason)}</span><span class="when">{years(g.first, g.last)}, {esc(g.nation)}</span></div>{self.parts(x)}<span class="score">{x.total:.0f}</span></li>')
+        words = search_words(g)
+        values = f'{x.battles:.9g} {x.wars:g} {x.change:g}'
+        return (f'<li data-p={x.place} data-r={g.place} data-a={g.age} data-v="{values}" data-s="{esc(words)}"><span class="place">{x.place}</span><div><span class="name">{self.link(g)}</span>'
+                f'<span class="who">{esc(x.reason)}</span><span class="when">{years(g.first, g.last)}, {esc(g.nation)}</span><span class="moved"></span></div>{self.parts(x)}<span class="score">{x.total:.0f}</span></li>')
 
     def great(self):
         ages = ''.join(f'<option value="{key}">{esc(label)}</option>' for key, label, _ in wr.AGES if any(x.general.age == key for x in self.greatest))
+        ours = [round(100 * w) for w in gg.WEIGHTS.values()]
+        quick = ''.join(f'<button type="button" data-w="{"-".join(map(str, w))}" aria-pressed="false">{label}</button>' for label, w in (
+            ('Our weights', ours), ('All equal', (50, 50, 50)), ('Only battles', (100, 0, 0)), ('Only wars', (0, 100, 0)), ('Only what changed', (0, 0, 100))))
+        sliders = ''.join(
+            f'<div class="one"><label for="w-{part}">{label}</label><input id="w-{part}" type="range" min="0" max="100" step="5" value="{w}"><output for="w-{part}">{w}%</output></div>'
+            for (part, label), w in zip((('battles', 'Battles'), ('wars', 'Wars'), ('change', 'What changed')), ours, strict=True))
         body = (
             f'<main class="wrap plain"><h1>The greatest generals</h1><p>{self.THREE}</p>'
             f'{self.where()}<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p>'
+            '<div class="ask" hidden><h2 id="yours">What counts most for you?</h2><p>Move the sliders and the list follows.</p></div>'
+            f'<div class="quick" hidden>{quick}<button type="button" id="copy">Copy link to this list</button><input class="link" id="link" readonly hidden aria-label="Link to this list"></div>'
+            f'<div class="weigh" role="group" aria-labelledby="yours" hidden>{sliders}<p class="top3"></p></div>'
             '<div class="tools" hidden><div><label for="find">Find a general or a country</label><input id="find" type="search" autocomplete="off"></div>'
             f'<div class="half"><label for="age">Age</label><select id="age"><option value="">All of history</option>{ages}</select></div></div>'
-            f'<p class="count" aria-live="polite">All {len(self.greatest)}</p>{self.GREAT_HEAD}<ol class="list great" data-find>' + ''.join(map(self.great_row, self.greatest)) + '</ol></main>')
-        self.write('greatest.html', 'The greatest generals in history', 'The greatest generals in history, ranked by their battles, their wars and what they changed.', body, scripts=('others.js',))
+            f'<p class="count">All {len(self.greatest)}</p><p id="said" class="said" aria-live="polite"></p>{self.GREAT_HEAD}<ol class="list great">' + ''.join(map(self.great_row, self.greatest)) + '</ol></main>')
+        self.write('greatest.html', 'The greatest generals in history', 'The greatest generals in history, ranked by their battles, their wars and what they changed.', body, scripts=('greatest.js',))
 
     def where(self):
         """The way to the famous names further down."""
@@ -603,7 +702,7 @@ class WorldPages:
             '<li><b>Wars (35%).</b> Did the wars this person ran end well, and how hard were they to win? The one in charge also gets credit for what others won on their orders. Losing a war counts against them, but less if hardly anybody could have won it or if others lost it.</li>'
             '<li><b>What changed (25%).</b> Lands won or lost, states founded, saved or destroyed, ways of fighting that others copied, and whether any of it lasted. This is about how large the effect was, not whether it was good.</li></ul>'
             '<p>The last two are judgements, not calculations. Two AI graders gave everybody grades from −10 to 10 on a fixed scale, without seeing each other’s grades or the places, and where the two disagreed the case was looked at once more. '
-            'The scale was written before anybody was graded. You may well see some of them differently, and that is half the fun.</p>'
+            'The scale was written before anybody was graded. You may well see some of them differently, and that is half the fun. You can also <a href="greatest.html#yours">decide yourself how much each part counts</a>.</p>'
             '<p>The list has the best 200 from the ranking by battles, and others who are famous for leading armies. A total of 50 is the middle of this group.</p>'
             f'<h2>The ranking by battles</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
             f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Large battles and crushing victories count for more, and some of the difference was probably luck, which we take off. That leaves a score of {wr.signed(first.score)}.</p>'

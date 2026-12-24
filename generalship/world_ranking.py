@@ -468,6 +468,9 @@ def load(root):
                 own[p].append((b, side, other, outcome))
             for p in side.also:
                 below[p].append(SimpleNamespace(name=battle_name(b), year=b.year, result=outcome, url=article(b.page), leaders=named(side.people)))
+    names = defaultdict(list)  # what else somebody is called, for the search
+    for name, key in read_json(root / DECISIONS)['links'].items():
+        names[key].append(plain_name(name))
     order = sorted(saved['people'], key=lambda p: (-saved['people'][p]['score'], -saved['people'][p]['rating'], p))
     generals, used = [], set()
     for place, key in enumerate(order, 1):
@@ -485,11 +488,13 @@ def load(root):
         count, years = Counter(f.result for f in fights), [f.year for f in fights]
         nations = [n for n, _ in Counter(f.nation for f in fights if f.nation).most_common()]
         nations += sorted({plain_name(side.nation) for _, side, *_ in own[key] if side.nation} - {*nations})  # somebody may look for Germany and mean Prussia
+        if home := person.get('country'):  # the table names a coalition, a party in a civil war or an ally
+            nations = [home, *(n for n in nations if n != home)]
         wars = [w for w, _ in Counter(b.war for b, *_ in own[key] if b.war).most_common()]
         generals.append(SimpleNamespace(
             key=key, slug=short, name=name, who=person.get('who', ''), story=person.get('story', ''), long=stories.get(key, []), life=person.get('life', ''), linked=not key.startswith('~'),
             place=place, score=result['score'], places=result['places'], more=math.fsum(f.worth * ({'won': 1.0, 'lost': 0.0, 'undecided': 0.5}[f.result] - f.chance) for f in fights), worth=math.fsum(f.worth for f in fights) / len(fights), low=result['low'], high=result['high'], rating=result['rating'], battles=len(fights), won=count['won'], lost=count['lost'], drawn=count['undecided'],
-            expected=math.fsum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, wars=wars, fights=fights, below=below.get(key, []),
+            expected=math.fsum(f.chance for f in fights), first=min(years), last=max(years), age=age_of(years), nation=nations[0] if nations else '', nations=nations, aliases=sorted(set(names[key])), wars=wars, fights=fights, below=below.get(key, []),
             kinds=by_kind(fights, result['by_kind'])))
     ranked = rank_kinds(generals)
     away = {*read_json(root / DECISIONS)['not_in_charge']}  # rulers and ministers who gave orders from home

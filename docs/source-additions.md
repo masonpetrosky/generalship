@@ -18,6 +18,7 @@ From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-2
 - `newcomer-battle-introductions.jsonl.gz` (26,745 bytes): introductions of 96 battles of people who came near place 200 afterwards, some with the sentences behind a correction.
 - `later-story-passages.jsonl.gz` (12,803 bytes): 145 passages from 14 articles for the stories of Selim I, Cyrus the Great, Marlborough and Scipio Africanus.
 - `hannibal-story-passages.jsonl.gz` (307 bytes): 3 passages from 2 articles for the new last paragraph of the story of Hannibal.
+- `genghis-story-passages.jsonl.gz` (2,709 bytes): 31 sentences from 2 articles for the story of Genghis Khan, who came into the first 25 when the battles were corrected.
 
 The table of the siege of Savannah in 1864 was already saved but names no sides, so its sides, leaders and winner were set by hand from the text. Hashes are in `data/world/sources.json`.
 

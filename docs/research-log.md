@@ -12,6 +12,20 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Double battles, misread armies and sliders, 2026-12-23
+
+The owner approved fixing the data first and then putting sliders on the page of the greatest generals. Before, single mistakes had been corrected when somebody noticed them. This time fixed rules searched the whole table, whoever led.
+
+- **Twice the same event:** 1,192 suspicious pairs, all read by agents, about 90 battles taken out. Three more turned up afterwards by comparing losses and dates (Beilan and Belen Pass, Operation Kheibar in the Battle of the Marshes, Snuol in Toan Thang 1/71). Earlier decisions by hand and pairs that are really separate fights stayed, such as Párkány, Velletri and Devil's Bridge.
+- **Misread army sizes:** 1,968 suspicious sizes, 1,481 read by agents, 487 plain numbers compared by a program, about 620 put right. Typical: "47 Commando" read as 47 men, or only the first day of a long battle.
+- **Leaders:** in 49 battles whose table says "unknown", "possibly" or "X or Y", nobody is charged on that side.
+- **Order and names:** the battles of one year now stand in the right order, also those of the lexicon. 59 people show the country readers would look for (Marlborough: England, not a coalition), and the search knows other names such as Bonaparte. None of this touches the scores.
+- **What moved, by battles:** Nikolai Vatutin 28 to 87, Erich von Manstein 40 to 106 and José Félix Estigarribia 91 to 171. Some of their battles had counted twice. Up: Emilio Aguinaldo 289 to 192, Guru Gobind Singh 312 to 201.
+- **What moved among the greatest:** Pyotr Rumyantsev 297 to 198 (an assault within the siege of Kolberg had counted as a battle of its own), Subutai 258 to 158 (he is no longer charged with Samara Bend, where the table is not sure who led). Timur and Mehmed passed Caesar, who is now 4th, by a tenth of a point. Genghis Khan came into the first 25, Muhammad is 26th.
+- **Predictions:** log loss 0.6042 after 0.6041, and 66.9% right after 67.3%, on slightly different battles. So the corrections did not make them better.
+- **Sliders:** the page works out the total in the reader's browser, by the same rule as `greatest.py`. A test compares the two orders. Without JavaScript the page shows our list as before.
+- **Limits:** the rules only find what looks suspicious, so mistakes that look normal are still there. The agents are the same model as the author, and nobody else has checked this.
+
 ## Was it Hannibal's fault? Everybody graded again, 2026-12-23
 
 The owner found Hannibal too low (371st of the greatest) and asked whether he can be blamed for losing the war, whether anybody would have won it or Zama, and what became of Cannae.

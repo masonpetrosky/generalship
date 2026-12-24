@@ -16,7 +16,7 @@ from generalship.sources import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTHING = {'links': {}, 'left_out': {}, 'winners': {}, 'commanders': {}, 'sizes': {}, 'years': {}, 'namesakes': {}, 'nations': {}, 'kinds': {}, 'not_in_charge': [], 'under': {}, 'is_a_battle': [], 'parts': {},
-           'bodart_people': {}, 'bodart_battles': {}, 'bodart_names': {}, 'bodart_left_out': {}, 'lexicon_stands': []}
+           'bodart_people': {}, 'bodart_battles': {}, 'bodart_names': {}, 'bodart_left_out': {}, 'bodart_sizes': {}, 'lexicon_stands': []}
 
 
 def article(title, year, led_a, led_b, result='French victory', a='[[Kingdom of France]]', b='[[Spanish Empire]]', part='', size_a='20,000', size_b='10,000'):
@@ -30,7 +30,7 @@ def lexicon(**fields):
 
 
 class Rules(unittest.TestCase):
-    def derive(self, articles, bodart=(), besiegers=None, added=(), **decided):
+    def derive(self, articles, bodart=(), besiegers=None, added=(), days=None, **decided):
         """The table that follows from a few articles, a few battles of the lexicon and some decisions, by name of the battle."""
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -41,6 +41,7 @@ class Rules(unittest.TestCase):
             (root / wb.DECISIONS).write_text(json.dumps(NOTHING | decided))
             (root / wb.ADDED).write_text(json.dumps({'battles': {a['title']: {'name': a['name'], 'revision': 1, 'description': '', 'box': a['box']} for a in added}}))
             (root / wb.BESIEGERS).write_text(json.dumps({'besiegers': besiegers or {}}))
+            (root / wb.LEXICON_DATES).write_text(json.dumps({'days': days or {}}))
             (root / wb.NATIONS).write_text(json.dumps({'groups': [['France', 'fr[ae]n'], ['Spain', 'spa[in]']]}))
             (root / wb.BODART).write_text(json.dumps({'rows': list(bodart)}))
             rows, why = wb.derive(root)
@@ -120,6 +121,19 @@ class Rules(unittest.TestCase):
         r = rows['Battle of Rocroi']
         self.assertEqual((len(rows), r['source'], r['size_a'], r['size_b'], r['result']), (1, 'both', '22000', '27000', 'a'))
 
+    def test_a_size_of_the_lexicon_can_be_put_right(self):
+        rows, _ = self.derive([], [lexicon()], bodart_sizes={'B1': {'b': 9000}})
+        r = next(iter(rows.values()))
+        self.assertEqual((r['size_a'], r['size_b']), ('22000', '9000'))
+
+    def test_battles_of_the_lexicon_stand_in_the_order_of_their_dates(self):
+        two = [lexicon(id='B1', place='Later'), lexicon(id='B2', place='Earlier')]
+        self.assertEqual(list(self.derive([], two, days={'B1': 618, 'B2': 616})[0]), ['Earlier', 'Later'])
+
+    def test_a_side_whose_leader_is_only_a_legend_has_nobody_in_charge(self):
+        rows, _ = self.derive([article('Battle of A', 1643, '[[Condé]]', '[[Melo]]')], commanders={'Battle of A': {'b': []}})
+        self.assertEqual((rows['Battle of A']['commander_a'], rows['Battle of A']['commander_b']), ('Condé', wb.UNKNOWN))
+
     def test_a_disputed_winner_counts_as_undecided(self):
         page = article('Battle of Rocroi', 1643, '[[Louis, Grand Condé]]', '[[Francisco de Melo]]', result='Spanish victory')
         rows, _ = self.derive([page], [lexicon()], bodart_people={'Enghien': 'Louis, Grand Condé', 'Melo': 'Francisco de Melo'}, bodart_battles={'B1': 'Battle of Rocroi'})
@@ -194,6 +208,20 @@ class SavedTable(unittest.TestCase):
             self.assertIn(winner, r['commander_' + won].split(' | '), page)
             self.assertIn(loser, r['commander_' + lost].split(' | '), page)
 
+    def test_the_battles_of_famous_years_stand_in_the_right_order(self):
+        for leader, year, names in (('Robert E. Lee', 1862, ("Gaines' Mill", 'Second Battle of Bull Run', 'South Mountain', 'Antietam', 'Fredericksburg')), ('Napoleon', 1815, ('Ligny', 'Waterloo'))):
+            own = [r['battle'] for r in self.rows if int(r['year']) == year and leader in (r['commander_a'] + ' | ' + r['commander_b']).split(' | ')]
+            places = [next(i for i, b in enumerate(own) if name in b) for name in names]
+            self.assertEqual(places, sorted(places), own)
+
+    def test_what_was_decided_by_hand_belongs_to_a_battle(self):
+        decided = read_json(ROOT / wb.DECISIONS)
+        articles = {a['title'] for a in wb.articles(ROOT)}
+        self.assertEqual(set(decided['sizes']) - articles, set())
+        self.assertEqual({part for parts in decided['parts'].values() for part in parts} - articles, set())
+        lexicon_ids = {b['id'] for b in read_json(ROOT / wb.BODART)['rows']}
+        self.assertEqual((set(decided['bodart_sizes']) | set(decided['bodart_left_out'])) - lexicon_ids, set())
+
     def test_the_leaders_set_by_hand_are_named_in_the_saved_sources(self):
         decided = read_json(ROOT / wb.DECISIONS)
         tables = {a['title']: a['box'] for a in wb.articles(ROOT)}
@@ -203,14 +231,16 @@ class SavedTable(unittest.TestCase):
                 for a in map(json.loads, f):  # an article may be in two files, with other passages in each
                     a['passages'] = [*texts.get(a['title'], {}).get('passages', ()), *a.get('passages', ())]
                     texts[a['title']] = a
-        self.assertEqual((set(decided['commanders']) | set(decided['winners'])) - set(texts), {'Battle of Oum Souigh'})  # this article has only a table
+        named = {page for page, sides in decided['commanders'].items() if any(sides.values())}  # nobody is in charge where even the table is not sure
+        # The first article has only a table. The tables of the other two name the leader.
+        self.assertEqual((named | set(decided['winners'])) - set(texts), {'Battle of Oum Souigh', 'Ambush near the Bay of Manila', 'Siege of Paris (845)'})
 
         def words(text):
             return set(re.findall(r'[^\W\d_]{2,}', wt.fold(text)))
 
         titles, unnamed = words('the of von van der den del de du la le bin ibn al duke count earl prince king lord sir pasha bey khan general baron marquess first second third ii iii iv st nd rd th'), []
         for page, sides in decided['commanders'].items():
-            text = texts[page]
+            text = texts.get(page, {'introduction': ''})
             linked = {decided['links'].get(t.strip(), t.strip()) for t in re.findall(r'\[\[([^\]|#]+)', tables[page])}
             there = words(' '.join((text['introduction'], tables[page], *(p['text'] for p in text.get('passages', ())))))
             for person in (p for side in sides.values() for p in side if p != wb.UNKNOWN and p not in linked):

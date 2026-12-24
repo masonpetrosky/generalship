@@ -1,7 +1,7 @@
 {
  "kind": "generalship-stories",
  "version": 1,
- "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz (for Murad II in more-story-passages.jsonl.gz, for Selim I, Cyrus, Marlborough and Scipio in later-story-passages.jsonl.gz) behind each paragraph: article, then the numbers of the passages, counted from 0; where two files have the same article, the later one goes on counting.",
+ "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz (for Murad II in more-story-passages.jsonl.gz, for Selim I, Cyrus, Marlborough and Scipio in later-story-passages.jsonl.gz, for Genghis Khan in genghis-story-passages.jsonl.gz) behind each paragraph: article, then the numbers of the passages, counted from 0; where two files have the same article, the later one goes on counting.",
  "stories": {
   "Napoleon": [
    {
@@ -853,6 +853,33 @@
      "Scipio Africanus": [11, 12, 13, 14, 15, 16],
      "Battle of Utica (203 BC)": [4, 5, 6],
      "Battle of Zama": [1, 9]
+    }
+   }
+  ],
+  "Genghis Khan": [
+   {
+    "text": "Genghis Khan was born as Temüjin, the son of a Mongol chieftain. When he was eight, enemies poisoned his father and the tribe left the family behind. They lived on roots, nuts and fish. He killed his older half-brother. When raiders carried off his young wife, he had to ask two stronger chiefs for help to win her back.",
+    "rests_on": {
+     "Genghis Khan": [0, 1, 2, 3, 4, 5, 6]
+    }
+   },
+   {
+    "text": "His childhood friend Jamukha became his rival and beat him badly around 1187. He came back, and by 1206 he ruled all the tribes of the steppe. Then he broke up the old tribes. He sorted the men into units of ten, a hundred and a thousand, spread beaten tribes among them, and gave commands to those who had earned them. Some of his best officers were the sons of blacksmiths, and one had once shot his horse in battle.",
+    "rests_on": {
+     "Genghis Khan": [7, 8, 9, 10, 11, 12, 13, 14]
+    }
+   },
+   {
+    "text": "In 1211 he attacked the Jin, who ruled northern China. His horsemen could not take large cities, so he hired 500 of their experts for sieges. In 1215 the Jin capital, today’s Beijing, gave up and was sacked. In 1218 a governor of the Khwarazmian Empire in Central Asia had his merchants massacred, and its ruler killed his envoy. He crossed a desert to surprise Bukhara, and the empire fell within two years. Nishapur, Merv and Herat, three of the largest cities in the world, were destroyed.",
+    "rests_on": {
+     "Genghis Khan": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+     "Mongol invasion of the Khwarazmian Empire": [0]
+    }
+   },
+   {
+    "text": "He died in 1227, on a campaign against a kingdom that had risen against him. His armies had killed millions of people. His family went on conquering, and his grandson Kublai founded a dynasty in China. Genghis is this high because he started with almost nothing and founded the largest connected empire in history. He is not higher because he lost two hard battles against rivals on the steppe before he ruled it.",
+    "rests_on": {
+     "Genghis Khan": [1, 25, 26, 27, 28, 29]
     }
    }
   ]

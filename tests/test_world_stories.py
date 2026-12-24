@@ -37,7 +37,8 @@ def names(text):
 class Stories(unittest.TestCase):
     maxDiff = None
     file, least = STORIES, (150, 450)
-    passages_files: tuple[str, ...] = (PASSAGES, 'data/raw/wikipedia-2026-12-23/more-story-passages.jsonl.gz', 'data/raw/wikipedia-2026-12-23/later-story-passages.jsonl.gz')
+    passages_files: tuple[str, ...] = (PASSAGES, 'data/raw/wikipedia-2026-12-23/more-story-passages.jsonl.gz', 'data/raw/wikipedia-2026-12-23/later-story-passages.jsonl.gz',
+                                       'data/raw/wikipedia-2026-12-23/genghis-story-passages.jsonl.gz')
 
     @classmethod
     def setUpClass(cls):

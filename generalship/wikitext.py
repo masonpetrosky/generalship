@@ -242,6 +242,8 @@ def read_day(date):
     if found:
         day = next((int(x) for x in (found.group(1), found.group(3)) if x and 0 < int(x) < 32), 0)
         return (MONTHS.index(found.group(2)) + 1) * 100 + day
+    if (found := re.search(r'(?<!\d)\d{3,4} (\d{1,2}) (\d{1,2})\b', text)) and 0 < int(found.group(1)) < 13 and int(found.group(2)) < 32:  # {{start date|1862|9|17}}
+        return int(found.group(1)) * 100 + int(found.group(2))
     return next((100 * month for season, month in SEASONS.items() if season in text), 0)
 
 

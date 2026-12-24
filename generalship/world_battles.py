@@ -25,6 +25,7 @@ ADDED = 'data/world/added-battles-v1.json'  # battles that the saved tables lack
 DECISIONS = 'data/world/decisions-v1.json'
 NATIONS = 'data/world/nations-v1.json'
 BESIEGERS = 'data/world/besiegers-v1.json'  # who besieged whom, read from the texts of the articles
+LEXICON_DATES = 'data/world/lexicon-dates-v1.json'  # only to put the battles of one year in order
 BODART = 'data/bodart/ratings-v8/cohort.json'
 TABLE = 'data/world/battles-v1.csv'
 COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a basis_a nation_b commander_b also_b size_b basis_b unit line_a line_b result margin margin_from besieger source page revision bodart'.split()
@@ -230,13 +231,15 @@ def from_bodart(b, page, name, decided, group):
     row = {'battle': name or b['place'], 'page': '', 'revision': '', 'day': 0, 'war': '', 'part_of': [], 'named_a': [], 'named_b': []}
     if page:
         row |= {k: page[k] for k in ('page', 'revision', 'day', 'war', 'part_of')} | {'battle': name or page['battle']}
+    row['day'] = 0 if name else row['day']  # the article is about several fights
+    row['day'] = row['day'] or decided['days'].get(b['id'], 0)
     row['kind'] = 'siege' if BESIEGED.search(row['battle']) else 'land'  # mostly fights with an army that came to the rescue
     row |= {'besieger': decided['besiegers'].get(row['page'] or b['id'], '') if row['kind'] == 'siege' else ''}
     row |= {'year': b['year'], 'bodart': b['id'], 'source': 'both' if page and not name else 'bodart', 'result': {1: 'a', 0: 'b'}[b['y']], 'problem': None}
     for side in 'ab':
         row['commander_' + side] = list(dict.fromkeys(people.get(x) or '~' + x for x in b.get('joint_' + side) or [b[side]]))
         row['nation_' + side] = group(b['nation_' + side])
-        row['size_' + side] = (b['personnel_' + side], 'men', False)
+        row['size_' + side] = (decided['bodart_sizes'].get(b['id'], {}).get(side, b['personnel_' + side]), 'men', False)  # by hand where the lexicon counts troops that were not there
         row['toll_' + side] = {'men': b.get('loss_' + side), 'ships': None, 'share': None}
     if page and not name:
         def fit(x, y):
@@ -261,7 +264,8 @@ def decisions(root):
     """Everything decided by hand."""
     decided = read_json(Path(root) / DECISIONS)
     return decided | {k: set(decided[k]) for k in ('not_in_charge', 'is_a_battle')} | {
-        'part_of': {part for parts in decided['parts'].values() for part in parts}, 'besiegers': read_json(Path(root) / BESIEGERS)['besiegers']}
+        'part_of': {part for parts in decided['parts'].values() for part in parts}, 'besiegers': read_json(Path(root) / BESIEGERS)['besiegers'],
+        'days': read_json(Path(root) / LEXICON_DATES)['days']}
 
 
 def derive(root):

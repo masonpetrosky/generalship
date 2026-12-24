@@ -50,6 +50,8 @@ class Dates(unittest.TestCase):
         self.assertLess(wt.read_day('16 June 1815'), wt.read_day('June 18, 1815'))
         self.assertLess(wt.read_day('spring 1645'), wt.read_day('24 October 1645'))
         self.assertEqual(wt.read_day('1645'), 0)
+        self.assertEqual(wt.read_day('1862 9 17'), 917)  # {{start date|1862|9|17}}
+        self.assertLess(wt.read_day('1862 06 25 – 1862 07 01'), wt.read_day('September 17, 1862'))
 
 
 class Wars(unittest.TestCase):
