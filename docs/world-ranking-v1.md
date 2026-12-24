@@ -4,27 +4,27 @@ This is the method behind [the ranking by battles](https://masonpetrosky.github.
 [plain version](https://masonpetrosky.github.io/generalship/how-it-works.html) says the same in fewer words. Everything here is
 primary-verified: the same AI agent that built it also checked it, and nobody else has.
 
-**In short:** 2,662 generals from 14,825 battles between 1457 BC and 2017, ordered by the number of battles
-they won beyond what an average general would have won in their place, with large battles counting for more. The list is broad and rough. For smaller sets of
+**In short:** 2,664 generals from 14,825 battles between 1457 BC and 2017, ordered by the number of battles
+they won beyond what an average general would have won in their place, with large battles and crushing victories counting for more. The list is broad and rough. For smaller sets of
 battles with carefully checked numbers, see the [ratings from Bodart's lexicon](../artifacts/bodart-ratings-v8.md).
 
 | Place | General | Won–lost–undecided | Average general | Score | 90% range | Likely place | Rating |
 | ---: | --- | :---: | ---: | ---: | :---: | :---: | ---: |
-| 1 | Napoleon | 69–11–3 | 43.4 | +37.1 | +26.4 to +47.8 | 1 | +1.57 |
-| 2 | Timur (Tamerlane) | 22–1–0 | 12.9 | +10.1 | +2.9 to +18.2 | 2–67 | +1.07 |
-| 3 | Nader Shah | 21–3–1 | 13.4 | +10.1 | +0.6 to +19.9 | 2–532 | +0.80 |
-| 4 | Skanderbeg | 17–2–0 | 8.5 | +8.3 | +1.7 to +14.6 | 2–161 | +0.95 |
-| 5 | Hannibal | 16–8–3 | 7.1 | +8.2 | +3.2 to +12.9 | 2–55 | +1.06 |
-| 6 | Maurice of Nassau | 32–4–0 | 19.9 | +7.6 | +3.8 to +11.4 | 3–45 | +1.28 |
-| 7 | Frederick the Great | 17–5–1 | 11.9 | +6.9 | +0.6 to +13.4 | 2–579 | +0.63 |
-| 8 | Ibrahim Pasha of Egypt | 18–4–0 | 11.6 | +6.4 | +0.4 to +12.6 | 3–750 | +0.82 |
-| 9 | Ahmad Shah Durrani | 16–3–1 | 10.0 | +6.4 | +0.7 to +12.0 | 3–471 | +0.87 |
-| 10 | Duke of Wellington | 33–5–4 | 29.5 | +6.3 | +0.4 to +11.8 | 3–726 | +0.69 |
-| 11 | Prince Eugene of Savoy | 15–3–2 | 8.8 | +6.2 | +1.6 to +10.5 | 4–161 | +1.02 |
-| 12 | Stephen the Great of Moldavia | 15–1–1 | 9.2 | +5.8 | +0.3 to +11.0 | 4–824 | +0.88 |
-| 13 | Mehmed the Conqueror | 21–3–1 | 15.7 | +5.7 | −0.3 to +11.8 | 3–2,075 | +0.87 |
-| 14 | Robert E. Lee | 9–11–7 | 8.1 | +5.5 | −1.1 to +12.2 | 3–2,512 | +0.52 |
-| 15 | Yi Sun-sin | 11–0–0 | 4.3 | +5.4 | +1.7 to +8.9 | 6–156 | +1.13 |
+| 1 | Napoleon | 69–11–3 | 38.6 | +48.8 | +37.9 to +58.9 | 1 | +2.66 |
+| 2 | Timur (Tamerlane) | 22–1–0 | 12.0 | +14.6 | +4.7 to +24.5 | 2–56 | +2.96 |
+| 3 | Nader Shah | 21–3–1 | 13.1 | +13.5 | +2.1 to +25.0 | 2–208 | +1.69 |
+| 4 | Robert E. Lee | 9–11–7 | 5.3 | +13.0 | +7.2 to +18.8 | 2–25 | +1.62 |
+| 5 | Yi Sun-sin | 11–0–0 | 3.8 | +11.9 | +7.6 to +15.8 | 3–23 | +3.85 |
+| 6 | Mehmed the Conqueror | 21–3–1 | 13.9 | +11.1 | +4.7 to +18.1 | 2–60 | +2.24 |
+| 7 | Skanderbeg | 17–2–0 | 8.2 | +10.5 | +2.8 to +18.0 | 2–146 | +2.08 |
+| 8 | Ibrahim Pasha of Egypt | 18–4–0 | 12.5 | +10.4 | +2.6 to +19.1 | 2–152 | +1.79 |
+| 9 | Walter Model | 8–8–0 | 2.5 | +10.4 | +6.5 to +14.0 | 4–32 | +2.54 |
+| 10 | Ahmad Shah Durrani | 16–3–1 | 9.3 | +10.1 | +4.7 to +15.7 | 3–60 | +2.15 |
+| 11 | Maurice of Nassau | 32–4–0 | 19.4 | +9.9 | +5.2 to +14.6 | 4–48 | +2.54 |
+| 12 | Prince Eugene of Savoy | 15–3–2 | 8.3 | +9.8 | +5.5 to +13.8 | 4–39 | +2.47 |
+| 13 | Frederick the Great | 17–5–1 | 11.2 | +9.8 | +3.5 to +15.9 | 3–95 | +1.57 |
+| 14 | Hannibal | 16–8–3 | 7.3 | +8.9 | +3.4 to +14.1 | 4–97 | +1.90 |
+| 15 | Stephen the Great of Moldavia | 15–1–1 | 9.3 | +8.5 | +1.4 to +15.7 | 3–331 | +1.94 |
 
 The rating is the general's own part of the log odds in one battle. The score adds up what it was worth in all of them.
 The [full table](../artifacts/ranking.csv) has these columns for everybody.
@@ -69,23 +69,23 @@ hand and listed in [`data/world/decisions-v1.json`](../data/world/decisions-v1.j
   sides whose first commander did not fit the introduction, 371 battles named in the generals' own articles and 461 sides whose
   introduction names several leaders. Later on 2026-12-23 the articles about all battles led by the first 200
   of [the greatest generals](greatest-generals-v1.md) were read as well, in two rounds (1,788 battles for the first time; 33 more are only in the lexicon). In 86 of them somebody else had led, or shared the command.
-  A third round read 248 more: the battles of 25 famous generals who are not in the first 100 ([`surprises-v1.json`](../data/world/surprises-v1.json)) and of people who came into the first 200 by the corrections. It changed the leaders of 59 battles.
-  With earlier decisions, the leaders of 1,070 battles are set by hand. The introductions of these battles are saved in `data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz`,
-  the file of the same name of 2026-12-23 and `top-100-battle-introductions.jsonl.gz` and `places-101-200-battle-introductions.jsonl.gz` and `famous-battle-introductions.jsonl.gz`, and a test looks up every name there or in the table. In the other battles that did not look
+  A third round read 248 more: the battles of 25 famous generals who are not in the first 100 ([`surprises-v1.json`](../data/world/surprises-v1.json)) and of people who came into the first 200 by the corrections. It changed the leaders of 59 battles. A fourth read 96 more, when crushing victories began to count for more and other people came near place 200. It changed the leaders of 16.
+  With earlier decisions, the leaders of 1,086 battles are set by hand. The introductions of these battles are saved in `data/raw/wikipedia-2026-12-22/battle-introductions.jsonl.gz`,
+  the file of the same name of 2026-12-23 and `top-100-battle-introductions.jsonl.gz` and `places-101-200-battle-introductions.jsonl.gz` and `famous-battle-introductions.jsonl.gz` and `newcomer-battle-introductions.jsonl.gz`, and a test looks up every name there or in the table. In the other battles that did not look
   questionable, the first name in the table may still be the wrong one.
-- **Who won.** From the result field. Of 13,834 battles only in Wikipedia, 781 count as undecided. 731 results that the
+- **Who won.** From the result field. Of 13,834 battles only in Wikipedia, 781 count as undecided. 732 results that the
   program could not read, or read wrongly, were settled by hand, some of them from the text of the article.
 - **Army sizes.** Every side of every battle has one, and the table says where it comes from (`basis_a`, `basis_b`):
 
   | Basis | Sides | What it is |
   | --- | ---: | --- |
-  | `table` | 18,968 | A number in the strength field or the lexicon, the middle where it gives a range |
-  | `units` | 551 | Worked out from units or words such as "several thousand" |
+  | `table` | 18,963 | A number in the strength field or the lexicon, the middle where it gives a range |
+  | `units` | 549 | Worked out from units or words such as "several thousand" |
   | `shrunk` | 299 | A number from before 1500, made smaller |
-  | `ours` | 785 | Our own estimate, by hand, for 452 battles of well-known generals ([`sizes-v1.json`](../data/world/sizes-v1.json)) |
+  | `ours` | 792 | Our own estimate, by hand, for 458 battles of well-known generals ([`sizes-v1.json`](../data/world/sizes-v1.json)) |
   | `estimate` | 9,047 | Our own estimate, worked out from other battles |
 
-  In 5,996 battles (40%) at least one side is an estimate of ours. The estimates by hand are educated guesses, not citations. Sentences with
+  In 6,001 battles (40%) at least one side is an estimate of ours. The estimates by hand are educated guesses, not citations. Sentences with
   numbers of men from 428 of those articles, found by a program, helped with some of them and are saved in `data/raw/wikipedia-2026-12-23/size-passages.jsonl.gz`, but most say
   nothing about the missing army. The other estimates come from the enemy's size, the war, the period, the nation, the general and the losses
   (`generalship/army_sizes.py`).
@@ -95,7 +95,7 @@ hand and listed in [`data/world/decisions-v1.json`](../data/world/decisions-v1.j
   about four times the modern one. The limits are a judgement, not a measurement.
 - **Who besieged whom.** The tables do not say it, so it comes from the introductions of the articles
   (`data/raw/wikipedia-2026-12-23/siege-introductions.jsonl.gz`). Two sets of rules read each one. The first looks for who attacked and who
-  defended. The second looks for whether the place fell or held, and combines this with the winner. The besieger of 1,546 sieges was settled by
+  defended. The second looks for whether the place fell or held, and combines this with the winner. The besieger of 1,547 sieges was settled by
   reading, most of them because the two did not agree, and the 385 weakest cases on which they did agree were read too. An army that came to the rescue belongs to the besieged. For 14 sieges
   the besieger stays open, half of them articles about several sieges in a row, and [`data/world/besiegers-v1.json`](../data/world/besiegers-v1.json) gives the reason for each.
 - **Nations.** Different names of one nation are merged by the patterns in [`data/world/nations-v1.json`](../data/world/nations-v1.json),
@@ -117,14 +117,14 @@ people with an article in at least 50 language editions of Wikipedia.
   else in our battles. 5 are rulers who gave orders from afar (Adolf Hitler, Joseph Stalin, Muammar Gaddafi, Ronald Reagan, Saddam Hussein). Both groups are on
   [the page with the short records](https://masonpetrosky.github.io/generalship/others.html). 1 is missing (Mike Inveso). Only the names were used, to
   see who was missing. A few entries of his that are not people, such as "Major general", were left out.
-- **Descriptions.** 1,938 of the 2,662 were written for this project, 749 of them with a short story. They rest on the
+- **Descriptions.** 1,938 of the 2,664 were written for this project, 753 of them with a short story. They rest on the
   introductions of the articles and on single sentences from further down, both saved in
   the two files `introductions.jsonl.gz` and `more-introductions.jsonl.gz` in `data/raw`, and on the battles. 46 people have no article, so only the table speaks for them. A test looks up every number in them. Names and facts were compared with
-  the sources by a program and by reading. The other 724 have Wikipedia's own short description, slightly shortened.
-- **Longer stories.** The first 25 of [the greatest generals](greatest-generals-v1.md) have one of four paragraphs instead of the short story. So has Nurhaci, who was among them until the last calculation. Each paragraph names the sentences it
-  rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz` and `more-story-passages.jsonl.gz`. A test looks up every number and name. 25 famous generals who are not among the first 100 have one as well, which ends with the reason
-  ([`surprises-v1.json`](../data/world/surprises-v1.json), `famous-story-passages.jsonl.gz`). They are collected on [a page of their own](https://masonpetrosky.github.io/generalship/where-is-hannibal.html).
-- **Years of life.** From the first sentence of the article or its short description, for 2,492 of the 2,662. The others
+  the sources by a program and by reading. The other 726 have Wikipedia's own short description, slightly shortened.
+- **Longer stories.** The first 25 of [the greatest generals](greatest-generals-v1.md) have one of four paragraphs instead of the short story. So have some who were or nearly are among them, such as Ibn Saud and Marlborough. Each paragraph names the sentences it
+  rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz` `more-story-passages.jsonl.gz` and `later-story-passages.jsonl.gz`. A test looks up every number and name. 25 famous generals who were not among the first 100 have one as well, which ends with the reason
+  ([`surprises-v1.json`](../data/world/surprises-v1.json), `famous-story-passages.jsonl.gz`). They are collected on [a page of their own](https://masonpetrosky.github.io/generalship/where-is-hannibal.html), except for Võ Nguyên Giáp, who has moved up since.
+- **Years of life.** From the first sentence of the article or its short description, for 2,492 of the 2,664. The others
   are people whose article does not give them there.
 
 ## The model
@@ -142,11 +142,11 @@ The chance of one side is a logistic function of four things, each counted as th
 Undecided battles count as half a win for each side.
 
 The parts of nations and generals are drawn from normal distributions around zero whose spreads the battles decide:
-0.57 for nations, 0.54 for a nation in a period and 0.63 for generals. So a short record stays close to average. The estimate
-uses 8 series of 3,000 random draws each (Gibbs sampling with Pólya-Gamma variables, as in `v8`).
+0.86 for nations, 0.90 for a nation in a period and 1.41 for generals. (Before battles got weights here they were 0.57, 0.54 and 0.63.) So a short record stays close to average. The estimate
+uses 8 series of 3,000 random draws each (Gibbs sampling with Pólya-Gamma variables, as in `v8`; because battles have weights now, these are drawn from gamma distributions with the same mean and spread, and a test compares them with the exact ones).
 
 **The score.** For each battle: the chance with this general minus the chance with an average one (part 4 set to
-zero). For the average one, the army is also judged only by what others did with it until then (next paragraph). The difference is multiplied by how much the battle counts, and the score is the sum. It is not wins above replacement, because nobody knows what a
+zero). For the average one, the army is also judged only by what others did with it until then (next paragraph). The difference is multiplied by the weight of the battle, and the score is the sum. It is not wins above replacement, because nobody knows what a
 replacement general would have done. The website and the table also give the score for field battles, sieges and sea battles alone. It is the
 same sum over part of the battles, for everybody with at least three of that kind.
 
@@ -168,8 +168,28 @@ first with some of the resulting places in sight and the second before anybody h
 
 **How much a battle counts.** The battles of one period are ordered by the size of both armies together, ships apart from men. The largest counts
 almost 2, one in the middle 1, the smallest almost 0. The periods end in 500, 1500, 1650, 1789, 1816, 1870, 1914, 1939 and 1946. So
-Cannae (1.87) counts almost as much as Borodino (1.99). The chances themselves do not change. This is a choice about what the list should value. No test can
+Cannae (1.87) counts almost as much as Borodino (1.99). This is a choice about what the list should value. No test can
 say whether it is right. The owner asked for a sense of scale, and this strength was chosen among three before the final sizes were in.
+
+**How clear a victory was.** The owner said on 2026-12-23 that a crushing win should not count the same as one that was barely won. This rule was written down before anybody's place under it was known:
+
+- Every decided battle gets a margin between 0.5 (barely won) and 1.5 (crushing). It counts for both sides, so a crushing defeat costs more as well. An undecided battle has a margin of 1.
+- The margin comes from the losses in the table of the article or in the lexicon. Two things are compared with all battles of the same kind and period: what share of the army the loser lost, and how many times the winner's losses that was. The two ranks are averaged and ranked again.
+  At sea the ships lost count, and the men where no ships are named.
+- Words such as "heavy" or "minimal" stand for a share of the army. Where only the loser's losses are known, the margin is pulled halfway to 1. Where nothing is known, it is 1.
+- For the battles of everybody with a grade in the list of the greatest, the introduction of the article decides where the losses are missing: crushing is 1.4, clear 1 and narrow 0.6.
+- A battle's weight is its size (above) times its margin. The weight now also counts when the model works out how good somebody was: a battle with weight 2 tells it as much as two battles with weight 1.
+  Before, size only counted when the points were added up. So Nelson's defeat with 167 men at Grand Turk said as much about him as Trafalgar did.
+- Ships are not all alike. A ship of the line, a battleship or a carrier counts as one, a frigate or cruiser as half, a sloop, brig or destroyer as a fifth, and a boat as a tenth. Where the table only says "ships", each counts as one.
+
+What came of it:
+
+- The losses give a margin for 7,818 of the 14,002 decided battles. For 1,716 only the loser's are known, for 1,117 the introduction decides, and 3,351 have a margin of 1.
+- Gaugamela has 1.49, Tsushima 1.41, the Nile 1.35, Cannae 1.27 and Trafalgar 1.26. Malplaquet has 0.65 and Boulogne (1801) 0.62.
+- The introductions were read by agents. 160 battles with known losses were mixed in without telling them. Those they called crushing have an average margin of 1.21, clear ones 1.00, narrow ones 0.83. So the words agree with the numbers, but only roughly.
+- Up in battle: Horatio Nelson 2,605 to 770, Võ Nguyên Giáp 2,532 to 251, Erich von Manstein 507 to 40, Robert E. Lee 14 to 4. Down: Walton Walker 217 to 1,593, Hannibal 5 to 14, because Zama was a crushing defeat. One of Nelson's defeats, San Juan (1780), is
+  no longer his: John Polson led that expedition.
+- Most of the change comes from the weights in the estimate, not from the margins alone. Generals now seem to differ more, so the best and the worst are further from average.
 
 **Likely place.** All ranked generals are put in order in every saved random draw. The range holds nine of ten of a general's places. It is
 wide because most scores are close together.
@@ -180,17 +200,19 @@ wide because most scores are close together.
 
 | Battles | Number | Everything | Without names | Without the besieger |
 | --- | ---: | --- | --- | --- |
-| All that were decided | 14,002 | 67.2% right, log loss 0.604 | 66.1% right, log loss 0.617 | 66.8% right, log loss 0.607 |
-| Both generals with at least five battles | 1,162 | 70.1% right, log loss 0.575 | 67.2% right, log loss 0.606 | 70.1% right, log loss 0.567 |
-| Sieges | 2,539 | 72.5% right, log loss 0.555 | 71.9% right, log loss 0.567 | 68.8% right, log loss 0.587 |
+| All that were decided | 14,002 | 67.3% right, log loss 0.604 | 65.5% right, log loss 0.620 | 66.9% right, log loss 0.608 |
+| Both generals with at least five battles | 1,163 | 70.1% right, log loss 0.573 | 68.2% right, log loss 0.601 | 69.2% right, log loss 0.568 |
+| Sieges | 2,540 | 72.8% right, log loss 0.561 | 71.9% right, log loss 0.575 | 69.1% right, log loss 0.585 |
+
+Counting crushing victories for more did not make the predictions better or worse: log loss 0.6041, after 0.6039 before.
 
 A coin flip has a log loss of 0.693. So names help, but only a little. Part of the gain can come from the way
 battles are recorded: a general who loses badly often gets no further battle, so one known from other battles is more
 likely to have won this one. The [forward test](../artifacts/bodart-forward-test-v1.md) with Bodart's battles avoids this, and names helped there too.
 
-**Does it help to know who was besieging?** In sieges, clearly: 72.5% right instead of 68.8%. Over all battles the
+**Does it help to know who was besieging?** In sieges, clearly: 72.8% right instead of 69.1%. Over all battles the
 gain is small, because only one in six is a siege. Where both generals had at least five battles, the predictions got a little worse
-(log loss 0.575 instead of 0.567). We cannot say why, and it may be chance.
+(log loss 0.573 instead of 0.568). We cannot say why, and it may be chance.
 
 The besieger won 1,813 of the 2,529 decided sieges (72%). Before, the model gave besiegers only 58% in a random sample of 150
 sieges read by hand, so everybody who besieged a lot looked better than they were. Titles such as "Capture of" or "Fall of" always mean that the attacker won.
@@ -238,8 +260,8 @@ a battle before the age of 13 or after death.
 
 ## How far to trust it
 
-- **First place:** Napoleon, clearly. For 29 generals the whole 90% range lies above average, for one (Kurt Feldt) below.
-- **Most of the list is close together.** 2,465 of 2,662 are within one win of average.
+- **First place:** Napoleon, clearly. For 126 generals the whole 90% range lies above average, for 12 below.
+- **Most of the list is close together.** 2,245 of 2,664 are within one win of average.
 - **Many sizes are guesses.** They decide how much a battle counts, so a general with several wrong ones can move by many places.
 - **It is not a measure of greatness.** The score knows nothing of conquests, planning or supply.
 - **Wars with many articles help.** 34 of the 36 battles of Maurice of Nassau and 15 of the 25 of Mehmed the Conqueror are sieges, many of them small ones

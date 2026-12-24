@@ -1,7 +1,7 @@
 {
  "kind": "generalship-stories",
  "version": 1,
- "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz (for Murad II in more-story-passages.jsonl.gz) behind each paragraph: article, then the numbers of the passages, counted from 0.",
+ "about": "Longer stories about the first 25 of the greatest generals, in our own words. 'rests_on' names the passages in data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz (for Murad II in more-story-passages.jsonl.gz, for Selim I, Cyrus, Marlborough and Scipio in later-story-passages.jsonl.gz) behind each paragraph: article, then the numbers of the passages, counted from 0; where two files have the same article, the later one goes on counting.",
  "stories": {
   "Napoleon": [
    {
@@ -729,6 +729,130 @@
     "rests_on": {
      "Murad II": [10, 11, 12],
      "Battle of Kosovo (1448)": [4, 5]
+    }
+   }
+  ],
+  "Selim I": [
+   {
+    "text": "As a prince, Selim governed Trabzon. The story goes that in 1505 he drove off 3,000 Persians with only 450 men. He feared what would happen to him if his brother Ahmet became sultan, so in 1511 he rebelled. His father’s army beat him and he fled to Crimea. In 1512 he pushed his father off the throne with the help of the Janissaries, soldiers armed with guns.",
+    "rests_on": {
+     "Selim I": [0, 1, 2, 3, 4, 5, 6],
+     "Battle of Chaldiran": [0]
+    }
+   },
+   {
+    "text": "At Chaldiran in 1514 he faced Shah Ismail of Persia. The march was hard, and at one point his own men fired at his tent. But he had the larger army, and his cannon and muskets tore the Persian horsemen apart. Then Selim turned on the Mamluks, who ruled Egypt and Syria. He beat them at Marj Dabiq in 1516 and at Ridaniya, near Cairo, in 1517, and took their state.",
+    "rests_on": {
+     "Battle of Chaldiran": [1, 2, 3, 4, 5, 6],
+     "Selim I": [7, 8, 9],
+     "Battle of Ridaniya": [0, 1]
+    }
+   },
+   {
+    "text": "He was cruel. As a prince he is said to have enslaved more than 10,000 Georgian women and children. He had two brothers and some nephews put to death. Before he fought Ismail he had tens of thousands of Shiites in his own empire killed. When Cairo fell, his troops robbed and killed in the streets, and later 800 Mamluks found in hiding were beheaded. He executed so many viziers, his ministers, that a popular curse was “May you be a vizier of Selim’s!”",
+    "rests_on": {
+     "Selim I": [10, 11, 6, 12, 13, 14, 15, 16],
+     "Battle of Chaldiran": [7, 8],
+     "Battle of Ridaniya": [2, 3, 4]
+    }
+   },
+   {
+    "text": "He became known as Selim the Grim. In only eight years his empire grew by seventy percent. With Syria and Egypt came power over the holy cities of Mecca and Medina. He is this high because he beat the shah of Persia, destroyed the Mamluk state and made the Ottoman Empire the leading Muslim power. Under his son, Suleiman the Magnificent, it reached its height.",
+    "rests_on": {
+     "Selim I": [17, 18, 9, 19, 20, 8, 21]
+    }
+   }
+  ],
+  "Cyrus the Great": [
+   {
+    "text": "The story goes that Astyages, king of the Medes, was told that his grandson would take his throne. He ordered the baby killed, but a shepherd secretly raised the boy, Cyrus. In 559 BC Cyrus became king in Persia, but still had to obey the Medes. War broke out between the two. Part of the Median army changed sides, and by 550 BC Cyrus had captured his grandfather and taken his empire.",
+    "rests_on": {
+     "Cyrus the Great": [0, 1, 2, 3, 4, 5],
+     "Fall of Babylon": [0],
+     "Battle of Thymbra": [0]
+    }
+   },
+   {
+    "text": "Next came Croesus, king of Lydia. Their first battle had no winner, and Croesus went home and sent his army away for the winter. Cyrus came straight after him. At Thymbra, outside the capital Sardis, Croesus had about twice as many men. But the Lydian horses could not stand the smell of Cyrus’s camels, and the cavalry charge fell apart. After 14 days of siege Cyrus had the city and the king.",
+    "rests_on": {
+     "Battle of Thymbra": [1, 0, 2],
+     "Siege of Sardis (547 BC)": [0, 1, 2]
+    }
+   },
+   {
+    "text": "He did not always win. In the east he tried to conquer Gedrosia and was badly beaten. His death is told in several ways. In one story he attacked Tomyris, queen of a nomad people, and left a camp full of wine as a trap. Her drunken soldiers were beaten, and her captured son killed himself. Tomyris struck back. Cyrus was killed, and she dipped his cut-off head in blood. Another account says he died peacefully in his capital.",
+    "rests_on": {
+     "Cyrus the Great": [6, 7, 8, 9, 10, 11, 12, 13]
+    }
+   },
+   {
+    "text": "In 539 BC his army took Babylon. He let people who had been carried off there go home, and Jews still honour him for it. He is this high because he brought down the Medes, Lydia and Babylon and built an empire larger than any before it. The Greeks knew him for respecting the customs and religions of conquered peoples. Alexander the Great admired him.",
+    "rests_on": {
+     "Fall of Babylon": [1, 2, 3],
+     "Cyrus the Great": [14, 15, 16, 17, 18]
+    }
+   }
+  ],
+  "John Churchill, 1st Duke of Marlborough": [
+   {
+    "text": "John Churchill started as a page to James, Duke of York, and rose through courage and tact. When James was king, Churchill helped him crush the Monmouth Rebellion in 1685. But when William of Orange invaded in 1688, he deserted to him. William made him Earl of Marlborough, but came to distrust him. In 1692 he spent five weeks in the Tower of London over a forged letter. His great days began under Queen Anne.",
+    "rests_on": {
+     "John Churchill, 1st Duke of Marlborough": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    }
+   },
+   {
+    "text": "In 1704 the French and Bavarians threatened Vienna, the emperor’s capital. Marlborough marched 250 miles from the Low Countries to the Danube and hid his goal even from friends. He and Prince Eugene met the enemy at Blenheim. While other attacks kept the French wings busy, his horsemen broke the centre. Over 3,000 French riders drowned in the Danube, and the French commander, Tallard, was captured. Vienna was safe.",
+    "rests_on": {
+     "Battle of Blenheim": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+     "John Churchill, 1st Duke of Marlborough": [11]
+    }
+   },
+   {
+    "text": "Before Blenheim, Marlborough had buildings and crops burned in Bavaria to make its ruler fight or give in. The bloodiest battle of the war came at Malplaquet in 1709. He won narrowly, but his side had about 22,000 killed or wounded, twice the French loss. His enemies used this against him. In 1711 he was accused of taking money from army contractors, and the Queen dismissed him. Parliament later called the payments illegal.",
+    "rests_on": {
+     "Battle of Blenheim": [11, 12],
+     "Battle of Malplaquet": [1, 2, 3],
+     "John Churchill, 1st Duke of Marlborough": [12, 13, 14, 15, 16]
+    }
+   },
+   {
+    "text": "One of his soldiers wrote that in ten campaigns against the French he won every battle he fought. Marlborough is this high because he led the allied armies that beat Louis XIV’s at Blenheim, Ramillies, Oudenarde and Malplaquet, and held a quarrelsome alliance together. He looked after his men’s food, clothes and pay, and they called him “Corporal John”. By the time peace was signed, Britain had become a great power.",
+    "rests_on": {
+     "John Churchill, 1st Duke of Marlborough": [17, 18, 19, 20, 21, 22, 23]
+    }
+   }
+  ],
+  "Scipio Africanus": [
+   {
+    "text": "Scipio went to war beside his father when Hannibal of Carthage marched on Italy. One story says he saved his father from enemy horsemen, but others credit a slave. Later his father and uncle died fighting in Spain. In 210 BC the Romans elected him commander there, although he had never held Rome’s highest office. The next year he took New Carthage, the enemy’s capital in Spain. While other attacks drew the defenders away, 500 men crossed a lagoon and climbed an unguarded wall.",
+    "rests_on": {
+     "Scipio Africanus": [0, 1, 2, 3, 4, 5, 6],
+     "Battle of Zama": [0],
+     "Battle of New Carthage": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "By 206 BC the Carthaginians had been driven out of Spain. Then Scipio invaded Africa, and Carthage called Hannibal home. They met at Zama in 202 BC. Hannibal sent 80 elephants at the Romans, but many ran into gaps between their units. The last lines of foot soldiers were evenly matched until Roman and allied horsemen struck from behind. Hannibal’s army was destroyed.",
+    "rests_on": {
+     "Battle of New Carthage": [4],
+     "Battle of Zama": [1, 2, 3, 4, 5, 6, 7, 8],
+     "Scipio Africanus": [7]
+    }
+   },
+   {
+    "text": "His victories had a dark side. At New Carthage he ordered his men to kill everyone they met, civilians too. Once the citadel gave up, he spared the remaining citizens but enslaved everyone else. In Africa he pretended to talk peace while his officers, disguised as slaves, spied on an enemy camp. Then his men set two camps on fire by night. Some of the enemy burned to death; others were cut down unarmed.",
+    "rests_on": {
+     "Scipio Africanus": [8, 9, 10],
+     "Battle of New Carthage": [5],
+     "Battle of Utica (203 BC)": [0, 1, 2, 3]
+    }
+   },
+   {
+    "text": "For his victories he took the name Africanus, “the African”. In a famous story, probably invented, he asks Hannibal to name the greatest generals. Hannibal puts himself third, but would be first if he had beaten Scipio. Scipio is this high because he defeated the man who had brought Rome close to ruin, and so ended the war. He won Spain, and Carthage had to bow to Rome.",
+    "rests_on": {
+     "Scipio Africanus": [11, 12, 13, 14, 15, 16],
+     "Battle of Utica (203 BC)": [4, 5, 6],
+     "Battle of Zama": [1, 9]
     }
    }
   ]

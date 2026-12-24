@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from functools import partial
 from pathlib import Path
 
-from . import army_sizes
+from . import army_sizes, margins
 from . import bodart_common as bc
 from . import wikitext as wt
 from .sources import read_json
@@ -27,8 +27,7 @@ NATIONS = 'data/world/nations-v1.json'
 BESIEGERS = 'data/world/besiegers-v1.json'  # who besieged whom, read from the texts of the articles
 BODART = 'data/bodart/ratings-v8/cohort.json'
 TABLE = 'data/world/battles-v1.csv'
-LOST = re.compile(r'killed|dead|casualt|wounded|captured|prisoner|losses|missing')
-COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a basis_a nation_b commander_b also_b size_b basis_b unit result besieger source page revision bodart'.split()
+COLUMNS = 'id battle year kind war nation_a commander_a also_a size_a basis_a nation_b commander_b also_b size_b basis_b unit line_a line_b result margin margin_from besieger source page revision bodart'.split()
 
 require = partial(bc.require, prefix='World battles')
 
@@ -142,7 +141,7 @@ def read_article(article, decided, group):
         if side in decided['sizes'].get(title, {}):
             number = decided['sizes'][title][side]
             size = None if number is None else (number, 'ships' if where == 'sea' else 'men', False)
-        row |= {'size_' + side: size, 'strength_' + side: box.get('strength' + k, '')}
+        row |= {'size_' + side: size, 'strength_' + side: box.get('strength' + k, ''), 'toll_' + side: margins.toll(box.get('casualties' + k, ''), year)}
     row['losses'] = losses(box, year)
     row['result'] = decided['winners'].get(title) or {1: 'a', 2: 'b', 0: 'draw', None: None}[wt.read_winner(box)]
     a, b = row['commander_a'], row['commander_b']
@@ -154,7 +153,7 @@ def read_article(article, decided, group):
 
 def losses(box, year):
     """The largest number for each side in the fields for casualties, added up. None if there is none."""
-    most = [max((n['value'] for line in wt.lines(box.get('casualties' + k, '')) for n in wt.numbers(line, year) if n['kind'] in ('men', 'bare') or LOST.match(n['words'] or '')), default=0) for k in '12']
+    most = [max((n['value'] for line in wt.lines(box.get('casualties' + k, '')) for n in wt.numbers(line, year) if n['kind'] in ('men', 'bare') or margins.LOST.match(n['words'] or '')), default=0) for k in '12']
     return sum(most) or None
 
 
@@ -238,6 +237,7 @@ def from_bodart(b, page, name, decided, group):
         row['commander_' + side] = list(dict.fromkeys(people.get(x) or '~' + x for x in b.get('joint_' + side) or [b[side]]))
         row['nation_' + side] = group(b['nation_' + side])
         row['size_' + side] = (b['personnel_' + side], 'men', False)
+        row['toll_' + side] = {'men': b.get('loss_' + side), 'ships': None, 'share': None}
     if page and not name:
         def fit(x, y):
             return len(set(row['commander_' + x]) & {*page['named_' + y], *page['commander_' + y]})
@@ -287,6 +287,9 @@ def derive(root):
     rows, why['part of a longer battle that the same general led'] = without_parts(rows, decided['is_a_battle'])
     rows.sort(key=lambda r: (r['year'], r['day'] or 1300, r['battle']))
     army_sizes.fill(rows, army_sizes.by_hand(root))
+    for r in rows:
+        r |= {'line_' + s: margins.fleet(r.get('strength_' + s, ''), r['year'], r['size_' + s]) if r['kind'] == 'sea' and r['unit'] == 'ships' and r['basis_' + s] == 'table' else '' for s in 'ab'}
+    margins.fill(rows, margins.by_hand(root))
     for n, r in enumerate(rows, 1):
         r['id'] = f'W{n:05}'
         r |= {**{f'size_{s}': f'{r[f"size_{s}"]:.0f}' for s in 'ab'},

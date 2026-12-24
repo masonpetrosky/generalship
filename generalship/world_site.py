@@ -433,11 +433,11 @@ class WorldPages:
 
     def where(self):
         """The way to the famous names further down."""
-        return f'<p>Looking for Hannibal, Nelson or Rommel? <a href="where-is-hannibal.html">Why {len(self.world.surprises)} famous generals are not higher</a></p>'
+        return f'<p>Looking for Hannibal, Nelson or Rommel? <a href="where-is-hannibal.html">Why {sum(self.graded[key].place > FURTHER for key in self.world.surprises)} famous generals are not higher</a></p>'
 
     def further_down(self):
         """Famous generals outside the first hundred, each with the last paragraph of the story, which says why."""
-        found = [self.graded[key] for key in self.world.surprises]
+        found = [x for key in self.world.surprises if (x := self.graded[key]).place > FURTHER]
         items = ''.join(
             f'<section class="why"><h2>{self.link(x.general)}</h2><p class="role">{ordinal(x.place)} of the greatest, {ordinal(x.general.place)} in battle</p>'
             f'<p>{esc(x.general.long[-1])}</p>{self.parts(x)}</section>' for x in found)
@@ -547,7 +547,7 @@ class WorldPages:
         """What the score means for this general, in a few sentences."""
         more = g.more
         same = (f'With the same armies and the same enemies, an average general would have won {about(g.expected)} of these {counted(g.battles, "battle")}.'
-                + (' Most of them were large for their time, so they count for more.' if g.worth > 1.2 else ' Most of them were small for their time, so they count for less.' if g.worth < .8 else ''))
+                + (' Most of them were large for their time or ended in a crushing victory for one side, so they count for more.' if g.worth > 1.2 else ' Most of them were small for their time or barely won, so they count for less.' if g.worth < .8 else ''))
         if g.battles == 1:
             return f'With the same armies and the same enemy, an average general would have won this battle {odds(g.expected)}. One battle says little about anybody, so the score stays close to average.'
         if g.battles < wr.NEEDED:
@@ -580,7 +580,7 @@ class WorldPages:
                 'A long career with a few defeats can bring more than a short one without any.</li>'
                 f'<li><b>{self.link(genghis)}</b> is {ordinal(genghis.place)}. He won {genghis.won} of {genghis.battles}, but the Mongols won most of their battles under other leaders too.</li>'
                 f'<li><b>{self.link(nelson)}</b> is {ordinal(nelson.place)}. British ships won most sea battles of his time, whoever was in command, and he won {nelson.won} of {nelson.battles}. '
-                'Trafalgar counts about double, but so does the failed attack on Boulogne, and the one on Tenerife counts too.</li></ul>')
+                'The Nile and Trafalgar were crushing victories and count for much more than his other fights. But he also failed on Tenerife, at Cádiz and at Boulogne.</li></ul>')
 
     def besieging(self):
         """How much it helps to be the one outside the walls."""
@@ -606,8 +606,10 @@ class WorldPages:
             'The scale was written before anybody was graded. You may well see some of them differently, and that is half the fun.</p>'
             '<p>The list has the best 200 from the ranking by battles, and others who are famous for leading armies. A total of 50 is the middle of this group.</p>'
             f'<h2>The ranking by battles</h2><p>A general’s score is the number of battles won beyond what an average general would have won in the same place. {esc(first.name)} won {first.won} of {first.battles}. '
-            f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Large battles count for more, up to twice as much as a middling one, and some of the difference was probably luck, which we take off. That leaves a score of {wr.signed(first.score)}.</p>'
+            f'With the same armies and the same enemies, an average general would have won {about(first.expected)}. Large battles and crushing victories count for more, and some of the difference was probably luck, which we take off. That leaves a score of {wr.signed(first.score)}.</p>'
             '<p>Large means large for its time. The biggest battles of an age count about double, one in the middle counts once, and the smallest hardly count. So Cannae counts almost as much as Borodino, although fewer men fought there.</p>'
+            '<p>A crushing victory counts for up to three times as much as one that was barely won, and a crushing defeat costs that much more. We compare what both sides lost: where one army was destroyed and the other hardly hurt, the victory was crushing. '
+            'Where nobody wrote down the losses, we go by how the battle is described, or count it as an ordinary victory. At sea, a gunboat counts for much less than a battleship.</p>'
             '<p>If you know baseball, this is the idea behind wins above replacement, except that we compare with an average general and not with a substitute.</p>'
             f'<h2>What goes in</h2><p>We use {counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}: field battles, sieges and sea battles. For each we need to know who won and who was in charge, at least on one side. '
             f'{s["from_wikipedia"]:,} come from Wikipedia’s articles on battles, {s["from_bodart"]:,} from a war lexicon that Gaston Bodart published in 1908.</p>'

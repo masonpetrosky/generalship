@@ -17,6 +17,7 @@ OWN_WORDS = {  # (general, name): what the passages say instead
     ('Khalid ibn al-Walid', 'Persians'): 'Sasanian', ('Ulysses S. Grant', 'United'): 'the Union', ('Ulysses S. Grant', 'Mexico'): 'Mexican–American War', ('Mehmed II', 'Rome'): 'Roman Empire', ('Nader Shah', 'Ottomans'): 'Ottoman', ('Nader Shah', 'Mughals'): 'Mughal',
     ('Maurice, Prince of Orange', 'Romans'): 'Roman tactics', ('Maurice, Prince of Orange', 'Spanish-held'): 'Spanish outposts', ('Cao Cao', 'Empire'): 'Han dynasty',
     ('Georgy Zhukov', 'First'): 'World War I', ('Nurhaci', 'Manchuria'): 'Manchu', ('Nurhaci', 'China'): 'Ming dynasty', ('Murad II', 'Kosovo'): 'the title of the article',
+    ('Selim I', 'Persians'): 'Safavid', ('John Churchill, 1st Duke of Marlborough', 'Bavarians'): 'the Elector of Bavaria',
     ('George S. Patton', 'First'): 'World War I', ('George S. Patton', 'American'): 'U.S.', ('George S. Patton', 'Nazis'): 'Nazi Party members', ('George S. Patton', 'Jewish'): 'Jews',
     ('Erich von Manstein', 'French'): 'the invasion of France', ('Heinz Guderian', 'First'): 'World War I', ('Võ Nguyên Giáp', 'United'): 'U.S. withdrawal', ('Võ Nguyên Giáp', 'States'): 'U.S. withdrawal',
     ('Attila', 'Visigoths'): 'the Visigoth king', ('Pyrrhus of Epirus', 'Sicilians'): 'Sicilian cities', ('Joan of Arc', 'Frenchmen'): 'French allies of the English',
@@ -36,7 +37,7 @@ def names(text):
 class Stories(unittest.TestCase):
     maxDiff = None
     file, least = STORIES, (150, 450)
-    passages_files: tuple[str, ...] = (PASSAGES, 'data/raw/wikipedia-2026-12-23/more-story-passages.jsonl.gz')
+    passages_files: tuple[str, ...] = (PASSAGES, 'data/raw/wikipedia-2026-12-23/more-story-passages.jsonl.gz', 'data/raw/wikipedia-2026-12-23/later-story-passages.jsonl.gz')
 
     @classmethod
     def setUpClass(cls):
@@ -45,8 +46,8 @@ class Stories(unittest.TestCase):
         for path in cls.passages_files:
             with gzip.open(ROOT / path, 'rt', encoding='utf-8') as lines:
                 own = {t['title']: t['passages'] for t in map(json.loads, lines)}
-            assert not cls.passages.keys() & own.keys(), path
-            cls.passages |= own
+            for title, more in own.items():  # an article in a later file goes on where the earlier one stopped
+                cls.passages[title] = cls.passages.get(title, []) + more
         cls.people = json.loads((ROOT / 'data/world/people-v1.json').read_text(encoding='utf-8'))['people']
 
     def behind(self, paragraph):
@@ -107,7 +108,7 @@ class Surprises(Stories):
         self.assertEqual(len(self.stories), 25)
         self.assertFalse(self.stories.keys() & json.loads((ROOT / STORIES).read_text(encoding='utf-8'))['stories'].keys())
         for key, story in self.stories.items():
-            self.assertIn('not higher because', story[-1]['text'], key)
+            self.assertIn('high because' if key == 'Võ Nguyên Giáp' else 'not higher because', story[-1]['text'], key)  # Giáp has moved up since
 
 
 if __name__ == '__main__':

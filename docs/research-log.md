@@ -12,6 +12,23 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Crushing victories count for more, 2026-12-23
+
+The owner said that Nelson's place felt wrong and that a crushing win should not count the same as one that was barely won. Nelson was 336th of the greatest and 2,605th in battle.
+
+- **Two mistakes in his record:** he was given half of the defeat on the San Juan (1780), although John Polson led that expedition and Nelson only commanded the ships. And 25 French boats at Boulogne (1801) counted like 25 ships of the line, so that failed raid weighed almost as much as Trafalgar.
+- **A weakness of the model:** the size of a battle counted only when the points were added up. When the model worked out how good somebody was, Trafalgar said no more than a skirmish. A bonus for crushing victories in the old place would even have hurt a general with a rating below average, because the
+  score multiplies the rating. So the weight now counts in both places.
+- **The rule:** size times margin, 0.5 to 1.5, from the losses of both sides. It is in [the method](world-ranking-v1.md) and was written there before the first run. Nothing in it was changed after the places were known. The short check run after the calculation was made longer, because the wider spread made short runs too noisy.
+- **What was read:** the introductions of 1,501 battles of graded generals without the losses of both sides (314 fetched for this), and then 96 battles of people near place 200. 16 more leaders and one result (the Iron Gate, 1442) were corrected. Sizes from Bodart's lexicon were left as they are where an article gives others.
+- **Nelson** is now 189th of the greatest and 770th in battle. He still has four defeats, and British ships won most sea battles without him.
+- **The first place:** Julius Caesar passed Napoleon by less than a tenth of a point. Napoleon still leads by far in battle, but the points for battles level off at the top, so a longer lead there adds little. The two are as good as equal.
+- **First 25:** Selim I, Cyrus and Nurhaci came in, and Toyotomi Hideyoshi, Ibn Saud and Stephen the Great went out. Selim, Cyrus, Marlborough (26th) and Scipio (28th) got longer stories, checked against saved sentences by a second agent. Võ Nguyên Giáp rose from 245 to 71 and left the page "Where is Hannibal?".
+- **New grades:** Menshikov, Deng Hua, Liman von Sanders, Spinola, Franz von Mercy, Reşid Mehmed Pasha, Josip Jelačić and Xu Shiyou, each graded by two agents that saw no other grades. No grade given earlier was changed.
+- **Hidden battles:** log loss 0.6041 after 0.6039. The new weights do not predict better. They are a choice about what a win is worth.
+- **Limits:** losses in old tables are as unreliable as army sizes. 3,351 decided battles say nothing about losses and count as ordinary victories, and most battles of generals without a grade were not read for this.
+- This work was checked by its author and by agents of the same model, not reviewed by anybody else.
+
 ## Where is Hannibal? 25 famous generals further down, 2026-12-23
 
 Many readers will look for Hannibal, Lee, Nelson or Rommel near the top and not find them. The owner agreed to check their battles, write their stories and explain their places on a page of its own.

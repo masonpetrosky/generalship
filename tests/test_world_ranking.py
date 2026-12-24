@@ -215,8 +215,8 @@ class Sentences(unittest.TestCase):
         self.assertIn('That makes this record an average one.', plain)
 
     def test_large_and_small_battles_are_explained(self):
-        self.assertIn('Most of them were large for their time, so they count for more.', self.say(20, 5, 14, 7, 2, 12, worth=1.6))
-        self.assertIn('Most of them were small for their time, so they count for less.', self.say(20, 5, 14, 2, .2, 4, worth=.5))
+        self.assertIn('Most of them were large for their time or ended in a crushing victory for one side, so they count for more.', self.say(20, 5, 14, 7, 2, 12, worth=1.6))
+        self.assertIn('Most of them were small for their time or barely won, so they count for less.', self.say(20, 5, 14, 2, .2, 4, worth=.5))
         self.assertNotIn('for their time', self.say(20, 5, 14, 4, 1, 7))
 
     def test_the_range_of_places_is_worked_out_from_the_draws(self):

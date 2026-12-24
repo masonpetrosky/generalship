@@ -95,9 +95,11 @@ class SiteTests(unittest.TestCase):
         page, world = (self.out / 'where-is-hannibal.html').read_text(encoding='utf-8'), wr.load(ROOT)
         places = {x.key: x.place for x in gg.load(ROOT, world)}
         by_key = {g.key: g for g in world.generals}
-        self.assertEqual(re.findall(r'<h2><a href="generals/([^"]+)\.html">', page), [by_key[k].slug for k in world.surprises])
-        for key in world.surprises:
-            self.assertGreater(places[key], 100, key)  # else the page is wrong about them
+        further = [key for key in world.surprises if places[key] > 100]
+        self.assertGreater(len(further), 20)
+        self.assertEqual(re.findall(r'<h2><a href="generals/([^"]+)\.html">', page), [by_key[k].slug for k in further])
+        for key in further:
+            self.assertIn('not higher because', by_key[key].long[-1])
             self.assertIn(f'<p>{html.escape(by_key[key].long[-1])}</p>', page)
         for name in ('index.html', 'greatest.html'):
             self.assertIn('href="where-is-hannibal.html"', (self.out / name).read_text(encoding='utf-8'))

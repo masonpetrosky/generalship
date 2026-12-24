@@ -6,7 +6,8 @@ who was in charge.
 How much each of these counts is worked out from the battles themselves.
 For the score of a general, the army is judged only by how it did under others up to the general's last battle. So nobody
 loses credit to an army for its victories under that same general, or for what heirs did with it later.
-A large battle adds more to the score than a small one: up to twice as much, compared with the other battles of its time.
+A large battle counts for more than a small one, and a crushing victory for more than one that was barely won. That goes for
+how good somebody seems to be and for the score. It also goes for the side that lost.
 Everybody in charge at least three times gets a place. So does everybody the owner asked for and everybody famous, if they
 were in charge at all. Famous means an article in at least FAMOUS language editions of Wikipedia.
 `--run` estimates all of this by random draws and saves the result, `--write` rewrites the list, and the default action
@@ -30,7 +31,6 @@ from urllib.parse import quote
 
 from . import army_sizes
 from . import bodart_common as bc
-from .bodart_spreads import polya_gamma
 from .parallel import pmap
 from .sources import digest, read_json
 from .wikitext import fold
@@ -54,6 +54,7 @@ FIXED = ('size', 'role')  # what an army twice as large and being the besieger a
 KINDS = ('land', 'siege', 'sea')
 EARLIER = {'Britain': (1707, 'England'), 'Austria': (1648, 'Holy Roman Empire'), 'Germany': (1871, 'Prussia'), 'Italy': (1861, 'Savoy and Sardinia'), 'Iran': (1935, 'Persia'), 'North Vietnam': (1955, 'Viet Minh')}
 START = {'size': 2.0, 'role': 2.0, 'nation': 0.7, 'time': 0.5, 'person': 0.8}  # the first two stay as they are and leave those weights wide open
+LIGHTEST = 0.02  # no battle counts for less
 WIDEST = 3.0  # before seeing the data, every spread between 0 and this is taken to be equally likely
 CHAINS, SWEEPS, DROP, THIN = 8, 3000, 500, 10
 JUDGE = 5  # every so many draws the scores are worked out, which takes longer than a draw
@@ -72,6 +73,7 @@ class Side(NamedTuple):
     size: float | None
     also: tuple = ()  # others who fought there under them
     guessed: bool = False  # the size is an estimate of ours
+    line: float | None = None  # a fleet counted in ships of the line
 
 
 class Battle(NamedTuple):
@@ -87,6 +89,7 @@ class Battle(NamedTuple):
     page: str  # Wikipedia article, if there is one
     war: str = ''
     besieger: str = ''  # a or b; empty if it was no siege or if nobody knows
+    margin: float = 1.0  # how clear the victory was, from 0.5 to 1.5
 
 
 def favour(weight):
@@ -104,8 +107,8 @@ def read_battles(root):
     with (Path(root) / BATTLES).open(encoding='utf-8', newline='') as f:
         for r in csv.DictReader(f):
             a, b = (Side(r[f'nation_{s}'], tuple(p if p != UNKNOWN else UNKNOWN + r['id'] + s for p in r[f'commander_{s}'].split(' | ')), float(r[f'size_{s}']) if r[f'size_{s}'] else None,
-                         tuple(p for p in r[f'also_{s}'].split(' | ') if p), r[f'basis_{s}'] in army_sizes.GUESSED) for s in 'ab')
-            out.append(Battle(r['id'], r['battle'], int(r['year']), r['kind'], a, b, r['unit'], r['result'], r['source'], r['page'], r['war'], r['besieger']))
+                         tuple(p for p in r[f'also_{s}'].split(' | ') if p), r[f'basis_{s}'] in army_sizes.GUESSED, float(r[f'line_{s}']) if r[f'line_{s}'] else None) for s in 'ab')
+            out.append(Battle(r['id'], r['battle'], int(r['year']), r['kind'], a, b, r['unit'], r['result'], r['source'], r['page'], r['war'], r['besieger'], float(r['margin'])))
     return out
 
 
@@ -122,7 +125,12 @@ def larger(battle):
     if not battle.a.size or not battle.b.size or battle.year < army_sizes.OLD:
         return None
     group = 'lexicon' if battle.source != 'wikipedia' else 'estimated' if guessed(battle) else battle.kind
-    return group, max(-LIMIT, min(LIMIT, math.log(battle.a.size / battle.b.size)))
+    return group, max(-LIMIT, min(LIMIT, math.log(power(battle.a) / power(battle.b))))
+
+
+def power(side):
+    """The size of an army, or of a fleet in ships of the line."""
+    return side.line or side.size or 0
 
 
 def guessed(battle):
@@ -133,12 +141,30 @@ def importance(battles):
     """How much each battle counts: from nearly 0 for the smallest of its time to nearly 2 for the largest, 1 for one in the middle."""
     def group(b):
         return bisect.bisect(TIMES, b.year), b.unit
-    both, sizes = [(b.a.size or 0) + (b.b.size or 0) for b in battles], defaultdict(list)
+    both, sizes = [power(b.a) + power(b.b) for b in battles], defaultdict(list)
     for b, size in zip(battles, both):
         sizes[group(b)].append(size)
     for values in sizes.values():
         values.sort()
     return [(bisect.bisect_left(own, size) + bisect.bisect_right(own, size)) / len(own) for own, size in ((sizes[group(b)], size) for b, size in zip(battles, both))]
+
+
+def weights(battles):
+    """What each battle tells about those in charge and adds to their scores: its size times how clear the victory was. 2 counts like two battles of weight 1."""
+    return [max(LIGHTEST, size * b.margin) for b, size in zip(battles, importance(battles))]
+
+
+def helper(weight, z, rng):
+    """A draw close to the Polya-Gamma distribution PG(weight, z): a gamma distribution with the same mean and spread.
+
+    The exact one takes far longer for weights that are not whole numbers. Every unknown adds up many of these draws or stays near its start, so the difference hardly shows."""
+    z = abs(z)
+    if z < 0.01:
+        mean, variance = weight / 4, weight / 24
+    else:
+        t = math.tanh(z / 2)
+        mean, variance = weight * t / (2 * z), weight * (2 * t - z * (1 - t * t)) / (4 * z ** 3)
+    return rng.gammavariate(mean * mean / variance, variance / mean)
 
 
 def attack(battle):
@@ -165,7 +191,7 @@ class Model:
         for n, row in enumerate(self.rows):
             for i, v in row:
                 self.touch[i].append((n, v))
-        self.kinds, self.worth = [b.kind for b in battles], importance(battles)
+        self.kinds, self.worth = [b.kind for b in battles], weights(battles)
         side = [[(self.index['nation', self.names[i][0]], i, v) for i, v in row if self.part[i] == 'time'] if {'nation', 'time'} <= {*parts} else [] for row in self.rows]
         self.sides = side  # for each battle: both nations, with their part for that quarter century
         self.periods = defaultdict(list)
@@ -255,11 +281,11 @@ def chain(job, model):
     n = len(model.names)
     x, eta, spread = [0.0] * n, [0.0] * len(model.rows), dict(START)
     member = {k: [i for i in range(n) if model.part[i] == k] for k in PARTS}
-    kappa = [y - 0.5 for y in model.points]
+    kappa = [w * (y - 0.5) for w, y in zip(model.worth, model.points)]
     rating, expected, gained, hidden = [0.0] * n, defaultdict(float), defaultdict(float), [0.0] * len(model.hidden)
     spreads, draws, kept, judged = [], [], 0, 0
     for t in range(sweeps):
-        weight = [polya_gamma(z, rng) for z in eta]
+        weight = [helper(w, z, rng) for w, z in zip(model.worth, eta)]
         prior = {k: s ** -2 for k, s in spread.items()}
         for i, touch in enumerate(model.touch):
             old, precision, total = x[i], prior[model.part[i]], 0.0
@@ -434,7 +460,7 @@ def load(root):
     def named(keys):
         return [(p, 'unknown' if p.startswith(UNKNOWN) else people.get(p, {}).get('name') or plain_name(p)) for p in keys]
     own, below = defaultdict(list), defaultdict(list)
-    worth = dict(zip(battles, importance(list(battles.values()))))
+    worth = dict(zip(battles, weights(list(battles.values()))))
     for b in sorted(battles.values(), key=lambda b: (b.year, battles_order(b))):
         for side, other, letter in ((b.a, b.b, 'a'), (b.b, b.a, 'b')):
             outcome = 'undecided' if b.result == 'draw' else 'won' if b.result == letter else 'lost'
@@ -596,7 +622,7 @@ def main(argv=None):
         if args.write:
             (root / path).write_text(text, encoding='utf-8')
         require((root / path).read_text(encoding='utf-8') == text, 'out of date: ' + path)
-    short = estimate(read_battles(root), welcome(root), chains=4, sweeps=260, drop=60, seed=7)
+    short = estimate(read_battles(root), welcome(root), chains=8, sweeps=500, drop=150, seed=7)
     gaps = sorted(abs(short['people'][p]['score'] - r['score']) / (0.25 + 0.05 * abs(r['score'])) for p, r in saved['people'].items())
     require(short['people'].keys() == saved['people'].keys() and short['others'].keys() == saved['others'].keys(), 'the saved result has other people in it')
     require(gaps[-1] < 3 and gaps[len(gaps) // 2] < 0.5, f'a new short run disagrees with the saved result: {gaps[-1]:.1f}')
