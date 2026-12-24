@@ -27,6 +27,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
   since 2026-12-23. The first 25 have a longer story on their pages, checked sentence by sentence against saved passages. A newcomer to the first 25 needs one too. So do 25 famous
   generals who are not in the first 100, and the page "Where is Hannibal?" collects the reasons.
 - **The great rivals:** a page since 2026-12-23 with 14 famous pairs and everybody among the greatest who met at least three times.
+- **Compare two generals:** a page since 2026-12-23 that puts any two of the 2,645 side by side.
 - **The ranking by battles (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,645` generals and
   admirals from `14,732` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.

@@ -12,6 +12,11 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Compare two generals, 2026-12-23
+
+The owner asked for a page that puts any two generals side by side: `compare.html`, made by `generalship/world_compare.py`. It shows the numbers that are already on their own pages, and the battles they fought against or beside each other.
+"Best wins" are those that brought most to the score (weight times the chance that an average general would have failed), "worst defeats" those that cost most. No new data and no change to any score.
+
 ## The great rivals, 2026-12-23
 
 The owner asked for a page about generals who fought each other. It uses the battles as they are and changes no score.

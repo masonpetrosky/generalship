@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 from . import greatest as gg
 from . import rivals as rv
+from . import world_compare as cp
 from . import world_ranking as wr
 
 # Alegreya for titles and names, Alegreya Sans for the rest. The files are our own copies, so every reader sees the same
@@ -464,7 +465,7 @@ class WorldPages:
 
     def build(self):
         shutil.copytree(FONTS, self.site.out / 'fonts')
-        (self.site.out / 'generals.css').write_text(CSS.lstrip(), encoding='utf-8')
+        (self.site.out / 'generals.css').write_text(CSS.lstrip() + cp.CSS.lstrip(), encoding='utf-8')
         (self.site.out / 'generals.js').write_text(LIST_JS.lstrip(), encoding='utf-8')
         (self.site.out / 'greatest.js').write_text(GREAT_JS.lstrip().replace('@OURS@', str([round(100 * w) for w in gg.WEIGHTS.values()])), encoding='utf-8')
         (self.site.out / 'others.js').write_text(FEW_JS.lstrip(), encoding='utf-8')
@@ -472,6 +473,7 @@ class WorldPages:
         self.great()
         self.further_down()
         self.rivals()
+        self.compare()
         self.everyone()
         self.others()
         for g in self.generals:
@@ -495,7 +497,7 @@ class WorldPages:
             f'<main class="wrap"><h2>The top {HOME}</h2><p>{self.THREE}</p>{self.GREAT_HEAD}<ol class="list great">' + ''.join(map(self.great_row, self.greatest[:HOME])) + '</ol>'
             f'<p><a href="greatest.html">See all {len(self.greatest)}</a></p>'
             f'{self.where()}'
-            f'<h2>The great rivals</h2><p>Caesar against Pompey, Grant against Lee, Montgomery against Rommel: <a href="rivals.html">who came out ahead when they met?</a></p>'
+            f'<h2>The great rivals</h2><p>Caesar against Pompey, Grant against Lee, Montgomery against Rommel: <a href="rivals.html">who came out ahead when they met?</a></p><p>Or <a href="compare.html">pick any two generals</a> and see them side by side.</p>'
             f'<h2>The greatest of each age</h2><div class="ages">{ages}</div>'
             f'<h2>The best in battle</h2><p>Forget the wars and the empires: who won more battles than anybody would have expected? This ranking covers {len(self.generals):,} generals and '
             f'{counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p><div class="ages">{kinds}</div></main>')
@@ -530,7 +532,7 @@ class WorldPages:
             for (part, label), w in zip((('battles', 'Battles'), ('wars', 'Wars'), ('change', 'What changed')), ours, strict=True))
         body = (
             f'<main class="wrap plain"><h1>The greatest generals</h1><p>{self.THREE}</p>'
-            f'{self.where()}<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p>'
+            f'{self.where()}<p>Somebody is missing? <a href="ranking.html">The ranking by battles alone</a> has {len(self.generals):,} generals.</p><p>Who of two was better? <a href="compare.html">Compare them</a>.</p>'
             '<div class="ask" hidden><h2 id="yours">What counts most for you?</h2><p>Move the sliders and the list follows.</p></div>'
             f'<div class="quick" hidden>{quick}<button type="button" id="copy">Copy link to this list</button><input class="link" id="link" readonly hidden aria-label="Link to this list"></div>'
             f'<div class="weigh" role="group" aria-labelledby="yours" hidden>{sliders}<p class="top3"></p></div>'
@@ -595,6 +597,26 @@ class WorldPages:
             'We count only battles, not whole wars, so whoever won most of them did not always win in the end. Where allies shared the command, a battle counts for each of them, but two who never met alone are left out.</p>'
             '<ol class="list pairs">' + ''.join(map(line, self.pairs)) + '</ol></main>')
         self.write('rivals.html', 'The great rivals: generals who fought each other', f'From {self.duels[0].first.name} and {self.duels[0].second.name} to {self.duels[-1].first.name} and {self.duels[-1].second.name}: who came out ahead?', body)
+
+    def compare(self):
+        """Any two generals next to each other."""
+        found = cp.data(self.world, self.graded, (ordinal, year, years, listed, odds, search_words))
+        (self.site.out / 'compare-data.js').write_text(cp.script(found), encoding='utf-8')
+        (self.site.out / 'compare.js').write_text(cp.JS.lstrip().replace('@FIRST@', str(list(cp.FIRST))), encoding='utf-8')
+        names = {g.slug: g.name for g in self.generals}
+        ideas = ''.join(f'<li><a href="compare.html?a={a}&amp;b={b}">{esc(names[a])} or {esc(names[b])}?</a></li>' for a, b in cp.IDEAS)
+
+        def box(which, label):
+            return (f'<div class="box"><label for="{which}">{label}</label><input id="{which}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="list-{which}" autocomplete="off" spellcheck="false">'
+                    f'<ul id="list-{which}" role="listbox" aria-label="{label}" hidden></ul></div>')
+        body = (
+            f'<main class="wrap plain"><h1>Compare two generals</h1><p>Pick any two of our {len(self.generals):,} generals. Type a name or a country.</p>'
+            '<noscript><p>This page needs JavaScript. Without it, <a href="ranking.html">the ranking</a> leads to a page for every general.</p></noscript>'
+            f'<div class="pick" hidden>{box("a", "First general")}<button id="swap" type="button">Swap</button>{box("b", "Second general")}</div>'
+            '<ul class="ideas"><li class="extra" hidden><button id="met" type="button">Surprise me: two who fought each other</button></li><li class="extra" hidden><button id="copy" type="button">Copy link</button></li></ul>'
+            '<div class="quick"><input class="link" id="link" readonly hidden aria-label="Link to this comparison"></div><div id="out"></div>'
+            f'<h2>Or try these</h2><ul class="ideas">{ideas}</ul></main>')
+        self.write('compare.html', 'Compare two generals', f'Any two of {len(self.generals):,} generals side by side: their battles, their wars, what they changed, and who won when they met.', body, scripts=('compare-data.js', 'compare.js'))
 
     def rival(self, g):
         """The way from a general to the rivals."""
@@ -683,6 +705,7 @@ class WorldPages:
             f'<ul class="years">{timeline}</ul>{self.rival(g)}{self.feats(g)}'
             f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th><th class="n">Own side</th><th class="n">Enemy</th></tr></thead><tbody>{rows}</tbody></table></div>'
             + ('<p class="soft">“About” means that we found no number, so this is our own estimate.</p>' if guessed else '') + self.below(g)
+            + f'<p><a href="../compare.html?a={g.slug}">Compare {esc(g.name)} with somebody else</a></p>'
             + (f'<p><a href="{esc(wr.article(g.key))}">Read more about {esc(g.name)} on Wikipedia</a></p>' if g.linked else '')
             + '<nav class="next" aria-label="Neighbours in the ranking">'
             + (f'<span>{ordinal(before.place)}: {self.link(before, "../")}</span>' if before else '<span></span>')

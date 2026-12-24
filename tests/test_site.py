@@ -2,6 +2,7 @@
 
 import csv
 import html
+import json
 import re
 import tempfile
 import unittest
@@ -12,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 from generalship import greatest as gg
 from generalship import rivals as rv
+from generalship import world_compare as cp
 from generalship import world_ranking as wr
 from generalship.site import build_site, markdown, slug
 from generalship.sources import read_json
@@ -153,6 +155,35 @@ class SiteTests(unittest.TestCase):
                 link = re.findall(r'rivals\.html#([^"]+)"', (self.out / f'generals/{g.slug}.html').read_text(encoding='utf-8'))
                 self.assertTrue(link and all(f'id="{x}"' in page for x in link), g.name)
 
+    def test_any_two_generals_can_be_compared(self):
+        page, script, world = (self.out / 'compare.html').read_text(encoding='utf-8'), (self.out / 'compare.js').read_text(encoding='utf-8'), wr.load(ROOT)
+        found = json.loads((self.out / 'compare-data.js').read_text(encoding='utf-8').removeprefix('const GENERALS = ').rstrip().removesuffix(';'))
+        greatest, by_slug = gg.load(ROOT, world), {g.slug: g for g in world.generals}
+        rows = found['g']
+        self.assertEqual({r['s'] for r in rows}, {*by_slug})
+        self.assertEqual([r['n'] for r in rows[:len(greatest)]], [x.general.name for x in greatest])  # the script says who is ahead by this order
+        self.assertFalse(any(r['g'] for r in rows[len(greatest):]))
+        for x, r in zip(greatest, rows):
+            self.assertEqual(r['g'][1:], [f'{x.total:.0f}', gg.points(x.battles), gg.points(x.wars), gg.points(x.change)])
+        for r in rows:
+            g = by_slug[r['s']]
+            self.assertEqual((r['p'], r['v'], [r['f'].count(c) for c in 'wld'], sum(r['k'])), (g.place, wr.signed(g.score), [g.won, g.lost, g.drawn], g.battles), g.name)
+        number = {r['s']: i for i, r in enumerate(rows)}
+        for p in rv.often(greatest):  # the page of the rivals counts them in another way
+            i, j = number[p.first.slug], number[p.second.slug]
+            results = [x[2] for x in found['met'][f'{min(i, j)}-{max(i, j)}']]
+            self.assertEqual([results.count(c) for c in ('wld' if i < j else 'lwd')], [p.won, p.lost, p.drawn], (p.first.name, p.second.name))
+        i, j = sorted((number['duke-of-wellington'], number['gebhard-leberecht-von-blucher']))
+        self.assertIn(['Battle of Waterloo', '1815', 'w'], found['side'][f'{i}-{j}'])
+        for a, b in (*cp.IDEAS, cp.FIRST):
+            self.assertTrue({a, b} <= {*by_slug})
+        for name in set(re.findall(r"\$\('([\w-]+)'\)", script)):
+            self.assertIn(f'id="{name}"', page)
+        self.assertIn('<script src="compare-data.js" defer></script><script src="compare.js" defer></script>', page)
+        for path in ('index.html', 'greatest.html'):
+            self.assertIn('href="compare.html"', (self.out / path).read_text(encoding='utf-8'))
+        self.assertIn('href="../compare.html?a=hannibal"', (self.out / 'generals/hannibal.html').read_text(encoding='utf-8'))
+
     def test_every_general_has_a_place_a_description_and_a_page(self):
         page, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), wr.load(ROOT)
         self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [g.slug for g in world.generals])
@@ -191,7 +222,7 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
-        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'where-is-hannibal.html', self.out / 'rivals.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
+        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'where-is-hannibal.html', self.out / 'rivals.html', self.out / 'compare.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
             text = html.unescape(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8')))
             self.assertEqual(research.findall(text), [], path.name)
 
