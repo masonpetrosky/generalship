@@ -23,7 +23,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 
 ### Current state (2026-12-23)
 
-- **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 497 generals by battles (40%), wars (35%) and what changed (25%). First on the website
+- **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 497 generals by battles (40%), wars (35%) and what changed (25%). Everybody was graded again on 2026-12-23 with clearer rules about odds, a general's own share and copied methods (`grades-v2.json`). First on the website
   since 2026-12-23. The first 25 have a longer story on their pages, checked sentence by sentence against saved passages. A newcomer to the first 25 needs one too. So do 25 famous
   generals who are not in the first 100, and the page "Where is Hannibal?" collects the reasons.
 - **The ranking by battles (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,664` generals and

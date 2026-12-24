@@ -9,7 +9,7 @@ bytes, rights and dependence metadata.
 
 From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
 
-- `famous-battle-introductions.jsonl.gz` (111,795 bytes): the introductions of 266 articles about battles of these people and of a few who came into the first 200 through the corrections and of a few who came into the first 200 through the corrections and of a few who came into the first 200 through the corrections, each with its revision number. Where a decision rests on something further
+- `famous-battle-introductions.jsonl.gz` (111,795 bytes): the introductions of 266 articles about battles of these people and of a few who came into the first 200 through the corrections, each with its revision number. Where a decision rests on something further
   down or on the article about a person, those sentences are there too (68 texts).
 - `famous-story-passages.jsonl.gz` (49,958 bytes): 644 passages of one to a few sentences from 61 articles about these people and their battles. [`data/world/surprises-v1.json`](../data/world/surprises-v1.json)
   says which of them each paragraph of a story rests on.
@@ -17,6 +17,7 @@ From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-2
 - `margin-introductions.jsonl.gz` (73,589 bytes): introductions of 314 articles about battles, read to say how clear the victory was where the table does not give both sides' losses. The verdicts are in `data/world/margins-v1.json`.
 - `newcomer-battle-introductions.jsonl.gz` (26,745 bytes): introductions of 96 battles of people who came near place 200 afterwards, some with the sentences behind a correction.
 - `later-story-passages.jsonl.gz` (12,803 bytes): 145 passages from 14 articles for the stories of Selim I, Cyrus the Great, Marlborough and Scipio Africanus.
+- `hannibal-story-passages.jsonl.gz` (307 bytes): 3 passages from 2 articles for the new last paragraph of the story of Hannibal.
 
 The table of the siege of Savannah in 1864 was already saved but names no sides, so its sides, leaders and winner were set by hand from the text. Hashes are in `data/world/sources.json`.
 

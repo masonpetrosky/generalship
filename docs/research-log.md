@@ -12,6 +12,21 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## Was it Hannibal's fault? Everybody graded again, 2026-12-23
+
+The owner found Hannibal too low (371st of the greatest) and asked whether he can be blamed for losing the war, whether anybody would have won it or Zama, and what became of Cannae.
+
+- **What was wrong:** the graders gave the full price for a lost war although the scale asks for the odds, charged the same defeat again under what changed, and left out the methods that others copied. 66 people were below zero on both grades.
+- **What was done:** the scale was made clearer for winners and losers alike and committed (`a9471b9`) before any new grade. Then all 497 people were graded again by ten agents, two for each person, in two random orders and without the old grades, the places or the reason. Grading only the low ones
+  again would have pushed them up by itself. Nothing was changed after the places were known.
+- **Agreement:** at most one point apart for 467 people on wars (407 before) and 473 on what changed (432 before). 13 were settled by another agent.
+- **Hannibal:** wars −4.5 to −1.5, what changed −4 to +2, place 371 to 237. He stays behind Scipio (28 to 40) because the war he began was lost.
+- **Others:** Robert E. Lee 349 to 226, Nathan Bedford Forrest 265 to 147, Manstein 223 to 127. Murat fell from 234 to 361. Prince Eugene rose from 10 to 5.
+- **The first place:** Napoleon passed Julius Caesar again, 77.3 to 75.9, because both graders gave the wars of Napoleon a 9 for what they changed (7 before). The first 25 are the same people as before, in another order.
+- **Zama:** the text said that Hannibal fell in battle because Zama was a crushing defeat. That had not been tested and is wrong. With Zama as an ordinary defeat he has 8.82 points instead of 8.85, without Zama 9.42, and he is 14th each time. The model gives an average general in his place 7 chances in 100. With Cannae as an
+  ordinary win he would have 8.56.
+- **Limits:** the graders are the same model as the author, and the new rules were written after a complaint about one person. This work was checked by its author and by agents of the same model, not reviewed by anybody else.
+
 ## Crushing victories count for more, 2026-12-23
 
 The owner said that Nelson's place felt wrong and that a crushing win should not count the same as one that was barely won. Nelson was 336th of the greatest and 2,605th in battle.

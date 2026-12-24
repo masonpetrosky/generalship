@@ -1,6 +1,6 @@
 # Generalship
 
-**Who was the greatest general in history?** By our count, Julius Caesar, a hair ahead of Napoleon.
+**Who was the greatest general in history?** By our count, Napoleon, just ahead of Julius Caesar.
 
 **[See the 497 greatest generals](https://masonpetrosky.github.io/generalship/greatest.html)**, or [the ranking of 2,664 by battles alone](https://masonpetrosky.github.io/generalship/ranking.html).
 Every general has a page that says who that was, with all battles and the hardest wins.
@@ -9,31 +9,31 @@ Looking for Hannibal, Nelson or Rommel? [Why 24 famous generals are not higher](
 
 | Place | General | Why | Total | Battles | Wars | What changed |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | Julius Caesar | Conquered Gaul, won the civil war and opened the way from republic to empire. | 75 | 7 | 10 | 10 |
-| 2 | Napoleon | Beat five coalitions and remade Europe, then lost it all in Russia, Spain and at Waterloo. | 75 | 9 | 8 | 7 |
-| 3 | Mehmed the Conqueror | Took Constantinople, ended Byzantium and made the Ottomans the great power of the Balkans. | 74 | 8 | 9 | 9 |
-| 4 | Timur (Tamerlane) | Never lost a war and shattered the Ottomans, the Golden Horde and Delhi, but built little that lasted. | 72 | 8 | 9 | 6 |
-| 5 | Ulysses S. Grant | Split the Confederacy at Vicksburg, then planned and won the war that kept the United States together. | 72 | 7 | 9 | 8 |
-| 6 | Frederick the Great | Held out against three great powers and made Prussia one of them. | 72 | 8 | 8 | 8 |
-| 7 | Mustafa Kemal Atatürk | Beat the Greek invasion and founded modern Turkey out of a defeated empire. | 72 | 7 | 9 | 9 |
-| 8 | Alexander the Great | Destroyed the Persian Empire in a few years and carried Greek rule as far as India. | 71 | 6 | 10 | 10 |
-| 9 | Khalid ibn al-Walid | Broke Byzantine and Persian armies and opened the Near East to the Arab conquest. | 71 | 6 | 9 | 9 |
-| 10 | Prince Eugene of Savoy | Broke the Ottoman hold on Hungary and made Austria a great power. | 71 | 8 | 8 | 7 |
-| 11 | Yi Sun-sin | Cut the Japanese supply lines at sea and so saved Korea. | 71 | 8 | 8 | 7 |
-| 12 | Duke of Wellington | Drove the French out of Portugal and Spain and ended Napoleon’s rule at Waterloo. | 70 | 7 | 9 | 7 |
-| 13 | Georgy Zhukov | Stopped the Germans at Moscow and led the way to Berlin. | 70 | 6 | 9 | 8 |
-| 14 | Ahmad Shah Durrani | Founded Afghanistan and broke the Marathas at Panipat, but could not hold the Punjab. | 70 | 8 | 8 | 7 |
-| 15 | Nader Shah | Saved Persia from collapse and sacked Delhi, but his empire fell apart when he died. | 69 | 8 | 9 | 4 |
-| 16 | Constantine the Great | Beat every rival and ruled the whole Roman Empire from a new capital. | 69 | 6 | 9 | 8 |
-| 17 | Nurhaci | United the Jurchens and founded the power that would rule China for centuries. | 68 | 6 | 8 | 9 |
-| 18 | Maurice of Nassau | Cleared the Spanish from the north of the Netherlands, and Europe copied his drill. | 68 | 8 | 6 | 7 |
-| 19 | Gustavus Adolphus of Sweden | Saved the Protestant side in Germany and showed Europe a new way to fight. | 68 | 6 | 8 | 8 |
-| 20 | Selim the Grim | Conquered Syria and Egypt in two years and so doubled the Ottoman Empire. | 67 | 5 | 10 | 9 |
-| 21 | Muhammad | United Arabia, and the state he founded went on to conquer the Near East. | 67 | 5 | 9 | 10 |
-| 22 | Cao Cao | Conquered northern China and laid the ground for the Wei state, but lost the south at Red Cliffs. | 67 | 7 | 7 | 7 |
-| 23 | Murad II | Beat two crusades and put the Ottoman state back together after civil wars. | 67 | 7 | 7 | 5 |
-| 24 | Cyrus the Great | Conquered Media, Lydia and Babylon and built the largest empire the world had seen. | 66 | 4 | 10 | 10 |
-| 25 | Alexander Suvorov | Won wherever he was sent, against Ottomans, Poles and French, though Italy was soon lost again. | 66 | 7 | 7 | 5 |
+| 1 | Napoleon | Beat five coalitions and remade Europe, then lost it all in Russia, Spain and at Waterloo. | 77 | 9 | 8 | 9 |
+| 2 | Julius Caesar | Conquered Gaul, won the civil war and opened the way from republic to empire. | 76 | 7 | 10 | 10 |
+| 3 | Timur (Tamerlane) | Never lost a war and shattered the Ottomans, the Golden Horde and Delhi, but built little that lasted. | 76 | 8 | 10 | 7 |
+| 4 | Mehmed the Conqueror | Took Constantinople, ended Byzantium and made the Ottomans the great power of the Balkans. | 76 | 8 | 9 | 9 |
+| 5 | Prince Eugene of Savoy | Broke the Ottoman hold on Hungary and made Austria a great power. | 74 | 8 | 10 | 8 |
+| 6 | Alexander the Great | Destroyed the Persian Empire in a few years and carried Greek rule as far as India. | 73 | 6 | 10 | 10 |
+| 7 | Frederick the Great | Held out against three great powers and made Prussia one of them. | 73 | 8 | 8 | 8 |
+| 8 | Khalid ibn al-Walid | Broke Byzantine and Persian armies and opened the Near East to the Arab conquest. | 72 | 6 | 9 | 9 |
+| 9 | Ulysses S. Grant | Split the Confederacy at Vicksburg, then planned and won the war that kept the United States together. | 72 | 7 | 9 | 8 |
+| 10 | Ahmad Shah Durrani | Founded Afghanistan and broke the Marathas at Panipat, but could not hold the Punjab. | 72 | 8 | 8 | 7 |
+| 11 | Nurhaci | United the Jurchens and founded the power that would rule China for centuries. | 71 | 6 | 9 | 9 |
+| 12 | Georgy Zhukov | Stopped the Germans at Moscow and led the way to Berlin. | 71 | 6 | 9 | 8 |
+| 13 | Duke of Wellington | Drove the French out of Portugal and Spain and ended Napoleon’s rule at Waterloo. | 70 | 7 | 9 | 6 |
+| 14 | Mustafa Kemal Atatürk | Beat the Greek invasion and founded modern Turkey out of a defeated empire. | 70 | 7 | 8 | 8 |
+| 15 | Constantine the Great | Beat every rival and ruled the whole Roman Empire from a new capital. | 70 | 6 | 9 | 8 |
+| 16 | Maurice of Nassau | Cleared the Spanish from the north of the Netherlands, and Europe copied his drill. | 70 | 8 | 7 | 8 |
+| 17 | Nader Shah | Saved Persia from collapse and sacked Delhi, but his empire fell apart when he died. | 70 | 8 | 9 | 4 |
+| 18 | Yi Sun-sin | Cut the Japanese supply lines at sea and so saved Korea. | 70 | 8 | 7 | 6 |
+| 19 | Gustavus Adolphus of Sweden | Saved the Protestant side in Germany and showed Europe a new way to fight. | 69 | 6 | 8 | 8 |
+| 20 | Selim the Grim | Conquered Syria and Egypt in two years and so doubled the Ottoman Empire. | 69 | 5 | 10 | 9 |
+| 21 | Alexander Suvorov | Won wherever he was sent, against Ottomans, Poles and French, though Italy was soon lost again. | 69 | 7 | 8 | 6 |
+| 22 | Cao Cao | Conquered northern China and laid the ground for the Wei state, but lost the south at Red Cliffs. | 69 | 7 | 8 | 7 |
+| 23 | Murad II | Beat two crusades and put the Ottoman state back together after civil wars. | 68 | 7 | 7 | 6 |
+| 24 | Cyrus the Great | Conquered Media, Lydia and Babylon and built the largest empire the world had seen. | 68 | 4 | 10 | 10 |
+| 25 | Muhammad | United Arabia, and the state he founded went on to conquer the Near East. | 67 | 5 | 8 | 10 |
 
 Both lists are also here as files: [the greatest](artifacts/greatest-generals.md) ([CSV](artifacts/greatest-generals.csv)) and
 [the ranking by battles](artifacts/ranking.md) ([CSV](artifacts/ranking.csv)). The website also ranks field battles, sieges and sea battles by themselves.
@@ -43,12 +43,12 @@ Both lists are also here as files: [the greatest](artifacts/greatest-generals.md
 Three things count, each from −10 to 10:
 
 - **Battles (40%):** how much better somebody did in battle than expected. This is the ranking by battles, explained below.
-- **Wars (35%):** whether the wars this person ran were won, and against what enemies.
+- **Wars (35%):** whether the wars this person ran were won, and against what odds.
 - **What changed (25%):** how large the effect was and how long it lasted, not whether it was good.
 
-The last two are judgements. The [scale](docs/greatest-generals-v1.md) was written first. Then Claude graded everybody, and separate Claude agents graded the same
-people again without seeing those grades. Where they were far apart, the case was looked at once more.
-[All the grades](data/world/grades-v1.json) are here to argue with.
+The last two are judgements. The [scale](docs/greatest-generals-v1.md) asks about the odds as well, so losing to a much stronger enemy costs less. It was written first. Then two separate Claude agents graded everybody
+without seeing each other's grades. Where they were far apart, the case was looked at once more.
+[All the grades](data/world/grades-v2.json) are here to argue with.
 
 ### The ranking by battles
 

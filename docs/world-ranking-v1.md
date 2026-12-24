@@ -122,8 +122,8 @@ people with an article in at least 50 language editions of Wikipedia.
   the two files `introductions.jsonl.gz` and `more-introductions.jsonl.gz` in `data/raw`, and on the battles. 46 people have no article, so only the table speaks for them. A test looks up every number in them. Names and facts were compared with
   the sources by a program and by reading. The other 726 have Wikipedia's own short description, slightly shortened.
 - **Longer stories.** The first 25 of [the greatest generals](greatest-generals-v1.md) have one of four paragraphs instead of the short story. So have some who were or nearly are among them, such as Ibn Saud and Marlborough. Each paragraph names the sentences it
-  rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz` `more-story-passages.jsonl.gz` and `later-story-passages.jsonl.gz`. A test looks up every number and name. 25 famous generals who were not among the first 100 have one as well, which ends with the reason
-  ([`surprises-v1.json`](../data/world/surprises-v1.json), `famous-story-passages.jsonl.gz`). They are collected on [a page of their own](https://masonpetrosky.github.io/generalship/where-is-hannibal.html), except for Võ Nguyên Giáp, who has moved up since.
+  rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz`, `more-story-passages.jsonl.gz` and `later-story-passages.jsonl.gz`. A test looks up every number and name. 25 famous generals who were not among the first 100 have one as well, which ends with the reason
+  ([`surprises-v1.json`](../data/world/surprises-v1.json), `famous-story-passages.jsonl.gz` and `hannibal-story-passages.jsonl.gz`). They are collected on [a page of their own](https://masonpetrosky.github.io/generalship/where-is-hannibal.html), except for Võ Nguyên Giáp, who has moved up since.
 - **Years of life.** From the first sentence of the article or its short description, for 2,492 of the 2,664. The others
   are people whose article does not give them there.
 
@@ -187,7 +187,7 @@ What came of it:
 - The losses give a margin for 7,818 of the 14,002 decided battles. For 1,716 only the loser's are known, for 1,117 the introduction decides, and 3,351 have a margin of 1.
 - Gaugamela has 1.49, Tsushima 1.41, the Nile 1.35, Cannae 1.27 and Trafalgar 1.26. Malplaquet has 0.65 and Boulogne (1801) 0.62.
 - The introductions were read by agents. 160 battles with known losses were mixed in without telling them. Those they called crushing have an average margin of 1.21, clear ones 1.00, narrow ones 0.83. So the words agree with the numbers, but only roughly.
-- Up in battle: Horatio Nelson 2,605 to 770, Võ Nguyên Giáp 2,532 to 251, Erich von Manstein 507 to 40, Robert E. Lee 14 to 4. Down: Walton Walker 217 to 1,593, Hannibal 5 to 14, because Zama was a crushing defeat. One of Nelson's defeats, San Juan (1780), is
+- Up in battle: Horatio Nelson 2,605 to 770, Võ Nguyên Giáp 2,532 to 251, Erich von Manstein 507 to 40, Robert E. Lee 14 to 4. Down: Walton Walker 217 to 1,593, Hannibal 5 to 14. Zama is not the reason, although this page said so at first. A test run gives him 8.85 points, 8.82 if Zama counts as an ordinary defeat and 9.42 without Zama, and he is 14th each time. His own score went up from 8.2 to 8.9, but others gained more. One of Nelson's defeats, San Juan (1780), is
   no longer his: John Polson led that expedition.
 - Most of the change comes from the weights in the estimate, not from the margins alone. Generals now seem to differ more, so the best and the worst are further from average.
 

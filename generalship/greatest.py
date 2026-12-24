@@ -1,7 +1,7 @@
 """The greatest generals: battles, wars and what changed, put together.
 
 The battle part is the score of the ranking by battles (world_ranking.py). The other two are judgements, given with a fixed scale
-(docs/greatest-generals-v1.md) and kept in data/world/grades-v1.json. This module only adds them up; it judges nobody.
+(docs/greatest-generals-v1.md) and kept in data/world/grades-v2.json. This module only adds them up; it judges nobody.
 """
 
 import argparse
@@ -15,7 +15,7 @@ from . import bodart_common as bc
 from . import world_ranking as wr
 from .sources import read_json
 
-GRADES = 'data/world/grades-v1.json'
+GRADES = 'data/world/grades-v2.json'
 REPORT = 'artifacts/greatest-generals.md'
 TABLE = 'artifacts/greatest-generals.csv'
 WEIGHTS = {'battles': 0.40, 'wars': 0.35, 'change': 0.25}

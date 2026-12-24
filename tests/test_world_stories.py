@@ -102,7 +102,7 @@ class Stories(unittest.TestCase):
 class Surprises(Stories):
     """The stories of famous names further down, which say why these people are not higher."""
     file = 'data/world/surprises-v1.json'
-    passages_files = ('data/raw/wikipedia-2026-12-23/famous-story-passages.jsonl.gz',)
+    passages_files = ('data/raw/wikipedia-2026-12-23/famous-story-passages.jsonl.gz', 'data/raw/wikipedia-2026-12-23/hannibal-story-passages.jsonl.gz')
 
     def test_the_stories_are_for_the_right_people(self):
         self.assertEqual(len(self.stories), 25)
