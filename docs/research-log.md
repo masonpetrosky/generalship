@@ -12,6 +12,14 @@ distinct from the separate reviewer; *the owner* is the project maintainer; *Ast
 2026-09-24, then Claude Opus 5.5 at `high`). *Frozen* records and campaign groups are those of the
 127-engagement 1862–1863 pilot cohort.
 
+## The great rivals, 2026-12-23
+
+The owner asked for a page about generals who fought each other. It uses the battles as they are and changes no score.
+
+- **Who met most often:** all 58 pairs among the 498 greatest with at least three meetings. Five more had three, but never one in which both commanded alone, such as Zhukov and Manstein, so they are left out. Most meetings: Napoleon and Blücher, and Sherman and Johnston, 11 each.
+- **Stories:** 14 famous pairs chosen by hand, because duels such as Scipio against Hannibal were settled in one battle. Four agents wrote them from 78 saved articles, and four others compared every sentence with the text and corrected it. The main author read them all. A test looks up numbers and names.
+- **Limits:** the table has the five fights at Kawanakajima as one battle, and the page says so. A pair can meet in fewer battles here than in books, because only battles with a clear result and known commanders are in the table.
+
 ## Double battles, misread armies and sliders, 2026-12-23
 
 The owner approved fixing the data first and then putting sliders on the page of the greatest generals. Before, single mistakes had been corrected when somebody noticed them. This time fixed rules searched the whole table, whoever led.

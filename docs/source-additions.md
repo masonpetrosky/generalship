@@ -5,6 +5,12 @@ Per-pass record of the sources registered in `data/sources.json`, moved verbatim
 sources are in [sources and provenance](sources.md); the registry is the authority for exact
 bytes, rights and dependence metadata.
 
+## Famous rivals, 2026-12-23
+
+From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:
+
+- `rival-story-passages.jsonl.gz` (14,456 bytes): 327 passages from 61 articles, on which the 14 stories in [`data/world/rivals-v1.json`](../data/world/rivals-v1.json) rest. Its hash is in `data/world/sources.json`.
+
 ## Battles and stories of 25 famous generals further down, 2026-12-23
 
 From the English Wikipedia, read on 2026-12-23, in `data/raw/wikipedia-2026-12-23/`, under the same licence as below:

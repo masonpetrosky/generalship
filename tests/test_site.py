@@ -1,5 +1,6 @@
 """The static explorer (generalship/site.py): it builds offline and every internal link and anchor resolves."""
 
+import csv
 import html
 import re
 import tempfile
@@ -10,6 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from generalship import greatest as gg
+from generalship import rivals as rv
 from generalship import world_ranking as wr
 from generalship.site import build_site, markdown, slug
 from generalship.sources import read_json
@@ -80,7 +82,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [x.general.slug for x in found[:25]])
         self.assertEqual(page.count('<li data-p='), 25)
         menu = page[page.index('<header'):page.index('</header>')]
-        self.assertEqual(re.findall(r'>([^<]+)</a>', menu), ['Generalship', 'The greatest', 'Best in battle', 'How it works'])
+        self.assertEqual(re.findall(r'>([^<]+)</a>', menu), ['Generalship', 'The greatest', 'Best in battle', 'Rivals', 'How it works'])
 
     def test_the_greatest_have_their_own_page_and_a_reason_on_each_generals_page(self):
         page, found = (self.out / 'greatest.html').read_text(encoding='utf-8'), gg.load(ROOT, wr.load(ROOT))
@@ -124,6 +126,33 @@ class SiteTests(unittest.TestCase):
         for name in ('index.html', 'greatest.html'):
             self.assertIn('href="where-is-hannibal.html"', (self.out / name).read_text(encoding='utf-8'))
 
+    def test_the_rivals_are_those_who_met_and_the_counts_are_right(self):
+        page, world = (self.out / 'rivals.html').read_text(encoding='utf-8'), wr.load(ROOT)
+        greatest = gg.load(ROOT, world)
+        pairs, duels, places = rv.often(greatest), rv.told(ROOT, world), {x.key: x.place for x in greatest}
+        with (ROOT / wr.BATTLES).open(encoding='utf-8', newline='') as f:
+            rows = [(r['commander_a'].split(' | '), r['commander_b'].split(' | '), r['result']) for r in csv.DictReader(f)]
+        met = Counter(tuple(sorted((a, b))) for one, other, _ in rows for a in one for b in other if a in places and b in places)
+        alone = {tuple(sorted((one[0], other[0]))) for one, other, _ in rows if len(one) == len(other) == 1}
+        self.assertEqual({tuple(sorted((p.first.key, p.second.key))): len(p.fights) for p in pairs}, {k: n for k, n in met.items() if n >= 3 and k in alone})
+        for p in pairs + duels:
+            a, b = p.first.key, p.second.key
+            won = sum((a in one and b in other and result == 'a') or (b in one and a in other and result == 'b') for one, other, result in rows)
+            drawn = sum(((a in one and b in other) or (b in one and a in other)) and result == 'draw' for one, other, result in rows)
+            self.assertEqual((p.won, p.drawn, p.won + p.lost + p.drawn), (won, drawn, len(p.fights)))
+            self.assertGreaterEqual(p.won, p.lost)
+            self.assertIn(p.first.name, html.unescape(page))
+        self.assertEqual(page.count('<section class="why duel"'), len(duels))
+        self.assertEqual([p.fights[0].year for p in duels], sorted(p.fights[0].year for p in duels))
+        self.assertEqual(page[page.index('<ol class="list pairs">'):].count('<details>'), len(pairs))
+        for p in duels:
+            self.assertEqual([p.first.key, p.second.key], next(s['generals'] for s in read_json(ROOT / rv.STORIES)['stories'] if {*s['generals']} == {p.first.key, p.second.key}))
+            for text in p.text:
+                self.assertIn(f'<p>{html.escape(text)}</p>', page)
+            for g in (p.first, p.second):
+                link = re.findall(r'rivals\.html#([^"]+)"', (self.out / f'generals/{g.slug}.html').read_text(encoding='utf-8'))
+                self.assertTrue(link and all(f'id="{x}"' in page for x in link), g.name)
+
     def test_every_general_has_a_place_a_description_and_a_page(self):
         page, world = (self.out / 'ranking.html').read_text(encoding='utf-8'), wr.load(ROOT)
         self.assertEqual(re.findall(r'<span class="name"><a href="generals/([^"]+)\.html">', page), [g.slug for g in world.generals])
@@ -162,7 +191,7 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_for_everyone_use_plain_words(self):
         research = re.compile(r'\bv[1-9]\b|posterior|Bayes|percentile|95%|\bnetworks?\b|\bdraws\b|cohort|dossier|\bpriors\b|\bodds\b', re.I)
-        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'where-is-hannibal.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
+        for path in (self.out / 'index.html', self.out / 'greatest.html', self.out / 'where-is-hannibal.html', self.out / 'rivals.html', self.out / 'ranking.html', self.out / 'others.html', self.out / 'how-it-works.html', self.out / 'generals/napoleon.html', self.out / 'generals/hannibal.html'):
             text = html.unescape(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8')))
             self.assertEqual(research.findall(text), [], path.name)
 

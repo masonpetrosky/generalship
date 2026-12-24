@@ -26,6 +26,7 @@ seven-dimension dossiers and unrelated interface features are not the default ne
 - **The greatest generals:** [list](../artifacts/greatest-generals.md), [how they are graded](greatest-generals-v1.md). 498 generals by battles (40%), wars (35%) and what changed (25%). Everybody was graded again on 2026-12-23 with clearer rules about odds, a general's own share and copied methods (`grades-v2.json`). First on the website
   since 2026-12-23. The first 25 have a longer story on their pages, checked sentence by sentence against saved passages. A newcomer to the first 25 needs one too. So do 25 famous
   generals who are not in the first 100, and the page "Where is Hannibal?" collects the reasons.
+- **The great rivals:** a page since 2026-12-23 with 14 famous pairs and everybody among the greatest who met at least three times.
 - **The ranking by battles (`world-ranking-v1`):** [list](../artifacts/ranking.md), [method](world-ranking-v1.md). `2,645` generals and
   admirals from `14,732` battles between 1457 BC and 2017, ordered by wins above an average general. The website shows
   the list and a page for each general with a description, the record and the battles.

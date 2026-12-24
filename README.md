@@ -7,6 +7,8 @@ Every general has a page that says who that was, with all battles and the hardes
 
 See it differently? [Move the sliders](https://masonpetrosky.github.io/generalship/greatest.html#yours) and decide yourself how much battles, wars and lasting change count.
 
+Caesar against Pompey, Grant against Lee: [the great rivals, and who came out ahead when they met](https://masonpetrosky.github.io/generalship/rivals.html).
+
 Looking for Hannibal, Nelson or Rommel? [Why 24 famous generals are not higher](https://masonpetrosky.github.io/generalship/where-is-hannibal.html).
 
 | Place | General | Why | Total | Battles | Wars | What changed |

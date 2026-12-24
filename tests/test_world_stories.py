@@ -23,6 +23,9 @@ OWN_WORDS = {  # (general, name): what the passages say instead
     ('Attila', 'Visigoths'): 'the Visigoth king', ('Pyrrhus of Epirus', 'Sicilians'): 'Sicilian cities', ('Joan of Arc', 'Frenchmen'): 'French allies of the English',
     ('William Tecumseh Sherman', 'Americans'): 'Native American warriors', ('William Tecumseh Sherman', 'South'): 'the Confederacy'}
 
+RIVAL_WORDS = {  # (first general, name): what the passages say instead
+    ('Scipio Africanus', 'Carthage'): 'Carthaginian', ('Julius Caesar', 'Rome'): 'the Roman state', ('Timur', 'Khan'): 'Urus', ('Ulysses S. Grant', 'Mexican-American'): 'Mexican–American War'}
+
 
 def numbers(text):
     return [n.replace(',', '') for n in re.findall(r'\d+(?:,\d{3})*', text)]
@@ -110,6 +113,40 @@ class Surprises(Stories):
         self.assertFalse(self.stories.keys() & json.loads((ROOT / STORIES).read_text(encoding='utf-8'))['stories'].keys())
         for key, story in self.stories.items():
             self.assertIn('high because' if key == 'Võ Nguyên Giáp' else 'not higher because', story[-1]['text'], key)  # Giáp has moved up since
+
+
+class Rivals(unittest.TestCase):
+    """The short stories of famous rivals."""
+    @classmethod
+    def setUpClass(cls):
+        cls.stories = json.loads((ROOT / 'data/world/rivals-v1.json').read_text(encoding='utf-8'))['stories']
+        with gzip.open(ROOT / 'data/raw/wikipedia-2026-12-23/rival-story-passages.jsonl.gz', 'rt', encoding='utf-8') as lines:
+            cls.passages = {t['title']: t['passages'] for t in map(json.loads, lines)}
+        cls.people = json.loads((ROOT / 'data/world/people-v1.json').read_text(encoding='utf-8'))['people']
+
+    def test_every_number_and_name_stands_in_the_passages(self):
+        checked, wrong = 0, []
+        for story in self.stories:
+            behind = [' '.join(self.passages[title][i] for title, own in p['rests_on'].items() for i in own) for p in story['story']]
+            read = ' '.join([*story['generals'], *(self.people[key]['name'] for key in story['generals']), *(title for p in story['story'] for title in p['rests_on']), *behind]).replace('’', "'")
+            for paragraph, own in zip(story['story'], behind, strict=True):
+                found = numbers(paragraph['text'])
+                wrong += [(story['generals'], n) for n in found if n not in numbers(own)]
+                named = [re.sub(r"'s?$", '', name.replace('’', "'")) for name in names(paragraph['text'])]
+                wrong += [(story['generals'], name) for name in named if name not in read and (story['generals'][0], name) not in RIVAL_WORDS]
+                checked += len(found) + len(named)
+        self.assertEqual(wrong, [])
+        self.assertGreater(checked, 150)
+
+    def test_the_stories_are_short_and_plain_and_every_passage_is_used(self):
+        used = set()
+        for story in self.stories:
+            self.assertEqual(len(story['story']), 2)
+            self.assertTrue(80 <= sum(len(p['text'].split()) for p in story['story']) <= 160, story['generals'])
+            for paragraph in story['story']:
+                self.assertFalse(re.search(r'[\[\]{}|<>*—]|https?:|==', paragraph['text']), story['generals'])
+                used |= {(title, i) for title, own in paragraph['rests_on'].items() for i in own}
+        self.assertEqual(used, {(title, i) for title, own in self.passages.items() for i in range(len(own))})
 
 
 if __name__ == '__main__':

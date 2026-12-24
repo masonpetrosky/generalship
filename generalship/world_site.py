@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from . import greatest as gg
+from . import rivals as rv
 from . import world_ranking as wr
 
 # Alegreya for titles and names, Alegreya Sans for the rest. The files are our own copies, so every reader sees the same
@@ -131,6 +132,11 @@ td.r.d i { background: linear-gradient(90deg, var(--win) 50%, transparent 50%); 
 .great li { scroll-margin-top: 220px; }
 @media (max-width: 760px) { .weigh { margin-left: -18px; margin-right: -18px; padding: 6px 18px 8px; } .weigh .one { grid-template-columns: 6.6rem minmax(0, 1fr) 2.9rem; gap: 10px; } .weigh .top3 { font-size: 1rem; margin-top: 2px; } }
 @media (max-height: 520px) { .weigh { position: static; } }
+.jump { margin: 24px 0 0; } .duel .strip { margin: 14px 0 4px; } .duel { scroll-margin-top: 12px; }
+.met { margin: 8px 0 0; padding: 0; list-style: none; columns: 330px; column-gap: 40px; } .met li { break-inside: avoid; padding: 3px 0; line-height: 1.35; } .met span { color: var(--soft); }
+.pairs li { grid-template-columns: minmax(0, 1fr) 160px 8rem; } .pairs details { font-size: 1rem; } .pairs details[open] { grid-column: 1 / -1; } .pairs summary { cursor: pointer; min-height: 32px; }
+.pairs .met li { display: block; border: 0; padding: 3px 0; } .pairs .name { font-size: 1.3rem; }
+@media (max-width: 760px) { .pairs li { grid-template-columns: minmax(0, 1fr); } .pairs .strip { grid-column: 1; } .pairs .name { font-size: 1.2rem; } }
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 """.replace('FONT', FONT).replace('TITLE', TITLE)
 LIST_JS = """
@@ -423,6 +429,7 @@ class WorldPages:
             self.by_key = {g.key: g for g in self.generals}
             self.greatest = gg.load(site.root, self.world)
             self.graded = {x.key: x for x in self.greatest}
+            self.duels, self.pairs = rv.told(site.root, self.world), rv.often(self.greatest)
 
     def write(self, rel, title, summary, body, depth=0, scripts=()):
         up = '../' * depth
@@ -433,7 +440,7 @@ class WorldPages:
                 + f'<link rel="stylesheet" href="{up}generals.css">'
                 + ''.join(f'<script src="{up}{s}" defer></script>' for s in scripts)
                 + f'</head><body><header class="top"><div class="wrap"><a class="brand" href="{up}index.html">Generalship</a>'
-                f'<a href="{up}greatest.html">The greatest</a><a href="{up}ranking.html">Best in battle</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
+                f'<a href="{up}greatest.html">The greatest</a><a href="{up}ranking.html">Best in battle</a><a href="{up}rivals.html">Rivals</a><a href="{up}how-it-works.html">How it works</a></div></header>{body}'
                 f'<footer class="foot"><div class="wrap">A hobby project, made for fun. Battles from <a href="https://en.wikipedia.org/wiki/Lists_of_battles">Wikipedia</a> '
                 f'and from Gaston Bodart’s war lexicon of 1908. <a href="{up}how-it-works.html">How it works</a>, <a href="{up}research.html">research notes</a>, '
                 f'<a href="{self.site.repository}">code and data</a>.</div></footer></body></html>\n')
@@ -464,6 +471,7 @@ class WorldPages:
         self.home()
         self.great()
         self.further_down()
+        self.rivals()
         self.everyone()
         self.others()
         for g in self.generals:
@@ -487,6 +495,7 @@ class WorldPages:
             f'<main class="wrap"><h2>The top {HOME}</h2><p>{self.THREE}</p>{self.GREAT_HEAD}<ol class="list great">' + ''.join(map(self.great_row, self.greatest[:HOME])) + '</ol>'
             f'<p><a href="greatest.html">See all {len(self.greatest)}</a></p>'
             f'{self.where()}'
+            f'<h2>The great rivals</h2><p>Caesar against Pompey, Grant against Lee, Montgomery against Rommel: <a href="rivals.html">who came out ahead when they met?</a></p>'
             f'<h2>The greatest of each age</h2><div class="ages">{ages}</div>'
             f'<h2>The best in battle</h2><p>Forget the wars and the empires: who won more battles than anybody would have expected? This ranking covers {len(self.generals):,} generals and '
             f'{counted(world.battle_count, "battle")} from {year(world.first_year)} to {world.last_year}.</p><div class="ages">{kinds}</div></main>')
@@ -544,6 +553,53 @@ class WorldPages:
             f'<main class="wrap plain"><h1>Where is Hannibal?</h1><p>Some of the most famous generals in history are not among our first {FURTHER}. Here are {len(found)} of them, and why. '
             f'Follow a name for the whole story and all battles.</p><p>{self.THREE}</p>{items}<p><a href="greatest.html">See all {len(self.greatest)} of the greatest generals</a></p></main>')
         self.write('where-is-hannibal.html', 'Where is Hannibal? Famous generals who are not higher', f'Why {len(found)} famous generals, from Hannibal to Rommel, are not among our first {FURTHER}.', body)
+
+    @staticmethod
+    def spot(p):
+        """The place of a rivalry on its page."""
+        return '-'.join(sorted((p.first.slug, p.second.slug)))
+
+    @staticmethod
+    def outcome(p):
+        """'Ulysses S. Grant won 4 and lost 1, 4 undecided'"""
+        if len(p.fights) == 1:
+            return f'{esc(p.first.name)} won their only battle' if p.won else 'their only battle was undecided'
+        undecided = f', {p.drawn} undecided' if p.drawn else ''
+        if p.won == p.lost:
+            return f'{p.won} each{undecided}' if p.won else f'{p.drawn} undecided'
+        return f'{esc(p.first.name)} won {p.won if p.lost or p.drawn else f"all {p.won}"}' + (f' and lost {p.lost}' if p.lost else '') + undecided
+
+    def met(self, p):
+        """The battles of a rivalry, each with its year and the winner."""
+        winner = {'won': f'won by {p.first.name}', 'lost': f'won by {p.second.name}', 'undecided': 'undecided'}
+        return ''.join(f'<li>{self.battle(f)} <span>({year(f.year)}), {esc(winner[f.result])}</span></li>' for f in p.fights)
+
+    def rivals(self):
+        """Generals who fought each other: the famous duels with a story, then everybody who met often."""
+        def duel(p):
+            chance = (f'<p class="soft">An average general in the place of {esc(p.first.name)}, with the same armies and the same enemy, would have won {about(p.expected)} of these {len(p.fights)}.</p>'
+                      if len(p.fights) >= rv.OFTEN and p.won > p.lost else '')
+            note = f'<p class="soft">{esc(p.note)}</p>' if p.note else ''
+            return (f'<section class="why duel" id="{self.spot(p)}"><h2>{self.link(p.first)} against {self.link(p.second)}</h2><p class="role">{years(p.fights[0].year, p.fights[-1].year)}: {self.outcome(p)}</p>'
+                    f'{blocks(p.fights, big=True)}' + ''.join(f'<p>{esc(text)}</p>' for text in p.text) + f'<ul class="met">{self.met(p)}</ul>{note}{chance}</section>')
+
+        def line(p):
+            return (f'<li><div><span class="name">{self.link(p.first)} against {self.link(p.second)}</span><span class="when">{years(p.fights[0].year, p.fights[-1].year)}: {self.outcome(p)}</span></div>'
+                    f'{blocks(p.fights)}<details><summary>{counted(len(p.fights), "battle")}</summary><ul class="met">{self.met(p)}</ul></details></li>')
+        body = (
+            '<main class="wrap plain"><h1>The great rivals</h1><p>Some generals met again and again, others only once, with everything at stake. '
+            'Each block is a battle between the two. Filled: the first one won. Hollow: the second one won. Half: undecided.</p>'
+            '<ul class="met jump">' + ''.join(f'<li><a href="#{self.spot(p)}">{esc(p.first.name)} against {esc(p.second.name)}</a></li>' for p in self.duels) + '<li><a href="#often">Who met most often?</a></li></ul>'
+            + ''.join(map(duel, self.duels))
+            + f'<h2 id="often">Who met most often?</h2><p>These are all {len(self.pairs)} pairs among <a href="greatest.html">the greatest generals</a> who fought each other at least three times, each in charge of one side. '
+            'We count only battles, not whole wars, so whoever won most of them did not always win in the end. Where allies shared the command, a battle counts for each of them, but two who never met alone are left out.</p>'
+            '<ol class="list pairs">' + ''.join(map(line, self.pairs)) + '</ol></main>')
+        self.write('rivals.html', 'The great rivals: generals who fought each other', f'From {self.duels[0].first.name} and {self.duels[0].second.name} to {self.duels[-1].first.name} and {self.duels[-1].second.name}: who came out ahead?', body)
+
+    def rival(self, g):
+        """The way from a general to the rivals."""
+        own = [(p.second if p.first is g else p.first, self.spot(p)) for p in self.duels if g in (p.first, p.second)]
+        return f'<p>Great {"rivals" if len(own) > 1 else "rival"}: {listed([f"""<a href="../rivals.html#{spot}">{esc(foe.name)}</a>""" for foe, spot in own])}.</p>' if own else ''
 
     def impact(self, g):
         """What the list of the greatest says about somebody."""
@@ -624,7 +680,7 @@ class WorldPages:
             f'<div><dt>Battles</dt><dd>{g.battles}</dd></div><div><dt>Won</dt><dd>{g.won}</dd></div><div><dt>Lost</dt><dd>{g.lost}</dd></div>'
             + (f'<div><dt>Undecided</dt><dd>{g.drawn}</dd></div>' if g.drawn else '') + '</dl>'
             f'<p>{self.verdict(g)}</p>{self.apart(g)}'
-            f'<ul class="years">{timeline}</ul>{self.feats(g)}'
+            f'<ul class="years">{timeline}</ul>{self.rival(g)}{self.feats(g)}'
             f'<h2>All battles</h2><div class="scroll"><table><thead><tr><th class="n">Year</th><th>Battle</th><th>Result</th><th>Opponent</th><th class="n">Own side</th><th class="n">Enemy</th></tr></thead><tbody>{rows}</tbody></table></div>'
             + ('<p class="soft">“About” means that we found no number, so this is our own estimate.</p>' if guessed else '') + self.below(g)
             + (f'<p><a href="{esc(wr.article(g.key))}">Read more about {esc(g.name)} on Wikipedia</a></p>' if g.linked else '')

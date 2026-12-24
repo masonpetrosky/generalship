@@ -129,6 +129,9 @@ people with an article in at least 50 language editions of Wikipedia.
 - **Longer stories.** The first 25 of [the greatest generals](greatest-generals-v1.md) have one of four paragraphs instead of the short story. So have some who were or nearly are among them, such as Ibn Saud and Marlborough. Each paragraph names the sentences it
   rests on, saved in `data/raw/wikipedia-2026-12-23/story-passages.jsonl.gz`, `more-story-passages.jsonl.gz`, `later-story-passages.jsonl.gz` and `genghis-story-passages.jsonl.gz`. A test looks up every number and name. 25 famous generals who were not among the first 100 have one as well, which ends with the reason
   ([`surprises-v1.json`](../data/world/surprises-v1.json), `famous-story-passages.jsonl.gz` and `hannibal-story-passages.jsonl.gz`). They are collected on [a page of their own](https://masonpetrosky.github.io/generalship/where-is-hannibal.html), except for Võ Nguyên Giáp, who has moved up since.
+- **Rivals.** [A page of its own](https://masonpetrosky.github.io/generalship/rivals.html), worked out by `generalship/rivals.py`. It lists the 58 pairs among the 498 greatest who met in at least three battles, each in charge of one side, and in at least one of them
+  both alone (otherwise two groups of commanders would make many rivalries). 14 famous pairs, chosen by hand, have a story ([`rivals-v1.json`](../data/world/rivals-v1.json), passages in `rival-story-passages.jsonl.gz`).
+  The page changes no score.
 - **Years of life.** From the first sentence of the article or its short description, for 2,477 of the 2,645. The others
   are people whose article does not give them there.
 
